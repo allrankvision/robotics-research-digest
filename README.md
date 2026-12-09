@@ -1,2 +1,37 @@
-# robotics-research-digest
+# Robotics Research Digest
+
 A daily, evidence-focused digest of robotics papers, research blogs, and open-source releases, collected in a single browsable archive.
+
+## Mission
+
+Help robotics researchers and engineers keep up with new work and decide what to read, test, or build on. Each English-language issue selects up to 20 findings and explains what the authors did, what their evidence supports, and where the results may fall short. Entries link to the original work and, when available, its code, models, and datasets.
+
+## Read the digest
+
+Open `reports/index.html` from a local checkout to read the full archive, newest first. The report text is self-contained. Source links require an internet connection.
+
+## Rebuild the archive
+
+From the repository root, run:
+
+```sh
+python3 scripts/build_archive.py
+```
+
+The script uses the Python standard library. It combines `reports/YYYY-MM-DD.html` files into `reports/index.html` and expands the latest issue by default.
+
+## Run the daily workflow
+
+The original schedule runs in Codex desktop at 09:00 Asia/Shanghai. The schedule belongs to the Codex chat. To recreate it, open a chat in a local checkout, create a daily scheduled task at that time, and use the following instructions.
+
+> Produce an English Robotics Research Digest. Use Beijing time for the search cutoff and report date. Start from the last successful cutoff in the dated reports, or use a 24-hour window for the first run. Look back three days for delayed indexing and mark original release dates for backfilled items.
+>
+> Search arXiv robotics and relevant cross-lists, conference and journal pages, research team blogs, and project releases on GitHub and Hugging Face. Use English and Chinese queries. Cover manipulation, locomotion, human–robot interaction, perception, control, robot learning, embodied AI, hardware, and benchmarks. Verify claims and dates in primary sources. Record any coverage gaps caused by inaccessible sources.
+>
+> Publish up to 20 distinct findings, ranked by contribution, evidence quality, and practical relevance. Merge the paper, blog, repository, weights, and data for each work. Check earlier issues for duplicates and revisit a work when material new evidence appears.
+>
+> For each finding, give the original title, source type, authors or organization, and release date. Explain the method, core claim, evidence, and limitations. Report baselines, units, test conditions, physical versus simulated results, and sample sizes when available. Link to the primary source and relevant code, models, datasets, and figures.
+>
+> Write a self-contained HTML file to `reports/YYYY-MM-DD.html` using the December 9 issue as the template. Keep a header for the cutoff and overview, a navigation section for the linked contents, one main section with an article per finding, and a footer for source coverage. Merge findings on same-day reruns. Record an empty successful search or a failed search explicitly, and carry forward the last successful cutoff after a failure.
+>
+> Run `python3 scripts/build_archive.py` from the repository root. Verify that the latest date and its full report are in `reports/index.html`. Post the highlights and an archive link in the chat.

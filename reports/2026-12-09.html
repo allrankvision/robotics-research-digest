@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotics Research Digest | December 9, 2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf8f2;
+      --ink: #1c2522;
+      --muted: #4d5c54;
+      --accent: #18634d;
+      --rule: #c6d1c7;
+      --panel: #eaf1ea;
+      font: 100%/1.6 "Instrument Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    .page { max-width: 76rem; margin: auto; padding: 3rem clamp(1.25rem, 5vw, 4rem); }
+    header { padding-bottom: 2rem; border-bottom: 2px solid var(--ink); }
+    h1, h2 { margin: 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.12; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
+    h2 { font-size: clamp(1.65rem, 3.3vw, 2.2rem); }
+    p { margin: .7rem 0; }
+    .meta { color: var(--muted); font-size: .875rem; }
+    .issue { color: var(--accent); font-weight: 700; margin-bottom: .5rem; }
+    .summary { max-width: 69ch; font-size: 1.1rem; margin: 1.25rem 0 0; }
+    .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+    nav { background: var(--panel); margin-top: 1.75rem; padding: 1.15rem 1.25rem; }
+    nav h2 { font: 700 .95rem/1.4 "Instrument Sans", system-ui, sans-serif; }
+    nav ol { margin: .65rem 0; padding-left: 1.3rem; font-size: .9rem; }
+    nav li + li { margin-top: .45rem; }
+    a { color: var(--accent); text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    article { border-bottom: 1px solid var(--rule); padding: 1.75rem 0; scroll-margin-top: 1rem; }
+    article p:last-child { margin-bottom: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .85rem 0 0; padding: 0; list-style: none; font-size: .9rem; }
+    footer { padding-top: 1.75rem; }
+    footer h2 { font-size: 1.65rem; }
+    @media (max-width: 700px) {
+      .page { padding-top: 1.75rem; }
+      .layout { display: block; }
+    }
+    @media print {
+      :root { --paper: #fff; }
+      .page { padding: 0; }
+      .layout { display: block; }
+      nav { display: none; }
+      article { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="issue"><time datetime="2026-12-09">December 9, 2026</time> · 8 findings</p>
+      <h1>Robotics Research Digest</h1>
+      <p class="meta">Search cutoff <time datetime="2026-12-09T16:17:00+08:00">16:17 Beijing time</time> · Primary window 24 hours</p>
+      <p class="summary">VAGA uses changes in robot motion to label subtasks in videos and publishes human annotations for comparison. GemNav’s on-board tests show that four-bit quantization can save memory while slowing inference. A soft-gripper dataset records exactly which simulated grasps changed outcome when replayed.</p>
+    </header>
+    <div class="layout">
+      <nav aria-labelledby="contents">
+        <h2 id="contents">In this issue</h2>
+        <ol>
+          <li><a href="#vaga">VAGA subtask labels</a></li>
+          <li><a href="#gemnav">GemNav on embedded hardware</a></li>
+          <li><a href="#awomo">Awomo-0.5 world-action model</a></li>
+          <li><a href="#kin-pi">Kin-Π humanoid control</a></li>
+          <li><a href="#soft-gripper">Soft-gripper simulation replays</a></li>
+          <li><a href="#vitacdex">ViTacDex in-hand rotation</a></li>
+          <li><a href="#pace-matching">Robot conversation pacing</a></li>
+          <li><a href="#gen-1-6">GEN-1.6 pretraining</a></li>
+        </ol>
+        <a href="#coverage">Source coverage</a>
+      </nav>
+      <main>
+        <article id="vaga">
+          <h2>VAGA detects action boundaries to label robot subtasks</h2>
+          <p class="meta"><cite>VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models</cite> · Preprint, code and dataset · Zijing Hu et al. · Submitted December 8. Benchmark uploaded December 9 at 00:32 Beijing time.</p>
+          <p><strong>Method.</strong> VAGA detects changes in the motion of robot body parts across main and wrist camera views. A vision-language model uses frames around those boundaries to group events such as reaching, making contact and closing a gripper into a single subtask.</p>
+          <p><strong>Evidence.</strong> The benchmark has 150 episodes from 13 sources, 407 camera videos and 712 human-labeled subtasks. Mean intersection over union against human annotations was <strong>64.51%</strong>, versus <strong>54.27%</strong> for Flora, the strongest baseline on that metric.</p>
+          <p><strong>Conclusion.</strong> VAGA improves temporal alignment on this benchmark. At a stricter overlap threshold of 0.7, F1 falls to <strong>39.10%</strong>, so precise boundaries remain difficult. The repository ships boundary inference and evaluation code, with full event extraction and subtask aggregation on the roadmap.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.13611v1#S3.T1">Paper · Table 1</a></li>
+            <li><a href="https://arxiv.org/html/2612.13611v1#S1.F1">Figure 1 · Motion and human labels</a></li>
+            <li><a href="https://github.com/hu-zijing/VAGA">GitHub</a></li>
+            <li><a href="https://huggingface.co/datasets/zj-hu/VAGA-Bench">Benchmark data</a></li>
+            <li><a href="https://huggingface.co/zj-hu/VAGA-ABD">Model weights</a></li>
+          </ul>
+        </article>
+        <article id="gemnav">
+          <h2>GemNav runs on-board, with a cost to four-bit quantization</h2>
+          <p class="meta"><cite>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</cite> · Preprint · Peter Böhm et al., CSIRO · Submitted December 7. Listed December 9.</p>
+          <p><strong>Method.</strong> The team replaced autoregressive action decoding with a single forward pass and assigned precision per component in TensorRT. A behavior check tested whether the robot changed its route in response to goal images, catching exports that ran while failing to use visual input.</p>
+          <p><strong>Evidence.</strong> A control tick took <strong>261 ms</strong> on Jetson Thor and <strong>398 ms</strong> on Orin. The paper reports <strong>962 ms</strong> for autoregressive decoding with the same checkpoint. In the tested configurations, four-bit weights reduced peak memory by about <strong>30%</strong> while adding <strong>42–138%</strong> latency and losing image-goal navigation. The paper includes closed-loop trials on a physical Spot robot.</p>
+          <p><strong>Conclusion.</strong> Measure latency and task behavior on the target device. The results depend on the tested hardware, model and export path.</p>
+          <ul class="links"><li><a href="https://arxiv.org/html/2612.12066v1">Paper and physical robot trials</a></li></ul>
+        </article>
+        <article id="awomo">
+          <h2>Awomo-0.5 predicts future images and robot actions together</h2>
+          <p class="meta"><cite>Awomo-0.5 Technical Report</cite> · Preprint · Awomo-WAM Team · Submitted October 23. Listed December 9.</p>
+          <p><strong>Method.</strong> The image-based variant encodes action chunks as image-like patches and predicts them alongside future frames. Pretraining draws on more than <strong>36,000 hours</strong> across real robot trajectories, simulated demonstrations, egocentric footage and handheld demonstrations.</p>
+          <p><strong>Evidence.</strong> Awomo-0.5I reached <strong>64.4%</strong> overall success in RoboCasa365 simulation and <strong>79.7%</strong> across 69 evaluation entries on a physical Piper robot. After adaptation using demonstrations of individual skills, it succeeded on <strong>5 of 6</strong> held-out combinations.</p>
+          <p><strong>Conclusion.</strong> The Piper evaluation shows that learned skills can be recombined in the tested setting. Six held-out combinations give a limited estimate of how often that will work on unfamiliar tasks.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2612.11741">Paper</a></li>
+            <li><a href="https://arxiv.org/html/2612.11741v1#S0.F1">Figure 1 · Training data and model architecture</a></li>
+          </ul>
+        </article>
+        <article id="kin-pi">
+          <h2>Kin-Π releases weights for cross-humanoid control</h2>
+          <p class="meta"><cite>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</cite> · GitHub release · Mohamed Adjel, NaturalPad · v1.0.0 released December 8 at 23:16 Beijing time.</p>
+          <p><strong>Method.</strong> A kinematic tree represents the robot’s joints, and normalization by mass, length and gravity lets one policy handle different body sizes. Training used 40 parametric human models and six robot models. The release includes three checkpoints of about 13 MB each.</p>
+          <p><strong>Evidence.</strong> Across <strong>12 unseen robot models</strong> and 100 motion clips in MuJoCo, the authors report a <strong>95.0%</strong> no-fall rate and an <strong>83.7%</strong> pass rate under their stricter criterion for the default checkpoint.</p>
+          <p><strong>Conclusion.</strong> The results support transfer across simulated robots. Corresponding hardware pass rates are unreported, and the project documents a failure with a tilted-hip configuration.</p>
+          <ul class="links">
+            <li><a href="https://github.com/Naturalpad-studio/kin-pi/releases/tag/v1.0.0">Release and weights</a></li>
+            <li><a href="https://github.com/Naturalpad-studio/kin-pi">GitHub methods and limitations</a></li>
+            <li><a href="https://naturalpad-studio.github.io/kin-pi/">Interactive demos</a></li>
+          </ul>
+        </article>
+        <article id="soft-gripper">
+          <h2>Soft-gripper dataset records where simulation replays diverged</h2>
+          <p class="meta"><cite>Soft three-finger gripper grasp trials (SOFA FEM)</cite> · Hugging Face dataset · Albertro13 · Uploaded December 9 at 03:34 Beijing time.</p>
+          <p><strong>Method.</strong> The dataset records finite-element simulations across five object shapes, three sizes and tests such as lifting, rolling and placing. Its index includes the original and replay verdicts for each trial run from the same inputs.</p>
+          <p><strong>Evidence.</strong> The fine-grasp lift test recorded <strong>33 successes in 78</strong> original trials and <strong>30</strong> on replay. Table placement had 45 versus 44 successes across 69 trials, with three individual verdicts changing. Overall, <strong>6 of 395</strong> verdicts differed.</p>
+          <p><strong>Conclusion.</strong> The recordings make contact-sensitive cases easy to inspect. Some trials were replayed on a different computer, and the records leave the cause of each discrepancy unresolved.</p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/Albertro13/soft-gripper-grasp-trials">Dataset card and recordings</a></li>
+            <li><a href="https://huggingface.co/spaces/Albertro13/soft-gripper-grasp-trials-viewer">Interactive replay</a></li>
+          </ul>
+        </article>
+        <article id="vitacdex">
+          <h2>ViTacDex tests whether touch helps a dexterous hand when vision is limited</h2>
+          <p class="meta"><cite>ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation</cite> · Preprint · Max Yang, Wenhao He et al., University of Bristol · Submitted December 8. Listed December 9.</p>
+          <p><strong>Method.</strong> The authors train a teacher in simulation and distill it into a policy that uses sensors available on the real robot. An Allegro hand with tactile fingertips and a wrist depth camera combines contact cues, a partial point cloud and object pose when visible.</p>
+          <p><strong>Evidence.</strong> On the physical robot, cumulative success average for a ball-shaped object was <strong>5.13</strong> with vision and touch, <strong>4.69</strong> with vision and <strong>4.62</strong> with touch. For a container, vision scored <strong>3.69</strong> and the combined policy scored <strong>3.38</strong>. The metric measures cumulative performance per episode.</p>
+          <p><strong>Conclusion.</strong> Touch can help sustain manipulation under occlusion, with the advantage varying by object and sensing condition.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.12760v1#S5.T3">Paper · Table III, physical robot results</a></li>
+            <li><a href="https://arxiv.org/html/2612.12760v1#S1.F1">Figure 1 · Sensors and rotation task</a></li>
+          </ul>
+        </article>
+        <article id="pace-matching">
+          <h2>Matching a person’s conversational pace reduces interruptions</h2>
+          <p class="meta"><cite>Sync or Sink: Conversational Pace Matching for Human-Robot Collaboration</cite> · Preprint · Yifan Yin et al. · Submitted December 8. Listed December 9.</p>
+          <p><strong>Method.</strong> The authors studied two human collaboration corpora, then programmed a social robot to adjust its speech rate, utterance length and lexical density to its partner.</p>
+          <p><strong>Evidence.</strong> In a study with <strong>43 participants</strong>, people interrupted the adaptive robot less often. <strong>33 of 43 (76.7%)</strong> preferred it for repeating the task, and <strong>27 of 43 (62.8%)</strong> preferred it for different tasks.</p>
+          <p><strong>Conclusion.</strong> The clearest benefit was the experience of working with the robot. Ratings of task outcome and confidence showed no statistically significant improvement, leaving the effect on team performance uncertain.</p>
+          <ul class="links"><li><a href="https://arxiv.org/html/2612.12466v1">Paper, study design and results</a></li></ul>
+        </article>
+        <article id="gen-1-6">
+          <h2>Generalist reports lower pretraining compute for GEN-1.6</h2>
+          <p class="meta"><cite>GEN-1.6 / Accelerating Pretraining</cite> · Research blog · Generalist Team · Dated December 8. The blog gives no time or timezone, so its position relative to the 24-hour cutoff is uncertain.</p>
+          <p><strong>Method.</strong> The team attributes the gain to changes in the training algorithms and model architecture. It reports training the new model from scratch in one day.</p>
+          <p><strong>Evidence.</strong> Compared with GEN-1.5, the team reports using <strong>1.4%</strong> of the compute and achieving <strong>15%</strong> lower average next-action prediction error on held-out physical tasks. Long-context retrieval reached <strong>99%</strong>, versus about <strong>20%</strong> on prior models.</p>
+          <p><strong>Conclusion.</strong> The reported gains cover prediction and memory tests. Reproduction cost and the effect on physical task success remain open because the blog gives no absolute compute, hardware scale or comparable closed-loop success rates.</p>
+          <ul class="links"><li><a href="https://generalistai.com/blog/gen-1.6">Official post and Figure 1 · Prediction error and recall</a></li></ul>
+        </article>
+        <footer id="coverage">
+          <h2>Source coverage</h2>
+          <p>This issue checked arXiv’s robotics announcements, the selected papers, author blogs, new repositories and release pages on GitHub, and newly uploaded models and datasets tagged robotics on Hugging Face. Conference and journal pages and English- and Chinese-language media served as discovery sources. Papers are dated by their public arXiv listing where applicable, with submission dates shown separately. Repositories and datasets use platform timestamps.</p>
+          <p>Tag searches can miss untagged projects, and the GitHub search did not cover every release in existing repositories. Papers, code and data for the same work count as one entry. Results are drawn from the cited authors, release notes and data cards.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/list/cs.RO/new">arXiv robotics announcements</a></li>
+            <li><a href="https://github.com/topics/robotics">GitHub Robotics</a></li>
+            <li><a href="https://huggingface.co/models?pipeline_tag=robotics">Hugging Face robotics models</a></li>
+          </ul>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
