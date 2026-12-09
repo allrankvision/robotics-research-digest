@@ -58,26 +58,28 @@
       <h1>Robotics Research Digest</h1>
       <p class="meta">Search cutoff <time datetime="2026-12-09T16:17:00+08:00">16:17 Beijing time</time> · Primary window 24 hours</p>
       <p class="summary">VAGA uses changes in robot motion to label subtasks in videos and publishes human annotations for comparison. GemNav’s on-board tests show that four-bit quantization can save memory while slowing inference. A soft-gripper dataset records exactly which simulated grasps changed outcome when replayed.</p>
+      <p class="meta">Ranked by editorial score out of 10. Evidence is worth 4 points, contribution 3, and practical usefulness 3. Ties favor evidence, then contribution, then title.</p>
     </header>
     <div class="layout">
       <nav aria-labelledby="contents">
         <h2 id="contents">In this issue</h2>
         <ol>
-          <li><a href="#vaga">VAGA subtask labels</a></li>
-          <li><a href="#gemnav">GemNav on embedded hardware</a></li>
-          <li><a href="#awomo">Awomo-0.5 world-action model</a></li>
-          <li><a href="#kin-pi">Kin-Π humanoid control</a></li>
-          <li><a href="#soft-gripper">Soft-gripper simulation replays</a></li>
-          <li><a href="#vitacdex">ViTacDex in-hand rotation</a></li>
-          <li><a href="#pace-matching">Robot conversation pacing</a></li>
-          <li><a href="#gen-1-6">GEN-1.6 pretraining</a></li>
-          <li><a href="#agentic-robotics">Agentic robotics survey · Backfill</a></li>
+          <li><a href="#vaga">VAGA subtask labels · 10/10</a></li>
+          <li><a href="#gemnav">GemNav on embedded hardware · 9/10</a></li>
+          <li><a href="#awomo">Awomo-0.5 world-action model · 8/10</a></li>
+          <li><a href="#agentic-robotics">Agentic robotics survey · Backfill · 8/10</a></li>
+          <li><a href="#soft-gripper">Soft-gripper simulation replays · 7/10</a></li>
+          <li><a href="#pace-matching">Robot conversation pacing · 7/10</a></li>
+          <li><a href="#vitacdex">ViTacDex in-hand rotation · 7/10</a></li>
+          <li><a href="#kin-pi">Kin-Π humanoid control · 7/10</a></li>
+          <li><a href="#gen-1-6">GEN-1.6 pretraining · 5/10</a></li>
         </ol>
         <a href="#coverage">Source coverage</a>
       </nav>
       <main>
         <article id="vaga">
           <h2>VAGA detects action boundaries to label robot subtasks</h2>
+          <p class="meta"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</p>
           <p class="meta"><cite>VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models</cite> · Preprint, code and dataset · Zijing Hu et al. · Submitted December 8. Benchmark uploaded December 9 at 00:32 Beijing time.</p>
           <p><strong>Method.</strong> VAGA detects changes in the motion of robot body parts across main and wrist camera views. A vision-language model uses frames around those boundaries to group events such as reaching, making contact and closing a gripper into a single subtask.</p>
           <p><strong>Evidence.</strong> The benchmark has 150 episodes from 13 sources, 407 camera videos and 712 human-labeled subtasks. Mean intersection over union against human annotations was <strong>64.51%</strong>, versus <strong>54.27%</strong> for Flora, the strongest baseline on that metric.</p>
@@ -92,6 +94,7 @@
         </article>
         <article id="gemnav">
           <h2>GemNav runs on-board, with a cost to four-bit quantization</h2>
+          <p class="meta"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 3/3</p>
           <p class="meta"><cite>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</cite> · Preprint · Peter Böhm et al., CSIRO · Submitted December 7. Listed December 9.</p>
           <p><strong>Method.</strong> The team replaced autoregressive action decoding with a single forward pass and assigned precision per component in TensorRT. A behavior check tested whether the robot changed its route in response to goal images, catching exports that ran while failing to use visual input.</p>
           <p><strong>Evidence.</strong> A control tick took <strong>261 ms</strong> on Jetson Thor and <strong>398 ms</strong> on Orin. The paper reports <strong>962 ms</strong> for autoregressive decoding with the same checkpoint. In the tested configurations, four-bit weights reduced peak memory by about <strong>30%</strong> while adding <strong>42–138%</strong> latency and losing image-goal navigation. The paper includes closed-loop trials on a physical Spot robot.</p>
@@ -100,6 +103,7 @@
         </article>
         <article id="awomo">
           <h2>Awomo-0.5 predicts future images and robot actions together</h2>
+          <p class="meta"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</p>
           <p class="meta"><cite>Awomo-0.5 Technical Report</cite> · Preprint · Awomo-WAM Team · Submitted October 23. Listed December 9.</p>
           <p><strong>Method.</strong> The image-based variant encodes action chunks as image-like patches and predicts them alongside future frames. Pretraining draws on more than <strong>36,000 hours</strong> across real robot trajectories, simulated demonstrations, egocentric footage and handheld demonstrations.</p>
           <p><strong>Evidence.</strong> Awomo-0.5I reached <strong>64.4%</strong> overall success in RoboCasa365 simulation and <strong>79.7%</strong> across 69 evaluation entries on a physical Piper robot. After adaptation using demonstrations of individual skills, it succeeded on <strong>5 of 6</strong> held-out combinations.</p>
@@ -109,8 +113,55 @@
             <li><a href="https://arxiv.org/html/2612.11741v1#S0.F1">Figure 1 · Training data and model architecture</a></li>
           </ul>
         </article>
+        <article id="agentic-robotics">
+          <h2>Agentic Robotics surveys how robots plan, act and recover</h2>
+          <p class="meta"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</p>
+          <p class="meta"><cite>Agentic Robotics: A Functional Perspective</cite> · Survey preprint · Shaoli Hu et al. · Submitted November 29, revised December 1. Backfilled December 9 after a reader flagged it.</p>
+          <p><strong>Method.</strong> The authors organize existing systems around four functions: representing the environment, exposing actions the robot can execute, choosing and coordinating those actions, and using feedback to recover or improve future behavior. They trace how foundation models, classical planners and learned controllers can share these functions.</p>
+          <p><strong>Evidence.</strong> The paper synthesizes existing benchmarks and reported results. For example, Table 10 contrasts Embodied First Exam settings with unrestricted resets and full simulator state against settings that restrict observations and resets. Its real-time variant also advances the world while the agent deliberates. This changes what a reported success rate measures.</p>
+          <p><strong>Conclusion.</strong> Evaluation should state exactly what observations, skills, controllers and reset opportunities the system receives. To assess improvement over time, measure both gains on new tasks and regressions on established ones. The survey relies on published results under heterogeneous conditions, which limits comparisons across systems.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2611.39572">arXiv submission and revision history</a></li>
+            <li><a href="https://arxiv.org/html/2611.39572v2">Full survey · Figure 1 and benchmark tables</a></li>
+            <li><a href="https://github.com/Agentic-Robotics/Agentic-Robotics">Companion bibliography on GitHub</a></li>
+          </ul>
+        </article>
+        <article id="soft-gripper">
+          <h2>Soft-gripper dataset records where simulation replays diverged</h2>
+          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
+          <p class="meta"><cite>Soft three-finger gripper grasp trials (SOFA FEM)</cite> · Hugging Face dataset · Albertro13 · Uploaded December 9 at 03:34 Beijing time.</p>
+          <p><strong>Method.</strong> The dataset records finite-element simulations across five object shapes, three sizes and tests such as lifting, rolling and placing. Its index includes the original and replay verdicts for each trial run from the same inputs.</p>
+          <p><strong>Evidence.</strong> The fine-grasp lift test recorded <strong>33 successes in 78</strong> original trials and <strong>30</strong> on replay. Table placement had 45 versus 44 successes across 69 trials, with three individual verdicts changing. Overall, <strong>6 of 395</strong> verdicts differed.</p>
+          <p><strong>Conclusion.</strong> The recordings make contact-sensitive cases easy to inspect. Some trials were replayed on a different computer, and the records leave the cause of each discrepancy unresolved.</p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/Albertro13/soft-gripper-grasp-trials">Dataset card and recordings</a></li>
+            <li><a href="https://huggingface.co/spaces/Albertro13/soft-gripper-grasp-trials-viewer">Interactive replay</a></li>
+          </ul>
+        </article>
+        <article id="pace-matching">
+          <h2>Matching a person’s conversational pace reduces interruptions</h2>
+          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
+          <p class="meta"><cite>Sync or Sink: Conversational Pace Matching for Human-Robot Collaboration</cite> · Preprint · Yifan Yin et al. · Submitted December 8. Listed December 9.</p>
+          <p><strong>Method.</strong> The authors studied two human collaboration corpora, then programmed a social robot to adjust its speech rate, utterance length and lexical density to its partner.</p>
+          <p><strong>Evidence.</strong> In a study with <strong>43 participants</strong>, people interrupted the adaptive robot less often. <strong>33 of 43 (76.7%)</strong> preferred it for repeating the task, and <strong>27 of 43 (62.8%)</strong> preferred it for different tasks.</p>
+          <p><strong>Conclusion.</strong> The clearest benefit was the experience of working with the robot. Ratings of task outcome and confidence showed no statistically significant improvement, leaving the effect on team performance uncertain.</p>
+          <ul class="links"><li><a href="https://arxiv.org/html/2612.12466v1">Paper, study design and results</a></li></ul>
+        </article>
+        <article id="vitacdex">
+          <h2>ViTacDex tests whether touch helps a dexterous hand when vision is limited</h2>
+          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
+          <p class="meta"><cite>ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation</cite> · Preprint · Max Yang, Wenhao He et al., University of Bristol · Submitted December 8. Listed December 9.</p>
+          <p><strong>Method.</strong> The authors train a teacher in simulation and distill it into a policy that uses sensors available on the real robot. An Allegro hand with tactile fingertips and a wrist depth camera combines contact cues, a partial point cloud and object pose when visible.</p>
+          <p><strong>Evidence.</strong> On the physical robot, cumulative success average for a ball-shaped object was <strong>5.13</strong> with vision and touch, <strong>4.69</strong> with vision and <strong>4.62</strong> with touch. For a container, vision scored <strong>3.69</strong> and the combined policy scored <strong>3.38</strong>. The metric measures cumulative performance per episode.</p>
+          <p><strong>Conclusion.</strong> Touch can help sustain manipulation under occlusion, with the advantage varying by object and sensing condition.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.12760v1#S5.T3">Paper · Table III, physical robot results</a></li>
+            <li><a href="https://arxiv.org/html/2612.12760v1#S1.F1">Figure 1 · Sensors and rotation task</a></li>
+          </ul>
+        </article>
         <article id="kin-pi">
           <h2>Kin-Π releases weights for cross-humanoid control</h2>
+          <p class="meta"><strong>Score 7/10</strong> · Evidence 2/4 · Contribution 2/3 · Usefulness 3/3</p>
           <p class="meta"><cite>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</cite> · GitHub release · Mohamed Adjel, NaturalPad · v1.0.0 released December 8 at 23:16 Beijing time.</p>
           <p><strong>Method.</strong> A kinematic tree represents the robot’s joints, and normalization by mass, length and gravity lets one policy handle different body sizes. Training used 40 parametric human models and six robot models. The release includes three checkpoints of about 13 MB each.</p>
           <p><strong>Evidence.</strong> Across <strong>12 unseen robot models</strong> and 100 motion clips in MuJoCo, the authors report a <strong>95.0%</strong> no-fall rate and an <strong>83.7%</strong> pass rate under their stricter criterion for the default checkpoint.</p>
@@ -121,55 +172,14 @@
             <li><a href="https://naturalpad-studio.github.io/kin-pi/">Interactive demos</a></li>
           </ul>
         </article>
-        <article id="soft-gripper">
-          <h2>Soft-gripper dataset records where simulation replays diverged</h2>
-          <p class="meta"><cite>Soft three-finger gripper grasp trials (SOFA FEM)</cite> · Hugging Face dataset · Albertro13 · Uploaded December 9 at 03:34 Beijing time.</p>
-          <p><strong>Method.</strong> The dataset records finite-element simulations across five object shapes, three sizes and tests such as lifting, rolling and placing. Its index includes the original and replay verdicts for each trial run from the same inputs.</p>
-          <p><strong>Evidence.</strong> The fine-grasp lift test recorded <strong>33 successes in 78</strong> original trials and <strong>30</strong> on replay. Table placement had 45 versus 44 successes across 69 trials, with three individual verdicts changing. Overall, <strong>6 of 395</strong> verdicts differed.</p>
-          <p><strong>Conclusion.</strong> The recordings make contact-sensitive cases easy to inspect. Some trials were replayed on a different computer, and the records leave the cause of each discrepancy unresolved.</p>
-          <ul class="links">
-            <li><a href="https://huggingface.co/datasets/Albertro13/soft-gripper-grasp-trials">Dataset card and recordings</a></li>
-            <li><a href="https://huggingface.co/spaces/Albertro13/soft-gripper-grasp-trials-viewer">Interactive replay</a></li>
-          </ul>
-        </article>
-        <article id="vitacdex">
-          <h2>ViTacDex tests whether touch helps a dexterous hand when vision is limited</h2>
-          <p class="meta"><cite>ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation</cite> · Preprint · Max Yang, Wenhao He et al., University of Bristol · Submitted December 8. Listed December 9.</p>
-          <p><strong>Method.</strong> The authors train a teacher in simulation and distill it into a policy that uses sensors available on the real robot. An Allegro hand with tactile fingertips and a wrist depth camera combines contact cues, a partial point cloud and object pose when visible.</p>
-          <p><strong>Evidence.</strong> On the physical robot, cumulative success average for a ball-shaped object was <strong>5.13</strong> with vision and touch, <strong>4.69</strong> with vision and <strong>4.62</strong> with touch. For a container, vision scored <strong>3.69</strong> and the combined policy scored <strong>3.38</strong>. The metric measures cumulative performance per episode.</p>
-          <p><strong>Conclusion.</strong> Touch can help sustain manipulation under occlusion, with the advantage varying by object and sensing condition.</p>
-          <ul class="links">
-            <li><a href="https://arxiv.org/html/2612.12760v1#S5.T3">Paper · Table III, physical robot results</a></li>
-            <li><a href="https://arxiv.org/html/2612.12760v1#S1.F1">Figure 1 · Sensors and rotation task</a></li>
-          </ul>
-        </article>
-        <article id="pace-matching">
-          <h2>Matching a person’s conversational pace reduces interruptions</h2>
-          <p class="meta"><cite>Sync or Sink: Conversational Pace Matching for Human-Robot Collaboration</cite> · Preprint · Yifan Yin et al. · Submitted December 8. Listed December 9.</p>
-          <p><strong>Method.</strong> The authors studied two human collaboration corpora, then programmed a social robot to adjust its speech rate, utterance length and lexical density to its partner.</p>
-          <p><strong>Evidence.</strong> In a study with <strong>43 participants</strong>, people interrupted the adaptive robot less often. <strong>33 of 43 (76.7%)</strong> preferred it for repeating the task, and <strong>27 of 43 (62.8%)</strong> preferred it for different tasks.</p>
-          <p><strong>Conclusion.</strong> The clearest benefit was the experience of working with the robot. Ratings of task outcome and confidence showed no statistically significant improvement, leaving the effect on team performance uncertain.</p>
-          <ul class="links"><li><a href="https://arxiv.org/html/2612.12466v1">Paper, study design and results</a></li></ul>
-        </article>
         <article id="gen-1-6">
           <h2>Generalist reports lower pretraining compute for GEN-1.6</h2>
+          <p class="meta"><strong>Score 5/10</strong> · Evidence 1/4 · Contribution 2/3 · Usefulness 2/3</p>
           <p class="meta"><cite>GEN-1.6 / Accelerating Pretraining</cite> · Research blog · Generalist Team · Dated December 8. The blog gives no time or timezone, so its position relative to the 24-hour cutoff is uncertain.</p>
           <p><strong>Method.</strong> The team attributes the gain to changes in the training algorithms and model architecture. It reports training the new model from scratch in one day.</p>
           <p><strong>Evidence.</strong> Compared with GEN-1.5, the team reports using <strong>1.4%</strong> of the compute and achieving <strong>15%</strong> lower average next-action prediction error on held-out physical tasks. Long-context retrieval reached <strong>99%</strong>, versus about <strong>20%</strong> on prior models.</p>
           <p><strong>Conclusion.</strong> The reported gains cover prediction and memory tests. Reproduction cost and the effect on physical task success remain open because the blog gives no absolute compute, hardware scale or comparable closed-loop success rates.</p>
           <ul class="links"><li><a href="https://generalistai.com/blog/gen-1.6">Official post and Figure 1 · Prediction error and recall</a></li></ul>
-        </article>
-        <article id="agentic-robotics">
-          <h2>Agentic Robotics surveys how robots plan, act and recover</h2>
-          <p class="meta"><cite>Agentic Robotics: A Functional Perspective</cite> · Survey preprint · Shaoli Hu et al. · Submitted November 29, revised December 1. Backfilled December 9 after a reader flagged it.</p>
-          <p><strong>Method.</strong> The authors organize existing systems around four functions: representing the environment, exposing actions the robot can execute, choosing and coordinating those actions, and using feedback to recover or improve future behavior. They trace how foundation models, classical planners and learned controllers can share these functions.</p>
-          <p><strong>Evidence.</strong> The paper synthesizes existing benchmarks and reported results. For example, Table 10 contrasts Embodied First Exam settings with unrestricted resets and full simulator state against settings that restrict observations and resets. Its real-time variant also advances the world while the agent deliberates. This changes what a reported success rate measures.</p>
-          <p><strong>Conclusion.</strong> Evaluation should state exactly what observations, skills, controllers and reset opportunities the system receives. To assess improvement over time, measure both gains on new tasks and regressions on established ones. The survey relies on published results under heterogeneous conditions, which limits comparisons across systems.</p>
-          <ul class="links">
-            <li><a href="https://arxiv.org/abs/2611.39572">arXiv submission and revision history</a></li>
-            <li><a href="https://arxiv.org/html/2611.39572v2">Full survey · Figure 1 and benchmark tables</a></li>
-            <li><a href="https://github.com/Agentic-Robotics/Agentic-Robotics">Companion bibliography on GitHub</a></li>
-          </ul>
         </article>
         <footer id="coverage">
           <h2>Source coverage</h2>

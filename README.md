@@ -10,6 +10,18 @@ Help robotics researchers and engineers keep up with new work and decide what to
 
 Open `reports/index.html` from a local checkout to read the full archive, newest first. The report text is self-contained. Source links require an internet connection.
 
+### How findings are ranked
+
+Each issue sorts findings from highest to lowest editorial score out of 10.
+
+| Criterion | Points | What earns a high score |
+| --- | ---: | --- |
+| Evidence | 0–4 | Methods and claims are traceable to reported experiments, inspectable artifacts, or a well-supported synthesis. |
+| Contribution | 0–3 | The work adds a substantial method, dataset, benchmark, or insight. |
+| Practical usefulness | 0–3 | Readers can apply the result, reuse an artifact, or make a better research or deployment decision. |
+
+For tied totals, prefer stronger evidence, then greater contribution, then sort by original title. Treat the score as an editorial reading priority.
+
 ## Rebuild the archive
 
 From the repository root, run:
@@ -28,7 +40,7 @@ The original schedule runs in Codex desktop at 09:00 Asia/Shanghai. The schedule
 >
 > Search arXiv robotics and relevant cross-lists, conference and journal pages, research team blogs, and project releases on GitHub and Hugging Face. Check arXiv monthly category archives on both sides of a month boundary during catch-up searches. Use English and Chinese queries for manipulation, locomotion, human–robot interaction, perception, control, robot learning, embodied AI, hardware, and benchmarks. Run a dedicated search for surveys, position papers and perspectives on agentic robotics, embodied agents and robot autonomy. Give synthesis papers credit for useful taxonomies and benchmark comparisons. Verify claims and dates in primary sources. In the coverage note, record the sources and windows actually checked and any gaps.
 >
-> Publish up to 20 distinct findings, ranked by contribution, evidence quality, and practical relevance. Merge the paper, blog, repository, weights, and data for each work. Check earlier issues for duplicates and revisit a work when material new evidence appears.
+> Publish up to 20 distinct findings. Apply the ranking rubric above to the verified candidates and display each selected item’s total and three components. Sort the table of contents and full entries by score, using the same tie-breakers. Merge the paper, blog, repository, weights, and data for each work. Check earlier issues for duplicates and revisit a work when material new evidence appears.
 >
 > For each finding, give the original title, source type, authors or organization, and release date. Explain the method, core claim, evidence, and limitations. Report baselines, units, test conditions, physical versus simulated results, and sample sizes when available. Link to the primary source and relevant code, models, datasets, and figures.
 >
