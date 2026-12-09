@@ -55,7 +55,7 @@
     <h1>Robotics Research Digest</h1>
     <p class="order">Newest first · All dates in Beijing time</p>
     <details open>
-      <summary><time datetime="2026-12-09">December 9, 2026</time><span class="count">8 findings</span></summary>
+      <summary><time datetime="2026-12-09">December 9, 2026</time><span class="count">9 findings</span></summary>
       <div class="digest"><header>
       
       
@@ -73,6 +73,7 @@
           <li><a href="#2026-12-09-vitacdex">ViTacDex in-hand rotation</a></li>
           <li><a href="#2026-12-09-pace-matching">Robot conversation pacing</a></li>
           <li><a href="#2026-12-09-gen-1-6">GEN-1.6 pretraining</a></li>
+          <li><a href="#2026-12-09-agentic-robotics">Agentic robotics survey · Backfill</a></li>
         </ol>
         <a href="#2026-12-09-coverage">Source coverage</a>
       </nav><div>
@@ -159,10 +160,23 @@
           <p><strong>Conclusion.</strong> The reported gains cover prediction and memory tests. Reproduction cost and the effect on physical task success remain open because the blog gives no absolute compute, hardware scale or comparable closed-loop success rates.</p>
           <ul class="links"><li><a href="https://generalistai.com/blog/gen-1.6">Official post and Figure 1 · Prediction error and recall</a></li></ul>
         </article>
+        <article id="2026-12-09-agentic-robotics">
+          <h2>Agentic Robotics surveys how robots plan, act and recover</h2>
+          <p class="meta"><cite>Agentic Robotics: A Functional Perspective</cite> · Survey preprint · Shaoli Hu et al. · Submitted November 29, revised December 1. Backfilled December 9 after a reader flagged it.</p>
+          <p><strong>Method.</strong> The authors organize existing systems around four functions: representing the environment, exposing actions the robot can execute, choosing and coordinating those actions, and using feedback to recover or improve future behavior. They trace how foundation models, classical planners and learned controllers can share these functions.</p>
+          <p><strong>Evidence.</strong> The paper synthesizes existing benchmarks and reported results. For example, Table 10 contrasts Embodied First Exam settings with unrestricted resets and full simulator state against settings that restrict observations and resets. Its real-time variant also advances the world while the agent deliberates. This changes what a reported success rate measures.</p>
+          <p><strong>Conclusion.</strong> Evaluation should state exactly what observations, skills, controllers and reset opportunities the system receives. To assess improvement over time, measure both gains on new tasks and regressions on established ones. The survey relies on published results under heterogeneous conditions, which limits comparisons across systems.</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2611.39572">arXiv submission and revision history</a></li>
+            <li><a href="https://arxiv.org/html/2611.39572v2">Full survey · Figure 1 and benchmark tables</a></li>
+            <li><a href="https://github.com/Agentic-Robotics/Agentic-Robotics">Companion bibliography on GitHub</a></li>
+          </ul>
+        </article>
         <footer id="2026-12-09-coverage">
           <h2>Source coverage</h2>
           <p>This issue checked arXiv’s robotics announcements, the selected papers, author blogs, new repositories and release pages on GitHub, and newly uploaded models and datasets tagged robotics on Hugging Face. Conference and journal pages and English- and Chinese-language media served as discovery sources. Papers are dated by their public arXiv listing where applicable, with submission dates shown separately. Repositories and datasets use platform timestamps.</p>
           <p>Tag searches can miss untagged projects, and the GitHub search did not cover every release in existing repositories. Papers, code and data for the same work count as one entry. Results are drawn from the cited authors, release notes and data cards.</p>
+          <p>The reader-requested survey was already in the November arXiv robotics listing, with its December 1 revision outside this issue’s initial 24-hour search and the workflow’s three-day overlap. It is dated above as a backfill.</p>
           <ul class="links">
             <li><a href="https://arxiv.org/list/cs.RO/new">arXiv robotics announcements</a></li>
             <li><a href="https://github.com/topics/robotics">GitHub Robotics</a></li>
