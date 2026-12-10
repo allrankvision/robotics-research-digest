@@ -1,9 +1,9 @@
 {
   "date": "2026-12-10",
-  "window_start": "2026-11-24",
+  "window_start": "2026-11-20",
   "intro": {
-    "en": "Six robotics selections cover humanoid benchmarks, embodied reasoning, simulated manipulation, interactive robot models, compliant grasping, and autonomous trail riding.",
-    "zh": "本期六条机器人研究精选涵盖人形机器人基准、具身推理、仿真操作、交互式机器人模型、柔顺抓取与自主越野骑行。"
+    "en": "Updated at 22:06 Beijing time. Twelve findings span real robot learning, simulation, and evaluation. New comparisons distinguish task completion from following a demonstrated route and human agreement from physical success.",
+    "zh": "北京时间 22:06 更新，本期共 12 项研究。新增工作覆盖真机学习、仿真与评测，特别关注任务完成和路线复现的差别，以及仿真评分与人工判断的一致性。"
   },
   "items": [
     {
@@ -1062,9 +1062,947 @@
         "manipulation",
         "sim-to-real"
       ]
+    },
+    {
+      "id": "arxiv:2612.15479",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Pang-Chi Lo, Kashu Yamazaki, Yash Jangir et al.",
+      "title": {
+        "en": "RobotArena∞ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring",
+        "zh": "RobotArena∞ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring"
+      },
+      "summary": {
+        "en": "One photo of a manipulation scene becomes a 3D test environment. A generated program scores how far a rollout gets, including failed attempts.",
+        "zh": "用一张操作场景照片重建三维测试环境，再用自动生成的程序为执行过程评分，失败的尝试也能量化进度。"
+      },
+      "problem": {
+        "en": "A binary success flag hides where execution stalls, and each new simulated task typically needs a custom evaluator.",
+        "zh": "单一成败指标看不出机器人卡在哪一步，每个新仿真任务又往往需要单独编写评测器。"
+      },
+      "method": {
+        "en": "The authors align reconstructed objects to metric scale and generate code that evaluates task stages from simulator state. The scoring code runs without further model calls.",
+        "zh": "作者将重建物体对齐到真实尺度，并生成按仿真器状态判定各任务阶段的代码。执行评分时无需再次调用模型。"
+      },
+      "outcome": {
+        "en": "Six policies were tested in 20 reconstructed DROID environments. In a separate validation on earlier RobotArena∞ tasks, the generated scores correlated with human progress ratings at r = 0.88, versus 0.81 for GVL.",
+        "zh": "6 种策略在 20 个由 DROID 重建的环境中接受测试。另在早期 RobotArena∞ 任务上验证评分时，生成分数与人工进度评分的皮尔逊相关系数为 0.88，GVL 为 0.81。"
+      },
+      "caveat": {
+        "en": "Controller gains and shadow rendering changed policy results. The human-agreement comparison measures scoring quality in simulation; hardware transfer needs its own test.",
+        "zh": "控制器增益和阴影渲染方式都会影响策略成绩。人机评分相关性衡量的是仿真评分质量，迁移到真机的效果仍需单独验证。"
+      },
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper separates policy evaluation from scorer validation and tests sensitivity to simulator settings. Physical fidelity remains a limit.",
+          "zh": "分别验证策略与评分器，并检验了仿真设置的影响。重建环境的物理保真度仍限制结论。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.15479v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15479v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15479v1#S4.F6",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://robotarena360.github.io/",
+          "label": {
+            "en": "Project and results",
+            "zh": "项目与结果"
+          }
+        },
+        {
+          "url": "https://github.com/pcseanlo/RobotArena360",
+          "label": {
+            "en": "Code",
+            "zh": "代码"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "World reconstruction and scoring",
+            "zh": "场景重建与评分"
+          },
+          "source": 1,
+          "caption": {
+            "en": "Figure 2 follows the construction of the interactive scene and its task evaluator.",
+            "zh": "图 2 展示可交互场景和配套任务评分器的生成过程。"
+          },
+          "kind": "image",
+          "asset": "robotarena360-v1-fig2.png",
+          "alt": {
+            "en": "Pipeline from a reference image and task description to a simulated scene and evaluator.",
+            "zh": "从参考图像和任务描述生成仿真场景及评分器的流程。"
+          },
+          "credit": {
+            "en": "Lo et al., arXiv v1, Fig. 2. CC BY 4.0, unmodified.",
+            "zh": "Lo 等，arXiv v1 图 2。CC BY 4.0，原图。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Agreement with human progress ratings",
+            "zh": "与人工进度评分的一致性"
+          },
+          "caption": {
+            "en": "Compiled from the project results and Figure 6. Pearson r is unitless.",
+            "zh": "据项目结果和图 6 整理。皮尔逊相关系数无量纲。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Scorer",
+            "zh": "评分器"
+          },
+          "columns": [
+            {
+              "en": "Pearson r",
+              "zh": "皮尔逊 r"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Generated evaluator",
+                "zh": "生成的评分器"
+              },
+              "values": [
+                "0.88"
+              ]
+            },
+            {
+              "label": {
+                "en": "GVL",
+                "zh": "GVL"
+              },
+              "values": [
+                "0.81"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.11911",
+      "type": "paper",
+      "published": "2026-12-07",
+      "byline": "Haoyu Zhao, Shanrui Xie, Xingyao Lin et al.",
+      "title": {
+        "en": "Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models",
+        "zh": "Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models"
+      },
+      "summary": {
+        "en": "A robot can put the object in the right place while ignoring the route in the demonstration. RoboKata makes that distinction measurable.",
+        "zh": "机器人能把物体放到正确位置，却可能忽略示范中的路线。RoboKata 把这个差别变成可测量的指标。"
+      },
+      "problem": {
+        "en": "Task completion alone gives little evidence that a policy used the demonstration to choose its movements.",
+        "zh": "只判断任务是否完成，很难知道策略是否根据示范选择了动作。"
+      },
+      "method": {
+        "en": "The action branch attends directly to demonstration frames. A prediction of the next scene helps it select the relevant frames; paired training examples vary one property of the demonstration at a time.",
+        "zh": "动作分支直接关注示范帧，用预测的后续场景定位相关帧；配对训练样例每次改变示范的一项属性。"
+      },
+      "outcome": {
+        "en": "On RoboKata-Bench, strict success rose from 51.2% to 63.2% over the same rollouts. Ordinary success was 81.6% for Zero-WAM and 80.4% for RoboKata. On a hardware check-mark task, success rose from 16% to 32% over 25 trials per method.",
+        "zh": "在 RoboKata-Bench 的同一批轨迹上，严格成功率由 51.2% 升至 63.2%；普通成功率分别为 81.6% 和 80.4%。真机画勾任务中，每种方法各试验 25 次，成功率由 16% 升至 32%。"
+      },
+      "caveat": {
+        "en": "The simulated waypoint test rewards route fidelity by design. The small hardware experiment tests a different task and has limited precision.",
+        "zh": "仿真途经点指标专门衡量路线复现。真机实验任务不同，且试验次数有限。"
+      },
+      "topics": [
+        "manipulation",
+        "benchmarks",
+        "robot-models"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two criteria on identical trials isolate route following. Evidence for transfer to hardware is narrower.",
+          "zh": "对同一批试验采用两套标准，能单独看出路线复现的差距。真机迁移证据的范围较窄。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.11911v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11911v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11911v1#A2.T13",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://gulucaptain.github.io/RoboKata/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        },
+        {
+          "url": "https://github.com/gulucaptain/RoboKata",
+          "label": {
+            "en": "Code",
+            "zh": "代码"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "How the action branch reads a demonstration",
+            "zh": "动作分支如何读取示范"
+          },
+          "source": 1,
+          "caption": {
+            "en": "Figure 2 locates the demonstration inputs and the frame-selection mechanism.",
+            "zh": "图 2 标出示范信息的输入位置与选帧机制。"
+          },
+          "kind": "image",
+          "asset": "robokata-v1-fig2.png",
+          "alt": {
+            "en": "RoboKata architecture linking visual prediction and action generation to a demonstration.",
+            "zh": "RoboKata 架构图，展示示范与视觉预测、动作生成的连接。"
+          },
+          "credit": {
+            "en": "Zhao et al., arXiv v1, Fig. 2. CC BY 4.0, unmodified.",
+            "zh": "Zhao 等，arXiv v1 图 2。CC BY 4.0，原图。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Completing the task and following the route",
+            "zh": "任务完成与路线复现"
+          },
+          "caption": {
+            "en": "Table 13 excerpt, averaged across five simulation axes. Strict scoring also checks ordered waypoints.",
+            "zh": "摘自表 13，为五个仿真评测维度的平均值。严格评分还要求按顺序经过途经点。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Policy",
+            "zh": "策略"
+          },
+          "columns": [
+            {
+              "en": "Task success (%)",
+              "zh": "普通成功率（%）"
+            },
+            {
+              "en": "Strict success (%)",
+              "zh": "严格成功率（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Zero-WAM",
+                "zh": "Zero-WAM"
+              },
+              "values": [
+                "81.6",
+                "51.2"
+              ]
+            },
+            {
+              "label": {
+                "en": "RoboKata",
+                "zh": "RoboKata"
+              },
+              "values": [
+                "80.4",
+                "63.2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.15420",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Aurora Rossi, Rohit Menon, Petra Mutzel and Maren Bennewitz",
+      "title": {
+        "en": "Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics",
+        "zh": "Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics"
+      },
+      "summary": {
+        "en": "A model trained on synthetic peppers ranks the leaves hiding a fruit even after a plant scan is rotated.",
+        "zh": "在合成甜椒上训练的模型能给遮挡果实的叶片排序，旋转植物扫描数据后排序仍稳定。"
+      },
+      "problem": {
+        "en": "Changing the camera orientation should preserve which leaves hide a fruit, while the suggested viewing direction should rotate with the scene.",
+        "zh": "改变相机朝向后，遮挡果实的叶片关系应保持一致，推荐观察方向则应随场景旋转。"
+      },
+      "method": {
+        "en": "The model encodes each plant organ with vector neurons and uses attention across leaves. Its geometry preserves rotations about the gravity axis.",
+        "zh": "模型用向量神经元编码植物器官，再计算叶片间的注意力。几何表征保留了绕重力轴旋转的对称性。"
+      },
+      "outcome": {
+        "en": "On 160 synthetic scenes across three seeds, Linear (VN) scored 0.942 at both 0° and 90° on NDCG@3. The ResGINE baseline fell from 0.906 to 0.817. The same model also ranked leaves on real tomato and maize scans without retraining.",
+        "zh": "在 160 个合成场景、3 个随机种子的评测中，Linear (VN) 在 0° 和 90° 的 NDCG@3 均为 0.942，ResGINE 基线由 0.906 降至 0.817。作者还在真实番茄和玉米扫描数据上验证了零样本叶片排序。"
+      },
+      "caveat": {
+        "en": "The real-data evaluation uses segmented plant scans. It measures occlusion reasoning, with harvesting success still untested.",
+        "zh": "真实数据评测使用已分割的植物扫描，衡量的是遮挡推理，实际采摘成功率仍待检验。"
+      },
+      "topics": [
+        "sim-to-real",
+        "benchmarks"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Rotation controls and cross-crop tests clarify when geometry helps. Deploying the method also requires reliable plant segmentation.",
+          "zh": "旋转对照与跨作物测试揭示几何约束的作用，实际部署还依赖可靠的植物分割。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.15420v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15420v1#S5.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15420v1#S5.T1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Leaf ranking as the scene rotates",
+            "zh": "旋转场景时的叶片排序"
+          },
+          "source": 1,
+          "caption": {
+            "en": "Figure 2 compares rankings at different rotations about gravity.",
+            "zh": "图 2 对比场景绕重力轴旋转时各模型的叶片排序表现。"
+          },
+          "kind": "image",
+          "asset": "agri-occlusion-v1-fig2.svg",
+          "alt": {
+            "en": "Plot of leaf-ranking quality against rotation angle across models.",
+            "zh": "不同模型的叶片排序质量随旋转角度变化的曲线。"
+          },
+          "credit": {
+            "en": "Rossi et al., arXiv v1, Fig. 2. CC BY 4.0, unmodified.",
+            "zh": "Rossi 等，arXiv v1 图 2。CC BY 4.0，原图。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Top-three leaf ranking",
+            "zh": "前三片叶子的排序表现"
+          },
+          "caption": {
+            "en": "Table I excerpt. Numbers in parentheses are reproduced at the precision shown by the authors.",
+            "zh": "摘自表 I，括号内数值按作者原表的精度保留。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "0° NDCG@3",
+              "zh": "0° 的 NDCG@3"
+            },
+            {
+              "en": "90° NDCG@3",
+              "zh": "90° 的 NDCG@3"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "ResGINE (PointNet++)",
+                "zh": "ResGINE（PointNet++）"
+              },
+              "values": [
+                "0.906(7)",
+                "0.817(21)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Linear (VN)",
+                "zh": "Linear（VN）"
+              },
+              "values": [
+                "0.942(4)",
+                "0.942(4)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.11964",
+      "type": "paper",
+      "published": "2026-12-07",
+      "byline": "Phu Loc Nguyen, Hao Vo, Cuong Ngo et al.",
+      "title": {
+        "en": "PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models",
+        "zh": "PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models"
+      },
+      "summary": {
+        "en": "A simulated robot must interpret centimeters and angles precisely enough to move an object to its specified target.",
+        "zh": "仿真机器人需要把厘米和角度等数值指令转化为足够精确的动作，使物体到达指定目标。"
+      },
+      "problem": {
+        "en": "A policy can identify an object or recognize a movement direction yet miss a numerical constraint.",
+        "zh": "策略即使能认出目标物体或运动方向，也可能达不到指令规定的位移或角度。"
+      },
+      "method": {
+        "en": "Parametric objects, motion planning and randomized scenes generate 50,000 demonstrations across nine task families. The main comparison averages success equally across families.",
+        "zh": "团队结合参数化物体、运动规划和随机场景，为九类任务生成 5 万条示范。主评测对各任务类别的成功率取等权平均。"
+      },
+      "outcome": {
+        "en": "Of the seven VLA policies in the main table, SpatialVLA scored highest at 3.6%, followed by GAM at 2.7%. Each VLA received 50 held-out rollouts per task family.",
+        "zh": "在主表的七种视觉语言动作策略中，SpatialVLA 以 3.6% 居首，GAM 为 2.7%。每种策略在每个任务类别上分别测试了 50 个留出的回合。"
+      },
+      "caveat": {
+        "en": "Success depends on metric tolerances and simulated observations. The separate direct-language-model comparison uses fewer trials per family.",
+        "zh": "成功率取决于量化误差容限和仿真观测。论文另行测试的语言模型直接控制方案，每类任务的试验数更少。"
+      },
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "manipulation",
+        "simulation"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Reusable data and specified tolerances make numerical errors measurable. The main comparison is confined to simulation.",
+          "zh": "数据和明确的容差标准让数值执行误差可以复测，主评测局限于仿真环境。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.11964v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11964v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11964v1#S4.F4",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://uark-aicv.github.io/PhysQuant/",
+          "label": {
+            "en": "Project",
+            "zh": "项目"
+          }
+        },
+        {
+          "url": "https://github.com/UARK-AICV/PhysQuant",
+          "label": {
+            "en": "Code",
+            "zh": "代码"
+          }
+        },
+        {
+          "url": "https://huggingface.co/datasets/phulocnguyen/PhysQuant",
+          "label": {
+            "en": "Dataset",
+            "zh": "数据集"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Three ways to test quantitative instructions",
+            "zh": "三种数值指令测试"
+          },
+          "source": 1,
+          "caption": {
+            "en": "Figure 1 shows example tasks in understanding, motion control and multi-step planning.",
+            "zh": "图 1 展示了空间理解、运动控制和多步规划的任务示例。"
+          },
+          "kind": "image",
+          "asset": "physquant-v1-fig1.png",
+          "alt": {
+            "en": "Simulated manipulation examples with metric target quantities.",
+            "zh": "带有数值目标的仿真操作任务示例。"
+          },
+          "credit": {
+            "en": "Nguyen et al., arXiv v1, Fig. 1. CC BY 4.0, unmodified.",
+            "zh": "Nguyen 等，arXiv v1 图 1。CC BY 4.0，原图。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Overall success in the main VLA comparison",
+            "zh": "主表中视觉语言动作策略的总成功率"
+          },
+          "caption": {
+            "en": "Excerpt from Table 2, overall macro-average over nine task families.",
+            "zh": "摘自表 2，数值为九类任务成功率的宏平均。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "GAM",
+              "zh": "GAM"
+            },
+            {
+              "en": "SpatialVLA",
+              "zh": "SpatialVLA"
+            },
+            {
+              "en": "Spatial Forcing",
+              "zh": "Spatial Forcing"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Success (%)",
+                "zh": "成功率（%）"
+              },
+              "values": [
+                "2.7",
+                "3.6",
+                "1.8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.11780",
+      "type": "paper",
+      "published": "2026-11-21",
+      "byline": "Biwen Yang, Zonglu Hu, Zhehao Zhang, Kaizheng Chen and Ruiheng Zhang",
+      "title": {
+        "en": "ThermoWeaver: Thermal Data Policies for Task-Valid Manipulation Data",
+        "zh": "ThermoWeaver: Thermal Data Policies for Task-Valid Manipulation Data"
+      },
+      "summary": {
+        "en": "Backfill from November 21. A thermal simulator checks whether a grasp respected the temperature limit for the whole task before accepting its demonstration.",
+        "zh": "11 月 21 日回补。热仿真器检查抓取是否在整个规定时段内满足温度限制，再决定是否收录这条示范。"
+      },
+      "problem": {
+        "en": "A robot may deliver the object successfully after its contact temperature has already exceeded the task limit.",
+        "zh": "机器人可能顺利送达物体，但接触温度早已超出任务上限。"
+      },
+      "method": {
+        "en": "A multimodal model writes checks over contacts and temperatures. After a violation it revises the motion or timing and replays from the original conditions. An independent reference evaluator verifies admitted trajectories.",
+        "zh": "多模态模型生成接触与温度检查，发现违规后修改动作或时序，从原始条件重新执行。独立参考评测器核验最终收录的轨迹。"
+      },
+      "outcome": {
+        "en": "Across four model backbones on the same 12 requests, verified valid demonstrations increased from 13/48 with direct tool use to 24/48. Valid revised executions increased from 6 to 12.",
+        "zh": "四种模型分别测试同一组 12 个请求。通过独立核验的示范从直接调用工具的 13/48 增至 24/48，其中修改后通过的执行从 6 次增至 12 次。"
+      },
+      "caveat": {
+        "en": "The 48 runs reuse 12 requests. Each model spent more time per request, and all temperature evidence came from simulation.",
+        "zh": "48 次运行复用了 12 个请求。四种模型每个请求的耗时均增加，温度证据全部来自仿真。"
+      },
+      "topics": [
+        "manipulation",
+        "simulation"
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "A separate verifier and matched requests support the comparison. The task set is small and has no physical thermal measurements.",
+          "zh": "独立核验与相同请求使对照有据可查，但任务集较小，且缺少真机温度测量。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.11780v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11780v1#S4.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11780v1#S4.T1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "title": {
+            "en": "Validated demonstrations out of 48",
+            "zh": "48 次运行中通过核验的示范"
+          },
+          "source": 1,
+          "caption": {
+            "en": "Editorial chart of the totals reported with the authors’ Figure 3. Open the source for the breakdown by model.",
+            "zh": "据作者图 3 及正文汇总绘制；原图给出各模型结果。"
+          },
+          "kind": "bars",
+          "max": 48,
+          "unit": "/48",
+          "rows": [
+            {
+              "label": {
+                "en": "Direct tool use",
+                "zh": "直接调用工具"
+              },
+              "value": 13
+            },
+            {
+              "label": {
+                "en": "ThermoWeaver",
+                "zh": "ThermoWeaver"
+              },
+              "value": 24
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Where valid demonstrations came from",
+            "zh": "有效示范从何而来"
+          },
+          "caption": {
+            "en": "Counts compiled from the results accompanying Table 1. Revised executions are included in the total.",
+            "zh": "据表 1 及相邻正文整理，修订后通过的执行已计入总数。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Method",
+            "zh": "方法"
+          },
+          "columns": [
+            {
+              "en": "Retained",
+              "zh": "直接保留"
+            },
+            {
+              "en": "Revised",
+              "zh": "修订后通过"
+            },
+            {
+              "en": "Total",
+              "zh": "合计"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Direct tool use",
+                "zh": "直接调用工具"
+              },
+              "values": [
+                "7",
+                "6",
+                "13"
+              ]
+            },
+            {
+              "label": {
+                "en": "ThermoWeaver",
+                "zh": "ThermoWeaver"
+              },
+              "values": [
+                "12",
+                "12",
+                "24"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blog:skild:flowdpg-2026-12-09",
+      "type": "blog",
+      "published": "2026-12-09",
+      "byline": "Skild AI",
+      "title": {
+        "en": "Self-Improvement in the Physical World",
+        "zh": "Self-Improvement in the Physical World"
+      },
+      "summary": {
+        "en": "Skild’s December 9 update tracks three warehouse items against their own throughput targets and puts its earlier FlowDPG assembly tests in context.",
+        "zh": "Skild 12 月 9 日公布三种仓储物品各自的吞吐量达标进度，并回顾了此前 FlowDPG 的双臂装配实验。"
+      },
+      "problem": {
+        "en": "Failed picks cost time. Can deployment experience improve repeat attempts while retaining the behavior learned from demonstrations?",
+        "zh": "抓取失败会占用作业时间。能否利用现场重试经验，同时保留从示范学到的行为？"
+      },
+      "method": {
+        "en": "FlowDPG uses a critic to adjust a predicted action during training. The post describes mixing rollout experience with demonstrations for the assembly experiment and separately reports eight warehouse policy updates.",
+        "zh": "FlowDPG 在训练时用价值评估器修正预测动作。文章说明了装配实验如何混合机器人执行记录与原始示范，并另列仓储策略的八次更新。"
+      },
+      "outcome": {
+        "en": "From the first to the eighth update, throughput relative to each customer target went from 35% to 94% for A, 54% to 109% for B, and 45% to 100% for C. The earlier controlled AirPods comparison achieved 64%, 88% and 92% assembly success with imitation, offline RL and online RL, respectively, over 25 cases per condition.",
+        "zh": "从第 1 次到第 8 次更新，A、B、C 的吞吐量相对各自客户目标分别由 35% 升至 94%、54% 升至 109%、45% 升至 100%。此前受控的耳机装配实验每组测试 25 个充电盒，模仿学习、离线强化学习和在线强化学习成功率分别为 64%、88% 和 92%。"
+      },
+      "caveat": {
+        "en": "The warehouse chart gives approximate shares of three different targets, with no absolute picks per hour or matched untreated line. A value above 100% means the item exceeded its target.",
+        "zh": "仓储图只给出相对三项不同目标的近似比例，未披露每小时绝对拣取数或同期对照产线。超过 100% 表示该物品吞吐量超过自身目标。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The deployment update adds item-level throughput and links the controlled study. Attribution of the warehouse gains is limited by the observational design.",
+          "zh": "现场更新提供了逐物品吞吐量及受控研究链接；仓储结果来自观察记录，难以分离各因素的贡献。"
+        }
+      },
+      "topics": [
+        "reinforcement-learning",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://www.skild.ai/blogs/self-improvement-physical-world",
+          "label": {
+            "en": "December 9 deployment update and chart",
+            "zh": "12 月 9 日现场更新与图表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.22303v2",
+          "label": {
+            "en": "Earlier FlowDPG paper",
+            "zh": "早期 FlowDPG 论文"
+          }
+        },
+        {
+          "url": "https://flowdpg.github.io/",
+          "label": {
+            "en": "Project and hardware videos",
+            "zh": "项目与真机视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "bars",
+          "source": 0,
+          "title": {
+            "en": "Throughput after update eight",
+            "zh": "第八次更新后的吞吐量"
+          },
+          "caption": {
+            "en": "Editorial chart using the final warehouse measurements. Each percentage uses the corresponding customer target as its denominator.",
+            "zh": "据仓储图末次更新数值绘制。每个百分比的分母是该物品对应的客户目标。"
+          },
+          "max": 120,
+          "unit": "%",
+          "rows": [
+            {
+              "label": {
+                "en": "Item A",
+                "zh": "物品 A"
+              },
+              "value": 94
+            },
+            {
+              "label": {
+                "en": "Item B",
+                "zh": "物品 B"
+              },
+              "value": 109
+            },
+            {
+              "label": {
+                "en": "Item C",
+                "zh": "物品 C"
+              },
+              "value": 100
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Warehouse throughput at the first and last updates",
+            "zh": "首次与末次更新的仓储吞吐量"
+          },
+          "caption": {
+            "en": "Excerpt of Skild’s eight-update series. Values are approximate percentages of the customer target.",
+            "zh": "摘自 Skild 的八次更新序列，数值为相对于客户目标的近似百分比。"
+          },
+          "row_heading": {
+            "en": "Update",
+            "zh": "更新次数"
+          },
+          "columns": [
+            {
+              "en": "Item A",
+              "zh": "物品 A"
+            },
+            {
+              "en": "Item B",
+              "zh": "物品 B"
+            },
+            {
+              "en": "Item C",
+              "zh": "物品 C"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "1",
+                "zh": "第 1 次"
+              },
+              "values": [
+                "35%",
+                "54%",
+                "45%"
+              ]
+            },
+            {
+              "label": {
+                "en": "8",
+                "zh": "第 8 次"
+              },
+              "values": [
+                "94%",
+                "109%",
+                "100%"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "briefing": [
+    {
+      "title": {
+        "en": "What counts as success?",
+        "zh": "怎样才算成功？"
+      },
+      "summary": {
+        "en": "RoboKata finds a route-following gap hidden by ordinary success rates. RobotArena compares simulated progress scores against human judgments. Skild’s warehouse update instead reports throughput against a customer target for each item.",
+        "zh": "RoboKata 揭示普通成功率掩盖的路线复现差距，RobotArena 检验仿真进度分数与人工判断的一致性。Skild 的仓储更新则衡量每种物品相对客户目标的吞吐量。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.15479",
+          "label": {
+            "en": "RobotArena∞ 360",
+            "zh": "RobotArena∞ 360"
+          }
+        },
+        {
+          "id": "arxiv:2612.11911",
+          "label": {
+            "en": "RoboKata",
+            "zh": "RoboKata"
+          }
+        },
+        {
+          "id": "blog:skild:flowdpg-2026-12-09",
+          "label": {
+            "en": "Skild warehouse results",
+            "zh": "Skild 仓储结果"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "en": "Where understanding stops and execution begins",
@@ -1124,5 +2062,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cutoff": "2026-12-10T22:06:10+08:00"
 }

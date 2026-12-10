@@ -2,8 +2,8 @@
   "date": "2026-12-10",
   "mode": "reconstructed",
   "note": {
-    "en": "Backfilled from the earlier 11-entry draft and verified source checks. It covers known editorial decisions but is not a complete discovery log or a trend baseline.",
-    "zh": "根据本期早先的 11 条编辑稿和可核验的来源查阅记录回填。仅包含已知编辑决定，不能视作完整的发现日志或趋势基线。"
+    "en": "The first six selections and the earlier candidate log were reconstructed. This 22:06 Beijing-time rerun recorded six additional selections as they were checked. Daily scan: Dec 8–10 including overlap. Targeted catch-up: Nov 20–Dec 10. Channel coverage is partial.",
+    "zh": "最初六项入选工作和早期候选记录来自事后回填。本次于北京时间 22:06 截止，新增六项为当次查证记录。日常检索含 12 月 8–10 日重叠窗口，定向回补覆盖 11 月 20 日至 12 月 10 日，各来源仅部分覆盖。"
   },
   "coverage": [
     {
@@ -14,11 +14,24 @@
         "https://arxiv.org/abs/2611.32649",
         "https://arxiv.org/abs/2612.11989",
         "https://arxiv.org/abs/2611.15280",
-        "https://arxiv.org/abs/2612.12517"
+        "https://arxiv.org/abs/2612.12517",
+        "https://arxiv.org/list/cs.RO/recent",
+        "https://arxiv.org/list/cs.RO/2026-11?skip=2150&show=50",
+        "https://arxiv.org/list/cs.RO/2026-12?skip=0&show=25",
+        "https://arxiv.org/list/cs.CV/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.LG/recent",
+        "https://arxiv.org/abs/2612.15479v1",
+        "https://arxiv.org/abs/2612.11911v1",
+        "https://arxiv.org/abs/2612.15420v1",
+        "https://arxiv.org/abs/2612.11964v1",
+        "https://arxiv.org/abs/2612.11780v1",
+        "https://arxiv.org/abs/2611.39572"
       ],
       "note": {
-        "en": "The issue history confirms targeted searches and primary paper checks. Listing totals and full category coverage were not captured.",
-        "zh": "能从本期历史核实定向搜索和原文检查。分类列表总量及完整覆盖情况未记录。"
+        "en": "The issue history confirms targeted searches and primary paper checks. Listing totals and full category coverage were not captured. Rerun sampled the November/December category boundary, recent listings and targeted English and Chinese searches. Spatial benchmarks and agentic robotics surveys were searched separately; categories were not exhaustively paginated.",
+        "zh": "能从本期历史核实定向搜索和原文检查。分类列表总量及完整覆盖情况未记录。 本次抽查 11 月末与 12 月初分类列表、近期列表及中英文定向结果。具身空间基准和智能体机器人综述分别检索，各分类未逐页穷尽。"
       }
     },
     {
@@ -26,11 +39,16 @@
       "status": "partial",
       "urls": [
         "https://github.com/f-drakeland/kinetifact/releases/tag/v0.1.0",
-        "https://github.com/ICLWorld/ICLWorld"
+        "https://github.com/ICLWorld/ICLWorld",
+        "https://github.com/huggingface/lerobot/releases",
+        "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+        "https://github.com/pcseanlo/RobotArena360",
+        "https://github.com/gulucaptain/RoboKata",
+        "https://github.com/UARK-AICV/PhysQuant"
       ],
       "note": {
-        "en": "The Kinetifact release and ICLWorld repository were checked directly.",
-        "zh": "核对过 Kinetifact 版本页和 ICLWorld 项目仓库。"
+        "en": "The Kinetifact release and ICLWorld repository were checked directly. The latest LeRobot tag was published November 5, before the catch-up window. Project code was checked for selected papers.",
+        "zh": "核对过 Kinetifact 版本页和 ICLWorld 项目仓库。 LeRobot 最新标签发布于 11 月 5 日，早于回补窗口。另核对了入选论文的代码仓库。"
       }
     },
     {
@@ -39,11 +57,12 @@
       "urls": [
         "https://doi.org/10.3389/frobt.2026.1942059",
         "https://doi.org/10.1038/s41524-026-02416-z",
-        "https://doi.org/10.1021/acsaem.6c02144"
+        "https://doi.org/10.1021/acsaem.6c02144",
+        "https://www.frontiersin.org/journals/robotics-and-ai/articles"
       ],
       "note": {
-        "en": "Verified visits were article-specific. A systematic journal scan is not documented.",
-        "zh": "记录可证实针对单篇论文的查阅，无法确认是否完成过系统的期刊扫描。"
+        "en": "Verified visits were article-specific. A systematic journal scan is not documented. The Frontiers journal listing did not load during the rerun.",
+        "zh": "记录可证实针对单篇论文的查阅，无法确认是否完成过系统的期刊扫描。 本次重跑未能载入 Frontiers 期刊文章列表。"
       }
     },
     {
@@ -53,11 +72,13 @@
         "https://rai-inst.com/resources/blog/trailblazing-achieving-high-speed-autonomous-navigation-on-unstructured-trails/",
         "https://mlsys.wuklab.io/posts/tmerge/",
         "https://staging.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x",
-        "https://materials.imdea.org/lighter-materials-could-lead-to-more-powerful-lithium-ion-batteries/"
+        "https://materials.imdea.org/lighter-materials-could-lead-to-more-powerful-lithium-ion-batteries/",
+        "https://www.skild.ai/blogs",
+        "https://www.skild.ai/blogs/self-improvement-physical-world"
       ],
       "note": {
-        "en": "Specific lab and engineering posts were checked while preparing the expanded draft.",
-        "zh": "扩展编辑稿期间查阅了部分实验室和工程技术文章。"
+        "en": "Specific lab and engineering posts were checked while preparing the expanded draft. Reviewed Skild’s dated blog index and the deployment post against the earlier FlowDPG paper.",
+        "zh": "扩展编辑稿期间查阅了部分实验室和工程技术文章。 对照 Skild 带日期的博客索引、现场更新及早期 FlowDPG 论文。"
       }
     },
     {
@@ -66,11 +87,15 @@
       "urls": [
         "https://pages.rai-inst.com/autonomous-trail-racing/",
         "https://spatialtom-bench.github.io/",
-        "https://iclworld.github.io/"
+        "https://iclworld.github.io/",
+        "https://robotarena360.github.io/",
+        "https://gulucaptain.github.io/RoboKata/",
+        "https://uark-aicv.github.io/PhysQuant/",
+        "https://flowdpg.github.io/"
       ],
       "note": {
-        "en": "The bicycle project page was consulted. SpatialToM and ICLWorld project pages were unavailable in a web-tool attempt, so their papers were used.",
-        "zh": "查阅过自行车项目页。曾尝试访问 SpatialToM 和 ICLWorld 项目页但网页工具未能打开，因此使用论文原文。"
+        "en": "The bicycle project page was consulted. SpatialToM and ICLWorld project pages were unavailable in a web-tool attempt, so their papers were used. Opened project pages for the new entries to verify results and artifacts.",
+        "zh": "查阅过自行车项目页。曾尝试访问 SpatialToM 和 ICLWorld 项目页但网页工具未能打开，因此使用论文原文。 查阅新增条目的项目页，核对结果与配套资源。"
       }
     },
     {
@@ -87,20 +112,25 @@
     },
     {
       "id": "proceedings",
-      "status": "unknown",
-      "urls": [],
+      "status": "partial",
+      "urls": [
+        "https://proceedings.mlr.press/"
+      ],
       "note": {
-        "en": "No reliable retrospective record of a conference proceedings scan.",
-        "zh": "无法从现存记录核实是否扫描过会议论文集。"
+        "en": "No reliable retrospective record of a conference proceedings scan. The PMLR index was reachable intermittently; individual volumes were not systematically reviewed.",
+        "zh": "无法从现存记录核实是否扫描过会议论文集。 PMLR 索引间歇可达，未逐卷核查。"
       }
     },
     {
       "id": "datasets-and-paper-feeds",
-      "status": "unknown",
-      "urls": [],
+      "status": "partial",
+      "urls": [
+        "https://huggingface.co/papers/date/2026-12-10",
+        "https://huggingface.co/datasets/phulocnguyen/PhysQuant"
+      ],
       "note": {
-        "en": "No reliable retrospective record of a dedicated dataset or paper-feed scan.",
-        "zh": "无法从现存记录核实是否专门扫描过数据集或论文订阅源。"
+        "en": "No reliable retrospective record of a dedicated dataset or paper-feed scan. Sampled the December 10 feed and verified the PhysQuant dataset card.",
+        "zh": "无法从现存记录核实是否专门扫描过数据集或论文订阅源。 抽查了 12 月 10 日论文订阅页，并查阅 PhysQuant 数据集卡。"
       }
     }
   ],
@@ -305,6 +335,212 @@
         "en": "Battery electrode study without a robot-specific design or evaluation.",
         "zh": "电池电极研究，无面向机器人的设计或评测。"
       }
+    },
+    {
+      "id": "arxiv:2612.15479",
+      "work_id": "arxiv:2612.15479",
+      "title": "RobotArena∞ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15479v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The paper separates policy evaluation from scorer validation and tests sensitivity to simulator settings. Physical fidelity remains a limit.",
+        "zh": "分别验证策略与评分器，并检验了仿真设置的影响。重建环境的物理保真度仍限制结论。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11911",
+      "work_id": "arxiv:2612.11911",
+      "title": "Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11911v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "manipulation",
+        "benchmarks",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two criteria on identical trials isolate route following. Evidence for transfer to hardware is narrower.",
+        "zh": "对同一批试验采用两套标准，能单独看出路线复现的差距。真机迁移证据的范围较窄。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15420",
+      "work_id": "arxiv:2612.15420",
+      "title": "Geometry-Aware 3D Scene Graphs for Occlusion Reasoning in Agricultural Robotics",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15420v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "sim-to-real",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Rotation controls and cross-crop tests clarify when geometry helps. Deploying the method also requires reliable plant segmentation.",
+        "zh": "旋转对照与跨作物测试揭示几何约束的作用，实际部署还依赖可靠的植物分割。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11964",
+      "work_id": "arxiv:2612.11964",
+      "title": "PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11964v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "manipulation",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Reusable data and specified tolerances make numerical errors measurable. The main comparison is confined to simulation.",
+        "zh": "数据和明确的容差标准让数值执行误差可以复测，主评测局限于仿真环境。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11780",
+      "work_id": "arxiv:2612.11780",
+      "title": "ThermoWeaver: Thermal Data Policies for Task-Valid Manipulation Data",
+      "published": "2026-11-21",
+      "primary_url": "https://arxiv.org/abs/2612.11780v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "manipulation",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A separate verifier and matched requests support the comparison. The task set is small and has no physical thermal measurements.",
+        "zh": "独立核验与相同请求使对照有据可查，但任务集较小，且缺少真机温度测量。"
+      }
+    },
+    {
+      "id": "blog:skild:flowdpg-2026-12-09",
+      "work_id": "arxiv:2606.22303",
+      "title": "Self-Improvement in the Physical World",
+      "published": "2026-12-09",
+      "primary_url": "https://www.skild.ai/blogs/self-improvement-physical-world",
+      "channels": [
+        "lab-posts"
+      ],
+      "topics": [
+        "reinforcement-learning",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The deployment update adds item-level throughput and links the controlled study. Attribution of the warehouse gains is limited by the observational design.",
+        "zh": "现场更新提供了逐物品吞吐量及受控研究链接；仓储结果来自观察记录，难以分离各因素的贡献。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39572",
+      "work_id": "arxiv:2611.39572",
+      "title": "Agentic Robotics: A Functional Perspective",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39572",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "The December 9 archive already covers the December 1 revision.",
+        "zh": "12 月 9 日历史报告已介绍 12 月 1 日修订版。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11741",
+      "work_id": "arxiv:2612.11741",
+      "title": "Awomo-0.5 Technical Report",
+      "published": "2026-10-23",
+      "primary_url": "https://arxiv.org/abs/2612.11741",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "First submission predates the catch-up window; a dated change to its evaluation was not established.",
+        "zh": "首次提交早于回补窗口，本次未核实到有明确日期的新评测结果。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33143",
+      "work_id": "arxiv:2611.33143",
+      "title": "ROAM-Bench: Evaluating Embodied Active Spatial Intelligence through Evidence Verification",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.33143",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Found in the spatial-benchmark catch-up; detailed result tables have not yet been checked.",
+        "zh": "空间基准回补检索发现，详细结果表待核实。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33145",
+      "work_id": "arxiv:2611.33145",
+      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.33145",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Found in the spatial-benchmark catch-up; detailed evaluation protocol still needs checking.",
+        "zh": "空间基准回补检索发现，具体评测协议待核实。"
+      }
+    }
+  ],
+  "reruns": [
+    {
+      "cutoff": "2026-12-10T22:06:10+08:00",
+      "mode": "recorded",
+      "daily_window_start": "2026-12-08",
+      "catch_up_window_start": "2026-11-20",
+      "selected_ids": [
+        "arxiv:2612.15479",
+        "arxiv:2612.11911",
+        "arxiv:2612.15420",
+        "arxiv:2612.11964",
+        "arxiv:2612.11780",
+        "blog:skild:flowdpg-2026-12-09"
+      ]
     }
   ]
 }
