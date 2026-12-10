@@ -164,7 +164,7 @@
       paper: "Paper", github: "GitHub project", blog: "Blog post",
       problem: "Problem", method: "Method", outcome: "Results & evidence",
       caveat: "Evidence limits", sources: "Sources", figureSource: "Figure source", license: "License",
-      openOriginal: "Open original visual ↗",
+      openOriginal: "Open original visual ↗", watchDemo: "Watch the authors’ demo ↗",
       enlargeFigure: "Enlarge figure", closeFigure: "Close",
       rank: (position, score) => `Rank ${position} · ${score}/100`,
       rating: "Editorial score breakdown",
@@ -180,7 +180,7 @@
       paper: "论文", github: "GitHub 项目", blog: "博客文章",
       problem: "研究问题", method: "研究方法", outcome: "结果与证据",
       caveat: "证据的局限", sources: "来源", figureSource: "图表来源", license: "许可",
-      openOriginal: "查看原版图示 ↗",
+      openOriginal: "查看原版图示 ↗", watchDemo: "观看作者演示 ↗",
       enlargeFigure: "放大图示", closeFigure: "关闭",
       rank: (position, score) => `第 ${position} 名 · ${score}/100`,
       rating: "编辑评分明细",
@@ -293,6 +293,21 @@
   function figure(visual, sources, ui) {
     const box = element("figure");
     box.append(element("h3", t(visual.title)));
+    if (visual.kind === "hosted_image" || visual.kind === "demo") {
+      const demo = visual.kind === "demo";
+      const preview = link({url: demo ? sources[visual.source].url : visual.preview_url}, "");
+      preview.className = "figure-preview";
+      const image = element("img");
+      image.loading = "lazy";
+      image.alt = t(visual.alt);
+      image.addEventListener("error", () => image.remove(), {once: true});
+      image.src = visual.preview_url;
+      preview.append(image, element("span", demo ? ui.watchDemo : ui.openOriginal));
+      const caption = element("figcaption", t(visual.caption) + " · ");
+      caption.append(link(sources[visual.source], t(visual.credit)));
+      box.append(preview, caption);
+      return box;
+    }
     if (visual.kind === "reference") {
       const caption = element("figcaption", t(visual.caption), "figure-reference");
       const original = link(sources[visual.source], ui.openOriginal);

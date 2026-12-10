@@ -31,6 +31,9 @@ def validate_topics(tags, topics):
         raise ValueError("Duplicate topic ID")
 
 
+ORIGINAL_MEDIA = {"image", "hosted_image", "demo"}
+
+
 def validate_visual(visual, source_count):
     bilingual(visual["title"])
     bilingual(visual["caption"])
@@ -38,6 +41,11 @@ def validate_visual(visual, source_count):
     if type(source) is not int or not 0 <= source < source_count:
         raise ValueError("Visual requires a valid source index")
     kind = visual["kind"]
+    if kind in {"hosted_image", "demo"}:
+        https_url(visual["preview_url"])
+        bilingual(visual["alt"])
+        bilingual(visual["credit"])
+        return
     if kind == "reference":
         return
     if kind == "flow":
@@ -168,6 +176,11 @@ def validate_collection(collection, topics, window=None):
             raise ValueError("Expected a list of visuals")
         for visual in visuals:
             validate_visual(visual, len(item["sources"]))
+        media_count = sum(v["kind"] in ORIGINAL_MEDIA for v in visuals)
+        if not 1 <= media_count <= 4 or visuals[0]["kind"] not in ORIGINAL_MEDIA:
+            raise ValueError(f"{item['id']} needs one to four original figures or demos, starting with the lead")
+        if any(v["kind"] not in ORIGINAL_MEDIA | {"table", "reference"} for v in visuals):
+            raise ValueError(f"{item['id']} contains an editorial substitute for original media")
         item["visuals"] = visuals
 
     for highlight in collection.get("briefing", []):

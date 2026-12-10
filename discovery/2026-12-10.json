@@ -2,8 +2,8 @@
   "date": "2026-12-10",
   "mode": "reconstructed",
   "note": {
-    "en": "The first six selections and the earlier candidate log were reconstructed. This 22:06 Beijing-time rerun recorded six additional selections as they were checked. Daily scan: Dec 8–10 including overlap. Targeted catch-up: Nov 20–Dec 10. Channel coverage is partial.",
-    "zh": "最初六项入选工作和早期候选记录来自事后回填。本次于北京时间 22:06 截止，新增六项为当次查证记录。日常检索含 12 月 8–10 日重叠窗口，定向回补覆盖 11 月 20 日至 12 月 10 日，各来源仅部分覆盖。"
+    "en": "The first six selections and the earlier candidate log were reconstructed. This 22:06 Beijing-time rerun recorded six additional selections as they were checked. Daily scan: Dec 8–10 including overlap. Targeted catch-up: Nov 20–Dec 10. Channel coverage is partial. A later targeted pass verified two reader nominations against cs.CV papers and the World Labs research index. The previous broad search cutoff still applies.",
+    "zh": "最初六项入选工作和早期候选记录来自事后回填。本次于北京时间 22:06 截止，新增六项为当次查证记录。日常检索含 12 月 8–10 日重叠窗口，定向回补覆盖 11 月 20 日至 12 月 10 日，各来源仅部分覆盖。 此后定向核实两项读者提名，对照 cs.CV 论文和 World Labs 研究索引。全面检索的截止时间沿用上次记录。"
   },
   "coverage": [
     {
@@ -27,7 +27,9 @@
         "https://arxiv.org/abs/2612.15420v1",
         "https://arxiv.org/abs/2612.11964v1",
         "https://arxiv.org/abs/2612.11780v1",
-        "https://arxiv.org/abs/2611.39572"
+        "https://arxiv.org/abs/2611.39572",
+        "https://arxiv.org/abs/2612.07511v1",
+        "https://arxiv.org/abs/2612.12474v1"
       ],
       "note": {
         "en": "The issue history confirms targeted searches and primary paper checks. Listing totals and full category coverage were not captured. Rerun sampled the November/December category boundary, recent listings and targeted English and Chinese searches. Spatial benchmarks and agentic robotics surveys were searched separately; categories were not exhaustively paginated.",
@@ -74,7 +76,9 @@
         "https://staging.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x",
         "https://materials.imdea.org/lighter-materials-could-lead-to-more-powerful-lithium-ion-batteries/",
         "https://www.skild.ai/blogs",
-        "https://www.skild.ai/blogs/self-improvement-physical-world"
+        "https://www.skild.ai/blogs/self-improvement-physical-world",
+        "https://worldlabs.ai/blog",
+        "https://worldlabs.ai/blog/atlas-paper"
       ],
       "note": {
         "en": "Specific lab and engineering posts were checked while preparing the expanded draft. Reviewed Skild’s dated blog index and the deployment post against the earlier FlowDPG paper.",
@@ -525,6 +529,45 @@
         "en": "Found in the spatial-benchmark catch-up; detailed evaluation protocol still needs checking.",
         "zh": "空间基准回补检索发现，具体评测协议待核实。"
       }
+    },
+    {
+      "id": "arxiv:2612.07511",
+      "work_id": "arxiv:2612.07511",
+      "published": "2026-12-04",
+      "title": "SpatialMem: Object-Level 3D Memory Boosts Spatial Understanding from Monocular Videos",
+      "primary_url": "https://arxiv.org/abs/2612.07511v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory",
+        "embodied-reasoning"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The matched-frame baseline and identity-repair ablation support the memory result; robot execution remains untested.",
+        "zh": "等帧数基线和身份修复消融支持记忆方法的效果，尚缺机器人执行验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12474",
+      "work_id": "arxiv:2612.12474",
+      "published": "2026-12-08",
+      "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+      "primary_url": "https://arxiv.org/abs/2612.12474v1",
+      "channels": [
+        "arxiv",
+        "lab-posts"
+      ],
+      "topics": [
+        "world-models",
+        "embodied-reasoning"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Camera control, scene persistence and geometry are evaluated separately. The evidence supports view synthesis as an input for simulation research.",
+        "zh": "论文分别评估相机控制、场景持续性与几何表现，证据支持将视图合成用于仿真研究的场景输入。"
+      }
     }
   ],
   "reruns": [
@@ -540,6 +583,21 @@
         "arxiv:2612.11964",
         "arxiv:2612.11780",
         "blog:skild:flowdpg-2026-12-09"
+      ]
+    },
+    {
+      "cutoff": "2026-12-10T22:32:53+08:00",
+      "mode": "recorded",
+      "scope": "Reader-nominated spatial research",
+      "catch_up_window_start": "2026-11-20",
+      "selected_ids": [
+        "arxiv:2612.07511",
+        "arxiv:2612.12474"
+      ],
+      "queries": [
+        "object-level 3D memory monocular video spatial understanding",
+        "camera-conditioned world model view synthesis reconstruction technical report",
+        "单目视频 物体级三维记忆 空间理解 世界模型 新视角合成 技术报告"
       ]
     }
   ]

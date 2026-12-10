@@ -349,33 +349,42 @@
             "zh": "综述 PDF · §7.6 真机结果"
           },
           "url": "https://www1.cs.columbia.edu/~allen/S19/rl_robotics_survey.pdf#page=29"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=cNyoMVZQdYM",
+          "label": {
+            "en": "Original demonstration",
+            "zh": "作者原始演示"
+          }
+        },
+        {
+          "url": "https://handbookofrobotics.org/view-chapter/15/videodetails/355",
+          "label": {
+            "en": "Authors’ demonstration page",
+            "zh": "作者演示页面"
+          }
         }
       ],
       "visuals": [
         {
-          "source": 1,
-          "kind": "flow",
+          "kind": "demo",
+          "preview_url": "https://i.ytimg.com/vi/cNyoMVZQdYM/hqdefault.jpg",
+          "source": 3,
           "title": {
-            "en": "How the robot learns to catch the ball",
-            "zh": "机器人如何学会接球入杯"
+            "en": "Demo · Learning motor primitives",
+            "zh": "演示 · 学习运动基元"
           },
-          "steps": [
-            {
-              "en": "Guide the arm through a demonstration.",
-              "zh": "手把手引导机械臂完成示范。"
-            },
-            {
-              "en": "Use that motion to initialize the policy.",
-              "zh": "用示范动作初始化策略。"
-            },
-            {
-              "en": "Update the swing using rewards from repeated attempts.",
-              "zh": "根据多次尝试的奖励调整挥动动作。"
-            }
-          ],
           "caption": {
-            "en": "Digest diagram of the ball-in-a-cup example in §7. Figure 8 illustrates the demonstration and the learned movement.",
-            "zh": "日报依据第 7 节接球入杯案例绘制。图 8 展示了引导示范与习得的动作。"
+            "en": "Kober and Peters demonstrate the ball-in-a-cup and paddling tasks. The table reports the survey’s ball-in-a-cup results.",
+            "zh": "Kober 和 Peters 演示接球入杯和颠球。下表对应综述中的接球入杯实验。"
+          },
+          "alt": {
+            "en": "Demo · Learning motor primitives",
+            "zh": "演示 · 学习运动基元"
+          },
+          "credit": {
+            "en": "Jens Kober and Jan Peters",
+            "zh": "Jens Kober、Jan Peters"
           }
         },
         {
@@ -534,37 +543,35 @@
             "zh": "作者的真机训练视频"
           },
           "url": "https://sites.google.com/berkeley.edu/walk-in-the-park"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=YO1USfn6sHY",
+          "label": {
+            "en": "Original demonstration",
+            "zh": "作者原始演示"
+          }
         }
       ],
       "visuals": [
         {
-          "source": 1,
-          "kind": "bars",
+          "kind": "demo",
+          "preview_url": "https://i.ytimg.com/vi/YO1USfn6sHY/hqdefault.jpg",
+          "source": 4,
           "title": {
-            "en": "Time to learn on flat ground",
-            "zh": "在平地上学会行走需要多久"
+            "en": "Demo · Learning to walk on a physical A1",
+            "zh": "演示 · A1 真机学习行走"
           },
-          "max": 20,
-          "unit": " min",
-          "rows": [
-            {
-              "label": {
-                "en": "Data collection",
-                "zh": "采集数据"
-              },
-              "value": 17
-            },
-            {
-              "label": {
-                "en": "Total elapsed time",
-                "zh": "总耗时"
-              },
-              "value": 20
-            }
-          ],
           "caption": {
-            "en": "Approximate times reported in §VI. The total includes collection, compilation, resets and reorientation. Figure 5 shows the original speed curves.",
-            "zh": "根据第 VI 节报告的近似用时绘制。总耗时包含数据采集、编译、复位与朝向调整。原图 5 展示速度曲线。"
+            "en": "The authors’ project overview shows the quadruped learning on real terrain. The flat-ground training time is reported separately below.",
+            "zh": "作者项目演示展示四足机器人在真实地形中学走路。下表单列平地训练用时。"
+          },
+          "alt": {
+            "en": "Demo · Learning to walk on a physical A1",
+            "zh": "演示 · A1 真机学习行走"
+          },
+          "credit": {
+            "en": "Laura Smith, Ilya Kostrikov and Sergey Levine",
+            "zh": "Laura Smith、Ilya Kostrikov、Sergey Levine"
           }
         },
         {

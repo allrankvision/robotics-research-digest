@@ -4,7 +4,7 @@ A daily, evidence-focused digest of robotics papers, research blogs, and open-so
 
 ## Read the digest
 
-Download or clone the repository and open `index.html` in a browser. Choose an edition or reading guide, switch between English and 简体中文, and select a keyword to filter the entries. Briefing links jump to individual findings. Expand a figure to inspect it or open its source. The reader and embedded figures work offline. External sources require an internet connection.
+Download or clone the repository and open `index.html` in a browser. Choose an edition or reading guide, switch between English and 简体中文, and select a keyword to filter the entries. Briefing links jump to individual findings. Expand a figure to inspect it or open its source. The reader, tables and bundled figures work offline. Publisher-hosted previews and original demos need an internet connection.
 
 The [dated report archive](reports/index.html) preserves the original reports and their editorial scores out of 10. Both readers link to each other.
 

@@ -2,8 +2,8 @@
   "date": "2026-12-10",
   "window_start": "2026-11-20",
   "intro": {
-    "en": "Updated at 22:06 Beijing time. Twelve findings span real robot learning, simulation, and evaluation. New comparisons distinguish task completion from following a demonstrated route and human agreement from physical success.",
-    "zh": "北京时间 22:06 更新，本期共 12 项研究。新增工作覆盖真机学习、仿真与评测，特别关注任务完成和路线复现的差别，以及仿真评分与人工判断的一致性。"
+    "en": "Fourteen findings cover robot learning, evaluation and spatial intelligence. SpatialMem measures object memory from video, while Atlas tests whether a generated scene stays consistent as a camera moves.",
+    "zh": "本期 14 项研究覆盖机器人学习、评测与空间智能。SpatialMem 评估从视频构建的物体记忆，Atlas 检验相机移动时生成场景能否保持一致。"
   },
   "items": [
     {
@@ -69,29 +69,25 @@
       ],
       "visuals": [
         {
+          "kind": "image",
+          "asset": "spatialtom-v2-fig1.webp",
           "source": 2,
-          "kind": "flow",
+          "user_supplied": true,
           "title": {
-            "en": "Which book did the other agent see on a table?",
-            "zh": "同伴看到哪本书放在桌上？"
+            "en": "Figure 1 · From a viewpoint to a belief",
+            "zh": "图 1 · 从视角推断信念"
           },
-          "steps": [
-            {
-              "en": "Agent j sees books B and D.",
-              "zh": "智能体 j 看到了 B 和 D 两本书。"
-            },
-            {
-              "en": "Among those books, D is on a table.",
-              "zh": "在它看到的书中，D 放在桌上。"
-            },
-            {
-              "en": "Answer from j’s viewpoint: book D.",
-              "zh": "从 j 的视角作答：书 D。"
-            }
-          ],
           "caption": {
-            "en": "Digest reconstruction of the viewpoint question in Figure 1. The original also shows the full benchmark taxonomy.",
-            "zh": "日报依据图 1 的视角问题整理。原图还展示了基准的完整任务分类。"
+            "en": "Only the bedroom is visible to agent j. Follow the book labels across the two viewpoints, then see how the benchmark groups its 14 tasks.",
+            "zh": "智能体 j 只进入了卧室。可沿两种视角对照书的编号，再看下半部分的 14 类任务。"
+          },
+          "alt": {
+            "en": "Original two-panel figure showing four books, two agents’ views and the perception, cognition and action task taxonomy.",
+            "zh": "作者的上下两幅图展示四本书、两个智能体的视角，以及感知、认知与行动三层任务。"
+          },
+          "credit": {
+            "en": "Yin et al., SpatialToM v2, Fig. 1. Reader-supplied original.",
+            "zh": "Yin 等，SpatialToM v2 图 1。读者提供的作者原图。"
           }
         },
         {
@@ -425,24 +421,25 @@
       ],
       "visuals": [
         {
+          "kind": "image",
+          "asset": "humanoiddojo-v1-fig6.webp",
           "source": 1,
-          "kind": "illustration",
-          "asset": "humanoiddojo-rw-tasks.svg",
+          "user_supplied": true,
           "title": {
-            "en": "Four real-robot tasks on the Unitree G1",
-            "zh": "Unitree G1 的四项真机任务"
+            "en": "Figure 6 · Four physical tasks on the Unitree G1",
+            "zh": "图 6 · Unitree G1 的四项真机任务"
           },
           "caption": {
-            "en": "RW1 opens a drawer to reach a plush toy. RW2 sets a cushion on a chair. RW3 carries a bottle and presses a bin pedal. RW4 transfers a plush toy into a basket. Table 6 uses the same four labels.",
-            "zh": "RW1 开抽屉取毛绒玩具；RW2 把靠垫放到椅子上；RW3 拿着瓶子踩下垃圾桶踏板；RW4 把毛绒玩具放进篮子。下方表 6 按相同顺序列出成绩。"
+            "en": "Each row shows a physical task. RW1–RW4 match the four columns in Table 6.",
+            "zh": "每行展示一项真机任务，RW1–RW4 与表 6 的四列一一对应。"
           },
           "alt": {
-            "en": "Four labeled task sketches in the same order as the results table.",
-            "zh": "四幅带任务编号的示意图，顺序与下方结果表一致。"
+            "en": "Four rows of robot camera frames showing the drawer, cushion, pedal bin and basket tasks.",
+            "zh": "四行真机任务画面展示抽屉、靠垫、踏板垃圾桶和篮子任务。"
           },
           "credit": {
-            "en": "Digest illustration based on Guo et al., Figure 6 (v1).",
-            "zh": "日报依据 Guo 等人论文 v1 的图 6 绘制。"
+            "en": "Guo et al., HumanoidDojo v1, Fig. 6. Reader-supplied original.",
+            "zh": "Guo 等，HumanoidDojo v1 图 6。读者提供的作者原图。"
           }
         },
         {
@@ -1747,34 +1744,25 @@
       ],
       "visuals": [
         {
-          "title": {
-            "en": "Validated demonstrations out of 48",
-            "zh": "48 次运行中通过核验的示范"
-          },
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.11780v1/backbone_metrics_four_panel.png",
           "source": 1,
-          "caption": {
-            "en": "Editorial chart of the totals reported with the authors’ Figure 3. Open the source for the breakdown by model.",
-            "zh": "据作者图 3 及正文汇总绘制；原图给出各模型结果。"
+          "title": {
+            "en": "Figure 3 · Which thermal demonstrations pass verification?",
+            "zh": "图 3 · 哪些热约束示范通过了验证？"
           },
-          "kind": "bars",
-          "max": 48,
-          "unit": "/48",
-          "rows": [
-            {
-              "label": {
-                "en": "Direct tool use",
-                "zh": "直接调用工具"
-              },
-              "value": 13
-            },
-            {
-              "label": {
-                "en": "ThermoWeaver",
-                "zh": "ThermoWeaver"
-              },
-              "value": 24
-            }
-          ]
+          "caption": {
+            "en": "Compare valid deliveries and recovered revisions across the four model backbones.",
+            "zh": "对照四种基础模型的有效交付与修订后恢复情况。"
+          },
+          "alt": {
+            "en": "Original four-panel breakdown of verified thermal demonstrations.",
+            "zh": "作者按模型拆分展示热约束示范核验结果的四联图。"
+          },
+          "credit": {
+            "en": "Yang et al., Figure 3",
+            "zh": "Yang 等，图 3"
+          }
         },
         {
           "kind": "table",
@@ -1895,45 +1883,36 @@
             "en": "Project and hardware videos",
             "zh": "项目与真机视频"
           }
+        },
+        {
+          "url": "https://assets.skild.ai/site/v1/blog/fd-d774726c786601b6d54c/assembly-uncut.mp4",
+          "label": {
+            "en": "Assembly run · original video",
+            "zh": "装配运行 · 作者视频"
+          }
         }
       ],
       "visuals": [
         {
-          "kind": "bars",
-          "source": 0,
+          "kind": "demo",
+          "preview_url": "https://assets.skild.ai/site/v1/blog/fd-d774726c786601b6d54c/assembly-uncut-poster.jpg",
+          "source": 3,
           "title": {
-            "en": "Throughput after update eight",
-            "zh": "第八次更新后的吞吐量"
+            "en": "Demo · A continuous two-arm assembly run",
+            "zh": "演示 · 双臂连续装配"
           },
           "caption": {
-            "en": "Editorial chart using the final warehouse measurements. Each percentage uses the corresponding customer target as its denominator.",
-            "zh": "据仓储图末次更新数值绘制。每个百分比的分母是该物品对应的客户目标。"
+            "en": "The original time-compressed recording follows 25 earbud cases. The warehouse throughput series below is a separate deployment measurement.",
+            "zh": "作者的加速录像覆盖 25 个耳机盒。下表的仓储吞吐量来自另一组部署数据。"
           },
-          "max": 120,
-          "unit": "%",
-          "rows": [
-            {
-              "label": {
-                "en": "Item A",
-                "zh": "物品 A"
-              },
-              "value": 94
-            },
-            {
-              "label": {
-                "en": "Item B",
-                "zh": "物品 B"
-              },
-              "value": 109
-            },
-            {
-              "label": {
-                "en": "Item C",
-                "zh": "物品 C"
-              },
-              "value": 100
-            }
-          ]
+          "alt": {
+            "en": "Skild’s poster frame from its two-arm AirPods assembly run.",
+            "zh": "Skild 双臂装配耳机盒演示的原始封面帧。"
+          },
+          "credit": {
+            "en": "Skild AI · assembly demo",
+            "zh": "Skild AI · 装配演示"
+          }
         },
         {
           "kind": "table",
@@ -1990,9 +1969,378 @@
           ]
         }
       ]
+    },
+    {
+      "id": "arxiv:2612.07511",
+      "title": {
+        "en": "SpatialMem: Object-Level 3D Memory Boosts Spatial Understanding from Monocular Videos",
+        "zh": "SpatialMem: Object-Level 3D Memory Boosts Spatial Understanding from Monocular Videos"
+      },
+      "type": "paper",
+      "published": "2026-12-04",
+      "byline": "You Li, Kaiwen Duan, Lingxi Xie et al.",
+      "topics": [
+        "spatial-memory",
+        "embodied-reasoning"
+      ],
+      "summary": {
+        "en": "Can a camera walk past an object twice and still count it once? SpatialMem maintains an object record with its geometry and supporting views.",
+        "zh": "相机两次经过同一件物体，怎样避免重复计数？SpatialMem 为每个物体保留几何记录和支持该判断的视图。"
+      },
+      "problem": {
+        "en": "A reconstruction can join adjacent objects or split one object into several pieces. Both errors propagate to counting and distance estimates.",
+        "zh": "重建可能把相邻物体粘在一起，也可能把一个物体拆成多块，两者都会干扰计数和测距。"
+      },
+      "method": {
+        "en": "The system lifts masks from RGB frames into a common 3D frame, splits merged candidates, checks their appearance and consolidates duplicate identities. Questions can then query the same memory.",
+        "zh": "系统把 RGB 帧中的掩码投到统一三维坐标系，拆分粘连候选，复核外观并合并重复实例。多个问题可以查询同一份记忆。"
+      },
+      "outcome": {
+        "en": "At 64 frames on ReVSI, the seven-task average was 61.0% with SpatialMem and 54.6% with direct Qwen3-VL-32B input. SpatialMem reached 65.3% with up to 300 frames.",
+        "zh": "在 ReVSI 上，同为 64 帧输入时，SpatialMem 的七项任务平均成绩为 61.0%，直接使用 Qwen3-VL-32B 为 54.6%。SpatialMem 在最多 300 帧时取得 65.3%。"
+      },
+      "caveat": {
+        "en": "These are offline tests on recorded scenes. Numerical questions use mean relative accuracy; other questions use accuracy. The experiment does not establish closed-loop navigation performance.",
+        "zh": "实验在已录制的场景中离线进行。数值题采用平均相对准确率，其余题采用准确率。闭环导航效果仍需另行验证。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 3,
+        "rationale": {
+          "en": "The matched-frame baseline and identity-repair ablation support the memory result; robot execution remains untested.",
+          "zh": "等帧数基线和身份修复消融支持记忆方法的效果，尚缺机器人执行验证。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.07511v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07511v1#S2.F2",
+          "label": {
+            "en": "Original figure in context",
+            "zh": "原图与正文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07511v1#S4.T1",
+          "label": {
+            "en": "Published results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07511v1#S4.F3",
+          "label": {
+            "en": "Figure 3 · Repairing object identities in one scene",
+            "zh": "图 3 · 修复同一场景中的物体身份"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.07511v1/spatialmem_pipeline_v46_scene_table.png",
+          "source": 1,
+          "title": {
+            "en": "Figure 2 · Building object-level memory",
+            "zh": "图 2 · 构建对象级记忆"
+          },
+          "caption": {
+            "en": "Follow an observation from a 2D mask to a distinct object in scene memory.",
+            "zh": "沿流程查看二维掩码如何成为场景记忆中可区分的物体。"
+          },
+          "alt": {
+            "en": "Authors’ pipeline showing lifting, identity refinement and memory readout.",
+            "zh": "作者原图展示提升到三维、身份细化和记忆读取。"
+          },
+          "credit": {
+            "en": "Li et al., Figure 2",
+            "zh": "Li 等，图 2"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.07511v1/figure3_compact_v04.png",
+          "alt": {
+            "en": "Figure 3 · Repairing object identities in one scene",
+            "zh": "图 3 · 修复同一场景中的物体身份"
+          },
+          "title": {
+            "en": "Figure 3 · Repairing object identities in one scene",
+            "zh": "图 3 · 修复同一场景中的物体身份"
+          },
+          "caption": {
+            "en": "Compare the original RGB observations with the candidate objects before and after refinement.",
+            "zh": "对照原始 RGB 观测和细化前后的候选物体。"
+          },
+          "credit": {
+            "en": "Li et al., Figure 3",
+            "zh": "Li 等，图 3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 1 · ReVSI at matched frame budgets",
+            "zh": "表 1 · 等帧数的 ReVSI 对照"
+          },
+          "caption": {
+            "en": "Excerpt of the seven-task averages. Each column fixes the input frame budget.",
+            "zh": "摘录七项任务的平均成绩，每列固定输入帧数。"
+          },
+          "row_heading": {
+            "en": "Method",
+            "zh": "方法"
+          },
+          "columns": [
+            {
+              "en": "64 frames (%)",
+              "zh": "64 帧（%）"
+            },
+            {
+              "en": "128 frames (%)",
+              "zh": "128 帧（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Qwen3-VL-32B",
+                "zh": "Qwen3-VL-32B"
+              },
+              "values": [
+                "54.6",
+                "54.8"
+              ]
+            },
+            {
+              "label": {
+                "en": "SpatialMem (Qwen3-VL-32B)",
+                "zh": "SpatialMem (Qwen3-VL-32B)"
+              },
+              "values": [
+                "61.0",
+                "62.5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.12474",
+      "title": {
+        "en": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+        "zh": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation"
+      },
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Atlas Team · World Labs",
+      "topics": [
+        "world-models",
+        "embodied-reasoning"
+      ],
+      "summary": {
+        "en": "World Labs’ December technical report evaluates how faithfully Atlas follows a requested camera trajectory and preserves a scene across views.",
+        "zh": "World Labs 的 12 月技术报告评测 Atlas 能否遵循指定相机轨迹，并在不同视角间保持场景一致。"
+      },
+      "problem": {
+        "en": "Generating plausible frames is insufficient for scene simulation if objects disappear or the viewpoint departs from the requested pose.",
+        "zh": "用于场景仿真时，画面逼真还不够：物体可能消失，视角也可能偏离指定相机位姿。"
+      },
+      "method": {
+        "en": "A diffusion model generates one posed view at a time, conditioned on earlier observed or generated frames. Inputs can include text, images, depth or timestamps.",
+        "zh": "扩散模型每次生成一个带位姿的视图，以上文观测或生成的帧为条件，可接收文本、图像、深度与时间戳。"
+      },
+      "outcome": {
+        "en": "On Orbia, Atlas scored 85.8 overall and 93.3 for camera control. WorldCrafter-Fast scored 80.9 and 85.8 on the same reported measures.",
+        "zh": "在 Orbia 上，Atlas 的综合得分为 85.8，相机控制得分为 93.3；同表中的 WorldCrafter-Fast 分别为 80.9 和 85.8。"
+      },
+      "caveat": {
+        "en": "Orbia evaluates generated video. Its scores do not measure contact dynamics or robot task success. The report followed the November product release; World Labs announced model weights for early 2027.",
+        "zh": "Orbia 衡量生成视频质量，未测量接触动力学或机器人任务成功率。技术报告晚于 11 月的产品发布，团队公布的权重开放计划在 2027 年初。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 3,
+        "rationale": {
+          "en": "Camera control, scene persistence and geometry are evaluated separately. The evidence supports view synthesis as an input for simulation research.",
+          "zh": "论文分别评估相机控制、场景持续性与几何表现，证据支持将视图合成用于仿真研究的场景输入。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.12474v1",
+          "label": {
+            "en": "Paper and submission date",
+            "zh": "论文与提交日期"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12474v1#S3.F2",
+          "label": {
+            "en": "Original figure in context",
+            "zh": "原图与正文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12474v1#S4.T1",
+          "label": {
+            "en": "Published results table",
+            "zh": "论文结果表"
+          }
+        },
+        {
+          "url": "https://worldlabs.ai/blog/atlas-paper",
+          "label": {
+            "en": "World Labs report and demos",
+            "zh": "World Labs 报告与演示"
+          }
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=XRKuL5qnKyk",
+          "label": {
+            "en": "Demo · Generating views from sparse images",
+            "zh": "演示 · 从稀疏输入生成多视角画面"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.12474v1/f006.png",
+          "source": 1,
+          "title": {
+            "en": "Figure 2 · How Atlas defines its tasks",
+            "zh": "图 2 · Atlas 如何定义任务"
+          },
+          "caption": {
+            "en": "The ordering of observed and requested frames specifies reconstruction, generation and depth tasks.",
+            "zh": "通过排列已观测帧和待预测帧，构造重建、生成和深度任务。"
+          },
+          "alt": {
+            "en": "Atlas authors’ sequence diagram of inputs and outputs for different tasks.",
+            "zh": "Atlas 团队的任务输入输出序列原图。"
+          },
+          "credit": {
+            "en": "Atlas Team, Figure 2",
+            "zh": "Atlas 团队，图 2"
+          }
+        },
+        {
+          "kind": "demo",
+          "source": 4,
+          "preview_url": "https://i.ytimg.com/vi/XRKuL5qnKyk/hqdefault.jpg",
+          "alt": {
+            "en": "Demo · Generating views from sparse images",
+            "zh": "演示 · 从稀疏输入生成多视角画面"
+          },
+          "title": {
+            "en": "Demo · Generating views from sparse images",
+            "zh": "演示 · 从稀疏输入生成多视角画面"
+          },
+          "caption": {
+            "en": "World Labs’ report video illustrates the rollout from eight observed images to 2,048 generated views.",
+            "zh": "World Labs 的报告视频展示了从 8 张输入图像生成 2,048 个视角的示例。"
+          },
+          "credit": {
+            "en": "World Labs · original report video",
+            "zh": "World Labs · 技术报告原始视频"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 1 · Camera-conditioned generation on Orbia",
+            "zh": "表 1 · Orbia 相机条件生成评测"
+          },
+          "caption": {
+            "en": "Selected camera-conditioned methods and columns from the original table. Higher scores are better.",
+            "zh": "摘自原表相机条件方法及部分指标，分数越高越好。"
+          },
+          "row_heading": {
+            "en": "Method",
+            "zh": "方法"
+          },
+          "columns": [
+            {
+              "en": "Camera control",
+              "zh": "相机控制"
+            },
+            {
+              "en": "Content persistence",
+              "zh": "内容持续性"
+            },
+            {
+              "en": "Overall",
+              "zh": "综合"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "WorldCrafter-Fast",
+                "zh": "WorldCrafter-Fast"
+              },
+              "values": [
+                "85.8",
+                "84.8",
+                "80.9"
+              ]
+            },
+            {
+              "label": {
+                "en": "Atlas",
+                "zh": "Atlas"
+              },
+              "values": [
+                "93.3",
+                "90.9",
+                "85.8"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "briefing": [
+    {
+      "title": {
+        "en": "What stays the same when the camera moves?",
+        "zh": "相机移动后，什么应该保持一致？"
+      },
+      "summary": {
+        "en": "SpatialMem asks whether separate views refer to the same physical object. Atlas asks whether a synthesized view follows the camera and preserves the scene. Their scores measure different capabilities.",
+        "zh": "SpatialMem 关心不同视角中的观测是否属于同一物体；Atlas 关心生成画面能否遵循相机轨迹并保持场景一致。两者分数衡量不同能力。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.07511",
+          "label": {
+            "en": "SpatialMem",
+            "zh": "SpatialMem"
+          }
+        },
+        {
+          "id": "arxiv:2612.12474",
+          "label": {
+            "en": "Atlas",
+            "zh": "Atlas"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "en": "What counts as success?",
@@ -2086,5 +2434,6 @@
       ]
     }
   ],
-  "cutoff": "2026-12-10T22:06:10+08:00"
+  "cutoff": "2026-12-10T22:06:10+08:00",
+  "updated_at": "2026-12-10T22:32:53+08:00"
 }

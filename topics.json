@@ -8,5 +8,7 @@
   "reinforcement-learning": {"en": "Reinforcement learning", "zh": "强化学习"},
   "robot-models": {"en": "Robot models", "zh": "机器人模型"},
   "sim-to-real": {"en": "Sim-to-real", "zh": "仿真到真机"},
-  "simulation": {"en": "Simulation", "zh": "仿真"}
+  "simulation": {"en": "Simulation", "zh": "仿真"},
+  "spatial-memory": {"en": "3D spatial memory", "zh": "三维空间记忆"},
+  "world-models": {"en": "World models", "zh": "世界模型"}
 }
