@@ -353,16 +353,30 @@
       ],
       "visuals": [
         {
-          "kind": "reference",
+          "source": 1,
+          "kind": "flow",
           "title": {
-            "en": "Original Figure 8 · From demonstration to a catch",
-            "zh": "原版图 8 · 从示范到接球"
+            "en": "How the robot learns to catch the ball",
+            "zh": "机器人如何学会接球入杯"
           },
+          "steps": [
+            {
+              "en": "Guide the arm through a demonstration.",
+              "zh": "手把手引导机械臂完成示范。"
+            },
+            {
+              "en": "Use that motion to initialize the policy.",
+              "zh": "用示范动作初始化策略。"
+            },
+            {
+              "en": "Update the swing using rewards from repeated attempts.",
+              "zh": "根据多次尝试的奖励调整挥动动作。"
+            }
+          ],
           "caption": {
-            "en": "Open Figure 8 for the movement sketch, the hand-guided demonstration and the learned robot motion.",
-            "zh": "打开图 8，可查看动作示意图、人工引导示范和机器人学到的动作。"
-          },
-          "source": 1
+            "en": "Digest diagram of the ball-in-a-cup example in §7. Figure 8 illustrates the demonstration and the learned movement.",
+            "zh": "日报依据第 7 节接球入杯案例绘制。图 8 展示了引导示范与习得的动作。"
+          }
         },
         {
           "kind": "table",
@@ -524,16 +538,34 @@
       ],
       "visuals": [
         {
-          "kind": "reference",
+          "source": 1,
+          "kind": "bars",
           "title": {
-            "en": "Original Figure 5 · Learned speed over time on hardware",
-            "zh": "原版图 5 · 真机训练中速度随时间变化"
+            "en": "Time to learn on flat ground",
+            "zh": "在平地上学会行走需要多久"
           },
+          "max": 20,
+          "unit": " min",
+          "rows": [
+            {
+              "label": {
+                "en": "Data collection",
+                "zh": "采集数据"
+              },
+              "value": 17
+            },
+            {
+              "label": {
+                "en": "Total elapsed time",
+                "zh": "总耗时"
+              },
+              "value": 20
+            }
+          ],
           "caption": {
-            "en": "Open the authors’ curves for five terrains. Flat-ground results show mean and variation across four runs.",
-            "zh": "打开作者的学习曲线，可查看五种地形上的训练过程。平地结果展示四次训练的均值与波动。"
-          },
-          "source": 1
+            "en": "Approximate times reported in §VI. The total includes collection, compilation, resets and reorientation. Figure 5 shows the original speed curves.",
+            "zh": "根据第 VI 节报告的近似用时绘制。总耗时包含数据采集、编译、复位与朝向调整。原图 5 展示速度曲线。"
+          }
         },
         {
           "kind": "table",

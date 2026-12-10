@@ -68,7 +68,7 @@
   h3 { font-size:1rem; margin:0 0 12px; }
   figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
   .figure-preview { display:grid; justify-items:center; gap:8px; width:100%; padding:10px; color:var(--accent); }
-  .figure-preview img { display:block; max-width:100%; height:auto; max-height:420px; object-fit:contain; }
+  .figure-preview img { display:block; max-width:100%; height:auto; max-height:clamp(140px, 24vw, 230px); object-fit:contain; }
   .figure-preview span { font-size:.85rem; font-weight:650; }
   .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
   .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }
@@ -240,8 +240,12 @@
     return region;
   }
 
+  function isEmbeddedImage(visual) {
+    return visual.kind === "image" || visual.kind === "illustration";
+  }
+
   function figureGraphic(visual) {
-    if (visual.kind === "image") {
+    if (isEmbeddedImage(visual)) {
       const image = element("img");
       image.alt = t(visual.alt);
       image.src = visual.image_data;
@@ -301,7 +305,7 @@
     if (visual.kind === "table") {
       box.append(graphic);
     } else {
-      const isImage = visual.kind === "image";
+      const isImage = isEmbeddedImage(visual);
       const preview = element("button", undefined, isImage ? "figure-preview" : "figure-action");
       preview.type = "button";
       preview.setAttribute("aria-haspopup", "dialog");
@@ -324,8 +328,8 @@
       box.append(preview);
     }
     const caption = element("figcaption", t(visual.caption) + " · ");
-    caption.append(link(sources[visual.source], ui.figureSource));
-    if (visual.kind === "image") {
+    caption.append(link(sources[visual.source], visual.kind === "illustration" ? ui.openOriginal : ui.figureSource));
+    if (isEmbeddedImage(visual)) {
       const credit = element("span", t(visual.credit), "figure-credit");
       if (visual.license) credit.append(" · ", link({url: visual.license}, ui.license));
       caption.append(credit);

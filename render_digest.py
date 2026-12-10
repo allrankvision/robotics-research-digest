@@ -53,7 +53,7 @@ def validate_visual(visual, source_count):
             bilingual(panel["label"])
             bilingual(panel["detail"])
         return
-    if kind == "image":
+    if kind in {"image", "illustration"}:
         bilingual(visual["alt"])
         bilingual(visual["credit"])
         license_link = visual.get("license")
@@ -61,7 +61,7 @@ def validate_visual(visual, source_count):
             license_url = urlsplit(license_link)
             if license_url.scheme != "https" or not license_url.hostname or license_url.username:
                 raise ValueError("Original figure requires an HTTPS license link")
-        elif visual.get("user_supplied") is not True:
+        elif kind == "image" and visual.get("user_supplied") is not True:
             raise ValueError("Original figure requires an HTTPS license link")
         asset = Path(visual["asset"])
         if asset.name != str(asset) or asset.suffix not in {".gif", ".png", ".svg", ".webp"}:

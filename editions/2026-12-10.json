@@ -69,16 +69,30 @@
       ],
       "visuals": [
         {
-          "kind": "reference",
+          "source": 2,
+          "kind": "flow",
           "title": {
-            "en": "Original Figure 1 · What did the other agent see?",
-            "zh": "原版图 1 · 同伴看到了什么？"
+            "en": "Which book did the other agent see on a table?",
+            "zh": "同伴看到哪本书放在桌上？"
           },
+          "steps": [
+            {
+              "en": "Agent j sees books B and D.",
+              "zh": "智能体 j 看到了 B 和 D 两本书。"
+            },
+            {
+              "en": "Among those books, D is on a table.",
+              "zh": "在它看到的书中，D 放在桌上。"
+            },
+            {
+              "en": "Answer from j’s viewpoint: book D.",
+              "zh": "从 j 的视角作答：书 D。"
+            }
+          ],
           "caption": {
-            "en": "In the top panel, agent j saw only books B and D. D is the only book it saw on a table. The lower panel shows all 14 benchmark tasks.",
-            "zh": "上图中，智能体 j 只看到了 B 和 D，其中只有 D 放在桌上。下图展示全部 14 类基准任务。"
-          },
-          "source": 2
+            "en": "Digest reconstruction of the viewpoint question in Figure 1. The original also shows the full benchmark taxonomy.",
+            "zh": "日报依据图 1 的视角问题整理。原图还展示了基准的完整任务分类。"
+          }
         },
         {
           "kind": "table",
@@ -411,16 +425,25 @@
       ],
       "visuals": [
         {
-          "kind": "reference",
+          "source": 1,
+          "kind": "illustration",
+          "asset": "humanoiddojo-rw-tasks.svg",
           "title": {
-            "en": "Original Figure 6 · Four physical tasks on the Unitree G1",
-            "zh": "原版图 6 · Unitree G1 的四项真机任务"
+            "en": "Four real-robot tasks on the Unitree G1",
+            "zh": "Unitree G1 的四项真机任务"
           },
           "caption": {
-            "en": "Each row shows one real-robot task. The RW1–RW4 labels match the columns in Table 6 below.",
-            "zh": "每行展示一项真机任务。RW1–RW4 编号与下方表 6 的列对应。"
+            "en": "RW1 opens a drawer to reach a plush toy. RW2 sets a cushion on a chair. RW3 carries a bottle and presses a bin pedal. RW4 transfers a plush toy into a basket. Table 6 uses the same four labels.",
+            "zh": "RW1 开抽屉取毛绒玩具；RW2 把靠垫放到椅子上；RW3 拿着瓶子踩下垃圾桶踏板；RW4 把毛绒玩具放进篮子。下方表 6 按相同顺序列出成绩。"
           },
-          "source": 1
+          "alt": {
+            "en": "Four labeled task sketches in the same order as the results table.",
+            "zh": "四幅带任务编号的示意图，顺序与下方结果表一致。"
+          },
+          "credit": {
+            "en": "Digest illustration based on Guo et al., Figure 6 (v1).",
+            "zh": "日报依据 Guo 等人论文 v1 的图 6 绘制。"
+          }
         },
         {
           "kind": "table",
