@@ -61,6 +61,7 @@ PAGE = """<!doctype html>
 <body>
   <main class="page">
     <h1>Robotics Research Digest</h1>
+    <p><a href="../index.html">Latest editions and reading guides</a></p>
     <p class="order">Newest first · All dates in Beijing time</p>
 {digests}
   </main>

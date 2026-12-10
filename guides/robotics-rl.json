@@ -1,0 +1,859 @@
+{
+  "title": {
+    "en": "Reinforcement Learning for Robotics",
+    "zh": "机器人强化学习"
+  },
+  "intro": {
+    "en": "Start with how a simulated quadruped learns to walk. Then read the foundations, see what changes when training runs on the robot, and apply the same questions to an autonomous bicycle.",
+    "zh": "先看仿真四足机器人如何学会行走，再阅读领域基础、了解真机训练的不同做法，最后用同样的问题解读自主自行车。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Start with the policy and its feedback",
+        "zh": "从策略与反馈读起"
+      },
+      "summary": {
+        "en": "Rudin puts observations, actions, rewards and PPO in one worked example. Kober’s survey adds a manipulation example and explains the role of prior knowledge.",
+        "zh": "Rudin 用一个完整案例串起观测、动作、奖励和 PPO。Kober 的综述通过操作案例解释先验知识的作用。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2109.11978",
+          "label": {
+            "en": "Simulated quadruped",
+            "zh": "仿真四足机器人"
+          }
+        },
+        {
+          "id": "doi:10.1177/0278364913495721",
+          "label": {
+            "en": "Survey and cup catch",
+            "zh": "综述与接球案例"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Then follow the data into the real world",
+        "zh": "再看数据如何进入真机应用"
+      },
+      "summary": {
+        "en": "Smith learns on the physical robot. The bicycle study trains in simulation and deploys with an online terrain map. The reported measurements answer different questions.",
+        "zh": "Smith 直接在真机上学习。自行车研究在仿真中训练，在实地用在线地图运行策略。两项工作的指标分别回答不同的问题。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2208.07860",
+          "label": {
+            "en": "Learning on hardware",
+            "zh": "真机学习"
+          }
+        },
+        {
+          "id": "arxiv:2611.15280",
+          "label": {
+            "en": "Autonomous trail racing",
+            "zh": "自主山径竞速"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2109.11978",
+      "type": "paper",
+      "published": "2021-09-24",
+      "byline": "Rudin, Hoeller, Reist & Hutter · CoRL 2021 / PMLR 2022",
+      "title": {
+        "en": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
+        "zh": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning"
+      },
+      "topics": [
+        "reinforcement-learning",
+        "locomotion",
+        "simulation",
+        "sim-to-real"
+      ],
+      "summary": {
+        "en": "A quadruped learned to follow movement commands over rough terrain using Proximal Policy Optimization (PPO) and thousands of GPU-simulated robots. The rough-terrain policy trained in under 20 minutes and transferred to a physical ANYmal C.",
+        "zh": "四足机器人使用近端策略优化（PPO），在 GPU 上通过数千个并行仿真实例学习在复杂地形上跟踪运动指令。复杂地形策略在 20 分钟内完成训练，并部署到 ANYmal C 真机。"
+      },
+      "problem": {
+        "en": "Train a quadruped to track commanded speed and heading over slopes, obstacles and stairs, while keeping policy iteration fast enough to experiment with task design.",
+        "zh": "让四足机器人在斜坡、障碍和楼梯上跟踪速度与朝向指令，同时缩短训练时间，以便反复调整任务设计。"
+      },
+      "method": {
+        "en": "Isaac Gym keeps simulation, policy inference and PPO updates on one GPU. At resets, robots that crossed their terrain advance to harder tiles. Robots that made too little progress move to easier ones. Friction randomization, observation noise, pushes and an actuator model prepare the policy for hardware.",
+        "zh": "Isaac Gym 在同一块 GPU 上运行仿真、策略推理和 PPO 更新。重置时，成功穿越地形的机器人进入更难的地块，前进距离不足的机器人回到更简单的地块。训练中用摩擦随机化、观测噪声、外力扰动和执行器模型为真机部署做准备。"
+      },
+      "outcome": {
+        "en": "The authors report near-100% simulated stair traversal up to 0.20 m steps. A fixed policy walked up and down stairs and crossed obstacles on ANYmal C. The hardware demonstration capped commanded linear speed at 0.6 m/s.",
+        "zh": "作者报告，在仿真中穿越台阶高度不超过 0.20 米的楼梯时，成功率接近 100%。固定策略在 ANYmal C 真机上完成上下楼梯和越障，真机演示的线速度指令上限为 0.6 米/秒。"
+      },
+      "caveat": {
+        "en": "Training time is wall-clock time on the authors’ workstation. Figure 4 uses a simplified simulation task with the curriculum disabled. The stair success rate is for simulation, and the physical demonstrations have no corresponding aggregate success rate reported in §4.3.",
+        "zh": "训练用时为作者工作站上的实际耗时。图 4 使用关闭课程学习后的简化仿真任务。楼梯成功率来自仿真，§4.3 未报告对应的真机总体成功率。"
+      },
+      "method_details": [
+        {
+          "label": {
+            "en": "Observation · What the policy sees",
+            "zh": "观测 · 策略看到什么"
+          },
+          "detail": {
+            "en": "The movement command, base linear and angular velocity, gravity direction, joint positions and velocities, the previous action, and 108 terrain-height samples around the base. On hardware, those heights come from a LiDAR elevation map.",
+            "zh": "运动指令、机身线速度和角速度、重力方向、关节位置和速度、上一时刻的动作，以及机身周围 108 个地形高度采样点。真机上的高度来自激光雷达构建的高程图。"
+          }
+        },
+        {
+          "label": {
+            "en": "Action · What the policy controls",
+            "zh": "动作 · 策略控制什么"
+          },
+          "detail": {
+            "en": "The policy outputs desired joint positions. A low-level proportional–derivative (PD) controller converts position errors and joint motion into motor torques.",
+            "zh": "策略输出各关节的目标位置。底层比例微分（PD）控制器根据位置误差和关节运动计算电机力矩。"
+          }
+        },
+        {
+          "label": {
+            "en": "Reward · What gets reinforced",
+            "zh": "奖励 · 强化哪些行为"
+          },
+          "detail": {
+            "en": "A weighted sum of nine terms rewards tracking the commanded planar motion and yaw. Penalties discourage unwanted base motion, high torques and accelerations, abrupt target changes, and collisions. A foot air-time term encourages longer steps. Base contact ends the episode.",
+            "zh": "奖励由九项加权组成，鼓励跟踪平面运动和偏航指令，并惩罚非预期机身运动、过大力矩和加速度、目标突变与碰撞。足端腾空时间项鼓励迈出更长的步子。机身触地会结束回合。"
+          }
+        },
+        {
+          "label": {
+            "en": "PPO training loop · Collect, estimate, update, repeat",
+            "zh": "PPO 训练循环 · 采样、估计、更新、重复"
+          },
+          "detail": {
+            "en": "First, hold the current policy fixed and collect 24 steps from each of 4,096 simulated robots. Next, compare observed rewards and the critic’s predictions of future return to estimate which actions did better than expected. Train the actor and critic on that batch. PPO clips the actor’s objective to discourage overly large probability changes. Then collect a fresh batch with the updated policy. At a time limit, the critic estimates remaining return. A crash is treated as terminal.",
+            "zh": "先固定当前策略，从 4,096 个仿真机器人各采集 24 步数据。再结合实际奖励与价值网络（critic）对未来回报的预测，估计哪些动作的结果优于预期。用这一批数据更新策略网络（actor）和价值网络。PPO 对策略目标做裁剪，以抑制动作概率变化过大。随后用更新后的策略重新采样。回合仅因超时而结束时，保留价值网络对后续回报的估计。摔倒则按任务终止处理。"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "en": "PMLR paper and training-time summary",
+            "zh": "PMLR 论文与训练用时"
+          },
+          "url": "https://proceedings.mlr.press/v164/rudin22a.html"
+        },
+        {
+          "label": {
+            "en": "Paper PDF · Figure 4 and §4",
+            "zh": "论文 PDF · 图 4 与第 4 节"
+          },
+          "url": "https://proceedings.mlr.press/v164/rudin22a/rudin22a.pdf#page=6"
+        },
+        {
+          "label": {
+            "en": "Paper PDF · PPO details in §2.2",
+            "zh": "论文 PDF · §2.2 PPO 细节"
+          },
+          "url": "https://proceedings.mlr.press/v164/rudin22a/rudin22a.pdf#page=3"
+        },
+        {
+          "label": {
+            "en": "Paper PDF · observations, actions and rewards in §3.2",
+            "zh": "论文 PDF · §3.2 观测、动作和奖励"
+          },
+          "url": "https://proceedings.mlr.press/v164/rudin22a/rudin22a.pdf#page=5"
+        },
+        {
+          "label": {
+            "en": "ETH Zürich repository · figure license",
+            "zh": "苏黎世联邦理工学院存档 · 图示许可"
+          },
+          "url": "https://www.research-collection.ethz.ch/entities/publication/272434ff-9bb6-423e-b853-b7cdec1d98e6"
+        },
+        {
+          "label": {
+            "en": "Authors’ training code",
+            "zh": "作者训练代码"
+          },
+          "url": "https://github.com/leggedrobotics/legged_gym"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original Figure 4 · Training time and reward as parallelism increases",
+            "zh": "原版图 4 · 并行机器人数量影响训练用时与回报"
+          },
+          "caption": {
+            "en": "The panels compare final reward, total training time, and their trade-off across robot counts and batch sizes. Reward is averaged over five runs after 1,500 updates.",
+            "zh": "三幅子图比较不同机器人数量和批量大小下的最终回报、总训练用时及二者的权衡。回报为训练 1,500 次更新后五次试验的均值。"
+          },
+          "source": 1,
+          "asset": "rudin-corl-figure-4.png",
+          "alt": {
+            "en": "Three plots show episode reward versus robot count, training time versus robot count, and episode reward versus training time.",
+            "zh": "三幅图分别展示回合回报与机器人数量、训练用时与机器人数量，以及回合回报与训练用时之间的关系。"
+          },
+          "credit": {
+            "en": "Rudin, Hoeller, Reist & Hutter, PMLR 164 (2022), Fig. 4. Cropped from the paper PDF. CC BY 4.0.",
+            "zh": "Rudin、Hoeller、Reist 和 Hutter，PMLR 164（2022），图 4。从论文 PDF 裁出。CC BY 4.0。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Key results · Training and validation",
+            "zh": "关键结果 · 训练与验证"
+          },
+          "caption": {
+            "en": "Compiled from the abstract and §4. The rough-terrain run used an NVIDIA RTX A6000. The last row is a hardware command limit.",
+            "zh": "根据摘要与第 4 节汇总。复杂地形策略在 NVIDIA RTX A6000 上训练。最后一行是真机指令上限。"
+          },
+          "source": 1,
+          "row_heading": {
+            "en": "Setting or metric",
+            "zh": "场景或指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "论文报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Flat-ground policy · simulation training time",
+                "zh": "平地策略 · 仿真训练用时"
+              },
+              "values": [
+                "<4 min"
+              ]
+            },
+            {
+              "label": {
+                "en": "Rough-terrain policy · simulation training time",
+                "zh": "复杂地形策略 · 仿真训练用时"
+              },
+              "values": [
+                "<20 min"
+              ]
+            },
+            {
+              "label": {
+                "en": "Rough-terrain run · parallel robots",
+                "zh": "复杂地形 · 并行机器人数量"
+              },
+              "values": [
+                "4,096"
+              ]
+            },
+            {
+              "label": {
+                "en": "Rough-terrain run · transitions per PPO update",
+                "zh": "复杂地形 · 每次 PPO 更新的转移样本数"
+              },
+              "values": [
+                "98,304"
+              ]
+            },
+            {
+              "label": {
+                "en": "Rough-terrain run · PPO updates",
+                "zh": "复杂地形 · PPO 更新次数"
+              },
+              "values": [
+                "1,500"
+              ]
+            },
+            {
+              "label": {
+                "en": "Simulated stairs · success up to 0.20 m step height",
+                "zh": "仿真楼梯 · 台阶高度不超过 0.20 米时的成功率"
+              },
+              "values": [
+                "≈100%"
+              ]
+            },
+            {
+              "label": {
+                "en": "ANYmal C hardware · commanded linear speed cap",
+                "zh": "ANYmal C 真机 · 线速度指令上限"
+              },
+              "values": [
+                "0.6 m/s"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1177/0278364913495721",
+      "type": "paper",
+      "published": "2013-09-13",
+      "byline": "Kober, Bagnell & Peters · IJRR",
+      "title": {
+        "en": "Reinforcement Learning in Robotics: A Survey",
+        "zh": "Reinforcement Learning in Robotics: A Survey"
+      },
+      "topics": [
+        "reinforcement-learning",
+        "manipulation"
+      ],
+      "summary": {
+        "en": "The survey explains how robot tasks become reinforcement-learning problems. Its ball-in-a-cup example shows how a demonstration, reward design and policy search work together on physical hardware.",
+        "zh": "这篇综述解释如何把机器人任务表述为强化学习问题。接球入杯案例展示了示范、奖励设计和策略搜索如何在真机上配合。"
+      },
+      "problem": {
+        "en": "Robots act in continuous, high-dimensional spaces, and physical trials are expensive. A poorly specified reward can favor motions that miss the intended goal.",
+        "zh": "机器人在连续高维空间中行动，真机试验成本较高。定义不当的奖励可能鼓励偏离最终目标的动作。"
+      },
+      "method": {
+        "en": "The survey compares model-based and model-free methods, value functions and direct policy search. In §7, a hand-guided demonstration initializes a movement primitive. PoWER refines it using trial returns, with reward shaping that favors the ball approaching the cup from above.",
+        "zh": "综述比较了基于模型与无模型的方法，以及价值函数与直接策略搜索。第 7 节先通过手把手示范初始化运动基元，再用 PoWER 根据试验回报调整动作。奖励设计鼓励球从杯口上方接近。"
+      },
+      "outcome": {
+        "en": "Across five runs initialized from the same demonstration, the first catch occurred after 42–45 episodes. The robot caught the ball regularly after 70–80 episodes.",
+        "zh": "在用同一示范初始化的五次训练中，机器人在第 42–45 个回合首次接到球，经过 70–80 个回合后能经常接住球。"
+      },
+      "caveat": {
+        "en": "These figures describe one worked example. The authors reset the ball by hand and sometimes corrected reward measurements when stereo tracking failed.",
+        "zh": "这些数字来自一个具体案例。作者需要手动重置球，并在双目跟踪失效时偶尔修正奖励测量。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Published survey",
+            "zh": "发表版综述"
+          },
+          "url": "https://doi.org/10.1177/0278364913495721"
+        },
+        {
+          "label": {
+            "en": "Survey PDF · original Figure 8",
+            "zh": "综述 PDF · 原版图 8"
+          },
+          "url": "https://www1.cs.columbia.edu/~allen/S19/rl_robotics_survey.pdf#page=27"
+        },
+        {
+          "label": {
+            "en": "Survey PDF · §7.6 hardware results",
+            "zh": "综述 PDF · §7.6 真机结果"
+          },
+          "url": "https://www1.cs.columbia.edu/~allen/S19/rl_robotics_survey.pdf#page=29"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "reference",
+          "title": {
+            "en": "Original Figure 8 · From demonstration to a catch",
+            "zh": "原版图 8 · 从示范到接球"
+          },
+          "caption": {
+            "en": "Open Figure 8 for the movement sketch, the hand-guided demonstration and the learned robot motion.",
+            "zh": "打开图 8，可查看动作示意图、人工引导示范和机器人学到的动作。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Key results · Ball-in-a-cup case study",
+            "zh": "关键结果 · 接球入杯案例"
+          },
+          "caption": {
+            "en": "Compiled from §7.6 for five runs using the same demonstration.",
+            "zh": "根据 §7.6 汇总。五次训练采用同一示范。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Setting or metric",
+            "zh": "场景或指标"
+          },
+          "columns": [
+            {
+              "en": "Episodes",
+              "zh": "回合数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "First catch",
+                "zh": "首次接到球"
+              },
+              "values": [
+                "42–45"
+              ]
+            },
+            {
+              "label": {
+                "en": "Regular catches",
+                "zh": "经常接到球"
+              },
+              "values": [
+                "70–80"
+              ]
+            },
+            {
+              "label": {
+                "en": "Policy convergence",
+                "zh": "策略收敛"
+              },
+              "values": [
+                "100"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "State",
+            "zh": "状态"
+          },
+          "detail": {
+            "en": "Robot joint angles and velocities, plus the ball’s position and velocity.",
+            "zh": "机器人关节角度与速度，以及球的位置与速度。"
+          }
+        },
+        {
+          "label": {
+            "en": "Action",
+            "zh": "动作"
+          },
+          "detail": {
+            "en": "Joint accelerations. A fixed inverse-dynamics controller turns them into torques.",
+            "zh": "关节加速度，由固定的逆动力学控制器转换为力矩。"
+          }
+        },
+        {
+          "label": {
+            "en": "Reward",
+            "zh": "奖励"
+          },
+          "detail": {
+            "en": "Score the ball’s horizontal alignment with the cup when it crosses the rim downward.",
+            "zh": "在球向下穿过杯口高度时，根据球与杯口的水平对齐程度给分。"
+          }
+        },
+        {
+          "label": {
+            "en": "Learning loop · PoWER policy search",
+            "zh": "学习循环 · PoWER 策略搜索"
+          },
+          "detail": {
+            "en": "Initialize the motion from a demonstration, try variations on the real arm, and give higher-return trials more weight when updating the motion.",
+            "zh": "用示范初始化动作，在真机机械臂上尝试动作变体，并在更新动作时提高高回报试验的权重。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2208.07860",
+      "type": "paper",
+      "published": "2022-08-16",
+      "byline": "Smith, Kostrikov & Levine · arXiv / RSS 2023",
+      "title": {
+        "en": "A Walk in the Park: Learning to Walk in 20 Minutes With Model-Free Reinforcement Learning",
+        "zh": "A Walk in the Park: Learning to Walk in 20 Minutes With Model-Free Reinforcement Learning"
+      },
+      "topics": [
+        "reinforcement-learning",
+        "locomotion"
+      ],
+      "summary": {
+        "en": "A Unitree A1 learned to walk from experience collected on the robot. On flat ground, four runs learned within about 20 minutes of wall-clock time.",
+        "zh": "Unitree A1 使用真机采集的经验学会行走。平地上的四次训练均在约 20 分钟实际用时内学会行走。"
+      },
+      "problem": {
+        "en": "Robot interactions arrive one step at a time. The learning system must extract enough information from each step while keeping up with the robot’s control loop.",
+        "zh": "真机交互数据逐步到达，学习系统既要有效利用每一步经验，也要跟上机器人的控制频率。"
+      },
+      "method": {
+        "en": "The authors build on Soft Actor-Critic (SAC) and DroQ. They test regularization and controller settings in simulation, then use JAX compilation to fit policy training between actions on a physical robot.",
+        "zh": "作者以 Soft Actor-Critic（SAC）和 DroQ 为基础，先用仿真测试正则化与控制器设置，再用 JAX 编译把策略训练控制在两次真机动作之间。"
+      },
+      "outcome": {
+        "en": "The authors report fewer than 20,000 samples in each of four flat-ground runs. They also trained directly on memory foam, mulch, grass and a hiking trail, with about 20,000 samples per terrain.",
+        "zh": "作者报告，四次平地训练各使用不到 20,000 个样本；也在记忆海绵、碎树皮、草地和徒步小径上分别直接训练，每种地形约使用 20,000 个样本。"
+      },
+      "caveat": {
+        "en": "The terrain experiments trained separately, and some trials needed resets or human reorientation. The paper also uses simulation for design ablations. Its 20 minutes measures hardware learning and overhead, while Rudin’s time measures simulated training.",
+        "zh": "各地形分别训练，部分试验需要重置或人工调整朝向。论文也用仿真进行设计消融。这里的 20 分钟包含真机学习与额外开销，Rudin 的用时则衡量仿真训练。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Preprint and original title",
+            "zh": "预印本与原始标题"
+          },
+          "url": "https://arxiv.org/abs/2208.07860"
+        },
+        {
+          "label": {
+            "en": "Paper PDF · original Figure 5 and §VI results",
+            "zh": "论文 PDF · 原版图 5 与第 VI 节结果"
+          },
+          "url": "https://arxiv.org/pdf/2208.07860#page=7"
+        },
+        {
+          "label": {
+            "en": "Paper PDF · system design and reward",
+            "zh": "论文 PDF · 系统设计与奖励"
+          },
+          "url": "https://arxiv.org/pdf/2208.07860#page=4"
+        },
+        {
+          "label": {
+            "en": "Authors’ real-world training videos",
+            "zh": "作者的真机训练视频"
+          },
+          "url": "https://sites.google.com/berkeley.edu/walk-in-the-park"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "reference",
+          "title": {
+            "en": "Original Figure 5 · Learned speed over time on hardware",
+            "zh": "原版图 5 · 真机训练中速度随时间变化"
+          },
+          "caption": {
+            "en": "Open the authors’ curves for five terrains. Flat-ground results show mean and variation across four runs.",
+            "zh": "打开作者的学习曲线，可查看五种地形上的训练过程。平地结果展示四次训练的均值与波动。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Key results · Physical robot training",
+            "zh": "关键结果 · 真机训练"
+          },
+          "caption": {
+            "en": "Compiled from §VI. Training data comes from the Unitree A1. The reported time includes compilation, resets and reorientation.",
+            "zh": "根据第 VI 节汇总。训练数据来自 Unitree A1 真机。报告用时包含编译、重置与调整朝向。"
+          },
+          "source": 1,
+          "row_heading": {
+            "en": "Setting or metric",
+            "zh": "场景或指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "论文报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Flat ground · independent runs",
+                "zh": "平地 · 独立训练次数"
+              },
+              "values": [
+                "4"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flat ground · samples per run",
+                "zh": "平地 · 每次训练的样本数"
+              },
+              "values": [
+                "<20,000"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flat ground · time collecting data",
+                "zh": "平地 · 采集数据用时"
+              },
+              "values": [
+                "≈17 min"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flat ground · elapsed training time",
+                "zh": "平地 · 实际训练用时"
+              },
+              "values": [
+                "≈20 min"
+              ]
+            },
+            {
+              "label": {
+                "en": "Physical terrains · independently trained",
+                "zh": "分别进行真机训练的地形数"
+              },
+              "values": [
+                "5"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Observation",
+            "zh": "观测"
+          },
+          "detail": {
+            "en": "Body orientation and velocity estimates, joint positions and velocities, foot contacts, and the previous action.",
+            "zh": "机身姿态和速度估计、关节位置和速度、足端接触状态，以及上一时刻的动作。"
+          }
+        },
+        {
+          "label": {
+            "en": "Action",
+            "zh": "动作"
+          },
+          "detail": {
+            "en": "Bounded position targets for all 12 joints at 20 Hz, tracked by a PD controller.",
+            "zh": "以 20 Hz 输出 12 个关节的位置目标，在限定范围内由 PD 控制器跟踪。"
+          }
+        },
+        {
+          "label": {
+            "en": "Reward",
+            "zh": "奖励"
+          },
+          "detail": {
+            "en": "Reward forward speed in a target band and penalize yaw. On hardware, the forward-speed measurement is projected onto the ground plane to avoid rewarding nose-dives.",
+            "zh": "奖励目标区间内的前进速度，并惩罚偏航。真机将前进速度投影到地面平面，避免给向前扑倒的动作加分。"
+          }
+        },
+        {
+          "label": {
+            "en": "Learning loop · Off-policy actor–critic",
+            "zh": "学习循环 · 离策略 Actor–Critic"
+          },
+          "detail": {
+            "en": "Store real robot transitions in a replay buffer. Sample past experience for 20 critic updates and one actor update before sending the next action.",
+            "zh": "把真机转移样本存入经验回放缓冲区。发出下一次动作前，从历史经验采样，更新价值网络 20 次、策略网络 1 次。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2611.15280",
+      "type": "paper",
+      "published": "2026-11-11",
+      "byline": "Jenelten, Ishtaweera et al. · arXiv v1",
+      "title": {
+        "en": "Autonomous Trail Racing with a Bicycle Robot",
+        "zh": "Autonomous Trail Racing with a Bicycle Robot"
+      },
+      "topics": [
+        "reinforcement-learning",
+        "navigation",
+        "sim-to-real"
+      ],
+      "summary": {
+        "en": "A learned bicycle controller jointly handles navigation and balance. Traversable terrain gives the robot a route to follow, and the reward encourages early arrival and a balanced stop.",
+        "zh": "一个学习得到的自行车控制器同时处理导航与平衡。可通行地形提供行驶路线，奖励鼓励机器人尽早到达并保持平衡停稳。"
+      },
+      "problem": {
+        "en": "Ride a narrow, uneven trail on an unstable two-wheeled platform while coordinating steering, speed and body motion.",
+        "zh": "让本身不具静态稳定性的两轮机器人在狭窄起伏的山径上行驶，并协调转向、速度和身体动作。"
+      },
+      "method": {
+        "en": "The authors encode rideable areas as a semantic layer of the terrain used for PPO training. Treating trail boundaries as a soft reward lets one learned policy choose where to steer and how to balance.",
+        "zh": "作者将可通行区域编码为地形上的语义层，用于 PPO 训练。山径边界以软奖励约束，同一个学习策略决定向哪里转向以及如何保持平衡。"
+      },
+      "outcome": {
+        "en": "The six selected autonomous segments totaled 946 m at an average of 3.26 m/s. On the upper trail the authors report 3.15 m/s for autonomy and estimate 1.36 m/s for a historical teleoperated run.",
+        "zh": "选出的六段自主试跑合计 946 米，平均速度为 3.26 米/秒。作者报告上半段自主平均速度为 3.15 米/秒，并估计历史遥控试跑速度为 1.36 米/秒。"
+      },
+      "caveat": {
+        "en": "The six segments were selected from 79 runs. The historical comparison comes from video. The selected segments demonstrate coverage of the route across runs.",
+        "zh": "这六段来自 79 次试跑。历史对照速度来自视频估算。选出的区段共同展示了多次试跑对整条路线的覆盖。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Paper · observations, rewards and termination",
+            "zh": "论文 · 观测、奖励和终止条件"
+          },
+          "url": "https://arxiv.org/html/2611.15280v1#S3.SS2"
+        },
+        {
+          "label": {
+            "en": "Paper · action space and low-level control",
+            "zh": "论文 · 动作空间与底层控制"
+          },
+          "url": "https://arxiv.org/html/2611.15280v1#A6"
+        },
+        {
+          "label": {
+            "en": "Project page · trail measurements",
+            "zh": "项目页 · 山径测试数据"
+          },
+          "url": "https://pages.rai-inst.com/autonomous-trail-racing/"
+        },
+        {
+          "label": {
+            "en": "Jenelten et al. · CC BY supplement, dataS1.zip · Figure S7",
+            "zh": "Jenelten 等 · CC BY 补充材料 dataS1.zip · 图 S7"
+          },
+          "url": "https://doi.org/10.5281/zenodo.23063816"
+        },
+        {
+          "label": {
+            "en": "Paper · field-trial selection and results",
+            "zh": "论文 · 实地试跑筛选与结果"
+          },
+          "url": "https://arxiv.org/html/2611.15280v1#S4.SS5"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original Figure S7 · Onboard perception throughput",
+            "zh": "原版图 S7 · 车载感知吞吐量"
+          },
+          "caption": {
+            "en": "On the AGX Orin, the recommended configuration reached 99 frames/s in inference profiling. The table below reports outdoor runs.",
+            "zh": "在 AGX Orin 的推理性能测试中，推荐配置达到 99 帧/秒。下方表格记录户外试跑。"
+          },
+          "source": 3,
+          "asset": "trail-racing-figure-s7.png",
+          "alt": {
+            "en": "Three original bar charts compare AGX Orin throughput across upsamplers, segmentation resolutions, and pipeline baselines.",
+            "zh": "三幅原版条形图对比 AGX Orin 在不同上采样方法、分割分辨率及流水线基线下的吞吐量。"
+          },
+          "credit": {
+            "en": "Jenelten, Ishtaweera et al., Autonomous Trail Racing with a Bicycle Robot, Fig. S7 · CC BY 4.0 · rendered from the authors’ supplemental PDF.",
+            "zh": "Jenelten、Ishtaweera 等，《Autonomous Trail Racing with a Bicycle Robot》，图 S7 · CC BY 4.0 · 从作者的补充 PDF 渲染。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Key results · Selected outdoor runs",
+            "zh": "关键结果 · 选录的户外试跑"
+          },
+          "caption": {
+            "en": "Compiled from the project field results and §4.5. The reported upper-trail teleoperation figure is a historical estimate.",
+            "zh": "根据项目实地测试与 §4.5 汇总。上半段遥控速度为历史估算。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Setting or metric",
+            "zh": "场景或指标"
+          },
+          "columns": [
+            {
+              "en": "Reported result",
+              "zh": "论文报告结果"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Selected autonomous segments",
+                "zh": "选录的自主试跑区段数"
+              },
+              "values": [
+                "6 / 79"
+              ]
+            },
+            {
+              "label": {
+                "en": "Combined distance",
+                "zh": "合计距离"
+              },
+              "values": [
+                "946 m"
+              ]
+            },
+            {
+              "label": {
+                "en": "Average autonomous speed · selected segments",
+                "zh": "选录区段 · 自主平均速度"
+              },
+              "values": [
+                "3.26 m/s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Upper section · autonomous",
+                "zh": "上半段 · 自主行驶"
+              },
+              "values": [
+                "3.15 m/s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Upper section · historical teleoperation estimate",
+                "zh": "上半段 · 历史遥控速度估算"
+              },
+              "values": [
+                "1.36 m/s"
+              ]
+            }
+          ]
+        }
+      ],
+      "method_details": [
+        {
+          "label": {
+            "en": "Observation",
+            "zh": "观测"
+          },
+          "detail": {
+            "en": "Robot state, a local map of terrain height and traversability, and an indicator for entering the stopping zone.",
+            "zh": "机器人状态、包含地形高度和可通行性的局部地图，以及是否进入停车区的标志。"
+          }
+        },
+        {
+          "label": {
+            "en": "Action",
+            "zh": "动作"
+          },
+          "detail": {
+            "en": "Position targets for steering and body joints, plus a speed target for the rear wheel.",
+            "zh": "转向与身体关节的位置目标，以及后轮速度目标。"
+          }
+        },
+        {
+          "label": {
+            "en": "Reward",
+            "zh": "奖励"
+          },
+          "detail": {
+            "en": "Reward moving forward, staying on the trail, and balancing in the finish zone. A larger standing reward and a fixed episode length make arriving early valuable.",
+            "zh": "奖励向前行驶、留在山径内以及在终点区保持平衡。由于停稳奖励较高且回合时长固定，早到能获得更多回报。"
+          }
+        },
+        {
+          "label": {
+            "en": "Training and deployment",
+            "zh": "训练与部署"
+          },
+          "detail": {
+            "en": "Train a policy in simulation on trails with semantic terrain labels. During field runs, onboard cameras and LiDAR reconstruct the policy’s local map at 30 Hz.",
+            "zh": "在带语义地形标注的山径仿真中训练策略。实地运行时，车载相机和激光雷达以 30 Hz 重建策略使用的局部地图。"
+          }
+        }
+      ]
+    }
+  ]
+}

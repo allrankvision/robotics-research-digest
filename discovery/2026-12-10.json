@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-10",
+  "mode": "reconstructed",
+  "note": {
+    "en": "Backfilled from the earlier 11-entry draft and verified source checks. It covers known editorial decisions but is not a complete discovery log or a trend baseline.",
+    "zh": "根据本期早先的 11 条编辑稿和可核验的来源查阅记录回填。仅包含已知编辑决定，不能视作完整的发现日志或趋势基线。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "urls": [
+        "https://arxiv.org/abs/2611.36849",
+        "https://arxiv.org/abs/2611.32649",
+        "https://arxiv.org/abs/2612.11989",
+        "https://arxiv.org/abs/2611.15280",
+        "https://arxiv.org/abs/2612.12517"
+      ],
+      "note": {
+        "en": "The issue history confirms targeted searches and primary paper checks. Listing totals and full category coverage were not captured.",
+        "zh": "能从本期历史核实定向搜索和原文检查。分类列表总量及完整覆盖情况未记录。"
+      }
+    },
+    {
+      "id": "repositories",
+      "status": "partial",
+      "urls": [
+        "https://github.com/f-drakeland/kinetifact/releases/tag/v0.1.0",
+        "https://github.com/ICLWorld/ICLWorld"
+      ],
+      "note": {
+        "en": "The Kinetifact release and ICLWorld repository were checked directly.",
+        "zh": "核对过 Kinetifact 版本页和 ICLWorld 项目仓库。"
+      }
+    },
+    {
+      "id": "journals",
+      "status": "partial",
+      "urls": [
+        "https://doi.org/10.3389/frobt.2026.1942059",
+        "https://doi.org/10.1038/s41524-026-02416-z",
+        "https://doi.org/10.1021/acsaem.6c02144"
+      ],
+      "note": {
+        "en": "Verified visits were article-specific. A systematic journal scan is not documented.",
+        "zh": "记录可证实针对单篇论文的查阅，无法确认是否完成过系统的期刊扫描。"
+      }
+    },
+    {
+      "id": "lab-posts",
+      "status": "partial",
+      "urls": [
+        "https://rai-inst.com/resources/blog/trailblazing-achieving-high-speed-autonomous-navigation-on-unstructured-trails/",
+        "https://mlsys.wuklab.io/posts/tmerge/",
+        "https://staging.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x",
+        "https://materials.imdea.org/lighter-materials-could-lead-to-more-powerful-lithium-ion-batteries/"
+      ],
+      "note": {
+        "en": "Specific lab and engineering posts were checked while preparing the expanded draft.",
+        "zh": "扩展编辑稿期间查阅了部分实验室和工程技术文章。"
+      }
+    },
+    {
+      "id": "project-pages",
+      "status": "partial",
+      "urls": [
+        "https://pages.rai-inst.com/autonomous-trail-racing/",
+        "https://spatialtom-bench.github.io/",
+        "https://iclworld.github.io/"
+      ],
+      "note": {
+        "en": "The bicycle project page was consulted. SpatialToM and ICLWorld project pages were unavailable in a web-tool attempt, so their papers were used.",
+        "zh": "查阅过自行车项目页。曾尝试访问 SpatialToM 和 ICLWorld 项目页但网页工具未能打开，因此使用论文原文。"
+      }
+    },
+    {
+      "id": "community",
+      "status": "partial",
+      "urls": [
+        "https://community.khronos.org/t/kinetifact-compiling-mechanical-behavior-into-gltf-interactivity-graphs/112787",
+        "https://discourse.openrobotics.org/t/kinetifact-compile-urdf-robots-into-glb-assets-with-embedded-joint-behavior/60639"
+      ],
+      "note": {
+        "en": "The maintainer’s Kinetifact posts were checked for the demo and corroborating context.",
+        "zh": "查阅过维护者发布的 Kinetifact 社区帖，以核对演示和相关说明。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "unknown",
+      "urls": [],
+      "note": {
+        "en": "No reliable retrospective record of a conference proceedings scan.",
+        "zh": "无法从现存记录核实是否扫描过会议论文集。"
+      }
+    },
+    {
+      "id": "datasets-and-paper-feeds",
+      "status": "unknown",
+      "urls": [],
+      "note": {
+        "en": "No reliable retrospective record of a dedicated dataset or paper-feed scan.",
+        "zh": "无法从现存记录核实是否专门扫描过数据集或论文订阅源。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2611.36849",
+      "work_id": "arxiv:2611.36849",
+      "title": "SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36849",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Tests viewpoint, belief, and coordination using a controlled embodied benchmark.",
+        "zh": "以受控具身基准评测视角、信念与协作。"
+      }
+    },
+    {
+      "id": "arxiv:2611.32649",
+      "work_id": "arxiv:2611.32649",
+      "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.32649",
+      "channels": [
+        "arxiv",
+        "repositories"
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Compares rule understanding with execution in robot manipulation simulation.",
+        "zh": "比较仿真机器人操作中的规则理解与执行。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11989",
+      "work_id": "arxiv:2612.11989",
+      "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11989",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "humanoids",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Reports comparable policy results across the same four physical humanoid tasks.",
+        "zh": "在同一组四项人形机器人真机任务上报告可比较的策略结果。"
+      }
+    },
+    {
+      "id": "github:f-drakeland/kinetifact:v0.1.0",
+      "work_id": "github:f-drakeland/kinetifact",
+      "title": "Kinetifact v0.1.0",
+      "published": "2026-12-05",
+      "primary_url": "https://github.com/f-drakeland/kinetifact/releases/tag/v0.1.0",
+      "channels": [
+        "repositories",
+        "community"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Robot asset tooling with measured kinematic parity across compatible runtimes.",
+        "zh": "面向机器人资产的工具，并提供兼容运行时之间的运动学核验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.15280",
+      "work_id": "arxiv:2611.15280",
+      "title": "Trailblazing: Achieving High-Speed, Autonomous Navigation on Unstructured Trails",
+      "published": "2026-12-01",
+      "primary_url": "https://rai-inst.com/resources/blog/trailblazing-achieving-high-speed-autonomous-navigation-on-unstructured-trails/",
+      "channels": [
+        "lab-posts",
+        "project-pages",
+        "arxiv"
+      ],
+      "topics": [
+        "navigation",
+        "sim-to-real"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Provides measured outdoor performance for autonomous robot navigation.",
+        "zh": "提供机器人自主导航的户外实测结果。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12517",
+      "work_id": "arxiv:2612.12517",
+      "title": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12517",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Voice interaction study without a documented robotics evaluation.",
+        "zh": "语音交互研究，记录中无机器人评测。"
+      }
+    },
+    {
+      "id": "blog:wuklab:tmerge",
+      "work_id": "blog:wuklab:tmerge",
+      "title": "TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed",
+      "published": "2026-12-08",
+      "primary_url": "https://mlsys.wuklab.io/posts/tmerge/",
+      "channels": [
+        "lab-posts"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "General concurrent software-agent execution without a documented embodied workload.",
+        "zh": "通用软件智能体的并发执行，记录中无具身任务。"
+      }
+    },
+    {
+      "id": "blog:lmsys:qwen38-mi355x",
+      "work_id": "blog:lmsys:qwen38-mi355x",
+      "title": "Qwen3.8-Flash-Next on AMD Instinct™ MI355X: Fast Serving and Optimization with SGLang",
+      "published": "2026-12-08",
+      "primary_url": "https://staging.lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x",
+      "channels": [
+        "lab-posts"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "GPU inference evaluated on coding-agent traces rather than a robotics workload.",
+        "zh": "GPU 推理实验使用编程智能体轨迹，未评测机器人负载。"
+      }
+    },
+    {
+      "id": "doi:10.1038/s41524-026-02416-z",
+      "work_id": "doi:10.1038/s41524-026-02416-z",
+      "title": "Closed-loop optimization of ultra-fine FePt-BN-C granular media via automated data analysis and multi-objective active learning",
+      "published": "2026-12-03",
+      "primary_url": "https://doi.org/10.1038/s41524-026-02416-z",
+      "channels": [
+        "journals"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Magnetic recording media study without a direct robotics contribution.",
+        "zh": "磁记录介质研究，未体现直接的机器人贡献。"
+      }
+    },
+    {
+      "id": "doi:10.3389/frobt.2026.1942059",
+      "work_id": "doi:10.3389/frobt.2026.1942059",
+      "title": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance",
+      "published": "2026-12-08",
+      "primary_url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1942059/full",
+      "channels": [
+        "journals"
+      ],
+      "topics": [
+        "manipulation",
+        "sim-to-real"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Physical experiment measures the effect of compliant hardware on manipulation transfer.",
+        "zh": "通过真机对照量化柔顺硬件对操作迁移的影响。"
+      }
+    },
+    {
+      "id": "blog:imdea:cnt-current-collectors",
+      "work_id": "doi:10.1021/acsaem.6c02144",
+      "title": "Lighter materials could lead to more powerful lithium-ion batteries",
+      "published": "2026-12-09",
+      "primary_url": "https://materials.imdea.org/lighter-materials-could-lead-to-more-powerful-lithium-ion-batteries/",
+      "channels": [
+        "lab-posts",
+        "journals"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Battery electrode study without a robot-specific design or evaluation.",
+        "zh": "电池电极研究，无面向机器人的设计或评测。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1128 @@
+{
+  "date": "2026-12-10",
+  "window_start": "2026-11-24",
+  "intro": {
+    "en": "Six robotics selections cover humanoid benchmarks, embodied reasoning, simulated manipulation, interactive robot models, compliant grasping, and autonomous trail riding.",
+    "zh": "本期六条机器人研究精选涵盖人形机器人基准、具身推理、仿真操作、交互式机器人模型、柔顺抓取与自主越野骑行。"
+  },
+  "items": [
+    {
+      "id": "arxiv:2611.36849",
+      "type": "paper",
+      "published": "2026-11-27",
+      "byline": "Yin, Hong, Liu et al. · arXiv v2 · 2026-12-02",
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 4,
+        "rationale": {
+          "en": "The benchmark tests perspective, belief and coordination in the same simulated setting. The matched oracle study isolates a useful diagnostic comparison, although it changes both input modality and access to world state.",
+          "zh": "基准在同一仿真环境中评测视角、信念与协作。对照实验在同一组问题上提供了有价值的诊断对比，但同时改变了输入模态与可获取的世界状态。"
+        }
+      },
+      "title": {
+        "en": "SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence",
+        "zh": "SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence"
+      },
+      "summary": {
+        "en": "The benchmark asks a model to infer what another agent has seen, what it believes, and what it should do next. GPT-6 Astra improved from 61.1% to 87.1% when given oracle world records on a matched subset.",
+        "zh": "该基准要求模型推断另一智能体看到了什么、相信什么，以及接下来该采取什么行动。在相同的题目子集上，向 GPT-6 Astra 提供完整世界记录后，准确率从 61.1% 提高到 87.1%。"
+      },
+      "problem": {
+        "en": "Agents sharing a scene can see different things. Coordination requires reasoning about what each partner could observe over time.",
+        "zh": "处在同一场景的智能体可能看到不同的信息。协作需要推断同伴在不同时间能观察到什么。"
+      },
+      "method": {
+        "en": "The authors built 1,172 questions in VirtualHome across 14 task types spanning perception, belief attribution and coordinated action. A diagnostic supplies scene graphs, camera poses and action histories in text.",
+        "zh": "作者在 VirtualHome 中构建了 1,172 道题，覆盖感知、信念归因和协作行动等 14 类任务。诊断实验以文本形式提供场景图、相机位姿和行动历史。"
+      },
+      "outcome": {
+        "en": "On the same 280 questions, GPT-6 Astra gained 26.0 percentage points with textual world ground truth. Belief-revision accuracy rose from 25% to 45%, while reference resolution stayed at 50%.",
+        "zh": "在相同的 280 道题上，GPT-6 Astra 使用文本世界真值后提高了 26.0 个百分点。信念修正准确率从 25% 升至 45%，指代消解维持在 50%。"
+      },
+      "caveat": {
+        "en": "The oracle changes both representation and information access. The experiment measures question answering in simulation. The coordination planning example used unexecuted plans.",
+        "zh": "真值条件同时改变了输入表示和可获取的信息。该实验测量仿真问答能力，协作案例中的规划没有实际执行。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence",
+            "zh": "SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence"
+          },
+          "url": "https://arxiv.org/abs/2611.36849"
+        },
+        {
+          "label": {
+            "en": "Paper · oracle comparison, Table 4",
+            "zh": "论文 · 真值对照实验，表 4"
+          },
+          "url": "https://arxiv.org/html/2611.36849v2#S4.T4"
+        },
+        {
+          "label": {
+            "en": "Authors’ original Figure 1",
+            "zh": "作者原版图 1"
+          },
+          "url": "https://arxiv.org/html/2611.36849v2/spatialtom_teaser_v3.png"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "reference",
+          "title": {
+            "en": "Original Figure 1 · What did the other agent see?",
+            "zh": "原版图 1 · 同伴看到了什么？"
+          },
+          "caption": {
+            "en": "In the top panel, agent j saw only books B and D. D is the only book it saw on a table. The lower panel shows all 14 benchmark tasks.",
+            "zh": "上图中，智能体 j 只看到了 B 和 D，其中只有 D 放在桌上。下图展示全部 14 类基准任务。"
+          },
+          "source": 2
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Table 4 · Direct input and world ground truth",
+            "zh": "表 4 · 直接输入与世界真值"
+          },
+          "caption": {
+            "en": "Selected rows and overall accuracy for GPT-6 Astra on the same 280 questions.",
+            "zh": "选录 GPT-6 Astra 在同一组 280 道题上的分项结果与总体准确率。"
+          },
+          "source": 1,
+          "row_heading": {
+            "en": "Task",
+            "zh": "任务"
+          },
+          "columns": [
+            {
+              "en": "Direct",
+              "zh": "直接输入"
+            },
+            {
+              "en": "World GT",
+              "zh": "世界真值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "BR · Belief revision",
+                "zh": "BR · 信念修正"
+              },
+              "values": [
+                "25%",
+                "45%"
+              ]
+            },
+            {
+              "label": {
+                "en": "SC · Spatial correspondence",
+                "zh": "SC · 空间对应"
+              },
+              "values": [
+                "50%",
+                "90%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RR · Reference resolution",
+                "zh": "RR · 指代消解"
+              },
+              "values": [
+                "50%",
+                "50%"
+              ]
+            },
+            {
+              "label": {
+                "en": "L0–L2 · Overall",
+                "zh": "L0–L2 · 总体"
+              },
+              "values": [
+                "61.1%",
+                "87.1%"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "simulation"
+      ]
+    },
+    {
+      "id": "arxiv:2611.32649",
+      "type": "paper",
+      "published": "2026-11-24",
+      "byline": "Qingle Liu et al. · Tsinghua University · arXiv v1",
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The benchmark compares six agents under matched interfaces and varied rules, including a pre-action comprehension check. Robot execution was evaluated in simulation.",
+          "zh": "该基准使用统一交互界面和多种规则比较六个智能体，并在行动前检查规则理解。机器人执行评测在仿真中完成。"
+        }
+      },
+      "title": {
+        "en": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+        "zh": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds"
+      },
+      "summary": {
+        "en": "ICLWorld tests whether an agent can learn a custom rule from text or video and carry it out. GPT-6 Astra answered 98.0% of robot rule questions correctly in one experiment, while only 19.6% of the corresponding runs succeeded.",
+        "zh": "ICLWorld 检验智能体能否从文字或视频中学习自定义规则并付诸行动。在一项实验中，GPT-6 Astra 正确回答了 98.0% 的机器人规则问题，而对应运行仅有 19.6% 成功。"
+      },
+      "problem": {
+        "en": "An agent may explain a new rule accurately and still fail to apply it during a task. Existing evaluations often miss the execution gap.",
+        "zh": "智能体可能准确解释新规则，却在完成任务时无法落实。已有评测往往难以观察这类执行差距。"
+      },
+      "method": {
+        "en": "The UIverse harness evaluates six agents on 160 tasks, including 50 simulated tabletop robot tasks. The authors recorded 630 demonstrations and vary rule version, input modality and evaluation setting.",
+        "zh": "UIverse 统一评测框架在 160 项任务上评估六个智能体，其中 50 项为仿真桌面机械臂操作。作者录制了 630 段示范，并改变规则版本、输入模态与评测场景。"
+      },
+      "outcome": {
+        "en": "In the main evaluation, Claude Opus 5.5 scored 81.8% on computer use and 28.0% on robot use with video rules. The separate comprehension experiment shows why correct rule answers alone overstate execution ability.",
+        "zh": "在主实验的视频规则条件下，Claude Opus 5.5 在电脑任务上的成功率为 81.8%，在机器人任务上为 28.0%。独立的理解实验表明，仅凭规则问答会高估执行能力。"
+      },
+      "caveat": {
+        "en": "Robot trials used physics simulation with real-world human demonstrations. The 98.0% and 19.6% figures come from a video-rule subset pooled across three rule versions.",
+        "zh": "机器人试验使用真实人类示范，执行则在物理仿真中完成。98.0% 与 19.6% 来自视频规则子集，汇总了三个规则版本。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
+            "zh": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds"
+          },
+          "url": "https://arxiv.org/abs/2611.32649"
+        },
+        {
+          "label": {
+            "en": "Paper · main results, Table 3",
+            "zh": "论文 · 主要结果，表 3"
+          },
+          "url": "https://arxiv.org/html/2611.32649v1#S3.T3"
+        },
+        {
+          "label": {
+            "en": "Authors’ original Figure 2",
+            "zh": "作者原版图 2"
+          },
+          "url": "https://arxiv.org/html/2611.32649v1/framework_img.png"
+        },
+        {
+          "label": {
+            "en": "GitHub · environment and evaluation code",
+            "zh": "GitHub · 环境与评测代码"
+          },
+          "url": "https://github.com/ICLWorld/ICLWorld"
+        },
+        {
+          "label": {
+            "en": "Authors’ original Figure 5",
+            "zh": "作者原版图 5"
+          },
+          "url": "https://arxiv.org/html/2611.32649v1/qa_img.svg"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original Figure 2 · How ICLWorld runs a robot trial",
+            "zh": "原版图 2 · ICLWorld 的机器人试验流程"
+          },
+          "caption": {
+            "en": "One robot task illustrates how ICLWorld changes the rule and test scene, then checks understanding and execution.",
+            "zh": "图中的机器人任务展示 ICLWorld 如何改变规则与测试场景，并分别评估理解和执行。"
+          },
+          "alt": {
+            "en": "ICLWorld framework diagram showing rule inputs, robot test scenes at three levels of generalization, and separate comprehension and execution checks.",
+            "zh": "ICLWorld 框架示意图，展示规则输入、三个泛化层次的机器人试验场景，以及独立的理解与执行检查。"
+          },
+          "credit": {
+            "en": "Qingle Liu et al., ICLWorld, Figure 2 (2026) · CC BY 4.0 · unmodified",
+            "zh": "Qingle Liu 等，ICLWorld，图 2（2026）· CC BY 4.0 · 原图未修改"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "asset": "iclworld-v1-figure-2.png",
+          "source": 2
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Table 3 · Main benchmark results",
+            "zh": "表 3 · 主要基准结果"
+          },
+          "caption": {
+            "en": "Selected columns for rule version C. Each cell gives text / video success rates on 110 computer-use or 50 simulated robot-use tasks.",
+            "zh": "节选规则 C 的主要结果。每格依次为文字／视频条件的成功率，涵盖 110 项电脑任务或 50 项仿真机器人任务。"
+          },
+          "source": 1,
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Computer use, avg. (%)",
+              "zh": "电脑任务平均成功率（%）"
+            },
+            {
+              "en": "Robot use, avg. (%)",
+              "zh": "机器人任务平均成功率（%）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Claude Opus 5.5",
+                "zh": "Claude Opus 5.5"
+              },
+              "values": [
+                "81.8 / 81.8",
+                "26.0 / 28.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6 Astra",
+                "zh": "GPT-6 Astra"
+              },
+              "values": [
+                "75.5 / 77.3",
+                "24.0 / 28.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Qwen3.8-Max",
+                "zh": "Qwen3.8-Max"
+              },
+              "values": [
+                "33.6 / 29.1",
+                "6.0 / 6.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "DeepSeek-V4.1-Flash",
+                "zh": "DeepSeek-V4.1-Flash"
+              },
+              "values": [
+                "23.6 / 14.5",
+                "12.0 / 4.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "GLM-5.3-Flash",
+                "zh": "GLM-5.3-Flash"
+              },
+              "values": [
+                "35.5 / 28.2",
+                "0.0 / 2.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Kimi K3",
+                "zh": "Kimi K3"
+              },
+              "values": [
+                "28.2 / 24.5",
+                "0.0 / 0.0"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning",
+        "simulation"
+      ]
+    },
+    {
+      "id": "arxiv:2612.11989",
+      "type": "paper",
+      "published": "2026-12-07",
+      "byline": "HumanoidDojo authors · arXiv v1",
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The benchmark spans simulation and hardware, with a large task inventory and stage-level scoring for whole-body coordination. Hardware validation covers four tasks on one platform.",
+          "zh": "基准覆盖仿真和真机，提供丰富的任务及全身协调的分阶段评分。真机验证限于一个平台上的四项任务。"
+        }
+      },
+      "title": {
+        "en": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+        "zh": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks"
+      },
+      "summary": {
+        "en": "A new benchmark tests whether humanoids can walk, reposition and manipulate objects in a single workflow. The best average success rate across its four hardware tasks was 20%.",
+        "zh": "这项新基准检验人形机器人能否在同一流程中完成行走、调整站位和物体操作。四项真机任务中，表现最好的策略平均成功率为 20%。"
+      },
+      "problem": {
+        "en": "Single-step evaluations can miss failures that emerge when movement, posture changes and manipulation must be coordinated over multiple stages.",
+        "zh": "单步骤评测容易漏掉多阶段任务中的失误，此类任务要求协调移动、姿态切换和物体操作。"
+      },
+      "method": {
+        "en": "The authors built a Unitree G1 benchmark with 40 main simulation tasks, additional dexterity and tactile suites, four hardware tasks and 2,800 teleoperated demonstrations. The protocol also scores partial progress by stage.",
+        "zh": "作者以 Unitree G1 为平台，设置了 40 项主要仿真任务、额外的灵巧操作和触觉任务，以及四项真机任务，并提供 2,800 条遥操作示范。评测还按阶段记录任务完成进度。"
+      },
+      "outcome": {
+        "en": "Table 6 reports a three-way tie at 20% mean success. Those three policies succeeded on different tasks, so the mean obscures differences in capability.",
+        "zh": "表 6 显示，三种策略以 20% 的平均成功率并列第一，但各自完成的任务不同，平均值掩盖了具体能力差异。"
+      },
+      "caveat": {
+        "en": "Author-reported preprint results from one robot platform and four hardware tasks. The chart shows complete task success.",
+        "zh": "数据来自作者的预印本，真机评测仅覆盖一个机器人平台和四项任务。图中展示的是完整任务的成功率。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "arXiv · hardware results, Table 6",
+            "zh": "arXiv · 真机结果，表 6"
+          },
+          "url": "https://arxiv.org/html/2612.11989v1#S5.T6"
+        },
+        {
+          "label": {
+            "en": "arXiv · task scenes, Figure 6",
+            "zh": "arXiv · 任务场景，图 6"
+          },
+          "url": "https://arxiv.org/html/2612.11989v1/figures/HumanoidDojo_Real_Task_Overview.png"
+        },
+        {
+          "label": {
+            "en": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+            "zh": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks"
+          },
+          "url": "https://arxiv.org/abs/2612.11989"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "reference",
+          "title": {
+            "en": "Original Figure 6 · Four physical tasks on the Unitree G1",
+            "zh": "原版图 6 · Unitree G1 的四项真机任务"
+          },
+          "caption": {
+            "en": "Each row shows one real-robot task. The RW1–RW4 labels match the columns in Table 6 below.",
+            "zh": "每行展示一项真机任务。RW1–RW4 编号与下方表 6 的列对应。"
+          },
+          "source": 1
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Table 6 · Real-world evaluation",
+            "zh": "表 6 · 真机评测"
+          },
+          "caption": {
+            "en": "Published success rates for the four tasks and their average. Values and order are preserved.",
+            "zh": "原表各项任务及平均成功率，保留数值及顺序。"
+          },
+          "source": 0,
+          "row_heading": {
+            "en": "Policy",
+            "zh": "策略"
+          },
+          "columns": [
+            {
+              "en": "RW1",
+              "zh": "RW1"
+            },
+            {
+              "en": "RW2",
+              "zh": "RW2"
+            },
+            {
+              "en": "RW3",
+              "zh": "RW3"
+            },
+            {
+              "en": "RW4",
+              "zh": "RW4"
+            },
+            {
+              "en": "Average",
+              "zh": "平均"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "π₀.₅",
+                "zh": "π₀.₅"
+              },
+              "values": [
+                "20.0%",
+                "0.0%",
+                "60.0%",
+                "0.0%",
+                "20.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Xiaomi-Robotics-1",
+                "zh": "Xiaomi-Robotics-1"
+              },
+              "values": [
+                "40.0%",
+                "20.0%",
+                "20.0%",
+                "0.0%",
+                "20.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "XR-1",
+                "zh": "XR-1"
+              },
+              "values": [
+                "20.0%",
+                "0.0%",
+                "60.0%",
+                "0.0%",
+                "20.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Ψ₀",
+                "zh": "Ψ₀"
+              },
+              "values": [
+                "0.0%",
+                "20.0%",
+                "0.0%",
+                "20.0%",
+                "10.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GR00T N1.7",
+                "zh": "GR00T N1.7"
+              },
+              "values": [
+                "0.0%",
+                "0.0%",
+                "0.0%",
+                "0.0%",
+                "0.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "benchmarks",
+        "humanoids",
+        "manipulation"
+      ]
+    },
+    {
+      "id": "github:f-drakeland/kinetifact:v0.1.0",
+      "type": "github",
+      "published": "2026-12-05",
+      "byline": "f-drakeland · v0.1.0",
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Published checks across three robots and two viewers support the kinematic claim. The tool is useful for sharing robot models, with coverage limited to compatible viewers and tested kinematics.",
+          "zh": "公开测试覆盖三种机器人和两种查看器，为运动学结论提供支持。该工具便于共享机器人模型，适用范围取决于查看器兼容性与已验证的运动学功能。"
+        }
+      },
+      "title": {
+        "en": "Kinetifact v0.1.0",
+        "zh": "Kinetifact v0.1.0"
+      },
+      "summary": {
+        "en": "A new compiler turns robot descriptions into portable 3D assets whose joints can be moved in viewers that support glTF interactivity.",
+        "zh": "这款新编译器将机器人描述转换为可移植的 3D 资产，支持 glTF 交互功能的查看器可直接驱动其中的关节。"
+      },
+      "problem": {
+        "en": "A geometry export can preserve how a robot looks while leaving viewers to implement joint motion and limits themselves.",
+        "zh": "几何导出可以保留机器人的外观，但查看器通常仍需自行实现关节运动和限位。"
+      },
+      "method": {
+        "en": "The compiler converts URDF links and meshes into GLB and generates KHR_interactivity graphs for joint limits, chained mimic relationships and pose commands.",
+        "zh": "编译器将 URDF 连杆和网格转换为 GLB，并生成 KHR_interactivity 图来实现关节限位、链式联动和位姿指令。"
+      },
+      "outcome": {
+        "en": "The maintainer reports 330 of 330 pose and state checkpoints passed across three robot models and two runtimes, against independently computed URDF reference poses.",
+        "zh": "维护者报告，在三种机器人模型和两种运行时上，330 个位姿与状态检查点全部通过，比对基准为独立计算的 URDF 参考位姿。"
+      },
+      "caveat": {
+        "en": "Coverage is limited to the tested models and runtimes. The checks validate visual kinematics. Physics and collision simulation are outside the release scope.",
+        "zh": "验证范围限于被测模型和运行时，检查针对可视化运动学。此版本的范围不包含物理或碰撞仿真。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Kinetifact v0.1.0 · release and test counts",
+            "zh": "Kinetifact v0.1.0 · 版本与测试数量"
+          },
+          "url": "https://github.com/f-drakeland/kinetifact/releases/tag/v0.1.0"
+        },
+        {
+          "label": {
+            "en": "Open Robotics Discourse · maintainer’s original demo",
+            "zh": "Open Robotics Discourse · 维护者原版演示"
+          },
+          "url": "https://discourse.openrobotics.org/t/kinetifact-compile-urdf-robots-into-glb-assets-with-embedded-joint-behavior/60639"
+        },
+        {
+          "url": "https://github.com/f-drakeland/kinetifact#measured-model-compatibility",
+          "label": {
+            "en": "README · published results table",
+            "zh": "README · 原版结果表"
+          }
+        },
+        {
+          "label": {
+            "en": "Kinetifact · model attribution and licenses",
+            "zh": "Kinetifact · 模型署名与许可"
+          },
+          "url": "https://github.com/f-drakeland/kinetifact/blob/main/docs/media/ATTRIBUTION.md"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original demo · Interactive robot models",
+            "zh": "原版演示 · 交互式机器人模型"
+          },
+          "caption": {
+            "en": "Three converted robot models move in a viewer using joint behavior embedded in their GLB files.",
+            "zh": "三个转换后的机器人模型在查看器中运动，关节行为直接嵌入各自的 GLB 文件。"
+          },
+          "source": 1,
+          "asset": "kinetifact-maintainer-demo.gif",
+          "alt": {
+            "en": "Animated demonstration of joint motion on KUKA LBR iiwa, Franka Panda, and xArm6 with gripper.",
+            "zh": "动画展示 KUKA LBR iiwa、Franka Panda 和配有夹爪的 xArm6 的关节运动。"
+          },
+          "credit": {
+            "en": "Kinetifact demonstration by f-drakeland, Open Robotics Discourse · CC BY-NC-SA 3.0 · unmodified. Model credits below.",
+            "zh": "f-drakeland 发布的 Kinetifact 演示，来源 Open Robotics Discourse · CC BY-NC-SA 3.0 · 原图未修改。模型署名见下方。"
+          },
+          "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published table · Measured model compatibility",
+            "zh": "原表 · 模型兼容性实测"
+          },
+          "caption": {
+            "en": "The same checkpoint counts held in both tested runtimes. The right column reports peak position error.",
+            "zh": "两种运行时的检查结果相同。最右列为峰值位置误差。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "Checkpoints passed per runtime",
+              "zh": "每个运行时通过的检查点"
+            },
+            {
+              "en": "Peak position error",
+              "zh": "峰值位置误差"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "KUKA LBR iiwa",
+                "zh": "KUKA LBR iiwa"
+              },
+              "values": [
+                "53/53",
+                "76.89 nm"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka Panda",
+                "zh": "Franka Panda"
+              },
+              "values": [
+                "59/59",
+                "116.5 nm"
+              ]
+            },
+            {
+              "label": {
+                "en": "xArm6 with gripper",
+                "zh": "xArm6 与夹爪"
+              },
+              "values": [
+                "53/53",
+                "98.55 nm"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "robot-models"
+      ]
+    },
+    {
+      "id": "arxiv:2611.15280",
+      "type": "blog",
+      "published": "2026-12-01",
+      "byline": "Robotics and AI Institute",
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The field demonstration addresses a core navigation and control problem. The selected runs and video-estimated comparison limit the strength of the speed claim.",
+          "zh": "实地演示针对导航和控制的核心问题。所展示的试跑经过筛选，且对照速度来自视频估算，限制了速度结论的证据强度。"
+        }
+      },
+      "title": {
+        "en": "Trailblazing: Achieving High-Speed, Autonomous Navigation on Unstructured Trails",
+        "zh": "Trailblazing: Achieving High-Speed, Autonomous Navigation on Unstructured Trails"
+      },
+      "summary": {
+        "en": "The lab’s central idea is to represent which terrain is rideable in both simulation and onboard perception, then use that representation for steering and balance.",
+        "zh": "团队的核心思路是在仿真训练和车载感知中都表示哪些地形可通行，再利用这一表示协调转向与平衡。"
+      },
+      "problem": {
+        "en": "An unstable two-wheeled robot must balance at speed while finding a rideable line through changing terrain and poor visibility.",
+        "zh": "两轮机器人本身不具备静态稳定性，需要在高速保持平衡的同时，从变化的地形和不佳的视野中识别可通行路线。"
+      },
+      "method": {
+        "en": "The team learned a controller on terrain labeled for traversability. On the bike, camera and LiDAR data reconstruct a semantic elevation map at 30 Hz for the controller.",
+        "zh": "团队在标注了可通行区域的地形中训练控制器。实车运行时融合相机和激光雷达数据，以 30 Hz 更新语义高程地图并提供给控制器。"
+      },
+      "outcome": {
+        "en": "Six recorded runs covered 946 m in total at a reported average of 3.26 m/s. On the upper section, the autonomous system averaged 3.15 m/s versus an estimated 1.36 m/s for an earlier remotely piloted run.",
+        "zh": "六段记录合计覆盖 946 米，报告平均速度为 3.26 米/秒。在上半段赛道，自主系统平均速度为 3.15 米/秒，而此前的遥控速度估计为 1.36 米/秒。"
+      },
+      "caveat": {
+        "en": "The six segments were selected from 79 runs. The historical teleoperation baseline was estimated from video on the upper section.",
+        "zh": "六段记录选自 79 次试跑。历史遥控基线来自上半段赛道的视频估算。"
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "Trailblazing: Achieving High-Speed, Autonomous Navigation on Unstructured Trails",
+            "zh": "Trailblazing: Achieving High-Speed, Autonomous Navigation on Unstructured Trails"
+          },
+          "url": "https://rai-inst.com/resources/blog/trailblazing-achieving-high-speed-autonomous-navigation-on-unstructured-trails/"
+        },
+        {
+          "label": {
+            "en": "Project page · real-world speed comparison",
+            "zh": "项目页 · 实地速度对比"
+          },
+          "url": "https://pages.rai-inst.com/autonomous-trail-racing/"
+        },
+        {
+          "label": {
+            "en": "Preprint · field trials and selection",
+            "zh": "预印本 · 实地试跑和记录筛选"
+          },
+          "url": "https://arxiv.org/html/2611.15280v1#S4.SS5"
+        },
+        {
+          "label": {
+            "en": "Preprint · original system architecture, Figure 3",
+            "zh": "预印本 · 原版系统架构，图 3"
+          },
+          "url": "https://arxiv.org/html/2611.15280v1/architecture_overview.png"
+        },
+        {
+          "label": {
+            "en": "Autonomous Trail Racing with a Bicycle Robot",
+            "zh": "Autonomous Trail Racing with a Bicycle Robot"
+          },
+          "url": "https://arxiv.org/abs/2611.15280"
+        },
+        {
+          "label": {
+            "en": "Jenelten et al. · CC BY supplement, dataS1.zip · Figure S7",
+            "zh": "Jenelten 等 · CC BY 补充材料 dataS1.zip · 图 S7"
+          },
+          "url": "https://doi.org/10.5281/zenodo.23063816"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original Figure S7 · Onboard perception throughput",
+            "zh": "原版图 S7 · 车载感知吞吐量"
+          },
+          "caption": {
+            "en": "On the AGX Orin, the recommended configuration reached 99 frames/s in inference profiling. The table below reports outdoor runs.",
+            "zh": "在 AGX Orin 的推理性能测试中，推荐配置达到 99 帧/秒。下方表格记录户外试跑。"
+          },
+          "source": 5,
+          "asset": "trail-racing-figure-s7.png",
+          "alt": {
+            "en": "Three original bar charts compare AGX Orin throughput across upsamplers, segmentation resolutions, and pipeline baselines.",
+            "zh": "三幅原版条形图对比 AGX Orin 在不同上采样方法、分割分辨率及流水线基线下的吞吐量。"
+          },
+          "credit": {
+            "en": "Jenelten, Ishtaweera et al., Autonomous Trail Racing with a Bicycle Robot, Fig. S7 · CC BY 4.0 · rendered from the authors’ supplemental PDF.",
+            "zh": "Jenelten、Ishtaweera 等，《Autonomous Trail Racing with a Bicycle Robot》，图 S7 · CC BY 4.0 · 从作者的补充 PDF 渲染。"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published table · Six autonomous trail segments",
+            "zh": "原表 · 六段自主试跑"
+          },
+          "caption": {
+            "en": "The authors selected these six runs from 79. The project page reports 946 m in total.",
+            "zh": "作者从 79 次试跑中选出这六段，项目页报告总距离为 946 米。"
+          },
+          "source": 1,
+          "row_heading": {
+            "en": "Trail part",
+            "zh": "赛道区段"
+          },
+          "columns": [
+            {
+              "en": "Checkpoints",
+              "zh": "检查点"
+            },
+            {
+              "en": "Speed",
+              "zh": "速度"
+            },
+            {
+              "en": "Distance",
+              "zh": "距离"
+            },
+            {
+              "en": "Time",
+              "zh": "用时"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Upper",
+                "zh": "上段"
+              },
+              "values": [
+                "1",
+                "3.52 m/s",
+                "126 m",
+                "35.8 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Upper",
+                "zh": "上段"
+              },
+              "values": [
+                "2, 3",
+                "3.01 m/s",
+                "138 m",
+                "45.8 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Upper",
+                "zh": "上段"
+              },
+              "values": [
+                "4–9",
+                "3.04 m/s",
+                "189 m",
+                "62.2 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Lower",
+                "zh": "下段"
+              },
+              "values": [
+                "10",
+                "3.80 m/s",
+                "220 m",
+                "57.9 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Lower",
+                "zh": "下段"
+              },
+              "values": [
+                "11",
+                "3.09 m/s",
+                "134 m",
+                "43.4 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Lower",
+                "zh": "下段"
+              },
+              "values": [
+                "12–14",
+                "3.10 m/s",
+                "139 m",
+                "44.8 s"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "navigation",
+        "sim-to-real"
+      ]
+    },
+    {
+      "id": "doi:10.3389/frobt.2026.1942059",
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Jiwon You et al. · Frontiers in Robotics and AI",
+      "title": {
+        "en": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance",
+        "zh": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A paired physical experiment measures both grasp outcomes and emergency stops. The study covers one robot setup and a limited object set.",
+          "zh": "配对真机实验同时量化抓取结果与紧急停止。研究使用一套机器人配置和有限的物体集合。"
+        }
+      },
+      "summary": {
+        "en": "A compliant gripper improved robot lifting under moderate table-height error using a policy trained with rigid-body simulation.",
+        "zh": "在桌面高度有中等偏差时，柔顺夹爪提高了机器人的提起成功率，部署沿用在刚体仿真中训练的策略。"
+      },
+      "problem": {
+        "en": "Small pose errors can defeat contact-rich manipulation when a policy transfers from simulation to physical hardware.",
+        "zh": "策略从仿真迁移到真机时，微小位姿误差也可能导致接触丰富的操作失败。"
+      },
+      "method": {
+        "en": "The authors kept the learned policy fixed and compared rigid and compliant grippers. Each gripper had 30 evaluations per tested condition.",
+        "zh": "作者保持学习策略不变，对比刚性与柔顺夹爪。每种条件下每个夹爪各接受 30 次评测。"
+      },
+      "outcome": {
+        "en": "With the table 6 mm higher, a lift of any kind rose from 36.7% to 63.3%, and emergency stops fell from 53.3% to 16.7% with the compliant gripper.",
+        "zh": "桌面抬高 6 毫米时，柔顺夹爪将至少提起物体的比例从 36.7% 提高到 63.3%，紧急停止率从 53.3% 降到 16.7%。"
+      },
+      "caveat": {
+        "en": "At +12 mm both grippers degraded, and the compliant gripper was weaker on the strict lift-and-hold measure in that condition.",
+        "zh": "在 +12 毫米条件下，两种夹爪均明显退化，柔顺夹爪在要求提起并保持的严格指标上更弱。"
+      },
+      "sources": [
+        {
+          "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1942059/full",
+          "label": {
+            "en": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance",
+            "zh": "Sim-to-real transfer for manipulation with zero-shot embodiment augmentation via mechanical compliance"
+          }
+        },
+        {
+          "url": "https://www.frontiersin.org/files/Articles/1942059/xml-images/frobt-13-1942059-g008.webp",
+          "label": {
+            "en": "Frontiers · original Figure 8",
+            "zh": "Frontiers · 原版图 8"
+          }
+        },
+        {
+          "url": "https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1942059/full#T4",
+          "label": {
+            "en": "Frontiers · Table 4",
+            "zh": "Frontiers · 表 4"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "title": {
+            "en": "Original Figure 8 · Effects of compliance",
+            "zh": "原版图 8 · 柔顺性的影响"
+          },
+          "caption": {
+            "en": "The largest benefit appears at +6 mm. Both grippers struggle at +12 mm.",
+            "zh": "+6 毫米时改善最明显，两种夹爪在 +12 毫米时都出现困难。"
+          },
+          "source": 1,
+          "asset": "compliance-figure-8.webp",
+          "alt": {
+            "en": "Stacked result bars by table height and object shape, plus a grid comparing grip scores.",
+            "zh": "按桌面高度及物体形状划分的堆叠结果条形图，以及对比夹爪得分的网格图。"
+          },
+          "credit": {
+            "en": "You, Pan, Lee and Hughes, Frontiers in Robotics and AI 13 (2026), Fig. 8 · CC BY 4.0 · unmodified",
+            "zh": "You、Pan、Lee 与 Hughes，Frontiers in Robotics and AI 13（2026），图 8 · CC BY 4.0 · 原图未修改"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Table 4 · Nominal cube with a +6 mm table offset",
+            "zh": "表 4 · 桌面抬高 6 毫米时的标准立方体试验"
+          },
+          "caption": {
+            "en": "Two original data rows, with percentages and counts preserved. Each row contains 30 trials.",
+            "zh": "选录原表两行，保留百分比和次数。每行包含 30 次试验。"
+          },
+          "source": 2,
+          "row_heading": {
+            "en": "Gripper",
+            "zh": "夹爪"
+          },
+          "columns": [
+            {
+              "en": "Lift and hold",
+              "zh": "提起并保持"
+            },
+            {
+              "en": "Lift drop",
+              "zh": "提起后掉落"
+            },
+            {
+              "en": "Reach",
+              "zh": "仅触达"
+            },
+            {
+              "en": "Miss",
+              "zh": "未触达"
+            },
+            {
+              "en": "E-stop",
+              "zh": "紧急停止"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "C · Compliant",
+                "zh": "C · 柔顺"
+              },
+              "values": [
+                "56.7% (17)",
+                "6.7% (2)",
+                "16.7% (5)",
+                "3.3% (1)",
+                "16.7% (5)"
+              ]
+            },
+            {
+              "label": {
+                "en": "R · Rigid",
+                "zh": "R · 刚性"
+              },
+              "values": [
+                "36.7% (11)",
+                "0.0% (0)",
+                "3.3% (1)",
+                "6.7% (2)",
+                "53.3% (16)"
+              ]
+            }
+          ]
+        }
+      ],
+      "topics": [
+        "manipulation",
+        "sim-to-real"
+      ]
+    }
+  ],
+  "briefing": [
+    {
+      "title": {
+        "en": "Where understanding stops and execution begins",
+        "zh": "理解与执行之间还有多远"
+      },
+      "summary": {
+        "en": "SpatialToM shows how richer scene records help a model reason about another agent. ICLWorld shows a separate gap between knowing a rule and carrying it out in simulation. HumanoidDojo adds physical-task results.",
+        "zh": "SpatialToM 说明更完整的场景记录如何帮助模型推断同伴所知。ICLWorld 进一步揭示理解规则与在仿真中执行规则之间的差距，HumanoidDojo 则提供真机任务结果。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2611.36849",
+          "label": {
+            "en": "SpatialToM",
+            "zh": "SpatialToM"
+          }
+        },
+        {
+          "id": "arxiv:2611.32649",
+          "label": {
+            "en": "ICLWorld",
+            "zh": "ICLWorld"
+          }
+        },
+        {
+          "id": "arxiv:2612.11989",
+          "label": {
+            "en": "HumanoidDojo",
+            "zh": "HumanoidDojo"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Field conditions expose different weaknesses",
+        "zh": "部署到现场后，哪些条件会失效"
+      },
+      "summary": {
+        "en": "The bicycle robot uses onboard terrain mapping, while a compliant gripper absorbs moderate placement error. Compare the field-run selection and table-offset results to see where each approach was tested.",
+        "zh": "自行车机器人依靠车载地形感知，柔顺夹爪则能吸收一定的位姿偏差。户外试跑的筛选方式和不同桌面高度下的结果，说明了两种方法各自的验证边界。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2611.15280",
+          "label": {
+            "en": "Autonomous trail racing",
+            "zh": "自行车机器人越野竞速"
+          }
+        },
+        {
+          "id": "doi:10.3389/frobt.2026.1942059",
+          "label": {
+            "en": "Compliant grasping",
+            "zh": "柔顺抓取"
+          }
+        }
+      ]
+    }
+  ]
+}
