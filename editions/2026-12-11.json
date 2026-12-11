@@ -2,8 +2,8 @@
   "date": "2026-12-11",
   "window_start": "2026-11-21",
   "intro": {
-    "en": "Seventeen findings connect robot control, policy evaluation, scene perception and outdoor world simulation. Nine reader nominations retain their original dates.",
-    "zh": "本期 17 项研究覆盖机器人控制、策略评估、场景感知及户外世界仿真，其中 9 项为读者推荐补录，保留原始投稿日期。"
+    "en": "Eighteen findings connect robot control, policy evaluation, training in simulation, and scene perception. Ten are reader backfills with their original submission dates.",
+    "zh": "本期 18 项研究涵盖机器人控制、策略评估、仿真训练和场景感知，其中 10 项为读者推荐补录，保留原始投稿日期。"
   },
   "briefing": [
     {
@@ -38,8 +38,8 @@
         "zh": "什么证据足以支持策略选择？"
       },
       "summary": {
-        "en": "DRIVE quantifies uncertainty after testing. RUIBench shows how the interface itself changes the observed success rate.",
-        "zh": "DRIVE 量化策略测试后的不确定性；RUIBench 展示操作接口本身会怎样改变成功率。"
+        "en": "DRIVE quantifies uncertainty after testing. RUIBench shows how the interface itself changes the observed success rate. PhysHow tests whether checks learned in simulator practice carry over to new tasks and a real robot.",
+        "zh": "DRIVE 量化策略测试后的不确定性；RUIBench 展示操作接口本身会怎样改变成功率。 PhysHow 则检验在仿真中学到的动作检查能否迁移到新任务和真机。"
       },
       "links": [
         {
@@ -54,6 +54,13 @@
           "label": {
             "en": "RUIBench",
             "zh": "RUIBench"
+          }
+        },
+        {
+          "id": "arxiv:2612.17324",
+          "label": {
+            "en": "PhysHow simulation and Franka trials",
+            "zh": "PhysHow 仿真与 Franka 真机试验"
           }
         }
       ]
@@ -2633,6 +2640,227 @@
         "rationale": {
           "en": "Matched generation settings and disclosed sample sizes support the camera-control comparison. The contribution is evaluated on outdoor video simulation, with downstream robot validation still open.",
           "zh": "相同生成设置与公开样本量支持相机控制对照。成果在户外视频仿真中验证，下游机器人验证仍待开展。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.17324",
+      "type": "paper",
+      "published": "2026-12-11",
+      "byline": "Jieneng Chen, Ruihong Shen, Chengxin Qian et al. · arXiv v1",
+      "backfill": "reader",
+      "title": {
+        "en": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+        "zh": "PhysHow: Grounding Procedural Knowledge into Physical Experience"
+      },
+      "summary": {
+        "en": "PhysHow turns written procedures into 500 robot practice environments with automated solvability checks. Practice lifted mean success on 12 unseen simulated tasks from 25.0% to 37.5% across two models. On a Franka Panda, two models using the experience library each inserted a tube in 5/5 trials.",
+        "zh": "PhysHow 将书面操作流程转成 500 个机器人练习环境，并自动检查任务是否可解。两款模型在 12 项未见仿真任务上的平均成功率从 25.0% 升至 37.5%。在 Franka Panda 真机上，两款使用经验库的模型均在 5 次试验中成功插入试管。"
+      },
+      "problem": {
+        "en": "Written instructions describe what to do but often omit contact conditions and recovery steps, such as how to tell whether a held object is secure. Robots need a way to practice those details with measurable outcomes.",
+        "zh": "书面说明描述操作步骤，却常省略接触条件和恢复方法，例如如何判断物体是否夹稳。机器人需要能验证结果的练习环境来掌握这些细节。"
+      },
+      "method": {
+        "en": "A coding agent converts each guide into a scene, subgoals, constraints and executable interaction rules. A valid environment leaves the goal unmet when the robot stays still and lets a closed-loop expert solve every sampled scene. Practicing agents extract and verify reusable action checks from their rollouts, then store them in an experience library.",
+        "zh": "编程智能体将操作说明转成场景、子目标、约束和可执行交互规则。有效环境需要在机器人静止时保持目标未达成，并让闭环专家在每个采样场景中完成任务。练习智能体从运行轨迹中提取并核验可复用的动作检查，存入经验库。"
+      },
+      "outcome": {
+        "en": "On the 12 unseen simulated tasks, 6-Astra improved from 33.3% to 41.7% and 4-Hydrogen from 16.7% to 33.3%. On the physical robot, 6-Astra and Fable 5.2 with the library each achieved 5/5 tube insertions, versus 3/5 for live-guided 6-Astra. Each completed full slide mounting in 1/5 trials.",
+        "zh": "在 12 项未见仿真任务上，6-Astra 的成功率从 33.3% 升至 41.7%，4-Hydrogen 从 16.7% 升至 33.3%。真机上，使用经验库的 6-Astra 和 Fable 5.2 均完成 5/5 次试管插入，人工实时指导的 6-Astra 完成 3/5 次。两款使用经验库的模型各完成 1/5 次完整载玻片安装。"
+      },
+      "caveat": {
+        "en": "Hardware evaluation used one Franka Panda, two procedures, and five trials per condition per procedure. The hardware test reused an experience library distilled by 6-Astra from practice scenes that matched the physical tasks. Success on one step, such as grasping the slide, can exceed full procedure success.",
+        "zh": "真机评测只使用一台 Franka Panda、两项操作流程，每项每种条件各试验五次。真机复用了 6-Astra 从匹配实体任务的仿真练习中提炼的经验库。抓取载玻片等单步的成功率可以高于完成整项操作的成功率。"
+      },
+      "topics": [
+        "manipulation",
+        "simulation",
+        "sim-to-real"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "Johns Hopkins University",
+            "zh": "约翰斯·霍普金斯大学"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          }
+        ],
+        "source": 1
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "arXiv submission and categories",
+            "zh": "arXiv 投稿记录与分类"
+          },
+          "url": "https://arxiv.org/abs/2612.17324"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and author affiliations",
+            "zh": "首版论文与作者机构"
+          },
+          "url": "https://arxiv.org/html/2612.17324v1"
+        },
+        {
+          "label": {
+            "en": "Original Figure 7 · Simulation and physical robot trials",
+            "zh": "原版图 7 · 仿真与真机试验"
+          },
+          "url": "https://arxiv.org/html/2612.17324v1#S4.F7"
+        },
+        {
+          "label": {
+            "en": "Original Table 3 · Transfer to 12 unseen tasks",
+            "zh": "原版表 3 · 迁移至 12 项未见任务"
+          },
+          "url": "https://arxiv.org/html/2612.17324v1#S4.T3"
+        },
+        {
+          "label": {
+            "en": "Paper §4.5 · Franka trial conditions",
+            "zh": "论文 §4.5 · Franka 真机试验条件"
+          },
+          "url": "https://arxiv.org/html/2612.17324v1#S4.SS5"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "physhow-v1-figure-7.png",
+          "source": 2,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Original Figure 7 · From simulator practice to a physical robot",
+            "zh": "原版图 7 · 从仿真练习到真机操作"
+          },
+          "caption": {
+            "en": "The authors pair simulated practice with physical execution for tube insertion and slide mounting. The right panels show success across five trials and the lower panels show trial durations.",
+            "zh": "作者并排对照试管插入与载玻片安装的仿真练习和真机操作。右侧展示五次试验的成功情况，下方展示试验耗时。"
+          },
+          "alt": {
+            "en": "Matched simulation and Franka Panda executions, the checks learned through practice, and plots of full success, slide mounting steps and trial times.",
+            "zh": "仿真与 Franka Panda 的配对操作、练习中提炼的检查方法，以及完整任务成功、载玻片各步骤完成情况和试验耗时。"
+          },
+          "credit": {
+            "en": "Chen, Shen, Qian et al., PhysHow, arXiv v1, Figure 7 · CC BY 4.0",
+            "zh": "Chen、Shen、Qian 等，PhysHow，arXiv 首版，图 7 · CC BY 4.0"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Key results · Unseen simulation tasks and Franka trials",
+            "zh": "关键结果 · 未见仿真任务与 Franka 真机试验"
+          },
+          "caption": {
+            "en": "Compiled from Table 3 and Figure 7. Simulation compares zero-shot with the model’s own experience library over 12 unseen tasks. Franka counts use five trials per condition per procedure. The hardware library was distilled by 6-Astra and shared with Fable 5.2.",
+            "zh": "根据表 3 和图 7 汇总。仿真对比每款模型在 12 项未见任务上的零样本表现与使用各自经验库的表现。Franka 真机每项操作在每种条件下试验 5 次。真机经验库由 6-Astra 提炼，并共享给 Fable 5.2。"
+          },
+          "row_heading": {
+            "en": "Evaluation and condition",
+            "zh": "评测与条件"
+          },
+          "columns": [
+            {
+              "en": "Sim success · zero-shot → with experience",
+              "zh": "仿真成功率 · 零样本 → 使用经验库"
+            },
+            {
+              "en": "Franka · tube insertion",
+              "zh": "Franka · 试管插入"
+            },
+            {
+              "en": "Franka · full slide mounting",
+              "zh": "Franka · 完整载玻片安装"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Simulation · 6-Astra",
+                "zh": "仿真 · 6-Astra"
+              },
+              "values": [
+                "33.3% → 41.7%",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": {
+                "en": "Simulation · 4-Hydrogen",
+                "zh": "仿真 · 4-Hydrogen"
+              },
+              "values": [
+                "16.7% → 33.3%",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka · 6-Astra, zero-shot",
+                "zh": "真机 · 6-Astra，零样本"
+              },
+              "values": [
+                "—",
+                "0/5",
+                "0/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka · 6-Astra, live guidance",
+                "zh": "真机 · 6-Astra，人工实时指导"
+              },
+              "values": [
+                "—",
+                "3/5",
+                "0/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka · 6-Astra, with experience",
+                "zh": "真机 · 6-Astra，使用经验库"
+              },
+              "values": [
+                "—",
+                "5/5",
+                "1/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka · Fable 5.2, with experience",
+                "zh": "真机 · Fable 5.2，使用经验库"
+              },
+              "values": [
+                "—",
+                "5/5",
+                "1/5"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Automatically verified task generation is paired with matched unseen-task comparisons and a physical-robot test. The hardware sample is limited to two tasks and five trials per condition.",
+          "zh": "自动核验的任务生成配有同条件的未见任务对照和真机验证。真机样本仅覆盖两项任务，每种条件各五次试验。"
         }
       }
     }

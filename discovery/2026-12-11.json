@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-11T10:09:29+08:00",
   "note": {
-    "en": "Same-day reconciliation of the earlier dated report, the reader supplement and a targeted fresh scan. Original submission dates use Beijing time. A reader-triggered check recovered SWM2, a December 3 cs.CV primary submission cross-listed to cs.LG. The earlier record did not document a dedicated, date-bounded world-model pass in either category. The log does not establish which unrecorded search or screening step missed the paper.",
-    "zh": "本次重跑核对既有日期报告、读者补录专题及本次定向检索结果。原始投稿日期使用北京时间。 根据读者提示，补录了 12 月 3 日主投 cs.CV、同时交叉列入 cs.LG 的 SWM2。此前日志没有记录这两个分类各自按日期检索世界模型的过程，无法确认论文漏在哪个未经记录的检索或筛选环节。"
+    "en": "Same-day reconciliation of the earlier dated report, the reader supplement and a targeted fresh scan. Original submission dates use Beijing time. A reader-triggered check recovered SWM2, a December 3 cs.CV primary submission cross-listed to cs.LG. The earlier record did not document a dedicated, date-bounded world-model pass in either category. The log does not establish which unrecorded search or screening step missed the paper. Same-day PhysHow backfill preserves its December 11 Beijing submission date.",
+    "zh": "本次重跑核对既有日期报告、读者补录专题及本次定向检索结果。原始投稿日期使用北京时间。 根据读者提示，补录了 12 月 3 日主投 cs.CV、同时交叉列入 cs.LG 的 SWM2。此前日志没有记录这两个分类各自按日期检索世界模型的过程，无法确认论文漏在哪个未经记录的检索或筛选环节。 同日补录 PhysHow，保留北京时间 12 月 11 日的投稿日期。"
   },
   "coverage": [
     {
@@ -12,11 +12,12 @@
       "status": "partial",
       "urls": [
         "https://arxiv.org/list/cs.RO/new",
-        "https://arxiv.org/list/cs.CV/new"
+        "https://arxiv.org/list/cs.CV/new",
+        "https://arxiv.org/html/2612.17324v1"
       ],
       "note": {
-        "en": "Rechecked both listings, showing December 10 announcements, then checked versioned paper pages.",
-        "zh": "复查时两份列表均显示 12 月 10 日公告，随后核对论文版本页。"
+        "en": "Rechecked both listings, showing December 10 announcements, then checked versioned paper pages. A later targeted check located PhysHow in the December 11 cs.RO listing and verified its versioned paper.",
+        "zh": "复查时两份列表均显示 12 月 10 日公告，随后核对论文版本页。 随后定向核查在 cs.RO 的 12 月 11 日新稿列表中定位到 PhysHow，并核验了首版论文。"
       }
     },
     {
@@ -31,11 +32,12 @@
         "https://arxiv.org/html/2612.15037v1",
         "https://arxiv.org/html/2612.11463v1",
         "https://arxiv.org/html/2612.12494v1",
-        "https://vision.insait.ai/publications/"
+        "https://vision.insait.ai/publications/",
+        "https://arxiv.org/abs/2612.17324"
       ],
       "note": {
-        "en": "Eight resolved nominations and one outstanding author clue.",
-        "zh": "八项推荐已有明确匹配，一项作者线索仍待确认。"
+        "en": "Eight resolved nominations and one outstanding author clue. The later PhysHow nomination was verified against the paper and December 11 listing.",
+        "zh": "八项推荐已有明确匹配，一项作者线索仍待确认。 随后根据读者推荐，从论文和 12 月 11 日新稿列表核实了 PhysHow。"
       }
     },
     {
@@ -486,6 +488,27 @@
       "reason": {
         "en": "Reader backfill within the 21-day window. Verified in both arXiv categories. The original workflow figure and matched camera-control and generation metrics document a capability for outdoor simulation.",
         "zh": "21 天窗口内的读者补录。已在两个 arXiv 分类中核实。原版流程图和同设置的相机控制及生成指标支持户外仿真用途。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17324",
+      "work_id": "arxiv:2612.17324",
+      "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17324",
+      "channels": [
+        "arxiv",
+        "reader"
+      ],
+      "topics": [
+        "manipulation",
+        "simulation",
+        "sim-to-real"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Reader backfill. The paper reports matched comparisons on unseen simulated tasks and success counts on a physical Franka, with original Figure 7 documenting both.",
+        "zh": "读者推荐补录。论文提供未见仿真任务的同条件对照和 Franka 真机成功次数，原版图 7 展示仿真与真机对照。"
       }
     }
   ]
