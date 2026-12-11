@@ -8,6 +8,10 @@ Download or clone the repository and open `index.html` in a browser. Choose an e
 
 The [dated report archive](reports/index.html) preserves the original reports and their editorial scores out of 10. Both readers link to each other.
 
+## Suggest a missed paper
+
+Send its title, alias or primary link in the digest chat. The [reader watchlist](WATCHLIST.md) tracks nominations of any age, including author clues and works awaiting an issue. The December 11 reader backfill guide collects eight verified nominations with original figures. Select it under reading guides in `index.html`, or open `index.html?guide=reader-backfills-2026-12-11` when serving the reader over HTTP.
+
 ## Scores and reading order
 
 New editions rank up to 20 findings by evidence (50%), technical contribution (30%), and robotics relevance (20%). Each dimension is scored from 0 to 5. Expand a card’s score breakdown to see the calculation and rationale. Ties use the newer publication date, then the stable item ID. Thematic guides use editorial reading order.

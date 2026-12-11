@@ -149,7 +149,10 @@ def validate_collection(collection, topics, window=None):
         if item["type"] not in {"paper", "github", "blog"}:
             raise ValueError("Unknown item type")
         published = date.fromisoformat(item["published"])
-        if window is not None and not window[0] <= published <= window[1]:
+        backfill = item.get("backfill")
+        if backfill is not None and backfill not in ("reader", "discovery"):
+            raise ValueError("Expected a reader or discovery backfill")
+        if window is not None and (published > window[1] or (published < window[0] and backfill is None)):
             raise ValueError("Publication is outside the edition window")
         for key in ("title", "summary", "problem", "method", "outcome", "caveat"):
             bilingual(item[key])

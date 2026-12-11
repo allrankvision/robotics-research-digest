@@ -157,7 +157,8 @@
   const labels = {
     en: {
       title: "Robotics Research Digest", edition: "Browse", language: "Language",
-      coverage: "Source dates", items: "Research items",
+      readerBackfill: "Reader backfill", discoveryBackfill: "Archive backfill",
+      coverage: "Search window", items: "Research items",
       briefing: "Today’s briefing", keywords: "Keywords", allTopics: "All topics",
       dailyEditions: "Daily editions", readingGuides: "Reading guides", readingOrder: "Reading order", methodDetails: "RL setup",
       showing: (shown, total) => `Showing ${shown} of ${total} entries`,
@@ -173,7 +174,8 @@
     },
     zh: {
       title: "机器人研究日报", edition: "浏览", language: "语言",
-      coverage: "来源日期范围", items: "研究条目",
+      readerBackfill: "读者补录", discoveryBackfill: "检索补录",
+      coverage: "检索窗口", items: "研究条目",
       briefing: "今日导读", keywords: "关键词", allTopics: "全部主题",
       dailyEditions: "每日简报", readingGuides: "专题阅读", readingOrder: "阅读顺序", methodDetails: "强化学习设置",
       showing: (shown, total) => `显示 ${shown} 条，共 ${total} 条`,
@@ -456,6 +458,10 @@
       const date = element("time", item.published);
       date.dateTime = item.published;
       meta.append(element("span", ui[item.type], "type"), date, element("span", item.byline));
+      if (item.backfill) {
+        const label = item.backfill === "reader" ? ui.readerBackfill : ui.discoveryBackfill;
+        meta.append(element("span", label, "type"));
+      }
       if (!guide) meta.append(element("span", ui.rank(index + 1, item.rating.total), "rank"));
       article.append(meta, element("h2", t(item.title)), element("p", t(item.summary), "summary"));
       if (item.method_details?.length) {

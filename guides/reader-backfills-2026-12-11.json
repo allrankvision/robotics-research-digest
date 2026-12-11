@@ -1,0 +1,634 @@
+{
+  "title": {
+    "en": "Reader backfills · December 11, 2026",
+    "zh": "读者补录 · 2026 年 12 月 11 日"
+  },
+  "intro": {
+    "en": "Eight reader nominations from the December 11 report, with their original figures. Dates on the cards are the first arXiv submission dates in Beijing time.",
+    "zh": "本辑汇集 12 月 11 日报告中的八篇读者推荐及论文原图。卡片日期为北京时间的 arXiv 首次投稿日期。"
+  },
+  "items": [
+    {
+      "id": "arxiv:2611.31115",
+      "type": "paper",
+      "published": "2026-11-24",
+      "byline": "Yanzhe Chen et al. · arXiv v1",
+      "title": {
+        "en": "RUIBench: What Makes a Good Robot-Use Interface?",
+        "zh": "RUIBench: What Makes a Good Robot-Use Interface?"
+      },
+      "summary": {
+        "en": "RUIBench shows how robot interfaces change agent success",
+        "zh": "RUIBench 量化机器人接口对任务成功率的影响"
+      },
+      "problem": {
+        "en": "How does changing the interface alter success for the same agent?",
+        "zh": "对同一智能体，改变机器人接口会怎样影响任务成功率？"
+      },
+      "method": {
+        "en": "RUIKit holds perception and control fixed and varies what the agent can command and when control returns. RUIBench spans 30 manipulation tasks in five suites and compares 13 interfaces.",
+        "zh": "RUIKit 固定感知与控制模块，改变智能体可调用的动作和控制权返回时机。RUIBench 用五组共 30 项操控任务比较 13 种接口。"
+      },
+      "outcome": {
+        "en": "In simulation, switching only the interface raised success from 45% to 81% for a frontier agent and from 13% to 47% for a fine-tuned 4B model. The project reports 7,500 simulation trials and 650 trials on a physical Franka across five of the tasks.",
+        "zh": "在仿真中，仅切换接口就让前沿智能体的成功率从 45% 升到 81%，微调后的 4B 模型从 13% 升到 47%。项目报告了 7,500 次仿真试验，并在 Franka 真机上对其中五个任务进行了 650 次试验。"
+      },
+      "caveat": {
+        "en": "Choose action abstractions and feedback together, and independently verify task completion. The headline gains come from simulation, and the physical tests cover a subset of the tasks.",
+        "zh": "应联合设计动作抽象与反馈，并独立验证任务是否完成。上述成功率增幅来自仿真，真机试验覆盖部分任务。"
+      },
+      "topics": [
+        "benchmarks",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.31115v1",
+          "label": {
+            "en": "Paper · interface and task comparisons",
+            "zh": "论文 · 接口与任务对比"
+          }
+        },
+        {
+          "url": "https://showlab.github.io/RUIBench/",
+          "label": {
+            "en": "Project · interfaces, robot demos, code and data links",
+            "zh": "项目 · 接口、真机演示与代码和数据链接"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.31115v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2611.31115v1/teaser.png",
+          "source": 2,
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "caption": {
+            "en": "The figure compares command abstractions and how agents receive feedback.",
+            "zh": "该图对比了不同动作接口以及智能体获得反馈的方式。"
+          },
+          "alt": {
+            "en": "The figure compares command abstractions and how agents receive feedback.",
+            "zh": "该图对比了不同动作接口以及智能体获得反馈的方式。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.12963",
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Weikai Huang et al. · arXiv v1",
+      "title": {
+        "en": "WildTrack3D: Metric 3D Tracking in the Wild",
+        "zh": "WildTrack3D: Metric 3D Tracking in the Wild"
+      },
+      "summary": {
+        "en": "WildTrack3D maintains metric 3D tracks across frames",
+        "zh": "WildTrack3D 跨帧跟踪物体的度量三维位置"
+      },
+      "problem": {
+        "en": "Can a video tracker preserve an object’s identity and metric box as it moves?",
+        "zh": "物体运动时，视频追踪器能否保持其身份和具有真实尺度的三维框？"
+      },
+      "method": {
+        "en": "A promptable video tracker supplies object identity. A depth-anchored head predicts 3D boxes, and short-term object memory keeps the boxes consistent across observations.",
+        "zh": "可提示的视频跟踪器维持物体身份，以深度为锚点的预测头估计三维框，短时物体记忆则维持观测之间的一致性。"
+      },
+      "outcome": {
+        "en": "The training collection has 238,000 videos and 2.29 million tracks. With depth input, 3D AUC on held-out domains is 49.0 versus 30.5 for the strongest per-frame lifting baseline. Substituting the tracker for GAM’s perception yields 66.3% versus 61.0% average success on simulated LIBERO-PRO.",
+        "zh": "训练集含 23.8 万段视频与 229 万条轨迹。输入深度时，留出域的 3D AUC 为 49.0，最强逐帧三维提升基线为 30.5。用该跟踪器替换 GAM 的感知模块后，LIBERO-PRO 仿真平均成功率从 61.0% 提高到 66.3%。"
+      },
+      "caveat": {
+        "en": "Consistent 3D observations help under simulated task changes. Long occlusions remain difficult, and the reported throughput of roughly 4 frames/s on an H200 limits use in high-rate control. The physical-robot video illustrates tracking.",
+        "zh": "在有扰动的仿真任务中，一致的三维观测有助于提升成功率。长时间遮挡仍是难点，单张 H200 上约 4 帧/秒的速度也限制了高频控制用途。真机视频展示了跟踪效果。"
+      },
+      "topics": [
+        "spatial-memory",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12963v1",
+          "label": {
+            "en": "Paper · 3D tracking and robot policy results",
+            "zh": "论文 · 三维跟踪与机器人策略结果"
+          }
+        },
+        {
+          "url": "https://weikaih04.github.io/wildtrack3d/",
+          "label": {
+            "en": "Project · Figure 13 and robot video",
+            "zh": "项目 · 图 13 与真机视频"
+          }
+        },
+        {
+          "url": "https://github.com/weikaih04/wildtrack3d",
+          "label": {
+            "en": "Code repository",
+            "zh": "代码仓库"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12963v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.12963v1/teaser.png",
+          "source": 3,
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "caption": {
+            "en": "Follow the same target’s predicted 3D box across frames and compare its path with the annotations.",
+            "zh": "沿时间观察同一目标的三维框，并将其轨迹与标注对照。"
+          },
+          "alt": {
+            "en": "Follow the same target’s predicted 3D box across frames and compare its path with the annotations.",
+            "zh": "沿时间观察同一目标的三维框，并将其轨迹与标注对照。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.15409",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Samuel Li et al. · arXiv v1",
+      "title": {
+        "en": "Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time",
+        "zh": "Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time"
+      },
+      "summary": {
+        "en": "Aion reconstructs and forecasts 3D motion in continuous time",
+        "zh": "Aion 在连续时间中重建并预测三维运动"
+      },
+      "problem": {
+        "en": "Can the same scene model locate a moving point before and after the last observed frame?",
+        "zh": "同一场景模型能否在最后观测帧之前和之后定位运动点？"
+      },
+      "method": {
+        "en": "It encodes time-stamped RGB frames into one 4D scene representation. Queries can recover points at observed times, between frames, or in the future. Training uses asynchronous measurements at their original timestamps.",
+        "zh": "它把带时间戳的 RGB 帧编码为统一的四维场景表示，可在观测时刻、帧间或未来查询空间点。训练时为异步传感数据保留原始时间戳。"
+      },
+      "outcome": {
+        "en": "On TAPVid-3D, mean aligned 3D average Jaccard rose from 14.4 for CoTracker3 plus VGGT-Ω to 26.3. Over a 1.5 s forecast on the Aria Digital Twin subset of TAPVid-3D-Future, mean displacement error fell to 26.9 cm versus 34.4 cm for the static baseline.",
+        "zh": "在 TAPVid-3D 上，对齐后的平均 3D Jaccard 得分为 26.3，CoTracker3 加 VGGT-Ω 为 14.4。在 TAPVid-3D-Future 的 Aria Digital Twin 子集上预测未来 1.5 秒，平均位移误差为 26.9 厘米，静态基线为 34.4 厘米。"
+      },
+      "caveat": {
+        "en": "The results support a geometry and motion prior for robot perception. Precise timestamps and calibration matter, and a single deterministic forecast can average over multiple plausible motions.",
+        "zh": "结果支持把这种表示用作机器人感知的几何与运动先验。方法依赖准确的时间戳和标定，单一确定性预测也可能把多种合理运动平均化。"
+      },
+      "topics": [
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15409v1",
+          "label": {
+            "en": "Paper · Figure 1 and Tables 1 and 4",
+            "zh": "论文 · 图 1 与表 1、表 4"
+          }
+        },
+        {
+          "url": "https://aion-4d.github.io/",
+          "label": {
+            "en": "Project · reconstruction and forecasting demos",
+            "zh": "项目 · 重建与预测演示"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15409v1#S1.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.15409v1/figures/qualitative_rows.jpg",
+          "source": 2,
+          "title": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          },
+          "caption": {
+            "en": "Blue tracks end at the last observation. Orange tracks extend into a withheld future frame.",
+            "zh": "蓝线到最后一次观测为止，橙线延伸至未供模型观测的未来帧。"
+          },
+          "alt": {
+            "en": "Blue tracks end at the last observation. Orange tracks extend into a withheld future frame.",
+            "zh": "蓝线到最后一次观测为止，橙线延伸至未供模型观测的未来帧。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.14252",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Daniel Wang et al. · arXiv v1",
+      "title": {
+        "en": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception",
+        "zh": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception"
+      },
+      "summary": {
+        "en": "BEEP lets embodied agents use uncertainty to choose where to look",
+        "zh": "BEEP 让具身智能体根据不确定性选择观察位置"
+      },
+      "problem": {
+        "en": "How should an agent choose its next view when only part of a room is visible?",
+        "zh": "只看见房间的一部分时，智能体应如何选择下一观察视角？"
+      },
+      "method": {
+        "en": "From RGB views, BEEP predicts distributions over 3D properties of objects, rooms and cameras. A frozen vision-language agent reads those distributions to answer spatial questions and choose additional views.",
+        "zh": "BEEP 从 RGB 视图预测物体、房间和相机的三维属性分布。冻结的视觉语言智能体根据这些分布回答空间问题并选择下一观察视角。"
+      },
+      "outcome": {
+        "en": "On 1,101 BEEP-Bench episodes, correctness was 63.9% versus 39.0% for Pred-EQA, using an average of 14.8 versus 27.6 views. The paper also reports gains on separate spatial QA and 3D grounding benchmarks.",
+        "zh": "在 BEEP-Bench 的 1,101 个回合中，BEEP 的正确率为 63.9%，Pred-EQA 为 39.0%，两者平均分别使用 14.8 和 27.6 个视角。论文还报告了独立空间问答与三维定位基准上的提升。"
+      },
+      "caveat": {
+        "en": "These benchmarks support exposing uncertainty to the exploration agent. The headline gain uses the authors’ own benchmark and a fixed language-model agent. Live-robot generalization remains to be tested.",
+        "zh": "这些基准支持把不确定性提供给负责探索的智能体。主要增幅来自作者自建基准，比较使用固定的语言模型智能体。仍需验证在真机上的泛化。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "spatial-memory"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14252v1",
+          "label": {
+            "en": "Paper · Figure 1 and Table 1",
+            "zh": "论文 · 图 1 与表 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14252v1#S1.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.14252v1/beep_arch.png",
+          "source": 1,
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "caption": {
+            "en": "The encoder turns multiple views into entity representations and the decoder estimates distributions over their attributes.",
+            "zh": "编码器把多视图转成实体表示，解码器据此估计实体属性的分布。"
+          },
+          "alt": {
+            "en": "The encoder turns multiple views into entity representations and the decoder estimates distributions over their attributes.",
+            "zh": "编码器把多视图转成实体表示，解码器据此估计实体属性的分布。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.14271",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Omar Alama et al. · arXiv v1",
+      "title": {
+        "en": "FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models",
+        "zh": "FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models"
+      },
+      "summary": {
+        "en": "FreeGround maps language to free space, surfaces and objects",
+        "zh": "FreeGround 将语言指代定位到空间、表面和物体"
+      },
+      "problem": {
+        "en": "Where in a 3D scene can a language instruction refer to empty space or a surface?",
+        "zh": "在三维场景中，一条语言指令指向哪片空闲区域或表面？"
+      },
+      "method": {
+        "en": "A multimodal model predicts a 3D Gaussian mixture from multiple RGB views, using one representation for queries about volumes, surfaces, and objects. FreeGroundKit generates question–density pairs from annotated scans.",
+        "zh": "多模态模型从多视角 RGB 图像预测三维高斯混合分布，用统一表示回答涉及空间体积、表面和物体的查询。FreeGroundKit 从已标注的扫描数据生成问句与密度分布配对。"
+      },
+      "outcome": {
+        "en": "The dataset has 3.2 million pairs. On FreeGroundQA-test with 32 views, FreeGround-5B reaches 65.9% overall accuracy at JSD ≤ 0.6 and 26.5% at JSD ≤ 0.33. FreeGroundKit with estimated depth and poses reaches 45.4% and 23.9%, respectively.",
+        "zh": "数据集含 320 万对样本。在每题提供 32 个视角的 FreeGroundQA-test 上，FreeGround-5B 在 JSD ≤ 0.6 和 JSD ≤ 0.33 时的总体准确率分别为 65.9% 和 26.5%。使用估计深度和位姿的 FreeGroundKit 管线分别为 45.4% 和 23.9%。"
+      },
+      "caveat": {
+        "en": "Free-space grounding can give a placement or search planner a candidate region. Precision drops at the stricter threshold, and a robot would still need collision and reachability checks before executing.",
+        "zh": "空闲空间定位可给放置或搜索规划器提供候选区域。采用更严格的阈值时准确率明显下降，真机执行前仍需检查碰撞与可达性。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14271v1",
+          "label": {
+            "en": "Paper · density predictions and Table 1",
+            "zh": "论文 · 密度预测与表 1"
+          }
+        },
+        {
+          "url": "https://freeground.github.io/",
+          "label": {
+            "en": "Project · grounding examples and release details",
+            "zh": "项目 · 空间定位示例与发布详情"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14271v1#S3.F3",
+          "label": {
+            "en": "Figure 3",
+            "zh": "图 3"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.14271v1/supervision_prediction.png",
+          "source": 2,
+          "title": {
+            "en": "Figure 3",
+            "zh": "图 3"
+          },
+          "caption": {
+            "en": "The figure shows how image patches place Gaussian components along viewing rays to predict a region in 3D.",
+            "zh": "该图展示图像块如何沿视线放置高斯分量，从而预测三维区域。"
+          },
+          "alt": {
+            "en": "The figure shows how image patches place Gaussian components along viewing rays to predict a region in 3D.",
+            "zh": "该图展示图像块如何沿视线放置高斯分量，从而预测三维区域。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.15037",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Davide Caffagni et al. · arXiv v1",
+      "title": {
+        "en": "Latent Geometry Compression for Spatially Intelligent Multimodal LLMs",
+        "zh": "Latent Geometry Compression for Spatially Intelligent Multimodal LLMs"
+      },
+      "summary": {
+        "en": "GeoZip distills scene geometry into compact visual tokens",
+        "zh": "GeoZip 将场景几何蒸馏到少量视觉 token"
+      },
+      "problem": {
+        "en": "Can a compact vision-language model answer geometry questions without running a 3D teacher at inference?",
+        "zh": "紧凑型视觉语言模型能否在推理时省去三维教师模型，仍能回答几何问题？"
+      },
+      "method": {
+        "en": "A lightweight training predictor reads compact geometry tokens and reconstructs cross-view features from a frozen 3D teacher. The trained multimodal model uses its geometry tokens at inference with the teacher and predictor removed.",
+        "zh": "训练时，轻量预测器读取紧凑的几何 token，并重建冻结的三维教师模型提取的跨视角特征。推理时移除教师和预测器，由多模态模型使用这些几何 token。"
+      },
+      "outcome": {
+        "en": "On VSI-Bench, GeoZip-2B scores 71.6 versus 53.2 for its Qwen3-VL-2B backbone. Measured latency is 282.1 ms versus 281.2 ms in the authors’ test. GeoVR-2B reaches 69.1 at 1,976.5 ms in the same table.",
+        "zh": "在 VSI-Bench 上，GeoZip-2B 得分 71.6，骨干模型 Qwen3-VL-2B 为 53.2。作者测得两者延迟分别为 282.1 和 281.2 毫秒。同表中的 GeoVR-2B 得分 69.1，延迟 1,976.5 毫秒。"
+      },
+      "caveat": {
+        "en": "The scores support cheaper spatial reasoning from indoor video. VSI-Bench evaluates answers to spatial questions. Whether these gains transfer to closed-loop navigation remains open.",
+        "zh": "结果支持以较低的推理开销理解室内视频中的空间关系。VSI-Bench 评估空间问题的回答质量，仍需验证收益能否迁移到闭环导航。"
+      },
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15037v1",
+          "label": {
+            "en": "Paper · Figure 1 and VSI-Bench results",
+            "zh": "论文 · 图 1 与 VSI-Bench 结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15037v1#S2.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.15037v1/method_figure_v2.png",
+          "source": 1,
+          "title": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          },
+          "caption": {
+            "en": "Geometry tokens learn from the 3D teacher during training and remain available after the teacher is removed.",
+            "zh": "训练阶段几何 token 向三维教师学习，推理时移除教师后仍可使用。"
+          },
+          "alt": {
+            "en": "Geometry tokens learn from the 3D teacher during training and remain available after the teacher is removed.",
+            "zh": "训练阶段几何 token 向三维教师学习，推理时移除教师后仍可使用。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.11463",
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Muxi Diao et al. · arXiv v1",
+      "title": {
+        "en": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+        "zh": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale"
+      },
+      "summary": {
+        "en": "CausalViT encodes streaming video with fixed history memory",
+        "zh": "CausalViT 用固定大小的历史状态编码视频流"
+      },
+      "problem": {
+        "en": "Can a vision encoder process long streams while keeping a fixed amount of historical state?",
+        "zh": "视觉编码器能否用固定大小的历史状态处理长视频流？"
+      },
+      "method": {
+        "en": "The encoder combines recurrent Kimi Delta Attention with short-window Mixture-of-Time Attention. Each frame can attend to its own patches in both directions while temporal attention uses past frames. PatchSelector prunes encoded tokens before the language model.",
+        "zh": "编码器结合循环式 Kimi Delta Attention 与短窗口 Mixture-of-Time Attention。同一帧内的图像块可双向交互，跨帧仅使用历史信息。PatchSelector 在送入语言模型前筛减视觉 token。"
+      },
+      "outcome": {
+        "en": "The authors report an average gain of 3.40 points on image-understanding benchmarks. PatchSelector removes 60%–75% of visual tokens in the reported tests and speeds up LLM prefill 2.23× at a 256K context.",
+        "zh": "作者报告图像理解基准的平均成绩提高 3.40 分。在所测配置中，PatchSelector 可减少 60%–75% 的视觉 token，并在 256K 上下文下将语言模型的预填充提速至 2.23 倍。"
+      },
+      "caveat": {
+        "en": "The design is relevant to long-running robot cameras. The measured speedup covers LLM prefill in the paper’s setup. End-to-end control latency and task success on robots remain open.",
+        "zh": "该设计适用于需要长期运行的机器人摄像头。所报告的加速针对论文配置中的语言模型预填充，仍需验证真机端到端的控制延迟与任务成功率。"
+      },
+      "topics": [
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.11463v1",
+          "label": {
+            "en": "Paper · Figure 1 and Table 6",
+            "zh": "论文 · 图 1 与表 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11463v1#S1.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.11463v1/fig1_overview.png",
+          "source": 1,
+          "title": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          },
+          "caption": {
+            "en": "The diagram traces the two pretraining stages from still images to causal video encoding and downstream adaptation.",
+            "zh": "该图展示从静态图像预训练到因果视频编码的两个阶段，以及后续适配过程。"
+          },
+          "alt": {
+            "en": "The diagram traces the two pretraining stages from still images to causal video encoding and downstream adaptation.",
+            "zh": "该图展示从静态图像预训练到因果视频编码的两个阶段，以及后续适配过程。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.12494",
+      "type": "paper",
+      "published": "2026-12-08",
+      "byline": "Zequn Chen et al. · arXiv v1",
+      "title": {
+        "en": "Looped Foundation Transformer for Video Geometry",
+        "zh": "Looped Foundation Transformer for Video Geometry"
+      },
+      "summary": {
+        "en": "LoFT refines video geometry and camera poses in two loops",
+        "zh": "LoFT 用两层循环细化视频几何与相机位姿"
+      },
+      "problem": {
+        "en": "Can looping the same transformer weights refine both camera poses and scene geometry?",
+        "zh": "反复使用同一组 Transformer 权重，能否同时改进相机位姿和场景几何？"
+      },
+      "method": {
+        "en": "One shared-weight loop alternates progressively wider local windows with global attention. A second estimates each frame’s camera pose and field of view, and feeds the updated camera state back into the features.",
+        "zh": "一个共享权重的循环交替使用逐步扩大的局部窗口与全局注意力。另一个循环估计逐帧相机位姿和视场角，并用更新后的相机状态继续细化特征。"
+      },
+      "outcome": {
+        "en": "On 98 SpatialBench Continuous sequences, adaptive LoFT reports 0.0746 depth absolute relative error versus 0.1033 for DA3-Giant. In the same LoFT checkpoint, adapting the temporal radius reduces absolute trajectory error from 0.2131 to 0.1927.",
+        "zh": "在 SpatialBench Continuous 的 98 段序列上，自适应 LoFT 的深度绝对相对误差为 0.0746，DA3-Giant 为 0.1033。使用同一 LoFT 权重时，自适应时间窗口将绝对轨迹误差从 0.2131 降至 0.1927。"
+      },
+      "caveat": {
+        "en": "The results support iterative camera refinement for mapping from ordered video. The model uses whole-clip attention, so online mapping would need a separate evaluation of latency and causality.",
+        "zh": "结果支持在从有序视频构建地图时迭代细化相机估计。模型会访问整段视频，在线建图还需单独评估延迟及是否依赖未来帧。"
+      },
+      "topics": [
+        "spatial-memory"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12494v1",
+          "label": {
+            "en": "Paper · architecture and Table 2",
+            "zh": "论文 · 架构与表 2"
+          }
+        },
+        {
+          "url": "https://horizonrobotics.github.io/robot_lab/loft/",
+          "label": {
+            "en": "Project · video geometry demos",
+            "zh": "项目 · 视频几何重建演示"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12494v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "preview_url": "https://arxiv.org/html/2612.12494v1/LoFT_teaser.png",
+          "source": 2,
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "caption": {
+            "en": "The authors show a street reconstructed from video and compare default and adaptive loop settings.",
+            "zh": "作者展示由视频重建的街景，并对比默认循环和自适应循环设置。"
+          },
+          "alt": {
+            "en": "The authors show a street reconstructed from video and compare default and adaptive loop settings.",
+            "zh": "作者展示由视频重建的街景，并对比默认循环和自适应循环设置。"
+          },
+          "credit": {
+            "en": "Original figure by the authors",
+            "zh": "论文作者原图"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Reader watchlist / 读者追踪清单
+
+Send a paper title, project name, or source link in the digest chat, or add it to the pending table below. A title or primary-source URL helps distinguish similarly named projects. The daily run checks pending entries separately from the publication window.
+
+可在日报对话中提供论文名、项目名或来源链接，也可以直接添加到下方表格。完整标题或一手来源链接有助于区分重名项目。日报每天单独核查待处理条目，核查不受发布时间窗口限制。
+
+## Pending / 待处理
+
+| Reader clue / 线索 | Added / 加入 | Last checked / 最近核查 | Status / 状态 |
+| --- | --- | --- | --- |
+| Van Gool | 2026-12-11 | 2026-12-11 | Likely an author clue for Luc Van Gool. Plausible matches include [PlanSimArt](https://arxiv.org/abs/2612.06124), [PanoPact](https://arxiv.org/abs/2612.08809), and [Asynchronous Reasoning and Control for Efficient Robot Manipulation](https://arxiv.org/abs/2611.05155). The intended paper is unresolved. / 可能指作者 Luc Van Gool。已找到多篇候选，仍需标题或链接确认。 |
+
+## Included / 已收录
+
+The December 11 reading guide in the digest contains the eight entries below with their original figures.
+
+Dates below are original arXiv v1 submission dates in Beijing time. / 下表的投稿日期均为 arXiv 首版提交的北京时间。
+
+| Work / 研究 | Submitted / 投稿 | Issue / 收录期 |
+| --- | --- | --- |
+| [RUIBench](https://arxiv.org/abs/2611.31115) | 2026-11-24 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [CausalViT](https://arxiv.org/abs/2612.11463) | 2026-12-08 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [Aion](https://arxiv.org/abs/2612.15409) | 2026-12-10 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [FreeGround](https://arxiv.org/abs/2612.14271) | 2026-12-09 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [GeoZip](https://arxiv.org/abs/2612.15037) | 2026-12-09 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [BEEP](https://arxiv.org/abs/2612.14252) | 2026-12-09 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [LoFT](https://arxiv.org/abs/2612.12494) | 2026-12-08 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+| [WildTrack3D](https://arxiv.org/abs/2612.12963) | 2026-12-08 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
