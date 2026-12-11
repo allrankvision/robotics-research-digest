@@ -24,6 +24,18 @@
     border-top:4px solid var(--accent);
     border-bottom:1px solid var(--line);
   }
+  .archive-search { max-width:44rem; margin:20px 0 14px; }
+  .archive-search label { font-size:.9rem; font-weight:750; margin-bottom:6px; }
+  .search-controls { display:flex; gap:8px; }
+  .search-controls input { flex:1; min-width:0; font:inherit; padding:8px 12px; border:1px solid #a2b5d4; border-radius:6px; color:inherit; background:var(--white); }
+  .search-results { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:clamp(16px, 3vw, 24px); }
+  .search-results section { margin-top:18px; }
+  .search-results h2 { font:750 1.08rem/1.35 system-ui, sans-serif; margin-bottom:6px; }
+  .search-results ul { list-style:none; padding:0; margin:0; }
+  .search-results li { padding:12px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+  .search-results li > a { font-weight:700; }
+  .search-results p { margin:6px 0 0; }
+  .search-meta { display:block; color:var(--muted); font-size:.83rem; }
   .controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
   label { display:flex; align-items:center; gap:10px; }
   label[for="edition"] { max-width:100%; }
@@ -33,7 +45,7 @@
   button[aria-pressed="true"] { background:var(--accent); color:var(--white); border-color:var(--accent); }
   :focus-visible { outline:3px solid #6549a5; outline-offset:3px; }
   h1,h2 { font-family:Georgia, "Songti SC", serif; margin:0; line-height:1.08; letter-spacing:-.025em; }
-  h1 { font-size:clamp(2.3rem, 7vw, 5.05rem); margin:34px 0 14px; }
+  h1 { font-size:clamp(2.3rem, 7vw, 5.05rem); margin:0 0 14px; }
   #intro { max-width:65ch; font-size:1.08rem; margin:0 0 16px; color:#364966; }
   #window { color:var(--muted); font-size:.85rem; margin:0; }
   main.shell { padding-top:26px; padding-bottom:40px; }
@@ -50,6 +62,8 @@
   article { background:var(--white); border:1px solid var(--line); border-radius:14px; margin-bottom:20px; padding:clamp(18px, 4vw, 34px); }
   article:target { border-color:var(--accent); }
   .meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; color:var(--muted); font-size:.83rem; margin-bottom:12px; }
+  .affiliations { margin:-4px 0 12px; color:var(--muted); font-size:.83rem; overflow-wrap:anywhere; }
+  .affiliations a { display:inline-block; margin-inline-start:.55em; }
   .type { background:var(--panel); color:var(--accent); padding:2px 9px; border-radius:5px; font-weight:700; }
   .rank { margin-inline-start:auto; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
   h2 { font-size:clamp(1.65rem, 4vw, 2.65rem); text-wrap:balance; }
@@ -112,6 +126,15 @@
 <body>
 <header>
   <div class="shell">
+    <h1 id="heading">Robotics Research Digest</h1>
+    <p id="intro"></p>
+    <section class="archive-search" role="search" aria-labelledby="archive-search-label">
+      <label id="archive-search-label" for="archive-search">Search the archive</label>
+      <div class="search-controls">
+        <input type="search" id="archive-search" aria-controls="search-results" autocomplete="off">
+        <button type="button" id="clear-search" hidden>Clear</button>
+      </div>
+    </section>
     <div class="controls">
       <label for="edition"><span id="edition-label">Edition</span> <select id="edition"></select></label>
       <div id="language" role="group" aria-label="Language">
@@ -119,23 +142,27 @@
         <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">简体中文</button>
       </div>
     </div>
-    <h1 id="heading">Robotics Research Digest</h1>
-    <p id="intro"></p>
     <p id="window"></p>
     <a id="archive-link" href="reports/index.html">Earlier reports</a>
   </div>
 </header>
 <main class="shell">
-  <section id="briefing" class="briefing" aria-labelledby="briefing-title" hidden>
-    <h2 id="briefing-title" class="section-title"></h2>
-    <div id="briefing-points" class="briefing-points"></div>
+  <section id="search-results" class="search-results" aria-labelledby="search-status" hidden>
+    <p id="search-status" class="search-meta" role="status"></p>
+    <div id="search-matches"></div>
   </section>
-  <section id="topic-section" class="topic-section" aria-labelledby="topic-title" hidden>
-    <h2 id="topic-title" class="section-title"></h2>
-    <div id="topic-buttons" class="topic-buttons" role="group" aria-labelledby="topic-title"></div>
-    <p id="topic-count" class="topic-count" role="status"></p>
-  </section>
-  <section id="items" aria-label="Research items"></section>
+  <div id="browse-content">
+    <section id="briefing" class="briefing" aria-labelledby="briefing-title" hidden>
+      <h2 id="briefing-title" class="section-title"></h2>
+      <div id="briefing-points" class="briefing-points"></div>
+    </section>
+    <section id="topic-section" class="topic-section" aria-labelledby="topic-title" hidden>
+      <h2 id="topic-title" class="section-title"></h2>
+      <div id="topic-buttons" class="topic-buttons" role="group" aria-labelledby="topic-title"></div>
+      <p id="topic-count" class="topic-count" role="status"></p>
+    </section>
+    <section id="items" aria-label="Research items"></section>
+  </div>
 </main>
 <dialog id="figure-viewer" class="figure-viewer" aria-labelledby="figure-viewer-title">
   <div class="figure-viewer-bar">
@@ -148,12 +175,16 @@
 <script id="topic-data" type="application/json">{{TOPICS}}</script>
 <script id="edition-data" type="application/json">{{EDITIONS}}</script>
 <script id="guide-data" type="application/json">{{GUIDES}}</script>
+<script id="candidate-data" type="application/json">{{CANDIDATES}}</script>
+<script id="archive-data" type="application/json">{{ARCHIVE}}</script>
 <script>
   "use strict";
 
   const editions = JSON.parse(document.getElementById("edition-data").textContent);
   const guides = JSON.parse(document.getElementById("guide-data").textContent);
   const topics = JSON.parse(document.getElementById("topic-data").textContent);
+  const candidates = JSON.parse(document.getElementById("candidate-data").textContent);
+  const archiveEntries = JSON.parse(document.getElementById("archive-data").textContent);
   const labels = {
     en: {
       title: "Robotics Research Digest", edition: "Browse", language: "Language",
@@ -164,12 +195,21 @@
       showing: (shown, total) => `Showing ${shown} of ${total} entries`,
       paper: "Paper", github: "GitHub project", blog: "Blog post",
       problem: "Problem", method: "Method", outcome: "Results & evidence",
+      affiliations: "Author affiliations", affiliationSource: "Affiliation source", unspecifiedAffiliation: "Unspecified in the study",
       caveat: "Evidence limits", sources: "Sources", figureSource: "Figure source", license: "License",
       openOriginal: "Open original visual ↗", watchDemo: "Watch the authors’ demo ↗",
       enlargeFigure: "Enlarge figure", closeFigure: "Close",
       rank: (position, score) => `Rank ${position} · ${score}/100`,
       rating: "Editorial score breakdown",
       evidence: "Evidence (50%)", contribution: "Technical contribution (30%)", relevance: "Robotics relevance (20%)",
+      searchLabel: "Search the archive", searchExample: "Title, author, organization, tool or metric", clearSearch: "Clear",
+      publishedMatches: "Published findings", candidateMatches: "Unselected candidates", archivedReport: "Archived report",
+      noMatches: "No results match all search terms.",
+      searchCount: (published, candidates) => `${published} published matches · ${candidates} candidate matches`,
+      decisions: {
+        out_of_scope: "Outside scope", already_covered: "Already covered", insufficient_evidence: "Insufficient evidence",
+        lower_priority: "Lower priority", pending_verification: "Pending verification"
+      },
       empty: "No new items met the evidence threshold for this edition."
     },
     zh: {
@@ -181,18 +221,31 @@
       showing: (shown, total) => `显示 ${shown} 条，共 ${total} 条`,
       paper: "论文", github: "GitHub 项目", blog: "博客文章",
       problem: "研究问题", method: "研究方法", outcome: "结果与证据",
+      affiliations: "作者机构", affiliationSource: "署名出处", unspecifiedAffiliation: "该研究未注明",
       caveat: "证据的局限", sources: "来源", figureSource: "图表来源", license: "许可",
       openOriginal: "查看原版图示 ↗", watchDemo: "观看作者演示 ↗",
       enlargeFigure: "放大图示", closeFigure: "关闭",
       rank: (position, score) => `第 ${position} 名 · ${score}/100`,
       rating: "编辑评分明细",
       evidence: "证据质量（50%）", contribution: "技术贡献（30%）", relevance: "机器人领域相关性（20%）",
+      searchLabel: "全库搜索", searchExample: "搜索标题、作者、机构、工具或指标", clearSearch: "清除",
+      publishedMatches: "已发布研究", candidateMatches: "未入选候选", archivedReport: "历史报告",
+      noMatches: "没有同时匹配所有关键词的结果。",
+      searchCount: (published, candidates) => `已发布 ${published} 条 · 候选 ${candidates} 条`,
+      decisions: {
+        out_of_scope: "超出范围", already_covered: "已报道", insufficient_evidence: "证据不足",
+        lower_priority: "优先级较低", pending_verification: "待核实"
+      },
       empty: "本期没有达到证据要求的新条目。"
     }
   };
   const select = document.getElementById("edition");
   const language = document.getElementById("language");
   const items = document.getElementById("items");
+  const searchInput = document.getElementById("archive-search");
+  const clearSearch = document.getElementById("clear-search");
+  const searchResults = document.getElementById("search-results");
+  const browseContent = document.getElementById("browse-content");
   const topicButtons = document.getElementById("topic-buttons");
   const figureViewer = document.getElementById("figure-viewer");
   const figureViewerContent = document.getElementById("figure-viewer-content");
@@ -426,6 +479,123 @@
     return list;
   }
 
+  function searchText(value) {
+    if (Array.isArray(value)) return value.map(searchText).join(" ");
+    if (value && typeof value === "object") return searchText(Object.values(value));
+    return typeof value === "string" || typeof value === "number" ? String(value) : "";
+  }
+
+  function normalizeSearch(text) {
+    return text.normalize("NFKD").toLowerCase()
+      .replace(/\p{M}+/gu, "")
+      .replace(/(?<=\d),(?=\d{3}\b)/gu, "")
+      .replace(/(?<!\d)\.|\.(?!\d)/gu, " ")
+      .replace(/[^\p{L}\p{N}.%+]+/gu, " ")
+      .trim();
+  }
+
+  function topicTerms(tags) {
+    return tags?.map(tag => [tag, topics[tag]]);
+  }
+
+  function indexItem(item, collection) {
+    const {visuals, affiliations, ...fields} = item;
+    const figureText = visuals.map(({image_data, ...visual}) => visual);
+    return {
+      item, collection,
+      text: normalizeSearch(searchText([fields, affiliations?.organizations, figureText,
+        topicTerms(item.topics), collection.date, collection.title]))
+    };
+  }
+
+  const publishedIndex = [
+    ...editions.flatMap(edition => edition.items.map(item => indexItem(item, edition))),
+    ...guides.flatMap(guide => guide.items.map(item => indexItem(item, guide))),
+    ...archiveEntries.map(entry => ({entry, text: normalizeSearch(searchText([entry.issue, entry.title, entry.text]))}))
+  ];
+  const candidateIndex = candidates.map(candidate => ({
+    candidate,
+    text: normalizeSearch(searchText([candidate, topicTerms(candidate.topics),
+      labels.en.decisions[candidate.decision], labels.zh.decisions[candidate.decision]]))
+  }));
+
+  function matchGroup(title, rows) {
+    const group = element("section");
+    const list = element("ul");
+    list.append(...rows);
+    group.append(element("h2", title), list);
+    return group;
+  }
+
+  function focusResearchItem() {
+    const hash = location.hash.slice(1);
+    const target = [...items.children].find(node => node.id && (node.id === hash || encodeURIComponent(node.id) === hash));
+    if (target) requestAnimationFrame(() => {
+      target.focus({preventScroll:true});
+      target.scrollIntoView();
+    });
+  }
+
+  function openItemLink(item, collection) {
+    const params = new URLSearchParams(collection.date ? {edition: collection.date} : {guide: collection.id});
+    const target = "research-" + item.id;
+    const anchor = link({url: `?${params}#${encodeURIComponent(target)}`}, t(item.title));
+    anchor.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (new URL(anchor.href).search !== location.search) return;
+      searchInput.value = "";
+      select.value = collection.date || `guide-${collection.id}`;
+      activeTopic = "";
+      render();
+      if (anchor.hash === location.hash) focusResearchItem();
+    });
+    return anchor;
+  }
+
+  function publishedResult({item, collection, entry}, ui) {
+    const row = element("li");
+    if (entry) {
+      row.append(link({url: entry.path + "#" + encodeURIComponent(entry.id)}, entry.title),
+        element("span", `${entry.issue} · ${ui.archivedReport}`, "search-meta"));
+      return row;
+    }
+    const location = collection.date || t(collection.title);
+    const organizations = item.affiliations?.organizations.map(t).join(lang === "zh" ? "；" : "; ");
+    row.append(openItemLink(item, collection),
+      element("span", [location, item.byline, organizations].filter(Boolean).join(" · "), "search-meta"),
+      element("p", t(item.summary)));
+    return row;
+  }
+
+  function renderSearch() {
+    const ui = labels[lang];
+    document.getElementById("archive-search-label").textContent = ui.searchLabel;
+    searchInput.placeholder = ui.searchExample;
+    clearSearch.textContent = ui.clearSearch;
+    clearSearch.hidden = !searchInput.value;
+    const query = normalizeSearch(searchInput.value);
+    searchResults.hidden = !query;
+    browseContent.hidden = Boolean(query);
+    const list = document.getElementById("search-matches");
+    list.replaceChildren();
+    if (!query) return;
+
+    const terms = query.split(" ");
+    const matches = record => terms.every(term => record.text.includes(term));
+    const published = publishedIndex.filter(matches);
+    const unselected = candidateIndex.filter(matches);
+    document.getElementById("search-status").textContent = ui.searchCount(published.length, unselected.length);
+    if (published.length) list.append(matchGroup(ui.publishedMatches, published.map(record => publishedResult(record, ui))));
+    if (unselected.length) list.append(matchGroup(ui.candidateMatches, unselected.map(({candidate}) => {
+      const row = element("li");
+      row.append(link({url: candidate.primary_url}, candidate.title),
+        element("span", `${candidate.issue} · ${ui.decisions[candidate.decision]}`, "search-meta"),
+        element("p", t(candidate.reason)));
+      return row;
+    })));
+    if (!published.length && !unselected.length) list.append(element("p", ui.noMatches));
+  }
+
   function render() {
     const ui = labels[lang];
     const guide = guides.find(entry => `guide-${entry.id}` === select.value);
@@ -463,7 +633,16 @@
         meta.append(element("span", label, "type"));
       }
       if (!guide) meta.append(element("span", ui.rank(index + 1, item.rating.total), "rank"));
-      article.append(meta, element("h2", t(item.title)), element("p", t(item.summary), "summary"));
+      article.append(meta);
+      if (item.affiliations) {
+        const affiliations = element("p", undefined, "affiliations");
+        const organizations = item.affiliations.organizations.map(t);
+        const names = organizations.join(lang === "zh" ? "；" : "; ");
+        affiliations.append(element("strong", ui.affiliations), " · ", names || ui.unspecifiedAffiliation,
+          link(item.sources[item.affiliations.source], ui.affiliationSource));
+        article.append(affiliations);
+      }
+      article.append(element("h2", t(item.title)), element("p", t(item.summary), "summary"));
       if (item.method_details?.length) {
         const notes = element("div", undefined, "method-notes");
         const details = item.method_details.map(entry => [t(entry.label), t(entry.detail)]);
@@ -485,6 +664,7 @@
     }
     renderNavigation(collection, guide ? ui.readingOrder : ui.briefing, ui);
     filterItems(activeTopic);
+    renderSearch();
   }
 
   const dailyOptions = element("optgroup");
@@ -501,12 +681,23 @@
     guideOptions.append(option);
   }
   if (guides.length) select.append(guideOptions);
-  const requestedGuide = new URLSearchParams(location.search).get("guide");
+  const requested = new URLSearchParams(location.search);
+  const requestedEdition = requested.get("edition");
+  if (editions.some(edition => edition.date === requestedEdition)) select.value = requestedEdition;
+  const requestedGuide = requested.get("guide");
   if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
   select.addEventListener("change", () => {
     activeTopic = "";
+    searchInput.value = "";
     render();
   });
+  searchInput.addEventListener("input", renderSearch);
+  clearSearch.addEventListener("click", () => {
+    searchInput.value = "";
+    renderSearch();
+    searchInput.focus();
+  });
+  window.addEventListener("hashchange", focusResearchItem);
   for (const button of language.querySelectorAll("button")) {
     button.addEventListener("click", () => {
       lang = button.dataset.lang;
@@ -515,6 +706,7 @@
     });
   }
   render();
+  focusResearchItem();
 </script>
 </body>
 </html>

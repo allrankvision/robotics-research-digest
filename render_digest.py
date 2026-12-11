@@ -3,8 +3,10 @@ import argparse
 import base64
 import json
 import math
+import re
 import tempfile
 from datetime import date
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -173,6 +175,16 @@ def validate_collection(collection, topics, window=None):
         for source in item["sources"]:
             https_url(source["url"])
             bilingual(source["label"])
+        if "affiliations" in item:
+            affiliations = item["affiliations"]
+            source = affiliations["source"]
+            if type(source) is not int or not 0 <= source < len(item["sources"]):
+                raise ValueError("Author affiliations need a valid source index")
+            organizations = affiliations["organizations"]
+            if not isinstance(organizations, list):
+                raise ValueError("Author organizations must be a list")
+            for organization in organizations:
+                bilingual(organization)
         visuals = item.get("visuals", [])
         if "visuals" not in item and item.get("visual") is not None:
             visuals = [item["visual"]]
@@ -248,6 +260,42 @@ def validate_discovery(record, day, topics, edition):
         raise ValueError("Selected candidates and topics must match the published edition")
 
 
+def archive_search_entries(directory):
+    """Index readable text from the original dated reports and Markdown companions."""
+    def plain_html(text):
+        return " ".join(unescape(re.sub(r"<[^>]*>", " ", text)).split())
+
+    entries = []
+    for path in sorted(directory.glob("????-??-??.html"), reverse=True):
+        try:
+            day = date.fromisoformat(path.stem).isoformat()
+        except ValueError:
+            continue
+        markdown = path.with_suffix(".md")
+        translations = {}
+        if markdown.is_file():
+            for block in re.split(r"^## +", markdown.read_text(encoding="utf-8"), flags=re.MULTILINE)[1:]:
+                title = re.search(r"^\*([^*\n]+)\*", block, re.MULTILINE)
+                if title:
+                    translations[" ".join(title[1].split()).casefold()] = block
+        report = path.read_text(encoding="utf-8")
+        for entry in re.finditer(r"""<article\b[^>]*\bid=["']([^"']+)["'][^>]*>(.*?)</article>""", report, re.DOTALL):
+            anchor, body = entry.groups()
+            title = re.search(r"<cite\b[^>]*>(.*?)</cite>", body, re.DOTALL)
+            if not title:
+                title = re.search(r"<h2\b[^>]*>(.*?)</h2>", body, re.DOTALL)
+            if title:
+                heading = plain_html(title[1])
+                entries.append({
+                    "issue": day,
+                    "id": unescape(anchor),
+                    "path": f"reports/{path.name}",
+                    "title": heading,
+                    "text": [plain_html(body), translations.get(heading.casefold(), "")],
+                })
+    return entries
+
+
 def main(expected_latest=None):
     topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
     for label in topics.values():
@@ -276,6 +324,7 @@ def main(expected_latest=None):
         guides.append(guide)
     editions_by_date = {edition["date"]: edition for edition in editions}
     recorded_dates = set()
+    candidates = []
     for path in sorted((ROOT / "discovery").glob("*.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -283,6 +332,10 @@ def main(expected_latest=None):
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
+        candidates.extend(
+            {**candidate, "issue": record["date"]}
+            for candidate in record["candidates"] if candidate["decision"] != "selected"
+        )
     for edition in editions:
         if "briefing" in edition and edition["date"] not in recorded_dates:
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")
@@ -294,7 +347,15 @@ def main(expected_latest=None):
         ))
     template = (ROOT / "digest.html.template").read_text(encoding="utf-8")
     html = template
-    for placeholder, data in (("{{TOPICS}}", topics), ("{{EDITIONS}}", editions), ("{{GUIDES}}", guides)):
+    archive = archive_search_entries(ROOT / "reports")
+    payloads = (
+        ("{{TOPICS}}", topics),
+        ("{{EDITIONS}}", editions),
+        ("{{GUIDES}}", guides),
+        ("{{CANDIDATES}}", sorted(candidates, key=lambda candidate: candidate["issue"], reverse=True)),
+        ("{{ARCHIVE}}", archive),
+    )
+    for placeholder, data in payloads:
         if template.count(placeholder) != 1:
             raise SystemExit(f"Template must contain one {placeholder} placeholder")
         payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c")

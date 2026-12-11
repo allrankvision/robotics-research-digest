@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-11T10:09:29+08:00",
   "note": {
-    "en": "Same-day reconciliation of the earlier dated report, the reader supplement and a targeted fresh scan. Original submission dates use Beijing time.",
-    "zh": "本次重跑核对既有日期报告、读者补录专题及本次定向检索结果。原始投稿日期使用北京时间。"
+    "en": "Same-day reconciliation of the earlier dated report, the reader supplement and a targeted fresh scan. Original submission dates use Beijing time. A reader-triggered check recovered SWM2, a December 3 cs.CV primary submission cross-listed to cs.LG. The earlier record did not document a dedicated, date-bounded world-model pass in either category. The log does not establish which unrecorded search or screening step missed the paper.",
+    "zh": "本次重跑核对既有日期报告、读者补录专题及本次定向检索结果。原始投稿日期使用北京时间。 根据读者提示，补录了 12 月 3 日主投 cs.CV、同时交叉列入 cs.LG 的 SWM2。此前日志没有记录这两个分类各自按日期检索世界模型的过程，无法确认论文漏在哪个未经记录的检索或筛选环节。"
   },
   "coverage": [
     {
@@ -49,6 +49,32 @@
       "note": {
         "en": "Inspected the official project and the two nominated release cards.",
         "zh": "核对项目官网和两项发布记录。"
+      }
+    },
+    {
+      "id": "arxiv-world-models-cv",
+      "status": "partial",
+      "window_start": "2026-12-03",
+      "urls": [
+        "https://arxiv.org/list/cs.CV/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.05086"
+      ],
+      "note": {
+        "en": "The reader-triggered audit confirmed SWM2 in the December cs.CV monthly listing as a primary submission. The audit verified this omission and did not complete a category search across both workflow windows.",
+        "zh": "根据读者提示，在 cs.CV 的 12 月列表中确认 SWM2（主分类投稿）。本次核查验证了该篇漏收，完整的双窗口分类筛查仍未执行。"
+      }
+    },
+    {
+      "id": "arxiv-world-models-lg",
+      "status": "partial",
+      "window_start": "2026-12-03",
+      "urls": [
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/abs/2612.05086"
+      ],
+      "note": {
+        "en": "The reader-triggered audit confirmed SWM2 in the December cs.LG monthly listing as a cross-list from cs.CV. The audit verified this omission and did not complete a category search across both workflow windows.",
+        "zh": "根据读者提示，在 cs.LG 的 12 月列表中确认 SWM2（由 cs.CV 交叉列入）。本次核查验证了该篇漏收，完整的双窗口分类筛查仍未执行。"
       }
     }
   ],
@@ -439,6 +465,27 @@
       "reason": {
         "en": "An author name matches several publications.",
         "zh": "作者姓名对应多篇文献，仍待明确。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05086",
+      "work_id": "arxiv:2612.05086",
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05086",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "world-models",
+        "simulation",
+        "navigation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Reader backfill within the 21-day window. Verified in both arXiv categories. The original workflow figure and matched camera-control and generation metrics document a capability for outdoor simulation.",
+        "zh": "21 天窗口内的读者补录。已在两个 arXiv 分类中核实。原版流程图和同设置的相机控制及生成指标支持户外仿真用途。"
       }
     }
   ]

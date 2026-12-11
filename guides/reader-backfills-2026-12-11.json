@@ -62,6 +62,13 @@
             "en": "Figure 1",
             "zh": "图 1"
           }
+        },
+        {
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          },
+          "url": "https://arxiv.org/pdf/2611.31115v1#page=1"
         }
       ],
       "visuals": [
@@ -86,7 +93,16 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Show Lab, National University of Singapore",
+            "zh": "新加坡国立大学 Show Lab"
+          }
+        ],
+        "source": 3
+      }
     },
     {
       "id": "arxiv:2612.12963",
@@ -173,7 +189,32 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达（NVIDIA）"
+          },
+          {
+            "en": "Cornell University",
+            "zh": "康奈尔大学"
+          },
+          {
+            "en": "UNC-Chapel Hill",
+            "zh": "北卡罗来纳大学教堂山分校"
+          },
+          {
+            "en": "Allen Institute for AI",
+            "zh": "艾伦人工智能研究所"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.15409",
@@ -252,7 +293,20 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Wayve",
+            "zh": "Wayve"
+          },
+          {
+            "en": "Simon Fraser University",
+            "zh": "西蒙弗雷泽大学"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.14252",
@@ -325,7 +379,28 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Yale University",
+            "zh": "耶鲁大学"
+          },
+          {
+            "en": "Google",
+            "zh": "谷歌"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院（KAIST）"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.14271",
@@ -405,7 +480,24 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Amazon",
+            "zh": "亚马逊"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.15037",
@@ -477,7 +569,24 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Samsung AI Cambridge",
+            "zh": "三星剑桥人工智能研究中心"
+          },
+          {
+            "en": "University of Modena and Reggio Emilia",
+            "zh": "摩德纳和雷焦艾米利亚大学"
+          },
+          {
+            "en": "Queen Mary University of London",
+            "zh": "伦敦玛丽女王大学"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.11463",
@@ -549,7 +658,16 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "KlingAI Research",
+            "zh": "可灵 AI 研究团队"
+          }
+        ],
+        "source": 0
+      }
     },
     {
       "id": "arxiv:2612.12494",
@@ -628,7 +746,20 @@
             "zh": "论文作者原图"
           }
         }
-      ]
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Horizon Robotics",
+            "zh": "地平线机器人"
+          },
+          {
+            "en": "IAI, Hefei Comprehensive National Science Center",
+            "zh": "合肥综合性国家科学中心人工智能研究院"
+          }
+        ],
+        "source": 0
+      }
     }
   ]
 }

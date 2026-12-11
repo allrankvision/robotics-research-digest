@@ -26,3 +26,7 @@ Dates below are original arXiv v1 submission dates in Beijing time. / 下表的�
 | [BEEP](https://arxiv.org/abs/2612.14252) | 2026-12-09 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
 | [LoFT](https://arxiv.org/abs/2612.12494) | 2026-12-08 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
 | [WildTrack3D](https://arxiv.org/abs/2612.12963) | 2026-12-08 | [2026-12-11 supplement](guides/reader-backfills-2026-12-11.json) |
+
+## Daily edition backfills / 日报补录
+
+- [Seoul World Model 2](https://arxiv.org/abs/2612.05086) · Submitted 2026-12-03 · [2026-12-11 edition](index.html?edition=2026-12-11#research-arxiv%3A2612.05086)

@@ -2,8 +2,8 @@
   "date": "2026-12-11",
   "window_start": "2026-11-21",
   "intro": {
-    "en": "Sixteen findings connect robot control, policy evaluation and scene perception. Eight reader nominations retain their original dates.",
-    "zh": "本期 16 项研究覆盖机器人控制、策略评估与场景感知，其中 8 项为读者推荐补录，保留原始投稿日期。"
+    "en": "Seventeen findings connect robot control, policy evaluation, scene perception and outdoor world simulation. Nine reader nominations retain their original dates.",
+    "zh": "本期 17 项研究覆盖机器人控制、策略评估、场景感知及户外世界仿真，其中 9 项为读者推荐补录，保留原始投稿日期。"
   },
   "briefing": [
     {
@@ -60,12 +60,12 @@
     },
     {
       "title": {
-        "en": "Observe motion or rebuild the room?",
-        "zh": "追踪运动与重建房间各测量什么？"
+        "en": "Track, reconstruct or simulate a scene?",
+        "zh": "追踪、重建与仿真各测什么？"
       },
       "summary": {
-        "en": "Aion forecasts points into a future frame. AHa-3D checks reconstructed geometry against known scenes.",
-        "zh": "Aion 预测未来帧中的三维点；AHa-3D 则对照已知场景检验重建几何。"
+        "en": "Aion forecasts scene points, AHa-3D checks reconstruction against known geometry, and SWM2 evaluates how closely generated street and aerial video follows camera routes.",
+        "zh": "Aion 预测场景点，AHa-3D 对照已知几何检验重建，SWM2 则评估街景与空中生成视频对相机路线的遵循程度。"
       },
       "links": [
         {
@@ -80,6 +80,13 @@
           "label": {
             "en": "AHa-3D",
             "zh": "AHa-3D"
+          }
+        },
+        {
+          "id": "arxiv:2612.05086",
+          "label": {
+            "en": "SWM2 street and aerial evaluation",
+            "zh": "SWM2 街景与空中评测"
           }
         }
       ]
@@ -140,6 +147,13 @@
             "en": "Figure 1",
             "zh": "图 1"
           }
+        },
+        {
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          },
+          "url": "https://arxiv.org/pdf/2611.31115v1#page=1"
         }
       ],
       "visuals": [
@@ -216,6 +230,15 @@
           "en": "Choose action abstractions and feedback together, and independently verify task completion. The headline gains come from simulation, and the physical tests cover a subset of the tasks.",
           "zh": "应联合设计动作抽象与反馈，并独立验证任务是否完成。上述成功率增幅来自仿真，真机试验覆盖部分任务。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Show Lab, National University of Singapore",
+            "zh": "新加坡国立大学 Show Lab"
+          }
+        ],
+        "source": 3
       }
     },
     {
@@ -355,6 +378,31 @@
           "en": "Consistent 3D observations help under simulated task changes. Long occlusions remain difficult, and the reported throughput of roughly 4 frames/s on an H200 limits use in high-rate control. The physical-robot video illustrates tracking.",
           "zh": "在有扰动的仿真任务中，一致的三维观测有助于提升成功率。长时间遮挡仍是难点，单张 H200 上约 4 帧/秒的速度也限制了高频控制用途。真机视频展示了跟踪效果。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达（NVIDIA）"
+          },
+          {
+            "en": "Cornell University",
+            "zh": "康奈尔大学"
+          },
+          {
+            "en": "UNC-Chapel Hill",
+            "zh": "北卡罗来纳大学教堂山分校"
+          },
+          {
+            "en": "Allen Institute for AI",
+            "zh": "艾伦人工智能研究所"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -486,6 +534,19 @@
           "en": "The results support a geometry and motion prior for robot perception. Precise timestamps and calibration matter, and a single deterministic forecast can average over multiple plausible motions.",
           "zh": "结果支持把这种表示用作机器人感知的几何与运动先验。方法依赖准确的时间戳和标定，单一确定性预测也可能把多种合理运动平均化。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Wayve",
+            "zh": "Wayve"
+          },
+          {
+            "en": "Simon Fraser University",
+            "zh": "西蒙弗雷泽大学"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -611,6 +672,27 @@
           "en": "These benchmarks support exposing uncertainty to the exploration agent. The headline gain uses the authors’ own benchmark and a fixed language-model agent. Live-robot generalization remains to be tested.",
           "zh": "这些基准支持把不确定性提供给负责探索的智能体。主要增幅来自作者自建基准，比较使用固定的语言模型智能体。仍需验证在真机上的泛化。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Yale University",
+            "zh": "耶鲁大学"
+          },
+          {
+            "en": "Google",
+            "zh": "谷歌"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院（KAIST）"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -743,6 +825,23 @@
           "en": "Free-space grounding can give a placement or search planner a candidate region. Precision drops at the stricter threshold, and a robot would still need collision and reachability checks before executing.",
           "zh": "空闲空间定位可给放置或搜索规划器提供候选区域。采用更严格的阈值时准确率明显下降，真机执行前仍需检查碰撞与可达性。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Amazon",
+            "zh": "亚马逊"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -867,6 +966,23 @@
           "en": "The scores support cheaper spatial reasoning from indoor video. VSI-Bench evaluates answers to spatial questions. Whether these gains transfer to closed-loop navigation remains open.",
           "zh": "结果支持以较低的推理开销理解室内视频中的空间关系。VSI-Bench 评估空间问题的回答质量，仍需验证收益能否迁移到闭环导航。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Samsung AI Cambridge",
+            "zh": "三星剑桥人工智能研究中心"
+          },
+          {
+            "en": "University of Modena and Reggio Emilia",
+            "zh": "摩德纳和雷焦艾米利亚大学"
+          },
+          {
+            "en": "Queen Mary University of London",
+            "zh": "伦敦玛丽女王大学"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -991,6 +1107,15 @@
           "en": "The design is relevant to long-running robot cameras. The measured speedup covers LLM prefill in the paper’s setup. End-to-end control latency and task success on robots remain open.",
           "zh": "该设计适用于需要长期运行的机器人摄像头。所报告的加速针对论文配置中的语言模型预填充，仍需验证真机端到端的控制延迟与任务成功率。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "KlingAI Research",
+            "zh": "可灵 AI 研究团队"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1122,6 +1247,19 @@
           "en": "The results support iterative camera refinement for mapping from ordered video. The model uses whole-clip attention, so online mapping would need a separate evaluation of latency and causality.",
           "zh": "结果支持在从有序视频构建地图时迭代细化相机估计。模型会访问整段视频，在线建图还需单独评估延迟及是否依赖未来帧。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Horizon Robotics",
+            "zh": "地平线机器人"
+          },
+          {
+            "en": "IAI, Hefei Comprehensive National Science Center",
+            "zh": "合肥综合性国家科学中心人工智能研究院"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1174,6 +1312,13 @@
             "en": "Authors’ figure",
             "zh": "作者原图"
           }
+        },
+        {
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          },
+          "url": "https://arxiv.org/pdf/2612.13810v1#page=1"
         }
       ],
       "topics": [
@@ -1253,6 +1398,23 @@
           "en": "The results support event-driven escalation under the tested task and scene conditions. The simulation result includes external planner guidance, and the physical results describe specific setups.",
           "zh": "结果支持在所测任务和场景中采用事件触发机制。仿真结果包含外部规划器引导，真机结果来自特定设置。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tencent Robotics X",
+            "zh": "腾讯 Robotics X 实验室"
+          },
+          {
+            "en": "Futian Laboratory",
+            "zh": "福田实验室"
+          },
+          {
+            "en": "Tencent Hy Team",
+            "zh": "腾讯混元团队"
+          }
+        ],
+        "source": 3
       }
     },
     {
@@ -1377,6 +1539,23 @@
           "en": "A policy can lead the observed ranking with substantial uncertainty about its true advantage. The guarantee applies to the specified candidate set and trial assumptions. Deployment under different conditions needs separate evidence.",
           "zh": "策略即使在观测排名中领先，其真实优势仍可能存在较大不确定性。保证适用于指定候选集和试验假设。换到其他部署条件时需要单独取证。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "Armnet",
+            "zh": "Armnet"
+          },
+          {
+            "en": "Max Planck Institute for Intelligent Systems, Tübingen",
+            "zh": "马克斯·普朗克智能系统研究所（图宾根）"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1509,6 +1688,19 @@
           "en": "The ablation supports a transfer benefit on the evaluated tasks, with remaining difficulty on novel objects. The project lists weights and post-training code, while reproduction also depends on the curated pretraining data.",
           "zh": "消融实验支持在所测任务上的迁移收益，新物体仍有难度。项目提供权重和后训练代码，完整复现还取决于整理后的预训练数据。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "ShengShu",
+            "zh": "生数科技"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1633,6 +1825,23 @@
           "en": "Module substitution helps identify where an integrated system fails. The reported benchmark comparisons are simulated. The accompanying interface also supports the physical FFW-SG2.",
           "zh": "替换模块有助于定位集成系统的故障环节。所报告的基准比较在仿真中进行。配套接口也支持 FFW-SG2 真机。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          },
+          {
+            "en": "University of Massachusetts Amherst",
+            "zh": "马萨诸塞大学阿默斯特分校"
+          },
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院（KAIST）"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1772,6 +1981,15 @@
           "en": "The staged results illustrate how visual prediction can support control, while the completion rate shows room for improvement. Metrics here are from the project’s summary. Checkpoints are provided for specific benchmarks.",
           "zh": "分阶段结果展示了视觉预测如何辅助控制，任务完成率仍有提升空间。这里的数字来自项目摘要。权重按具体基准提供。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Horizon Robotics World Model Team",
+            "zh": "地平线机器人世界模型团队"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -1897,6 +2115,15 @@
           "en": "Matched executors, skill libraries and foundation models would help isolate architecture effects. The purposive sample and heterogeneous benchmarks support a qualitative comparison of methods.",
           "zh": "统一执行器、技能库和基础模型有助于分离架构差异的影响。定向抽样和各异的基准适合用于方法的定性比较。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "School of Engineering, Zurich University of Applied Sciences",
+            "zh": "苏黎世应用科学大学工程学院"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -2028,6 +2255,15 @@
           "en": "Geometry was evaluated on 100 synthetic scenes with ground truth and appearance on all 300 scenes at the input view. Physical dynamics were outside this comparison.",
           "zh": "几何指标取自 100 个有真值的合成场景，外观指标覆盖全部 300 个场景的输入视角。这项对比未评估物理动力学。"
         }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Michigan, Ann Arbor",
+            "zh": "密歇根大学安娜堡分校"
+          }
+        ],
+        "source": 0
       }
     },
     {
@@ -2057,6 +2293,13 @@
             "en": "Authors’ figure",
             "zh": "作者原图"
           }
+        },
+        {
+          "label": {
+            "en": "Author affiliation source",
+            "zh": "作者机构出处"
+          },
+          "url": "https://arxiv.org/pdf/2612.15470v1#page=1"
         }
       ],
       "summary": {
@@ -2151,6 +2394,245 @@
         "rationale": {
           "en": "These results measure simulated manipulation. The small success-rate difference on standard LIBERO alone does not establish a hardware advantage.",
           "zh": "这些结果来自仿真操作。在标准 LIBERO 上的微小成功率差异不能说明真机部署优势。"
+        }
+      },
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Manifold AI",
+            "zh": "Manifold AI"
+          },
+          {
+            "en": "Zhongguancun Academy",
+            "zh": "中关村学院"
+          },
+          {
+            "en": "Xi’an Jiaotong University",
+            "zh": "西安交通大学"
+          }
+        ],
+        "source": 2
+      }
+    },
+    {
+      "id": "arxiv:2612.05086",
+      "type": "paper",
+      "published": "2026-12-03",
+      "byline": "Geon Yeong Park, Gayoung Lee, Jungho Lee et al. · arXiv v1",
+      "backfill": "reader",
+      "title": {
+        "en": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+        "zh": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky"
+      },
+      "summary": {
+        "en": "SWM2 turns a natural-language request about a real city into a video from a planned street or aerial route. Under teacher forcing, it lowers street-view FVD by 27.3% and aerial camera error by 65.9% against SWM1.",
+        "zh": "SWM2 将关于真实城市的自然语言请求转换为视频，并规划街景或空中镜头路线。在教师强制（TF）设置下，相比 SWM1，街景 FVD 降低 27.3%，空中相机轨迹误差降低 65.9%。"
+      },
+      "problem": {
+        "en": "A city simulator must choose where to observe an event, ground it in real geography, and preserve the surrounding scene as the camera moves. SWM1 relied on user-provided camera paths and was designed for street views.",
+        "zh": "城市仿真需要选择观察事件的视点，依据真实地理环境定位事件，并在移动镜头时保持周围场景一致。SWM1 依赖用户提供相机路径，主要面向街景。"
+      },
+      "method": {
+        "en": "An agent retrieves terrain, building and imagery records, plans the route, and prepares edited reference views and captions for video generation. A jointly trained street and aerial model uses a shared camera-motion scale. Sparse aerial panoramas are used to synthesize training clips.",
+        "zh": "智能体检索地形、建筑和影像资料，规划路线，再准备编辑后的参考画面和文字描述，用于生成视频。模型联合训练街景和空中视角，采用统一的相机运动尺度，并由稀疏的空中全景图合成训练片段。"
+      },
+      "outcome": {
+        "en": "In Table 2, SWM2 (TF) lowers street FVD from 511.80 to 372.15 and aerial camera error from 0.2504 to 0.0853. On 66 urban scenarios, the authors report 83.3% event success with both a draft and caption, versus 31.8% for text-only SWM1.",
+        "zh": "表 2 中，SWM2（TF）的街景 FVD 从 511.80 降至 372.15，空中相机轨迹误差从 0.2504 降至 0.0853。在 66 个城市场景上，作者报告同时使用草图和描述时的事件生成成功率为 83.3%，仅使用文本的 SWM1 为 31.8%。"
+      },
+      "caveat": {
+        "en": "These benchmarks measure generated video and camera adherence. The event comparison changes both model and conditioning and uses model-based judges. The paper does not report robot-policy transfer or field validation of the generated physical dynamics.",
+        "zh": "这些评测衡量生成视频质量与相机轨迹遵循程度。事件对照同时改变了模型和输入条件，使用模型评审。论文未报告机器人策略迁移，也未对生成的物理过程进行实地验证。"
+      },
+      "topics": [
+        "world-models",
+        "simulation",
+        "navigation"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "KAIST AI",
+            "zh": "韩国科学技术院 AI 研究生院（KAIST AI）"
+          },
+          {
+            "en": "NAVER AI Lab",
+            "zh": "NAVER AI 实验室"
+          },
+          {
+            "en": "NAVER LABS",
+            "zh": "NAVER LABS"
+          },
+          {
+            "en": "SNU AIIS",
+            "zh": "首尔大学人工智能研究所（SNU AIIS）"
+          }
+        ],
+        "source": 1
+      },
+      "sources": [
+        {
+          "label": {
+            "en": "arXiv submission and categories",
+            "zh": "arXiv 投稿记录与分类"
+          },
+          "url": "https://arxiv.org/abs/2612.05086"
+        },
+        {
+          "label": {
+            "en": "Versioned paper and author affiliations",
+            "zh": "首版论文与作者机构"
+          },
+          "url": "https://arxiv.org/html/2612.05086v1"
+        },
+        {
+          "label": {
+            "en": "Original Figure 2 · Agentic simulation pipeline",
+            "zh": "原版图 2 · 智能体仿真流程"
+          },
+          "url": "https://arxiv.org/html/2612.05086v1#S2.F2"
+        },
+        {
+          "label": {
+            "en": "Original Table 2 · Street and aerial generation",
+            "zh": "原版表 2 · 街景与空中视频生成"
+          },
+          "url": "https://arxiv.org/html/2612.05086v1#S3.T2"
+        },
+        {
+          "label": {
+            "en": "Paper §4.3 · Event simulation evaluation",
+            "zh": "论文 §4.3 · 事件仿真评测"
+          },
+          "url": "https://arxiv.org/html/2612.05086v1#S4.SS3"
+        },
+        {
+          "label": {
+            "en": "Authors’ project page and examples",
+            "zh": "作者项目页与示例"
+          },
+          "url": "https://seoul-world-model-2.github.io/"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "swm2-v1-figure-2.png",
+          "source": 2,
+          "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "title": {
+            "en": "Original Figure 2 · From a city query to video",
+            "zh": "原版图 2 · 从城市查询到视频"
+          },
+          "caption": {
+            "en": "In the Namsan flood example, the agent grounds the request in city records, chooses a camera route, and drafts reference frames for the world model.",
+            "zh": "以南山洪涝为例，智能体依据城市资料解析请求、选择相机路线，并为世界模型准备参考画面草图。"
+          },
+          "alt": {
+            "en": "Five-stage SWM2 workflow for understanding a request, grounding it geographically, planning the camera, drafting the scene and generating video. Feedback revises intermediate conditions.",
+            "zh": "SWM2 的五步流程包括理解请求、地理定位、相机规划、场景草拟和视频生成。验证反馈用于修订中间条件。"
+          },
+          "credit": {
+            "en": "Geon Yeong Park et al., arXiv v1, Fig. 2 · CC BY-NC-SA 4.0. Map data © OpenStreetMap contributors.",
+            "zh": "Geon Yeong Park 等，arXiv 首版，图 2 · CC BY-NC-SA 4.0。地图数据 © OpenStreetMap 贡献者。"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Table 2 excerpt · Street and aerial video generation",
+            "zh": "表 2 选录 · 街景与空中视频生成"
+          },
+          "caption": {
+            "en": "Published values under two matched training settings, self-forcing (SF) and teacher forcing (TF). Street scores average Busan and Ann Arbor. The aerial test covers 20 trajectories. Lower FVD and camera error are better.",
+            "zh": "选录自我强制（SF）和教师强制（TF）两种相同设置下的原始数值。街景为釜山与安娜堡的平均结果，空中评测包含 20 条轨迹。FVD 和相机轨迹误差越低越好。"
+          },
+          "row_heading": {
+            "en": "Model and setting",
+            "zh": "模型与设置"
+          },
+          "columns": [
+            {
+              "en": "Street FVD ↓",
+              "zh": "街景 FVD ↓"
+            },
+            {
+              "en": "Street CamErr ↓",
+              "zh": "街景相机误差 ↓"
+            },
+            {
+              "en": "Aerial FVD ↓",
+              "zh": "空中 FVD ↓"
+            },
+            {
+              "en": "Aerial CamErr ↓",
+              "zh": "空中相机误差 ↓"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "SWM1 (SF)",
+                "zh": "SWM1 (SF)"
+              },
+              "values": [
+                "561.45",
+                "0.2322",
+                "474.26",
+                "0.4166"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWM2 (SF)",
+                "zh": "SWM2 (SF)"
+              },
+              "values": [
+                "422.70",
+                "0.1286",
+                "370.09",
+                "0.1165"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWM1 (TF)",
+                "zh": "SWM1 (TF)"
+              },
+              "values": [
+                "511.80",
+                "0.1091",
+                "373.11",
+                "0.2504"
+              ]
+            },
+            {
+              "label": {
+                "en": "SWM2 (TF)",
+                "zh": "SWM2 (TF)"
+              },
+              "values": [
+                "372.15",
+                "0.1113",
+                "275.01",
+                "0.0853"
+              ]
+            }
+          ]
+        }
+      ],
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 3,
+        "rationale": {
+          "en": "Matched generation settings and disclosed sample sizes support the camera-control comparison. The contribution is evaluated on outdoor video simulation, with downstream robot validation still open.",
+          "zh": "相同生成设置与公开样本量支持相机控制对照。成果在户外视频仿真中验证，下游机器人验证仍待开展。"
         }
       }
     }
