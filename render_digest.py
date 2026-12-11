@@ -1,4 +1,5 @@
 """Validate editions and reading guides and render the self-contained research digest."""
+import argparse
 import base64
 import json
 import math
@@ -247,7 +248,7 @@ def validate_discovery(record, day, topics, edition):
         raise ValueError("Selected candidates and topics must match the published edition")
 
 
-def main():
+def main(expected_latest=None):
     topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
     for label in topics.values():
         bilingual(label)
@@ -261,6 +262,8 @@ def main():
         editions.append(edition)
     if not editions:
         raise SystemExit("No editions found")
+    if expected_latest is not None and editions[0]["date"] != expected_latest.isoformat():
+        raise SystemExit(f"Expected latest edition {expected_latest}, found {editions[0]['date']}")
     guides = []
     for path in sorted((ROOT / "guides").glob("*.json")):
         try:
@@ -307,4 +310,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--expect-latest", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                        help="require this edition to be the default before replacing the reader")
+    main(parser.parse_args().expect_latest)

@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-11",
+  "mode": "recorded",
+  "cutoff": "2026-12-11T10:09:29+08:00",
+  "note": {
+    "en": "Same-day reconciliation of the earlier dated report, the reader supplement and a targeted fresh scan. Original submission dates use Beijing time.",
+    "zh": "本次重跑核对既有日期报告、读者补录专题及本次定向检索结果。原始投稿日期使用北京时间。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "urls": [
+        "https://arxiv.org/list/cs.RO/new",
+        "https://arxiv.org/list/cs.CV/new"
+      ],
+      "note": {
+        "en": "Rechecked both listings, showing December 10 announcements, then checked versioned paper pages.",
+        "zh": "复查时两份列表均显示 12 月 10 日公告，随后核对论文版本页。"
+      }
+    },
+    {
+      "id": "reader",
+      "status": "checked",
+      "urls": [
+        "https://arxiv.org/html/2611.31115v1",
+        "https://arxiv.org/html/2612.12963v1",
+        "https://arxiv.org/html/2612.15409v1",
+        "https://arxiv.org/html/2612.14252v1",
+        "https://arxiv.org/html/2612.14271v1",
+        "https://arxiv.org/html/2612.15037v1",
+        "https://arxiv.org/html/2612.11463v1",
+        "https://arxiv.org/html/2612.12494v1",
+        "https://vision.insait.ai/publications/"
+      ],
+      "note": {
+        "en": "Eight resolved nominations and one outstanding author clue.",
+        "zh": "八项推荐已有明确匹配，一项作者线索仍待确认。"
+      }
+    },
+    {
+      "id": "release",
+      "status": "partial",
+      "urls": [
+        "https://horizonrobotics.github.io/HWM/",
+        "https://huggingface.co/datasets/savoji/flash-pi0-a10g-round-latency",
+        "https://huggingface.co/RainyBot/SeGo-WAM-LeRobot-RoboTwin-Full"
+      ],
+      "note": {
+        "en": "Inspected the official project and the two nominated release cards.",
+        "zh": "核对项目官网和两项发布记录。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2611.31115",
+      "work_id": "arxiv:2611.31115",
+      "title": "RUIBench: What Makes a Good Robot-Use Interface?",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/html/2611.31115v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "RUIBench shows how robot interfaces change agent success",
+        "zh": "RUIBench 量化机器人接口对任务成功率的影响"
+      }
+    },
+    {
+      "id": "arxiv:2612.12963",
+      "work_id": "arxiv:2612.12963",
+      "title": "WildTrack3D: Metric 3D Tracking in the Wild",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/html/2612.12963v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "WildTrack3D maintains metric 3D tracks across frames",
+        "zh": "WildTrack3D 跨帧跟踪物体的度量三维位置"
+      }
+    },
+    {
+      "id": "arxiv:2612.15409",
+      "work_id": "arxiv:2612.15409",
+      "title": "Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.15409v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Aion reconstructs and forecasts 3D motion in continuous time",
+        "zh": "Aion 在连续时间中重建并预测三维运动"
+      }
+    },
+    {
+      "id": "arxiv:2612.14252",
+      "work_id": "arxiv:2612.14252",
+      "title": "Follow the BEEP: Belief over Entities for Embodied Spatial Perception",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.14252v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning",
+        "spatial-memory"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "BEEP lets embodied agents use uncertainty to choose where to look",
+        "zh": "BEEP 让具身智能体根据不确定性选择观察位置"
+      }
+    },
+    {
+      "id": "arxiv:2612.14271",
+      "work_id": "arxiv:2612.14271",
+      "title": "FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.14271v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "FreeGround maps language to free space, surfaces and objects",
+        "zh": "FreeGround 将语言指代定位到空间、表面和物体"
+      }
+    },
+    {
+      "id": "arxiv:2612.15037",
+      "work_id": "arxiv:2612.15037",
+      "title": "Latent Geometry Compression for Spatially Intelligent Multimodal LLMs",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.15037v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "GeoZip distills scene geometry into compact visual tokens",
+        "zh": "GeoZip 将场景几何蒸馏到少量视觉 token"
+      }
+    },
+    {
+      "id": "arxiv:2612.11463",
+      "work_id": "arxiv:2612.11463",
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/html/2612.11463v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "CausalViT encodes streaming video with fixed history memory",
+        "zh": "CausalViT 用固定大小的历史状态编码视频流"
+      }
+    },
+    {
+      "id": "arxiv:2612.12494",
+      "work_id": "arxiv:2612.12494",
+      "title": "Looped Foundation Transformer for Video Geometry",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/html/2612.12494v1",
+      "channels": [
+        "reader",
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "LoFT refines video geometry and camera poses in two loops",
+        "zh": "LoFT 用两层循环细化视频几何与相机位姿"
+      }
+    },
+    {
+      "id": "arxiv:2612.13810",
+      "work_id": "arxiv:2612.13810",
+      "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.13810v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Apexio calls its planner when the fast control loop needs help",
+        "zh": "Apexio 在快速控制环需要帮助时才调用规划器"
+      }
+    },
+    {
+      "id": "arxiv:2612.13815",
+      "work_id": "arxiv:2612.13815",
+      "title": "Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.13815v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "DRIVE estimates when policy testing is sufficient for deployment",
+        "zh": "DRIVE 估计策略测试何时足以支持部署"
+      }
+    },
+    {
+      "id": "arxiv:2612.09718",
+      "work_id": "arxiv:2612.09718",
+      "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/html/2612.09718v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "DexWAM transfers human video pretraining to dexterous hands",
+        "zh": "DexWAM 将人类视频预训练迁移到灵巧手"
+      }
+    },
+    {
+      "id": "arxiv:2612.14646",
+      "work_id": "arxiv:2612.14646",
+      "title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.14646v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "embodied-reasoning"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "RoboEscape separates planning failures from execution failures",
+        "zh": "RoboEscape 将规划失败与执行失败分开诊断"
+      }
+    },
+    {
+      "id": "release:horizonrobotics:hwm-0-robotwin",
+      "work_id": "release:horizonrobotics:hwm-0-robotwin",
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "published": "2026-12-09",
+      "primary_url": "https://horizonrobotics.github.io/HWM/",
+      "channels": [
+        "release"
+      ],
+      "topics": [
+        "world-models",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "HWM-0 learns prediction and action from mixed physical experience",
+        "zh": "HWM-0 从多种物理交互数据中学习预测和动作"
+      }
+    },
+    {
+      "id": "arxiv:2612.01746",
+      "work_id": "arxiv:2612.01746",
+      "title": "Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/html/2612.01746v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "robot-models",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A framework review finds a gap in how systems verify success",
+        "zh": "框架综述发现系统对成功判定的验证存在缺口"
+      }
+    },
+    {
+      "id": "arxiv:2612.15487",
+      "work_id": "arxiv:2612.15487",
+      "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.15487v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation",
+        "world-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Depth and edge overlays help a coding agent locate errors in a reconstructed room.",
+        "zh": "深度差异与边缘叠加帮助编程智能体找出重建房间中的错位。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15470",
+      "work_id": "arxiv:2612.15470",
+      "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.15470v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "reinforcement-learning",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Phycoder trains a model to issue robot motions with a bounded history on LIBERO.",
+        "zh": "Phycoder 在 LIBERO 上用有界历史记录训练模型输出机器人动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15479",
+      "work_id": "arxiv:2612.15479",
+      "title": "RobotArena∞ 360",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15479",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Published in the December 10 main edition.",
+        "zh": "已刊于 12 月 10 日正式日报。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13812",
+      "work_id": "arxiv:2612.13812",
+      "title": "C-WARP",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13812",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The paper is verified. An embeddable original figure or demo is still pending.",
+        "zh": "已核实论文，待确认可嵌入的作者原图或演示。"
+      }
+    },
+    {
+      "id": "dataset:savoji:flash-pi0-a10g-round-latency",
+      "work_id": "dataset:savoji:flash-pi0-a10g-round-latency",
+      "title": "FLASH latency trace",
+      "published": "2026-12-11",
+      "primary_url": "https://huggingface.co/datasets/savoji/flash-pi0-a10g-round-latency",
+      "channels": [
+        "release"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "No representative original figure for this reproduction was verified on the release card.",
+        "zh": "尚未从发布记录中核实能代表此次复现实验的原图。"
+      }
+    },
+    {
+      "id": "release:rainybot:segowam-lerobot",
+      "work_id": "release:rainybot:segowam-lerobot",
+      "title": "SeGo-WAM LeRobot conversion",
+      "published": "2026-12-11",
+      "primary_url": "https://huggingface.co/RainyBot/SeGo-WAM-LeRobot-RoboTwin-Full",
+      "channels": [
+        "release"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "No original visual showing this checkpoint conversion was verified.",
+        "zh": "尚未核实能展示本次权重转换的作者原图或演示。"
+      }
+    },
+    {
+      "id": "clue:van-gool",
+      "work_id": "clue:van-gool",
+      "title": "Van Gool",
+      "published": null,
+      "primary_url": "https://vision.insait.ai/publications/",
+      "channels": [
+        "reader"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "An author name matches several publications.",
+        "zh": "作者姓名对应多篇文献，仍待明确。"
+      }
+    }
+  ]
+}
