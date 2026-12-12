@@ -2,8 +2,8 @@
   "date": "2026-12-12",
   "window_start": "2026-11-22",
   "intro": {
-    "en": "Five studies examine what a robot can infer from contact, camera views and simulation. Three catch-up entries retain their original submission dates.",
-    "zh": "本期五项研究关注机器人怎样利用接触、视觉与仿真判断任务进度和操作结果。其中三项为回查补录，保留原始投稿日期。"
+    "en": "Ten findings cover robot manipulation, physical policy evaluation, memory, visual navigation and world models. Four catch-up entries retain their original submission dates, including the reader-nominated RoboLINE.",
+    "zh": "本期十项研究覆盖机器人操作、真机策略评测、记忆、视觉导航与世界模型。四项回查补录保留原始投稿日期，其中包括读者推荐的 RoboLINE。"
   },
   "briefing": [
     {
@@ -54,6 +54,84 @@
           "label": {
             "en": "C-WARP",
             "zh": "C-WARP"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How quickly does new experience change a policy?",
+        "zh": "新经验多久能改变策略？"
+      },
+      "summary": {
+        "en": "Live Imitation updates weights during task execution. WM4VLA instead forecasts the image at execution time to reduce planning staleness.",
+        "zh": "Live Imitation 在任务执行期间更新权重，WM4VLA 则预测执行时刻的图像，缓解规划依据过时的问题。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.16126",
+          "label": {
+            "en": "Live Imitation",
+            "zh": "Live Imitation"
+          }
+        },
+        {
+          "id": "arxiv:2612.17132",
+          "label": {
+            "en": "WM4VLA",
+            "zh": "WM4VLA"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What should a score tell us?",
+        "zh": "分数应该说明什么？"
+      },
+      "summary": {
+        "en": "PhAIL estimates physical task completion while accounting for task difficulty. TouchMeter measures event-grounded progress and ranking. Their percentages refer to different evaluation tasks.",
+        "zh": "PhAIL 在考虑任务难度后估计真机完成率，TouchMeter 衡量基于交互事件的进度与排序，两者百分比对应不同评测任务。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.16633",
+          "label": {
+            "en": "PhAIL",
+            "zh": "PhAIL"
+          }
+        },
+        {
+          "id": "arxiv:2612.17163",
+          "label": {
+            "en": "TouchMeter",
+            "zh": "TouchMeter"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where should the robot or camera look?",
+        "zh": "机器人或相机应该看向哪里？"
+      },
+      "summary": {
+        "en": "The reader-nominated RoboLINE balances speaker attention and navigation. LTA tests whether generated camera routes stay consistent over time.",
+        "zh": "读者推荐的 RoboLINE 协调话者注意与导航，LTA 检验生成视频中的相机路径能否随时间保持一致。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.06297",
+          "label": {
+            "en": "RoboLINE backfill",
+            "zh": "RoboLINE 补录"
+          }
+        },
+        {
+          "id": "arxiv:2612.15909",
+          "label": {
+            "en": "LTA",
+            "zh": "LTA"
           }
         }
       ]
@@ -228,135 +306,29 @@
         "zh": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events"
       },
       "summary": {
-        "en": "TouchMeter uses contact signals during training so an RGB-only model can score progress through a manipulation task.",
-        "zh": "TouchMeter 在训练时借助接触信号，使模型在推理时仅看 RGB 画面也能判断操作进度。"
+        "en": "TouchMeter learns interaction events from touch and gripper state to improve RGB-based task-progress estimates.",
+        "zh": "TouchMeter 从触觉与夹爪状态学习交互事件，改善仅用 RGB 图像的任务进度估计。"
       },
       "problem": {
-        "en": "Arm motion can continue even when a grasp has failed. How can a reward model distinguish movement from progress?",
-        "zh": "抓取失败后机械臂仍可能继续移动。奖励模型怎样判断任务是否真的向前推进？"
+        "en": "Arm motion can look like progress even when a grasp or release has not happened.",
+        "zh": "机械臂移动看起来像有进展，实际抓取或释放却可能尚未发生。"
       },
       "method": {
-        "en": "Tactile changes and gripper transitions identify contact events. A 4B model combines visual history with a pretrained encoder to estimate progress, event timing and time to the next event.",
-        "zh": "作者用触觉变化和夹爪状态切换定位接触事件，再用 40 亿参数模型结合视觉历史与预训练编码器，估计进度、事件发生时刻及距下一事件的时间。"
+        "en": "Pretrain an encoder across visual, tactile and gripper-state subsets, then fuse its frozen tokens with a 4B multimodal model. Predict task progress, interaction keyframes and the time to the next event.",
+        "zh": "在视觉、触觉与夹爪状态的不同模态子集上预训练编码器，将冻结的令牌与 4B 多模态模型融合，联合预测任务进度、交互关键帧和距下个事件的时间。"
       },
       "outcome": {
-        "en": "On held-out RBM-EVAL data, the RGB-only model reached 0.95 on VOC-last and 0.74 on trajectory ranking. On the same protocol VLAC-8B scored 0.77 and 0.03.",
-        "zh": "在 RBM-EVAL 分布外数据上，仅使用 RGB 的模型在 VOC-last 上得到 0.95，轨迹排序相关性为 0.74；同一协议下 VLAC-8B 分别为 0.77 和 0.03。"
+        "en": "On RGB-only RBM-EVAL out-of-distribution evaluation, TouchMeter reports VOC-last 0.95 and Kendall tau-a 0.74. In language-video matching on 233 successful OOD trajectories paired with 41 instructions, Top-1 is 90.77% versus 64.96% for RynnValue-4B.",
+        "zh": "在仅用 RGB 的 RBM-EVAL 分布外评测中，TouchMeter 的 VOC-last 为 0.95，Kendall tau-a 为 0.74。将 233 条成功的分布外轨迹与 41 条指令配对做语言视频匹配，Top-1 为 90.77%，RynnValue-4B 为 64.96%。"
       },
       "caveat": {
-        "en": "These two scores measure progress estimation and ranking on recorded trajectories. They do not measure the success rate of a deployed robot.",
-        "zh": "这两个数值衡量既有轨迹上的进度估计和排序。实际部署的任务成功率需要另行评测。"
+        "en": "Progress correlation and language-video matching measure a reward model's predictions. They do not directly give a robot policy's task success rate. The paper promises model, code and dataset releases.",
+        "zh": "进度相关性与语言视频匹配衡量奖励模型的预测，策略任务成功率需要另行评测。论文承诺后续发布模型、代码与数据。"
       },
       "topics": [
         "robot-models",
         "manipulation",
-        "reinforcement-learning"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.17163v1",
-          "label": {
-            "en": "Versioned paper and results",
-            "zh": "论文首版与评测结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.17163v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿记录"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.17163v1#S3.F4",
-          "label": {
-            "en": "Figure 4",
-            "zh": "图 4"
-          }
-        }
-      ],
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "title": {
-            "en": "Figure 4",
-            "zh": "图 4"
-          },
-          "caption": {
-            "en": "The diagram follows touch and gripper signals through pretraining and shows the three predictions made from visual history.",
-            "zh": "原图标出触觉、夹爪信号进入预训练的位置，以及模型如何根据视觉历史做出三项预测。"
-          },
-          "alt": {
-            "en": "The diagram follows touch and gripper signals through pretraining and shows the three predictions made from visual history.",
-            "zh": "原图标出触觉、夹爪信号进入预训练的位置，以及模型如何根据视觉历史做出三项预测。"
-          },
-          "source": 2,
-          "preview_url": "https://arxiv.org/html/2612.17163v1/framework.png",
-          "credit": {
-            "en": "Zijian Wu et al. · original figure",
-            "zh": "作者原图 · Zijian Wu et al."
-          }
-        },
-        {
-          "kind": "table",
-          "source": 0,
-          "title": {
-            "en": "Reported results",
-            "zh": "论文结果"
-          },
-          "caption": {
-            "en": "Table 4, RGB-only out-of-distribution evaluation. Higher is better for both measures.",
-            "zh": "表 4，仅输入 RGB 的分布外评测，两项指标均越高越好。"
-          },
-          "row_heading": {
-            "en": "Measure",
-            "zh": "指标"
-          },
-          "columns": [
-            {
-              "en": "Reported value",
-              "zh": "报告值"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "TouchMeter · VOC-last",
-                "zh": "TouchMeter · VOC-last"
-              },
-              "values": [
-                "0.95"
-              ]
-            },
-            {
-              "label": {
-                "en": "VLAC-8B · VOC-last",
-                "zh": "VLAC-8B · VOC-last"
-              },
-              "values": [
-                "0.77"
-              ]
-            },
-            {
-              "label": {
-                "en": "TouchMeter · Kendall τₐ",
-                "zh": "TouchMeter · Kendall τₐ"
-              },
-              "values": [
-                "0.74"
-              ]
-            },
-            {
-              "label": {
-                "en": "VLAC-8B · Kendall τₐ",
-                "zh": "VLAC-8B · Kendall τₐ"
-              },
-              "values": [
-                "0.03"
-              ]
-            }
-          ]
-        }
+        "benchmarks"
       ],
       "affiliations": {
         "organizations": [
@@ -369,7 +341,7 @@
             "zh": "SIMATE"
           },
           {
-            "en": "Caltech",
+            "en": "California Institute of Technology",
             "zh": "加州理工学院"
           },
           {
@@ -377,7 +349,7 @@
             "zh": "复旦大学"
           },
           {
-            "en": "SUSTech",
+            "en": "Southern University of Science and Technology",
             "zh": "南方科技大学"
           },
           {
@@ -385,21 +357,141 @@
             "zh": "上海交通大学"
           },
           {
-            "en": "HKUST",
+            "en": "The Hong Kong University of Science and Technology",
             "zh": "香港科技大学"
           }
         ],
-        "source": 0
+        "source": 2
       },
       "rating": {
         "evidence": 4,
         "contribution": 4,
         "relevance": 5,
         "rationale": {
-          "en": "The shared ranking protocol directly tests the RGB-only reward estimator.",
-          "zh": "统一的轨迹排序协议可以直接检验仅看 RGB 的奖励估计器。"
+          "en": "Unified evaluation with multiple public reward models and controlled ablations strengthens the result; policy-level benefits require their own task evidence.",
+          "zh": "统一协议下比较多种公开奖励模型并做消融增强了证据，策略层面的收益仍需结合具体任务判断。"
         }
-      }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17163v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17163v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.17163v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17163v1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://zijian-wu.github.io/TouchMeter/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.17163v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · Contact events and task progress",
+            "zh": "图 1 · 接触事件与任务进度"
+          },
+          "caption": {
+            "en": "A tube-transfer sequence connects contact and release events to tactile changes and progress predictions.",
+            "zh": "试管转移序列将接触、释放事件与触觉变化、进度预测对应。"
+          },
+          "alt": {
+            "en": "A tube-transfer sequence connects contact and release events to tactile changes and progress predictions.",
+            "zh": "试管转移序列将接触、释放事件与触觉变化、进度预测对应。"
+          },
+          "credit": {
+            "en": "Zijian Wu et al., arXiv v1",
+            "zh": "Zijian Wu et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "RBM-EVAL and language-video matching use distinct metrics. Matching uses 233 trajectories and 41 instructions.",
+            "zh": "RBM-EVAL 与语言视频匹配采用不同指标，匹配任务包含 233 条轨迹和 41 条指令。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "OOD VOC-last · RGB only",
+                "zh": "分布外 VOC-last · 仅 RGB"
+              },
+              "values": [
+                "0.95"
+              ]
+            },
+            {
+              "label": {
+                "en": "OOD ranking · Kendall tau-a",
+                "zh": "分布外排序 · Kendall tau-a"
+              },
+              "values": [
+                "0.74"
+              ]
+            },
+            {
+              "label": {
+                "en": "TouchMeter · matching Top-1",
+                "zh": "TouchMeter · 匹配 Top-1"
+              },
+              "values": [
+                "90.77%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RynnValue-4B · same matching task",
+                "zh": "RynnValue-4B · 同一匹配任务"
+              },
+              "values": [
+                "64.96%"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "arxiv:2611.30047",
@@ -854,6 +946,877 @@
           ]
         }
       ]
+    },
+    {
+      "id": "arxiv:2612.16126",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Aneesh Muppidi et al. · arXiv v1",
+      "title": {
+        "en": "Live Imitation: Robot Learning in Minutes",
+        "zh": "Live Imitation: Robot Learning in Minutes"
+      },
+      "summary": {
+        "en": "Continual human corrections and immediate weight updates shorten the time to learn a new bimanual task.",
+        "zh": "持续收集人工纠正并即时更新策略，缩短双臂新任务的学习时间。"
+      },
+      "problem": {
+        "en": "Offline demonstrations and separate training stages add wall-clock time before a robot can learn from intervention.",
+        "zh": "离线示范采集和独立训练阶段，会增加机器人开始从人工干预中学习之前的等待时间。"
+      },
+      "method": {
+        "en": "Start with a random policy, train concurrently with intervention collection, and serve the newest weights at every query, including mid-episode. Use the collected experience to seed residual RL when precise corrections are difficult.",
+        "zh": "从随机策略开始，在收集人工干预的同时训练，每次策略查询都加载最新权重，回合中也可更新。难以准确纠正的任务进一步用已有经验启动残差强化学习。"
+      },
+      "outcome": {
+        "en": "Across nine physical bimanual tasks, seven reach 88–100% success in 17–40 minutes from power-on. The two hardest reach 63–69% within an hour. At matched online-learning time, the method with optional RL exceeds prior human-in-the-loop methods by 12–25 percentage points.",
+        "zh": "九项双臂真机任务中，七项在开机后 17–40 分钟达到 88%–100% 成功率，两项最难任务在一小时内达到 63%–69%。按相同在线学习时间比较，含可选强化学习的方法比既有人工在环方法高 12–25 个百分点。"
+      },
+      "caveat": {
+        "en": "Human interventions remain part of training. Reported time includes power-on and data collection, and the two hardest tasks retain substantial failures. The success range combines imitation and optional RL variants.",
+        "zh": "训练仍依赖人工干预。计时包括开机和采集数据，两项最难任务仍有较多失败。成功率范围涵盖模仿学习及可选强化学习变体。"
+      },
+      "topics": [
+        "manipulation",
+        "reinforcement-learning"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Nine physical tasks and a wall-clock comparison support the efficiency claim; human intervention and harder-task failures limit generality.",
+          "zh": "九项真机任务与实际耗时对比支持效率结论，人工干预需求和困难任务失败限制了泛化范围。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16126v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16126v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.16126v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16126v1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://aneeshers.github.io/live-imitation/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16126v1/fig1_teaser_grid.png",
+          "title": {
+            "en": "Figure 1 · Learning bimanual tasks",
+            "zh": "图 1 · 双臂任务学习"
+          },
+          "caption": {
+            "en": "Nine real-world tasks and learning time from robot power-on.",
+            "zh": "九项真机任务及从机器人开机起计算的学习时间。"
+          },
+          "alt": {
+            "en": "Nine real-world tasks and learning time from robot power-on.",
+            "zh": "九项真机任务及从机器人开机起计算的学习时间。"
+          },
+          "credit": {
+            "en": "Aneesh Muppidi et al., arXiv v1",
+            "zh": "Aneesh Muppidi et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Ranges cover task-dependent results with optional residual RL.",
+            "zh": "范围覆盖不同任务及可选残差强化学习设置。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Physical bimanual tasks",
+                "zh": "双臂真机任务"
+              },
+              "values": [
+                "9"
+              ]
+            },
+            {
+              "label": {
+                "en": "Seven tasks · time from power-on",
+                "zh": "七项任务 · 开机后学习时间"
+              },
+              "values": [
+                "17–40 min"
+              ]
+            },
+            {
+              "label": {
+                "en": "Seven tasks · success rate",
+                "zh": "七项任务 · 成功率"
+              },
+              "values": [
+                "88–100%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Two hardest tasks · within one hour",
+                "zh": "两项最难任务 · 一小时内成功率"
+              },
+              "values": [
+                "63–69%"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.16633",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Sergey Arkhangelskiy et al. · arXiv v1",
+      "title": {
+        "en": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+        "zh": "PhAIL: Real-Robot Policy Benchmarking from First Principles"
+      },
+      "summary": {
+        "en": "PhAIL estimates comparable task-completion rates while accounting for task and session differences.",
+        "zh": "PhAIL 在估计可比较的任务完成率时，显式处理任务与测试批次的差异。"
+      },
+      "problem": {
+        "en": "Raw averages mix policy ability with unequal task difficulty and session conditions.",
+        "zh": "直接取平均会把策略能力与不同任务难度、测试批次条件混在一起。"
+      },
+      "method": {
+        "en": "Run multiple policies on shared tabletop setups, fit an additive log-odds model for policy, task and session, then choose the next tests by expected information per minute. Report calibrated completion rates and 95% confidence intervals.",
+        "zh": "在共享桌面场景运行多种策略，用加性对数几率模型区分策略、任务和批次影响，再按每分钟预期信息增益安排下一轮测试，报告校准完成率及 95% 置信区间。"
+      },
+      "outcome": {
+        "en": "The paper evaluates 3,800 physical trials across 289 DROID tasks and validates the estimator on a 10,000-run simulation bank. Its paper snapshot reports human teleoperation at 95.6% and the leading autonomous model at 81.1%; every autonomous paradigm remains at or below 37% on multi-step tasks.",
+        "zh": "论文包含 289 项 DROID 任务上的 3,800 次真机试验，并用 10,000 次仿真运行验证估计方法。论文快照中人工遥操作为 95.6%，最强自主模型为 81.1%；各类自主方法在多步骤任务上均不超过 37%。"
+      },
+      "caveat": {
+        "en": "These are calibrated estimates from the versioned paper. The live leaderboard has a different dated snapshot and different values. Rankings depend on the task distribution, reference policies and estimator assumptions.",
+        "zh": "这些数值是版本论文中的校准估计。在线榜单采用另一日期快照，数值有所不同。排名依赖任务分布、参考策略和估计模型假设。"
+      },
+      "topics": [
+        "benchmarks",
+        "manipulation"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Positronic Robotics",
+            "zh": "Positronic Robotics"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical trials span many tasks and quantify uncertainty; calibrated scores depend on benchmark composition and model assumptions.",
+          "zh": "大量真机任务并量化不确定性是优势，校准分数仍取决于任务构成与统计模型假设。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16633v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16633v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.16633v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16633v1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://phail.ai/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16633v1/figures/droid_cloth.jpg",
+          "title": {
+            "en": "Figure 1 detail · DROID cloth setup",
+            "zh": "图 1 局部 · DROID 布料任务场景"
+          },
+          "caption": {
+            "en": "An original setup photograph from the real-robot benchmark. It shows one of the task families.",
+            "zh": "真机基准中的原始场景照片，展示其中的布料任务类型。"
+          },
+          "alt": {
+            "en": "An original setup photograph from the real-robot benchmark. It shows one of the task families.",
+            "zh": "真机基准中的原始场景照片，展示其中的布料任务类型。"
+          },
+          "credit": {
+            "en": "Sergey Arkhangelskiy et al., arXiv v1",
+            "zh": "Sergey Arkhangelskiy et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Paper snapshot; calibrated estimates differ from raw averages and the changing live board.",
+            "zh": "采用论文快照，校准估计与原始平均值、持续变化的在线榜单有不同口径。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Physical trials / DROID tasks",
+                "zh": "真机试验／DROID 任务"
+              },
+              "values": [
+                "3,800 / 289"
+              ]
+            },
+            {
+              "label": {
+                "en": "Estimator simulation validation",
+                "zh": "估计方法仿真验证"
+              },
+              "values": [
+                "10,000 runs"
+              ]
+            },
+            {
+              "label": {
+                "en": "Human teleoperation · paper snapshot",
+                "zh": "人工遥操作 · 论文快照"
+              },
+              "values": [
+                "95.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Autonomous multi-step tasks",
+                "zh": "自主方法的多步骤任务"
+              },
+              "values": [
+                "≤37%"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.17132",
+      "type": "paper",
+      "published": "2026-12-11",
+      "byline": "Kangye Ji et al. · arXiv v1",
+      "title": {
+        "en": "Real-Time VLAs with World Model Foresight",
+        "zh": "Real-Time VLAs with World Model Foresight"
+      },
+      "summary": {
+        "en": "WM4VLA predicts the image the robot will see when its next action chunk executes.",
+        "zh": "WM4VLA 预测下一段动作执行时机器人将看到的画面。"
+      },
+      "problem": {
+        "en": "Asynchronous VLA inference avoids waiting but plans from images captured before the actions will execute.",
+        "zh": "异步 VLA 推理减少等待，但规划所依据的图像早于动作实际执行时刻。"
+      },
+      "method": {
+        "en": "Forecast the observation at a latency-dependent horizon while committed actions execute, then run the VLA on that forecast. A horizon-conditioned model skips intermediate frames and uses distillation and inference acceleration.",
+        "zh": "在机器人执行已提交动作期间，按推理延迟确定预测跨度，生成未来观测后交给 VLA。按跨度条件化的模型跳过中间帧，并结合蒸馏与推理加速。"
+      },
+      "outcome": {
+        "en": "On physical conveyor picking, WM4VLA succeeds in 31/50 trials (62%) versus RTC's 26/50 (52%). Mean completion time among successes is 18.04 s versus 19.72 s. The world-model component takes 31.3 ms on an RTX 4090, down from 4,178.7 ms before acceleration.",
+        "zh": "真机传送带抓取中，WM4VLA 为 31/50 次成功（62%），RTC 为 26/50（52%）；成功试验的平均完成时间分别为 18.04 秒和 19.72 秒。RTX 4090 上世界模型组件从加速前的 4,178.7 毫秒降至 31.3 毫秒。"
+      },
+      "caveat": {
+        "en": "The physical comparison uses 50 trials per method on one dynamic picking setup. The 31.3 ms figure measures the world model component; the reported mean end-to-end latency is 144.71 ms.",
+        "zh": "真机比较集中于一个动态抓取场景，每种方法 50 次试验。31.3 毫秒衡量世界模型组件，论文报告的平均端到端延迟为 144.71 毫秒。"
+      },
+      "topics": [
+        "robot-models",
+        "world-models",
+        "manipulation"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Velabot AI",
+            "zh": "Velabot AI"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched physical trials and a component latency breakdown support the claim; the hardware task coverage is narrow.",
+          "zh": "同条件真机试验与延迟分解支持结论，真机任务覆盖范围较窄。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17132v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17132v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.17132v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17132v1#S5.T3",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.17132v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · Forecasting execution-time observations",
+            "zh": "图 1 · 预测执行时刻的观测"
+          },
+          "caption": {
+            "en": "Compare synchronous inference, asynchronous inference from stale images, and world-model foresight.",
+            "zh": "对照同步推理、使用过时画面的异步推理，以及世界模型前瞻。"
+          },
+          "alt": {
+            "en": "Compare synchronous inference, asynchronous inference from stale images, and world-model foresight.",
+            "zh": "对照同步推理、使用过时画面的异步推理，以及世界模型前瞻。"
+          },
+          "credit": {
+            "en": "Kangye Ji et al., arXiv v1",
+            "zh": "Kangye Ji et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Tables 3, 4 and 17. Completion times include successful trials only; latency components use the reported RTX 4090 setup.",
+            "zh": "据表 3、4、17。完成时间只统计成功试验，延迟来自论文报告的 RTX 4090 设置。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "WM4VLA · real picking",
+                "zh": "WM4VLA · 真机抓取"
+              },
+              "values": [
+                "31/50 · 62%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RTC · real picking",
+                "zh": "RTC · 真机抓取"
+              },
+              "values": [
+                "26/50 · 52%"
+              ]
+            },
+            {
+              "label": {
+                "en": "WM4VLA · time among successful trials",
+                "zh": "WM4VLA · 成功试验平均用时"
+              },
+              "values": [
+                "18.04 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "World model / mean end-to-end latency",
+                "zh": "世界模型／平均端到端延迟"
+              },
+              "values": [
+                "31.3 / 144.71 ms"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arxiv:2612.06297",
+      "type": "paper",
+      "published": "2026-12-04",
+      "byline": "Mingfei Chen et al. · arXiv v1",
+      "title": {
+        "en": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+        "zh": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos"
+      },
+      "summary": {
+        "en": "RoboLINE learns to move toward a destination while turning toward the current speaker.",
+        "zh": "RoboLINE 学习在走向目的地的同时，转向当前说话者。"
+      },
+      "problem": {
+        "en": "Human head turns mix navigation and conversational attention, while robot movement has different physical constraints.",
+        "zh": "人的头部转动混合了导航与对话注意，机器人运动还受不同的物理约束限制。"
+      },
+      "method": {
+        "en": "Use egocentric human video and spatial audio to track entities, identify speakers and forecast gaze. Separate timed Look commands from root motion, then adapt human motion through real-to-sim RL and retargeting.",
+        "zh": "利用人类第一视角视频与空间音频追踪实体、识别话者并预测视线，将定时 Look 指令与根部运动分开，再通过真实数据到仿真的强化学习和重定向适配动作。"
+      },
+      "outcome": {
+        "en": "On zero-shot Social-MP3D, adding timed Look changes RoboLINE arrival success from 53.47% to 52.08%, a 1.39-point drop. SocialNav-Map falls from 52.89% to 46.23%, a 6.66-point drop; Falcon falls from 48.76% to 31.80%, a 16.96-point drop.",
+        "zh": "在零样本 Social-MP3D 上，加入定时 Look 后，RoboLINE 到达成功率从 53.47% 变为 52.08%，下降 1.39 个百分点。SocialNav-Map 从 52.89% 降至 46.23%，下降 6.66 点；Falcon 从 48.76% 降至 31.80%，下降 16.96 点。"
+      },
+      "caveat": {
+        "en": "These are simulated navigation results driven by recorded human audiovisual data. The project visualizes a simulated G1. The table compares navigation success with Look enabled; speaker-orientation quality is evaluated separately.",
+        "zh": "这些结果来自使用人类录制视听数据的仿真导航，项目演示为仿真 G1。该表比较启用 Look 后的导航成功率，朝向话者的质量另有评测。"
+      },
+      "topics": [
+        "navigation",
+        "humanoids",
+        "robot-models"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "NVIDIA",
+            "zh": "NVIDIA"
+          },
+          {
+            "en": "University of Washington",
+            "zh": "华盛顿大学"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched Look-on/off tests isolate the navigation cost of attention. Physical humanoid deployment remains untested in the reported experiments.",
+          "zh": "配对的 Look 开关实验检验注意动作对导航的影响，所报告实验仍缺少实体人形机器人的部署测试。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.06297v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06297v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.06297v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06297v1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://research.nvidia.com/labs/amri/projects/RoboLINE/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.06297v1/main_framework.png",
+          "title": {
+            "en": "Figure 2 · Navigation and conversational attention",
+            "zh": "图 2 · 导航与对话注意"
+          },
+          "caption": {
+            "en": "Visual and audio entity tokens produce timed Look controls and motion plans, followed by robot retargeting.",
+            "zh": "视觉和音频实体令牌生成定时 Look 指令及运动规划，再映射到机器人动作。"
+          },
+          "alt": {
+            "en": "Visual and audio entity tokens produce timed Look controls and motion plans, followed by robot retargeting.",
+            "zh": "视觉和音频实体令牌生成定时 Look 指令及运动规划，再映射到机器人动作。"
+          },
+          "credit": {
+            "en": "Mingfei Chen et al., arXiv v1",
+            "zh": "Mingfei Chen et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1 means; uncertainties are available in the source table. Scores measure collision-free arrival.",
+            "zh": "表 1 的均值，不确定性见原表，分数衡量无碰撞到达。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "RoboLINE · Social-MP3D · no Look → Look",
+                "zh": "RoboLINE · Social-MP3D · 关闭→启用 Look"
+              },
+              "values": [
+                "53.47% → 52.08%"
+              ]
+            },
+            {
+              "label": {
+                "en": "SocialNav-Map · same setting",
+                "zh": "SocialNav-Map · 同条件"
+              },
+              "values": [
+                "52.89% → 46.23%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Falcon · same setting",
+                "zh": "Falcon · 同条件"
+              },
+              "values": [
+                "48.76% → 31.80%"
+              ]
+            }
+          ]
+        }
+      ],
+      "backfill": "reader"
+    },
+    {
+      "id": "arxiv:2612.15909",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Youngjoon Jeong et al. · arXiv v1",
+      "title": {
+        "en": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+        "zh": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention"
+      },
+      "summary": {
+        "en": "LTA learns camera controls that remain more consistent over longer generated video sequences.",
+        "zh": "LTA 学习在较长生成视频中保持更一致的相机控制。"
+      },
+      "problem": {
+        "en": "Locally valid latent actions between pairs of views can disagree when composed across a long camera route.",
+        "zh": "视角对之间局部有效的潜在动作，在组成长相机路径时可能相互矛盾。"
+      },
+      "method": {
+        "en": "Represent latent actions as orthogonal matrices and use relative transforms inside attention. Train on novel-view reconstruction, then transfer the frozen action encoder to a video diffusion model.",
+        "zh": "把潜在动作表示为正交矩阵，在注意力内部使用相对变换。先通过新视角重建训练，再将冻结的动作编码器迁移到视频扩散模型。"
+      },
+      "outcome": {
+        "en": "For 192-frame video generation in Table 4, camera-pose AUC at 30 degrees is 51.7 in frames 1–64 and 42.0 in frames 129–192, an 18.8% relative drop. XFactor+Compose falls from 51.0 to 28.0, a 45.1% drop. LTA also reports NVS pose-transfer FID 6.75 versus XFactor's 6.22.",
+        "zh": "表 4 的 192 帧生成中，30 度阈值相机位姿 AUC 在第 1–64 帧为 51.7，第 129–192 帧为 42.0，相对下降 18.8%；XFactor+Compose 从 51.0 降至 28.0，下降 45.1%。另一个新视角位姿迁移评测中，LTA 的 FID 为 6.75，XFactor 为 6.22。"
+      },
+      "caveat": {
+        "en": "The evidence measures camera control and synthesized views, with no robot policy evaluation. Pose consistency and image-distribution quality are different objectives. Its robotics connection is controllable scene generation for visual simulation.",
+        "zh": "证据衡量相机控制与合成视角，没有机器人策略评测。位姿一致性和图像分布质量是不同目标，与机器人的关联在于视觉仿真所需的可控场景生成。"
+      },
+      "topics": [
+        "world-models"
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          },
+          {
+            "en": "Massachusetts Institute of Technology",
+            "zh": "麻省理工学院"
+          },
+          {
+            "en": "KAIST",
+            "zh": "KAIST"
+          },
+          {
+            "en": "Reactor",
+            "zh": "Reactor"
+          },
+          {
+            "en": "University of Amsterdam",
+            "zh": "阿姆斯特丹大学"
+          },
+          {
+            "en": "Elorian AI",
+            "zh": "Elorian AI"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 3,
+        "rationale": {
+          "en": "Longer-than-training view and video tests quantify camera consistency. Robotics relevance is through visual simulation, without physical control experiments.",
+          "zh": "超出训练长度的视角与视频测试量化了相机一致性，机器人相关性来自视觉仿真，尚无实体控制实验。"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.15909v1",
+          "label": {
+            "en": "Versioned paper",
+            "zh": "版本论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15909v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.15909v1#page=1",
+          "label": {
+            "en": "Author affiliations",
+            "zh": "作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.15909v1",
+          "label": {
+            "en": "Published results",
+            "zh": "论文结果"
+          }
+        },
+        {
+          "url": "https://joon-stack.github.io/LTA/",
+          "label": {
+            "en": "Project and demonstrations",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.15909v1/method_overview.png",
+          "title": {
+            "en": "Figure 1 · Latent Transform Attention",
+            "zh": "图 1 · 潜在变换注意力"
+          },
+          "caption": {
+            "en": "Learn matrix-valued latent camera actions from view pairs, then use them to condition video generation.",
+            "zh": "从视角对学习矩阵形式的潜在相机动作，再用于条件化视频生成。"
+          },
+          "alt": {
+            "en": "Learn matrix-valued latent camera actions from view pairs, then use them to condition video generation.",
+            "zh": "从视角对学习矩阵形式的潜在相机动作，再用于条件化视频生成。"
+          },
+          "credit": {
+            "en": "Youngjoon Jeong et al., arXiv v1",
+            "zh": "Youngjoon Jeong et al.，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "title": {
+            "en": "Published results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4 camera-pose AUC at 30 degrees. This is a video-generation metric.",
+            "zh": "表 4 的 30 度阈值相机位姿 AUC，属于视频生成指标。"
+          },
+          "source": 3,
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LTA · 192-frame AUC · first → last 64 frames",
+                "zh": "LTA · 192 帧 AUC · 首→末 64 帧"
+              },
+              "values": [
+                "51.7 → 42.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "XFactor+Compose · same windows",
+                "zh": "XFactor+Compose · 同窗口"
+              },
+              "values": [
+                "51.0 → 28.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Relative drop · LTA / XFactor+Compose",
+                "zh": "相对下降 · LTA／XFactor+Compose"
+              },
+              "values": [
+                "18.8% / 45.1%"
+              ]
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "cutoff": "2026-12-12T09:44:13+08:00",
+  "updated_at": "2026-12-12T09:44:13+08:00"
 }

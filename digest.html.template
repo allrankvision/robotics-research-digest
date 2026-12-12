@@ -81,8 +81,8 @@
   figure { min-width:0; margin:0; border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:17px; }
   h3 { font-size:1rem; margin:0 0 12px; }
   figcaption { font-size:.82rem; color:var(--muted); margin-top:13px; }
-  .figure-preview { display:grid; justify-items:center; gap:8px; width:100%; padding:10px; color:var(--accent); }
-  .figure-preview img { display:block; max-width:100%; height:auto; max-height:clamp(140px, 24vw, 230px); object-fit:contain; }
+  .figure-preview { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; gap:8px; width:100%; padding:10px 0; color:var(--accent); }
+  .figure-preview img { display:block; width:100%; height:auto; }
   .figure-preview span { font-size:.85rem; font-weight:650; }
   .figure-action { color:var(--accent); font-size:.85rem; font-weight:650; margin-top:10px; }
   .figure-viewer { width:min(95vw,1520px); max-width:none; max-height:92vh; padding:0; border:1px solid var(--line); border-radius:10px; background:var(--white); color:var(--ink); }

@@ -4,6 +4,14 @@ The daily Codex automation researches and writes one edition. Open `index.html` 
 
 The same selector also offers reading guides. Each guide in `guides/` uses the digest’s bilingual cards, source links, and visuals. Guides use an editorial reading order and preserve original publication dates. Daily editions and discovery files are the inputs for coverage and trend reporting. To open the robotics RL guide directly, append `?guide=robotics-rl` to `index.html`.
 
+## Daily reader and publication
+
+This repository tracks robotics and embodied intelligence. AI accelerator and Agentic Coding research belong in their respective research-digest projects.
+
+Every daily run adds or reconciles `editions/YYYY-MM-DD.json` and `discovery/YYYY-MM-DD.json`, then uses the existing renderer to update `index.html`. The date selector shows `YYYY-MM-DD`, selects the latest edition by default, and displays its full content in the same reader. Follow the December 11 and December 12 editions for bilingual cards, original titles, credited author affiliations, original media, results tables, evidence limits, scores, briefing links, topic filters and archive search. Original figures fill the card's available width while preserving their aspect ratio.
+
+Run the daily workflow at 09:00 Asia/Shanghai. After research and reader validation succeed, commit the related edition, discovery, media, watchlist and generated-reader changes and publish to the repository's GitHub `main`. Reconcile remote updates before pushing and preserve other work in the checkout. Verify that the published `main` commit contains the same validated reader and date. Report the reading link, commit, new and backfilled item counts, and recorded coverage gaps. Same-day reruns update the existing issue. Advance the successful publication state after the remote update has been verified.
+
 ## Daily run
 
 1. Use the current date in Asia/Shanghai. Run a daily scan from the day after the latest earlier edition through today, with a two-day overlap for late indexing. Also scan the last 21 calendar days for relevant work missing from the archive. Check first submission and revision dates on the original paper, tagged release dates on GitHub, and dated project or dataset announcements. Surface missed work using its original publication date. If a substantive update is the reason for inclusion, state what changed and when.

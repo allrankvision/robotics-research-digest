@@ -29,5 +29,6 @@ Dates below are original arXiv v1 submission dates in Beijing time. / 下表的�
 
 ## Daily edition backfills / 日报补录
 
+- [RoboLINE](https://arxiv.org/abs/2612.06297) · Submitted 2026-12-04 (Beijing time), nominated 2026-12-11 · [2026-12-12 edition](index.html?edition=2026-12-12#research-arxiv%3A2612.06297)
 - [Seoul World Model 2](https://arxiv.org/abs/2612.05086) · Submitted 2026-12-03 · [2026-12-11 edition](index.html?edition=2026-12-11#research-arxiv%3A2612.05086)
 - [PhysHow](https://arxiv.org/abs/2612.17324) · Submitted 2026-12-11 (Beijing time) · [2026-12-11 edition](index.html?edition=2026-12-11#research-arxiv%3A2612.17324)
