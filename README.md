@@ -1,5 +1,7 @@
 # Robotics Research Digest
 
+[打开在线双语阅读器](https://allrankvision.github.io/robotics-research-digest/)
+
 A daily, evidence-focused digest of robotics papers, research blogs, and open-source releases for researchers and engineers.
 
 ## Read the digest
