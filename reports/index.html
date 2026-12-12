@@ -7,17 +7,32 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #faf8f2;
-      --ink: #1c2522;
-      --muted: #4d5c54;
-      --accent: #18634d;
-      --rule: #c6d1c7;
-      --panel: #eaf1ea;
+      --paper: #f8faff;
+      --ink: #192638;
+      --muted: #495b72;
+      --accent: #245489;
+      --rule: #c5d2e2;
+      --panel: #e8f0fa;
       font: 100%/1.6 "Instrument Sans", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    .page { width: min(72rem, 100%); margin: auto; padding: 3rem clamp(1.25rem, 5vw, 4rem); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 18% 0, #27486d 0, transparent 46rem),
+        linear-gradient(150deg, #101c2e, #0a1424 70%);
+    }
+    .page {
+      width: min(72rem, calc(100% - 2 * clamp(.65rem, 3vw, 2.5rem)));
+      margin: clamp(.65rem, 3vw, 2.5rem) auto;
+      padding: 3rem clamp(1.25rem, 5vw, 4rem);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 1rem;
+      box-shadow: 0 1.25rem 3.5rem #07101c80;
+    }
     h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; line-height: 1.15; }
     h1 { margin: 0; font-size: clamp(2.6rem, 7vw, 4.6rem); }
     h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); }
@@ -33,7 +48,7 @@
     .digest { padding: .15rem .35rem 1.75rem; }
     .summary { max-width: 72ch; font-size: 1.1rem; }
     .layout { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); gap: 2rem; align-items: start; }
-    nav { margin: 1rem 0; padding: 1rem; background: var(--panel); font-size: .9rem; }
+    nav { margin: 1rem 0; padding: 1rem; background: var(--panel); border-radius: .5rem; font-size: .9rem; }
     nav h2 { font: 700 .95rem/1.4 system-ui, sans-serif; }
     nav ol { margin: .5rem 0; padding-left: 1.25rem; }
     nav li + li { margin-top: .3rem; }
@@ -45,153 +60,663 @@
     :is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: 0; margin: .7rem 0 0; list-style: none; font-size: .9rem; }
     @media (max-width: 700px) {
-      .page { padding-top: 1.75rem; }
+      .page { padding: 1.5rem 1rem; border-radius: .65rem; }
       .layout { display: block; }
     }
+    @media print {
+      body { background: #fff; }
+      .page { width: 100%; margin: 0; padding: 0; background: #fff; border: 0; box-shadow: none; }
+      .layout { display: block; }
+      nav { display: none; }
+      article { break-inside: avoid; }
+    }
+
+    [data-copy="zh"] { display: none; }
+    body:has(#language-zh:checked) [data-copy="en"] { display: none; }
+    body:has(#language-zh:checked) [data-copy="zh"] { display: revert; }
+    .language-control { display: flex; flex-wrap: wrap; gap: .4rem; border: 0; padding: 0; margin: 0 0 1rem; }
+    .language-control legend { padding: 0; margin-bottom: .3rem; color: var(--muted); font-size: .8rem; }
+    .language-control input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+    .language-control label { padding: .25rem .75rem; border: 1px solid var(--rule); border-radius: .25rem; cursor: pointer; font-size: .9rem; }
+    .language-control input:checked + label { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .language-control input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main class="page">
-    <h1>Robotics Research Digest</h1>
-    <p><a href="../index.html">Latest editions and reading guides</a></p>
-    <p class="order">Newest first · All dates in Beijing time</p>
+    <fieldset class="language-control">
+  <legend><span data-copy="en" lang="en">Language</span><span data-copy="zh" lang="zh-Hans">语言</span></legend>
+  <input type="radio" id="language-en" name="language" value="en" checked>
+  <label for="language-en" lang="en">English</label>
+  <input type="radio" id="language-zh" name="language" value="zh">
+  <label for="language-zh" lang="zh-Hans">简体中文</label>
+</fieldset>
+    <h1><span data-copy="en" lang="en">Robotics Research Digest</span><span data-copy="zh" lang="zh-Hans">机器人研究日报</span></h1>
+    <p><a href="../index.html"><span data-copy="en" lang="en">Research reader and guides</span><span data-copy="zh" lang="zh-Hans">研究阅读器与专题指南</span></a></p>
+    <p class="order"><span data-copy="en" lang="en">Newest first · All dates in Beijing time</span><span data-copy="zh" lang="zh-Hans">最新一期在前 · 日期和时间均以北京时间为准</span></p>
     <details open>
-      <summary><time datetime="2026-12-09">December 9, 2026</time><span class="count">9 findings</span></summary>
+      <summary><time datetime="2026-12-11"><span data-copy="en" lang="en">December 11, 2026</span><span data-copy="zh" lang="zh-Hans">2026年12月11日</span></time><span class="count"><span data-copy="en" lang="en">18 findings</span><span data-copy="zh" lang="zh-Hans">18 项发现</span></span></summary>
       <div class="digest"><header>
-      
-      
-      <p class="meta">Search cutoff <time datetime="2026-12-09T16:17:00+08:00">16:17 Beijing time</time> · Primary window 24 hours</p>
-      <p class="summary">VAGA uses changes in robot motion to label subtasks in videos and publishes human annotations for comparison. GemNav’s on-board tests show that four-bit quantization can save memory while slowing inference. A soft-gripper dataset records exactly which simulated grasps changed outcome when replayed.</p>
-      <p class="meta">Ranked by editorial score out of 10. Evidence is worth 4 points, contribution 3, and practical usefulness 3. Ties favor evidence, then contribution, then title.</p>
+      <p class="meta"><span data-copy="en" lang="en">Primary window December 10 at 09:46 to <time datetime="2026-12-11T08:55:40+08:00">December 11 at 08:55 Beijing time</time></span><span data-copy="zh" lang="zh-Hans">主要检索窗口为北京时间 12 月 10 日 09:46 至 <time datetime="2026-12-11T08:55:40+08:00">12 月 11 日 08:55</time></span></p>
+      <p class="summary"><span data-copy="en" lang="en">RUIBench finds that changing the robot-use interface alone can substantially change simulated success. The reader backfill also covers video geometry, object tracking, and uncertainty-aware exploration. In the primary window, Apexio reduced planner token use while preserving success in its continuous-task test, and DRIVE estimated how much evidence is needed to choose a robot policy.</span><span data-copy="zh" lang="zh-Hans">RUIBench 发现，仅改变机器人操作接口就能显著影响仿真任务成功率。读者推荐补录还涵盖视频几何、物体追踪和基于不确定性的探索。在主要窗口内，Apexio 在连续任务测试中保持成功率并减少规划器的 token 开销，DRIVE 则估计了选择机器人策略所需的证据量。</span></p>
+      <p class="meta"><span data-copy="en" lang="en">Editorial score out of 10. Evidence is worth 4 points, contribution 3, and practical usefulness 3. Ties favor evidence, then contribution, then title.</span><span data-copy="zh" lang="zh-Hans">编辑评分满分 10 分。证据占 4 分，贡献占 3 分，实用性占 3 分。同分时依次按证据、贡献和原题字母顺序排列。</span></p>
+    </header>
+<div class="layout"><nav aria-labelledby="2026-12-11-contents">
+        <h2 id="2026-12-11-contents"><span data-copy="en" lang="en">In this issue</span><span data-copy="zh" lang="zh-Hans">本期目录</span></h2>
+        <ol>
+          <li><a href="#2026-12-11-apexio"><span data-copy="en" lang="en">Hy-Embodied-Apexio · 10/10</span><span data-copy="zh" lang="zh-Hans">腾讯混元 Apexio · 10/10</span></a></li>
+          <li><a href="#2026-12-11-drive"><span data-copy="en" lang="en">DRIVE policy selection · 10/10</span><span data-copy="zh" lang="zh-Hans">DRIVE 策略选择 · 10/10</span></a></li>
+          <li><a href="#2026-12-11-ruibench"><span data-copy="en" lang="en">RUIBench · 10/10</span><span data-copy="zh" lang="zh-Hans">RUIBench · 10/10</span></a></li>
+          <li><a href="#2026-12-11-wildtrack3d"><span data-copy="en" lang="en">WildTrack3D · 10/10</span><span data-copy="zh" lang="zh-Hans">WildTrack3D · 10/10</span></a></li>
+          <li><a href="#2026-12-11-aion"><span data-copy="en" lang="en">Aion · 9/10</span><span data-copy="zh" lang="zh-Hans">Aion · 9/10</span></a></li>
+          <li><a href="#2026-12-11-dexwam"><span data-copy="en" lang="en">DexWAM · 9/10</span><span data-copy="zh" lang="zh-Hans">DexWAM 灵巧操控 · 9/10</span></a></li>
+          <li><a href="#2026-12-11-beep"><span data-copy="en" lang="en">BEEP · 9/10</span><span data-copy="zh" lang="zh-Hans">BEEP · 9/10</span></a></li>
+          <li><a href="#2026-12-11-freeground"><span data-copy="en" lang="en">FreeGround · 9/10</span><span data-copy="zh" lang="zh-Hans">FreeGround · 9/10</span></a></li>
+          <li><a href="#2026-12-11-robotarena360"><span data-copy="en" lang="en">RobotArena∞ 360 · 9/10</span><span data-copy="zh" lang="zh-Hans">RobotArena∞ 360 · 9/10</span></a></li>
+          <li><a href="#2026-12-11-roboescape"><span data-copy="en" lang="en">RoboEscape · 9/10</span><span data-copy="zh" lang="zh-Hans">RoboEscape 密室基准 · 9/10</span></a></li>
+          <li><a href="#2026-12-11-geozip"><span data-copy="en" lang="en">GeoZip · 8/10</span><span data-copy="zh" lang="zh-Hans">GeoZip · 8/10</span></a></li>
+          <li><a href="#2026-12-11-cwarp"><span data-copy="en" lang="en">C-WARP · 8/10</span><span data-copy="zh" lang="zh-Hans">C-WARP 视觉伺服 · 8/10</span></a></li>
+          <li><a href="#2026-12-11-causalvit"><span data-copy="en" lang="en">CausalViT · 8/10</span><span data-copy="zh" lang="zh-Hans">CausalViT · 8/10</span></a></li>
+          <li><a href="#2026-12-11-hwm0"><span data-copy="en" lang="en">Horizon HWM-0 · 8/10</span><span data-copy="zh" lang="zh-Hans">地平线 HWM-0 · 8/10</span></a></li>
+          <li><a href="#2026-12-11-loft"><span data-copy="en" lang="en">LoFT · 8/10</span><span data-copy="zh" lang="zh-Hans">LoFT · 8/10</span></a></li>
+          <li><a href="#2026-12-11-agentic-design"><span data-copy="en" lang="en">Long-horizon agentic design review · 8/10</span><span data-copy="zh" lang="zh-Hans">长程机器人智能体设计综述 · 8/10</span></a></li>
+          <li><a href="#2026-12-11-flash-latency"><span data-copy="en" lang="en">FLASH latency reproduction · 8/10</span><span data-copy="zh" lang="zh-Hans">FLASH 延迟复现 · 8/10</span></a></li>
+          <li><a href="#2026-12-11-segowam-lerobot"><span data-copy="en" lang="en">SeGo-WAM LeRobot release · 7/10</span><span data-copy="zh" lang="zh-Hans">SeGo-WAM 的 LeRobot 版本 · 7/10</span></a></li>
+        </ol>
+        <a href="#2026-12-11-coverage"><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></a>
+      </nav><div>
+        <article id="2026-12-11-apexio">
+          <h2><span data-copy="en" lang="en">Apexio calls its planner when the fast control loop needs help</span><span data-copy="zh" lang="zh-Hans">Apexio 在快速控制环需要帮助时才调用规划器</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations</cite> · <span data-copy="en" lang="en">Technical preprint · Weijie Zhou et al., Tencent Hunyuan · Submitted December 8 UTC, listed December 10</span><span data-copy="zh" lang="zh-Hans">技术预印本 · 腾讯混元 Weijie Zhou 等 · UTC 12 月 8 日投稿，12 月 10 日列入公告</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> An always-on perception–action loop uses cached goals. Prediction errors and progress signals can call a slower planner, while a separate execution tier handles low-level control.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 常驻感知与动作环使用缓存的目标。预测误差与进度信号可触发较慢的规划器，独立的执行层负责底层控制。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On continuous physical-robot tasks, event-triggered planning matched fixed polling at 95% success and reduced planner input tokens per unit time by 74%. In a separate physical manipulation test, the fine-tuned policy reached 83.3% versus 66.7% for π0.5. The guided model averaged 79.4% on simulated RoboTwin 2.0.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在连续真机任务中，事件触发规划与定时轮询均达到 95% 的成功率，前者将单位时间内的规划器输入 token 减少 74%。在另一项真机操控测试中，微调策略达到 83.3%，π0.5 为 66.7%。在 RoboTwin 2.0 仿真中，带规划引导的模型平均成功率为 79.4%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The results support event-driven escalation under the tested task and scene conditions. The simulation result includes external planner guidance, and the physical results describe specific setups.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 结果支持在所测任务和场景中采用事件触发机制。仿真结果包含外部规划器引导，真机结果来自特定设置。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.13810v1"><span data-copy="en" lang="en">Paper · Figure 1 and continuous physical-robot experiments</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与连续真机试验</span></a></li>
+            <li><a href="https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0"><span data-copy="en" lang="en">Code and release details</span><span data-copy="zh" lang="zh-Hans">代码与发布详情</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-drive">
+          <h2><span data-copy="en" lang="en">DRIVE estimates when policy testing is sufficient for deployment</span><span data-copy="zh" lang="zh-Hans">DRIVE 估计策略测试何时足以支持部署</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment</cite> · <span data-copy="en" lang="en">Preprint · Hamed Khosravi, Ville Kuosmanen, Felix Widmaier and Xiaoming Huo · Submitted December 8 UTC, listed December 10</span><span data-copy="zh" lang="zh-Hans">预印本 · Hamed Khosravi、Ville Kuosmanen、Felix Widmaier 和 Xiaoming Huo · UTC 12 月 8 日投稿，12 月 10 日列入公告</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> After each trial, DRIVE estimates an upper confidence bound on the success-rate gap between the chosen policy and the best candidate. It allocates tests adaptively. The bound is designed to remain valid at a data-dependent stopping time.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> DRIVE 每轮试验后估计所选策略与最佳候选策略之间成功率差距的置信上界，并自适应分配试验。该上界在基于数据决定停止时仍保持有效。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On all 12 ArmnetBench tasks, DRIVE picked the top-ranked policy. The available records supported a guarantee within 10 percentage points on only one task. The authors also report that DRIVE needed the fewest trials among compared methods in live SO-101 and TriFinger experiments.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> DRIVE 在 ArmnetBench 的 12 项任务中均选出排名最高的策略。现有试验记录仅在一项任务上足以保证差距在 10 个百分点以内。作者还报告，在 SO-101 和 TriFinger 真机实验中，DRIVE 所需试验次数在参比方法中最少。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> A policy can lead the observed ranking with substantial uncertainty about its true advantage. The guarantee applies to the specified candidate set and trial assumptions. Deployment under different conditions needs separate evidence.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 策略即使在观测排名中领先，其真实优势仍可能存在较大不确定性。保证适用于指定候选集和试验假设。换到其他部署条件时需要单独取证。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.13815v1"><span data-copy="en" lang="en">Paper · Figure 1 and real-robot experiments</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与真机实验</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-ruibench">
+          <h2><span data-copy="en" lang="en">RUIBench shows how robot interfaces change agent success</span><span data-copy="zh" lang="zh-Hans">RUIBench 量化机器人接口对任务成功率的影响</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">RUIBench: What Makes a Good Robot-Use Interface?</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Yanzhe Chen et al. · v1 submitted <time datetime="2026-11-24T01:52:55+08:00">November 24, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Yanzhe Chen 等 · 首版于北京时间 <time datetime="2026-11-24T01:52:55+08:00">2026 年 11 月 24 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> RUIKit holds perception and control fixed and varies what the agent can command and when control returns. RUIBench spans 30 manipulation tasks in five suites and compares 13 interfaces.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> RUIKit 固定感知与控制模块，改变智能体可调用的动作和控制权返回时机。RUIBench 用五组共 30 项操控任务比较 13 种接口。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> In simulation, switching only the interface raised success from 45% to 81% for a frontier agent and from 13% to 47% for a fine-tuned 4B model. The project reports 7,500 simulation trials and 650 trials on a physical Franka across five of the tasks.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在仿真中，仅切换接口就让前沿智能体的成功率从 45% 升到 81%，微调后的 4B 模型从 13% 升到 47%。项目报告了 7,500 次仿真试验，并在 Franka 真机上对其中五个任务进行了 650 次试验。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Choose action abstractions and feedback together, and independently verify task completion. The headline gains come from simulation, and the physical tests cover a subset of the tasks.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 应联合设计动作抽象与反馈，并独立验证任务是否完成。上述成功率增幅来自仿真，真机试验覆盖部分任务。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2611.31115v1"><span data-copy="en" lang="en">Paper · interface and task comparisons</span><span data-copy="zh" lang="zh-Hans">论文 · 接口与任务对比</span></a></li>
+            <li><a href="https://showlab.github.io/RUIBench/"><span data-copy="en" lang="en">Project · interfaces, robot demos, code and data links</span><span data-copy="zh" lang="zh-Hans">项目 · 接口、真机演示与代码和数据链接</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-wildtrack3d">
+          <h2><span data-copy="en" lang="en">WildTrack3D maintains metric 3D tracks across frames</span><span data-copy="zh" lang="zh-Hans">WildTrack3D 跨帧跟踪物体的度量三维位置</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">WildTrack3D: Metric 3D Tracking in the Wild</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Weikai Huang et al. · v1 submitted <time datetime="2026-12-08T19:24:00+08:00">December 8, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Weikai Huang 等 · 首版于北京时间 <time datetime="2026-12-08T19:24:00+08:00">2026 年 12 月 8 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A promptable video tracker supplies object identity. A depth-anchored head predicts 3D boxes, and short-term object memory keeps the boxes consistent across observations.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 可提示的视频跟踪器维持物体身份，以深度为锚点的预测头估计三维框，短时物体记忆则维持观测之间的一致性。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The training collection has 238,000 videos and 2.29 million tracks. With depth input, 3D AUC on held-out domains is 49.0 versus 30.5 for the strongest per-frame lifting baseline. Substituting the tracker for GAM’s perception yields 66.3% versus 61.0% average success on simulated LIBERO-PRO.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 训练集含 23.8 万段视频与 229 万条轨迹。输入深度时，留出域的 3D AUC 为 49.0，最强逐帧三维提升基线为 30.5。用该跟踪器替换 GAM 的感知模块后，LIBERO-PRO 仿真平均成功率从 61.0% 提高到 66.3%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Consistent 3D observations help under simulated task changes. Long occlusions remain difficult, and the reported throughput of roughly 4 frames/s on an H200 limits use in high-rate control. The physical-robot video illustrates tracking.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 在有扰动的仿真任务中，一致的三维观测有助于提升成功率。长时间遮挡仍是难点，单张 H200 上约 4 帧/秒的速度也限制了高频控制用途。真机视频展示了跟踪效果。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.12963v1"><span data-copy="en" lang="en">Paper · 3D tracking and robot policy results</span><span data-copy="zh" lang="zh-Hans">论文 · 三维跟踪与机器人策略结果</span></a></li>
+            <li><a href="https://weikaih04.github.io/wildtrack3d/"><span data-copy="en" lang="en">Project · Figure 13 and robot video</span><span data-copy="zh" lang="zh-Hans">项目 · 图 13 与真机视频</span></a></li>
+            <li><a href="https://github.com/weikaih04/wildtrack3d"><span data-copy="en" lang="en">Code repository</span><span data-copy="zh" lang="zh-Hans">代码仓库</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-aion">
+          <h2><span data-copy="en" lang="en">Aion reconstructs and forecasts 3D motion in continuous time</span><span data-copy="zh" lang="zh-Hans">Aion 在连续时间中重建并预测三维运动</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Samuel Li et al. · v1 submitted <time datetime="2026-12-10T02:15:00+08:00">December 10, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Samuel Li 等 · 首版于北京时间 <time datetime="2026-12-10T02:15:00+08:00">2026 年 12 月 10 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> It encodes time-stamped RGB frames into one 4D scene representation. Queries can recover points at observed times, between frames, or in the future. Training uses asynchronous measurements at their original timestamps.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 它把带时间戳的 RGB 帧编码为统一的四维场景表示，可在观测时刻、帧间或未来查询空间点。训练时为异步传感数据保留原始时间戳。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On TAPVid-3D, mean aligned 3D average Jaccard rose from 14.4 for CoTracker3 plus VGGT-Ω to 26.3. Over a 1.5 s forecast on the Aria Digital Twin subset of TAPVid-3D-Future, mean displacement error fell to 26.9 cm versus 34.4 cm for the static baseline.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 TAPVid-3D 上，对齐后的平均 3D Jaccard 得分为 26.3，CoTracker3 加 VGGT-Ω 为 14.4。在 TAPVid-3D-Future 的 Aria Digital Twin 子集上预测未来 1.5 秒，平均位移误差为 26.9 厘米，静态基线为 34.4 厘米。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The results support a geometry and motion prior for robot perception. Precise timestamps and calibration matter, and a single deterministic forecast can average over multiple plausible motions.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 结果支持把这种表示用作机器人感知的几何与运动先验。方法依赖准确的时间戳和标定，单一确定性预测也可能把多种合理运动平均化。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.15409v1"><span data-copy="en" lang="en">Paper · Figure 1 and Tables 1 and 4</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 1、表 4</span></a></li>
+            <li><a href="https://aion-4d.github.io/"><span data-copy="en" lang="en">Project · reconstruction and forecasting demos</span><span data-copy="zh" lang="zh-Hans">项目 · 重建与预测演示</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-dexwam">
+          <h2><span data-copy="en" lang="en">DexWAM transfers human video pretraining to dexterous hands</span><span data-copy="zh" lang="zh-Hans">DexWAM 将人类视频预训练迁移到灵巧手</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data</cite> · <span data-copy="en" lang="en">Backfill · Preprint and model release · Ruowen Zhao et al., Tsinghua University and ShengShu · Submitted December 6 UTC</span><span data-copy="zh" lang="zh-Hans">补录 · 预印本与模型发布 · 清华大学及生数科技 Ruowen Zhao 等 · UTC 12 月 6 日投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The team filters and retargets first-person human video, then pretrains a joint video-and-action model on more than 50,000 hours before adapting it to a bimanual robot with dexterous hands.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 团队筛选并重定向第一视角人类视频，用超过 5 万小时的数据预训练视频与动作联合模型，再适配到带灵巧手的双臂机器人。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The real-robot benchmark used 20 rollouts per task. With 50 robot demonstrations for cup stacking, the pretrained model reached 80% versus 30% without human pretraining. With 150 demonstrations, the comparison was 100% versus 50%. Flipping novel objects still reached only 20% in an out-of-distribution test.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 真机基准每项任务运行 20 轮。杯子堆叠只用 50 条机器人示范时，人类视频预训练模型成功率为 80%，无此预训练时为 30%。用 150 条示范时分别为 100% 和 50%。分布外翻转新物体的成功率仍只有 20%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The ablation supports a transfer benefit on the evaluated tasks, with remaining difficulty on novel objects. The project lists weights and post-training code, while reproduction also depends on the curated pretraining data.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 消融实验支持在所测任务上的迁移收益，新物体仍有难度。项目提供权重和后训练代码，完整复现还取决于整理后的预训练数据。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.09718v1"><span data-copy="en" lang="en">Paper · Tables 2–3, demonstrations and generalization</span><span data-copy="zh" lang="zh-Hans">论文 · 表 2–3，示范数量与泛化</span></a></li>
+            <li><a href="https://zhaorw02.github.io/DexWAM/"><span data-copy="en" lang="en">Project, weights and code</span><span data-copy="zh" lang="zh-Hans">项目、权重和代码</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-beep">
+          <h2><span data-copy="en" lang="en">BEEP lets embodied agents use uncertainty to choose where to look</span><span data-copy="zh" lang="zh-Hans">BEEP 让具身智能体根据不确定性选择观察位置</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">Follow the BEEP: Belief over Entities for Embodied Spatial Perception</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Daniel Wang et al. · v1 submitted <time datetime="2026-12-09T11:39:53+08:00">December 9, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Daniel Wang 等 · 首版于北京时间 <time datetime="2026-12-09T11:39:53+08:00">2026 年 12 月 9 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> From RGB views, BEEP predicts distributions over 3D properties of objects, rooms and cameras. A frozen vision-language agent reads those distributions to answer spatial questions and choose additional views.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> BEEP 从 RGB 视图预测物体、房间和相机的三维属性分布。冻结的视觉语言智能体根据这些分布回答空间问题并选择下一观察视角。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On 1,101 BEEP-Bench episodes, correctness was 63.9% versus 39.0% for Pred-EQA, using an average of 14.8 versus 27.6 views. The paper also reports gains on separate spatial QA and 3D grounding benchmarks.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 BEEP-Bench 的 1,101 个回合中，BEEP 的正确率为 63.9%，Pred-EQA 为 39.0%，两者平均分别使用 14.8 和 27.6 个视角。论文还报告了独立空间问答与三维定位基准上的提升。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> These benchmarks support exposing uncertainty to the exploration agent. The headline gain uses the authors’ own benchmark and a fixed language-model agent. Live-robot generalization remains to be tested.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 这些基准支持把不确定性提供给负责探索的智能体。主要增幅来自作者自建基准，比较使用固定的语言模型智能体。仍需验证在真机上的泛化。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.14252v1"><span data-copy="en" lang="en">Paper · Figure 1 and Table 1</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 1</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-freeground">
+          <h2><span data-copy="en" lang="en">FreeGround maps language to free space, surfaces and objects</span><span data-copy="zh" lang="zh-Hans">FreeGround 将语言指代定位到空间、表面和物体</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">FreeGround: Unifying 3D Free-Space and Object Grounding with Gaussian Mixture Models</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Omar Alama et al. · v1 submitted <time datetime="2026-12-09T11:56:44+08:00">December 9, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Omar Alama 等 · 首版于北京时间 <time datetime="2026-12-09T11:56:44+08:00">2026 年 12 月 9 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A multimodal model predicts a 3D Gaussian mixture from multiple RGB views, using one representation for queries about volumes, surfaces, and objects. FreeGroundKit generates question–density pairs from annotated scans.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 多模态模型从多视角 RGB 图像预测三维高斯混合分布，用统一表示回答涉及空间体积、表面和物体的查询。FreeGroundKit 从已标注的扫描数据生成问句与密度分布配对。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The dataset has 3.2 million pairs. On FreeGroundQA-test with 32 views, FreeGround-5B reaches 65.9% overall accuracy at JSD ≤ 0.6 and 26.5% at JSD ≤ 0.33. FreeGroundKit with estimated depth and poses reaches 45.4% and 23.9%, respectively.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 数据集含 320 万对样本。在每题提供 32 个视角的 FreeGroundQA-test 上，FreeGround-5B 在 JSD ≤ 0.6 和 JSD ≤ 0.33 时的总体准确率分别为 65.9% 和 26.5%。使用估计深度和位姿的 FreeGroundKit 管线分别为 45.4% 和 23.9%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Free-space grounding can give a placement or search planner a candidate region. Precision drops at the stricter threshold, and a robot would still need collision and reachability checks before executing.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 空闲空间定位可给放置或搜索规划器提供候选区域。采用更严格的阈值时准确率明显下降，真机执行前仍需检查碰撞与可达性。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.14271v1"><span data-copy="en" lang="en">Paper · density predictions and Table 1</span><span data-copy="zh" lang="zh-Hans">论文 · 密度预测与表 1</span></a></li>
+            <li><a href="https://freeground.github.io/"><span data-copy="en" lang="en">Project · grounding examples and release details</span><span data-copy="zh" lang="zh-Hans">项目 · 空间定位示例与发布详情</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-robotarena360">
+          <h2><span data-copy="en" lang="en">RobotArena∞ 360 scores simulated progress with generated evaluators</span><span data-copy="zh" lang="zh-Hans">RobotArena∞ 360 用生成的评估器衡量仿真任务进度</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">RobotArena∞ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring</cite> · <span data-copy="en" lang="en">Preprint and project · Pang-Chi Lo et al., Carnegie Mellon University · Submitted December 9 UTC, listed December 10</span><span data-copy="zh" lang="zh-Hans">预印本与项目 · 卡内基梅隆大学 Pang-Chi Lo 等 · UTC 12 月 9 日投稿，12 月 10 日列入公告</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A single reference image seeds a digital twin of a manipulation scene. A coding agent converts instructions into deterministic scoring programs that read simulator state and track both final success and intermediate progress.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 用一张参考图重建操控场景的数字孪生，再由代码智能体把指令转为确定性评分程序。程序读取仿真状态，同时衡量最终成功与中间进度。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The team evaluates six policies across 20 reconstructed DROID environments. In a separate scorer validation using 2,551 paired human preferences, the generated evaluator agreed with the human majority 76.8% of the time versus 68.4% for Generative Value Learning.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 团队在 20 个由 DROID 重建的环境中评估六种策略。在另一次使用 2,551 对人类偏好的评分器验证中，生成评估器与人工多数意见的一致率为 76.8%，Generative Value Learning 为 68.4%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Reusable scoring code makes intermediate progress measurable without running a model for each rollout. Reconstruction, dynamics, shadows and inference timing can affect the match between simulated and physical results. The environments mainly cover rigid objects.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 可复用评分代码可以测量中间进度，每轮无需再次调用模型。重建、动力学、阴影和推理时序都会影响仿真与真机的一致性。现有环境以刚体操控为主。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.15479v1"><span data-copy="en" lang="en">Paper · Figure 1 and Table 10</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 10</span></a></li>
+            <li><a href="https://robotarena360.github.io/"><span data-copy="en" lang="en">Project and leaderboard</span><span data-copy="zh" lang="zh-Hans">项目与排行榜</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-roboescape">
+          <h2><span data-copy="en" lang="en">RoboEscape separates planning failures from execution failures</span><span data-copy="zh" lang="zh-Hans">RoboEscape 将规划失败与执行失败分开诊断</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs</cite> · <span data-copy="en" lang="en">Benchmark preprint · Sungwoong Kim et al. · Submitted December 9 UTC, listed December 10 · cs.AI with cs.RO cross-list</span><span data-copy="zh" lang="zh-Hans">基准预印本 · Sungwoong Kim 等 · UTC 12 月 9 日投稿，12 月 10 日列入公告 · 人工智能主分类，交叉列入机器人</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A mobile manipulator solves chained puzzles in Isaac Sim. The benchmark substitutes a reference planner or executor at the subgoal handoff to isolate each component. Human ratings describe six axes of difficulty.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 移动操作机器人在 Isaac Sim 中解决串联谜题。基准在子目标交接时替换为参考规划器或执行器，从而单独考查各组件，并由人类按六个维度评估难度。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> With reference execution, the leading planner escaped 7 of 35 scenario trials across seven scenarios, with 5 of 5 on the Button scenario. With reference planning and positioning assistance, learned vision–language–action executors succeeded on 43% to 73% of puzzle trials.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 采用参考执行器时，领先规划器在七个场景共 35 次试验中成功逃脱 7 次，其中按钮场景 5 次全成。使用参考规划和辅助定位时，学习型视觉语言动作执行器的谜题试验成功率为 43%–73%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Module substitution helps identify where an integrated system fails. The reported benchmark comparisons are simulated. The accompanying interface also supports the physical FFW-SG2.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 替换模块有助于定位集成系统的故障环节。所报告的基准比较在仿真中进行。配套接口也支持 FFW-SG2 真机。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.14646v1"><span data-copy="en" lang="en">Paper · Figure 1 and Tables 5 and 7</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 5、表 7</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-geozip">
+          <h2><span data-copy="en" lang="en">GeoZip distills scene geometry into compact visual tokens</span><span data-copy="zh" lang="zh-Hans">GeoZip 将场景几何蒸馏到少量视觉 token</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 4/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">Latent Geometry Compression for Spatially Intelligent Multimodal LLMs</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Davide Caffagni et al. · v1 submitted <time datetime="2026-12-09T22:12:08+08:00">December 9, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Davide Caffagni 等 · 首版于北京时间 <time datetime="2026-12-09T22:12:08+08:00">2026 年 12 月 9 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A lightweight training predictor reads compact geometry tokens and reconstructs cross-view features from a frozen 3D teacher. The trained multimodal model uses its geometry tokens at inference with the teacher and predictor removed.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 训练时，轻量预测器读取紧凑的几何 token，并重建冻结的三维教师模型提取的跨视角特征。推理时移除教师和预测器，由多模态模型使用这些几何 token。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On VSI-Bench, GeoZip-2B scores 71.6 versus 53.2 for its Qwen3-VL-2B backbone. Measured latency is 282.1 ms versus 281.2 ms in the authors’ test. GeoVR-2B reaches 69.1 at 1,976.5 ms in the same table.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 VSI-Bench 上，GeoZip-2B 得分 71.6，骨干模型 Qwen3-VL-2B 为 53.2。作者测得两者延迟分别为 282.1 和 281.2 毫秒。同表中的 GeoVR-2B 得分 69.1，延迟 1,976.5 毫秒。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The scores support cheaper spatial reasoning from indoor video. VSI-Bench evaluates answers to spatial questions. Whether these gains transfer to closed-loop navigation remains open.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 结果支持以较低的推理开销理解室内视频中的空间关系。VSI-Bench 评估空间问题的回答质量，仍需验证收益能否迁移到闭环导航。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.15037v1"><span data-copy="en" lang="en">Paper · Figure 1 and VSI-Bench results</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与 VSI-Bench 结果</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-cwarp">
+          <h2><span data-copy="en" lang="en">C-WARP seeks better views when an image goal is ambiguous</span><span data-copy="zh" lang="zh-Hans">图像目标不确定时，C-WARP 主动寻找更有信息量的视角</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots</cite> · <span data-copy="en" lang="en">Preprint · Sumin Hu, Yukang Cao, Rahul Moorthy Mahesh and Volkan Isler · Submitted December 8 UTC, listed December 10</span><span data-copy="zh" lang="zh-Hans">预印本 · Sumin Hu、Yukang Cao、Rahul Moorthy Mahesh 和 Volkan Isler · UTC 12 月 8 日投稿，12 月 10 日列入公告</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The robot locates a target photograph in a visual SLAM map and estimates whether the resulting goal pose is reliable. When confidence is low, monocular depth and predicted information gain guide the next viewpoint.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 机器人在视觉 SLAM 地图中定位目标照片，并估计目标位姿是否可靠。置信度低时，利用单目深度和预测信息增益选择下一个视点。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Across 1,200 start–goal pairs in two Gaussian-splatting scenes, success was 84.3% versus 69.3% and 77.7% versus 61.0% against the paper’s baseline. The authors also demonstrate on-board operation on a one-fifth-scale car-like robot.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在两个高斯泼溅场景的 1,200 组起点与目标配对上，成功率分别为 84.3% 对 69.3%、77.7% 对 61.0%，对照为论文所用基线。作者还在一台五分之一比例车式机器人上演示了机载运行。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The reported comparisons support active view selection in the two reconstructed scenes. The hardware demonstration shows feasibility, with no equivalent hardware statistics in the abstract.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 所报告的对照支持在两个重建场景中主动选择视角。真机演示证明具备运行可行性，摘要未提供对应的硬件量化统计。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2612.13812"><span data-copy="en" lang="en">arXiv record and full PDF</span><span data-copy="zh" lang="zh-Hans">arXiv 记录与完整 PDF</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-causalvit">
+          <h2><span data-copy="en" lang="en">CausalViT encodes streaming video with fixed history memory</span><span data-copy="zh" lang="zh-Hans">CausalViT 用固定大小的历史状态编码视频流</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">CausalViT: A Native Causal Vision Encoder at Million-Token Scale</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Muxi Diao et al. · v1 submitted <time datetime="2026-12-08T00:52:05+08:00">December 8, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Muxi Diao 等 · 首版于北京时间 <time datetime="2026-12-08T00:52:05+08:00">2026 年 12 月 8 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The encoder combines recurrent Kimi Delta Attention with short-window Mixture-of-Time Attention. Each frame can attend to its own patches in both directions while temporal attention uses past frames. PatchSelector prunes encoded tokens before the language model.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 编码器结合循环式 Kimi Delta Attention 与短窗口 Mixture-of-Time Attention。同一帧内的图像块可双向交互，跨帧仅使用历史信息。PatchSelector 在送入语言模型前筛减视觉 token。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The authors report an average gain of 3.40 points on image-understanding benchmarks. PatchSelector removes 60%–75% of visual tokens in the reported tests and speeds up LLM prefill 2.23× at a 256K context.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 作者报告图像理解基准的平均成绩提高 3.40 分。在所测配置中，PatchSelector 可减少 60%–75% 的视觉 token，并在 256K 上下文下将语言模型的预填充提速至 2.23 倍。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The design is relevant to long-running robot cameras. The measured speedup covers LLM prefill in the paper’s setup. End-to-end control latency and task success on robots remain open.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 该设计适用于需要长期运行的机器人摄像头。所报告的加速针对论文配置中的语言模型预填充，仍需验证真机端到端的控制延迟与任务成功率。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.11463v1"><span data-copy="en" lang="en">Paper · Figure 1 and Table 6</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 6</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-hwm0">
+          <h2><span data-copy="en" lang="en">HWM-0 learns prediction and action from mixed physical experience</span><span data-copy="zh" lang="zh-Hans">HWM-0 从多种物理交互数据中学习预测和动作</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling</cite> · <span data-copy="en" lang="en">Backfill · Technical project and checkpoints · Horizon Robotics World Model Team · RoboTwin checkpoint created December 9 at 17:53 Beijing time</span><span data-copy="zh" lang="zh-Hans">补录 · 技术项目及模型权重 · 地平线世界模型团队 · RoboTwin 权重仓库于北京时间 12 月 9 日 17:53 创建</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A shared vision-language representation conditions both a world-prediction expert and an action expert. Training stages use human video, robot demonstrations and simulated interactions. The action branch can read predictive visual features.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 共享视觉语言表征为世界预测和动作专家提供条件。各训练阶段使用人类视频、机器人示范和仿真交互。动作分支可以读取视觉预测特征。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The project describes more than 100,000 interaction hours and 5.6 million episodes. Across eight physical generalist manipulation tasks, it reports 75.75% mean progress and 35.00% task success. Progress and success measure different outcomes.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 项目报告超过 10 万小时交互和 560 万轮记录。在八项通用真机操控任务上，平均进度为 75.75%，任务成功率为 35.00%。进度和成功率衡量的是不同结果。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The staged results illustrate how visual prediction can support control, while the completion rate shows room for improvement. Metrics here are from the project’s summary. Checkpoints are provided for specific benchmarks.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 分阶段结果展示了视觉预测如何辅助控制，任务完成率仍有提升空间。这里的数字来自项目摘要。权重按具体基准提供。</span></p>
+          <ul class="links">
+            <li><a href="https://horizonrobotics.github.io/HWM/"><span data-copy="en" lang="en">Project · Report Figure 2 and physical evaluation</span><span data-copy="zh" lang="zh-Hans">项目 · 报告图 2 与真机评估</span></a></li>
+            <li><a href="https://github.com/HorizonRobotics/HWM"><span data-copy="en" lang="en">GitHub</span><span data-copy="zh" lang="zh-Hans">GitHub</span></a></li>
+            <li><a href="https://huggingface.co/collections/HorizonRobotics/hwm"><span data-copy="en" lang="en">Hugging Face checkpoints</span><span data-copy="zh" lang="zh-Hans">Hugging Face 模型权重</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-loft">
+          <h2><span data-copy="en" lang="en">LoFT refines video geometry and camera poses in two loops</span><span data-copy="zh" lang="zh-Hans">LoFT 用两层循环细化视频几何与相机位姿</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite lang="en">Looped Foundation Transformer for Video Geometry</cite> · <span data-copy="en" lang="en">Reader-suggested backfill · Preprint · Zequn Chen et al. · v1 submitted <time datetime="2026-12-08T13:22:03+08:00">December 8, 2026</time> Beijing time</span><span data-copy="zh" lang="zh-Hans">读者推荐补录 · 预印本 · Zequn Chen 等 · 首版于北京时间 <time datetime="2026-12-08T13:22:03+08:00">2026 年 12 月 8 日</time> 投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> One shared-weight loop alternates progressively wider local windows with global attention. A second estimates each frame’s camera pose and field of view, and feeds the updated camera state back into the features.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 一个共享权重的循环交替使用逐步扩大的局部窗口与全局注意力。另一个循环估计逐帧相机位姿和视场角，并用更新后的相机状态继续细化特征。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On 98 SpatialBench Continuous sequences, adaptive LoFT reports 0.0746 depth absolute relative error versus 0.1033 for DA3-Giant. In the same LoFT checkpoint, adapting the temporal radius reduces absolute trajectory error from 0.2131 to 0.1927.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 SpatialBench Continuous 的 98 段序列上，自适应 LoFT 的深度绝对相对误差为 0.0746，DA3-Giant 为 0.1033。使用同一 LoFT 权重时，自适应时间窗口将绝对轨迹误差从 0.2131 降至 0.1927。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The results support iterative camera refinement for mapping from ordered video. The model uses whole-clip attention, so online mapping would need a separate evaluation of latency and causality.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 结果支持在从有序视频构建地图时迭代细化相机估计。模型会访问整段视频，在线建图还需单独评估延迟及是否依赖未来帧。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.12494v1"><span data-copy="en" lang="en">Paper · architecture and Table 2</span><span data-copy="zh" lang="zh-Hans">论文 · 架构与表 2</span></a></li>
+            <li><a href="https://horizonrobotics.github.io/robot_lab/loft/"><span data-copy="en" lang="en">Project · video geometry demos</span><span data-copy="zh" lang="zh-Hans">项目 · 视频几何重建演示</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-agentic-design">
+          <h2><span data-copy="en" lang="en">A framework review finds a gap in how systems verify success</span><span data-copy="zh" lang="zh-Hans">框架综述发现系统对成功判定的验证存在缺口</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches</cite> · <span data-copy="en" lang="en">Catch-up backfill · Qualitative review preprint · Michal Johnson et al. · Submitted December 1 UTC</span><span data-copy="zh" lang="zh-Hans">检索补录 · 定性综述预印本 · Michal Johnson 等 · UTC 12 月 1 日投稿</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors classify 21 robot frameworks by planning structure, feedback, grounding, memory persistence and the division of roles across agents. They read the primary experiments and ablations for each design.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者按规划结构、反馈、环境对齐、记忆持久性和智能体角色分工，对 21 个机器人框架分类，并检查各设计的原始实验和消融结果。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Eight papers compared with a vision–language–action model on the same tasks, and most reported higher success. Eleven frameworks used a foundation model to judge success, and only one reported how accurate that judgment was. No single benchmark covered the reviewed frameworks.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 有八篇论文在相同任务上与视觉语言动作模型比较，多数报告了更高成功率。11 个框架用基础模型判断是否成功，只有一个报告了这种判断的准确率。没有一个基准覆盖全部受评框架。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Matched executors, skill libraries and foundation models would help isolate architecture effects. The purposive sample and heterogeneous benchmarks support a qualitative comparison of methods.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 统一执行器、技能库和基础模型有助于分离架构差异的影响。定向抽样和各异的基准适合用于方法的定性比较。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.01746v1"><span data-copy="en" lang="en">Review · Figure 1 and Table 1</span><span data-copy="zh" lang="zh-Hans">综述 · 图 1 与表 1</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-flash-latency">
+          <h2><span data-copy="en" lang="en">An independent FLASH trace quantifies encoding and fallback costs</span><span data-copy="zh" lang="zh-Hans">独立 FLASH 计时记录量化编码与回退开销</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">Realtime-VLA FLASH on an A10G: per-round inference latency of pi0 on LIBERO</cite> · <span data-copy="en" lang="en">New reproduction dataset · Hugging Face user savoji · Uploaded December 11 at 05:34 Beijing time</span><span data-copy="zh" lang="zh-Hans">新发布的复现数据集 · Hugging Face 用户 savoji · 北京时间 12 月 11 日 05:34 上传</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The release reruns the original speculative-inference code for π0 on simulated LIBERO-goal with one A10G. It records the server time for each replanning round by route and component.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 此次发布在一张 A10G 上运行 π0 的原始推测式推理代码，使用 LIBERO-goal 仿真，并按路径和组件记录每轮重规划的服务器耗时。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The card lists 200 episodes. Steady-state fast rounds averaged 18.28 ms over 1,112 rounds, and 455 full fallbacks averaged 71.76 ms. The reproduction reports 33.8 ms overall against its forced-full baseline of about 71.8 ms. The original paper reports 19.1 ms.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 数据卡列出 200 轮任务。稳态下 1,112 次快速重规划平均耗时 18.28 毫秒，455 次完整回退平均 71.76 毫秒。复现整体为 33.8 毫秒，强制使用完整路径的基线约为 71.8 毫秒。原论文报告 19.1 毫秒。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The release makes the encoder and fallback costs inspectable. Its author suggests timing boundaries may explain part of the discrepancy. This is a single-GPU, single-suite reproduction.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 该发布使编码器和回退开销可以逐项检查。复现作者认为，计时范围可能解释部分差异。这次复现只使用一张 GPU 和一个任务套件。</span></p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/savoji/flash-pi0-a10g-round-latency"><span data-copy="en" lang="en">Dataset card and timing records</span><span data-copy="zh" lang="zh-Hans">数据卡与计时记录</span></a></li>
+            <li><a href="https://arxiv.org/abs/2605.13778"><span data-copy="en" lang="en">Original FLASH paper</span><span data-copy="zh" lang="zh-Hans">FLASH 原始论文</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-11-segowam-lerobot">
+          <h2><span data-copy="en" lang="en">SeGo-WAM adds a LeRobot checkpoint with a conversion parity check</span><span data-copy="zh" lang="zh-Hans">SeGo-WAM 发布带转换一致性检查的 LeRobot 权重</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 1/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 1/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite lang="en">SeGo-WAM RoboTwin-Full for LeRobot</cite> · <span data-copy="en" lang="en">New checkpoint conversion · RainyBot · Uploaded December 11 at 00:34 Beijing time</span><span data-copy="zh" lang="zh-Hans">新发布的权重转换 · RainyBot · 北京时间 12 月 11 日 00:34 上传</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The release adapts the RoboTwin-Full policy checkpoint to LeRobot and bundles preprocessing, the frozen depth VAE, and the original state and action statistics.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 此次发布把 RoboTwin-Full 策略权重转换为 LeRobot 版本，包含预处理、冻结的深度 VAE，以及原始状态与动作统计量。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The source checkpoint was trained on clean and randomized demonstrations for 50 RoboTwin tasks. The card reports exact matching of all 2,449 mapped tensors and a maximum absolute action error of 0.0 on one fixed synthetic input.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 原权重使用 RoboTwin 50 项任务的干净与随机化示范训练。模型卡报告，2,449 个映射张量全部精确匹配；在一个固定的合成输入上，动作最大绝对误差为 0.0。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The checks support conversion fidelity. The single-input action test leaves closed-loop performance equivalence unverified.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 这些检查支持转换保真度。单个输入的动作测试还无法验证闭环表现是否等同。</span></p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/RainyBot/SeGo-WAM-LeRobot-RoboTwin-Full"><span data-copy="en" lang="en">Model card and validation details</span><span data-copy="zh" lang="zh-Hans">模型卡与验证详情</span></a></li>
+            <li><a href="https://github.com/RainyRobo/lerobot_policy_segowam"><span data-copy="en" lang="en">LeRobot plugin</span><span data-copy="zh" lang="zh-Hans">LeRobot 插件</span></a></li>
+          </ul>
+        </article>
+        <footer id="2026-12-11-coverage">
+          <h2><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></h2>
+          <p><span data-copy="en" lang="en">The primary window opened at the last successful cutoff on December 10 at 09:46 Beijing time. The three-day overlap starts December 8, and the targeted catch-up for the first scheduled bilingual issue starts November 27. The rolling arXiv listings available at this cutoff showed December 10 announcements. Submission and announcement dates are shown separately where verified.</span><span data-copy="zh" lang="zh-Hans">主要窗口从上次成功检索的北京时间 12 月 10 日 09:46 开始。三天回看从 12 月 8 日开始，首期定时双语日报的定向补查从 11 月 27 日开始。截止时间可查到的 arXiv 滚动列表显示 12 月 10 日公告。已核实的投稿与公告日期分别标注。</span></p>
+          <p><span data-copy="en" lang="en">Sources checked include arXiv Robotics, Computer Vision, AI and Computation and Language, the November and December Robotics archives, author and lab sites, journal discovery, GitHub, and recent Hugging Face robotics models and datasets. English and Chinese searches were used. The separate benchmark pass searched cs.CV, cs.AI and cs.CL for embodied spatial intelligence, perspective-taking, theory of mind and multi-agent coordination, including the catch-up period. The independent survey pass looked for agentic robotics and autonomy reviews.</span><span data-copy="zh" lang="zh-Hans">本期检查 arXiv 机器人、计算机视觉、人工智能、计算与语言分类，11 月和 12 月机器人研究归档，作者与实验室页面，期刊检索结果，GitHub 以及 Hugging Face 近期机器人模型和数据集。检索使用中英文。独立基准检索在计算机视觉、人工智能和计算与语言分类中查找具身空间智能、视角理解、心智理论及多智能体协作，覆盖补查窗口。另一轮独立检索查找智能体机器人及自主性综述。</span></p>
+          <p><span data-copy="en" lang="en">Repository and model discovery was a sample of tagged records and linked releases. IEEE publisher access was limited, and the HWM-0 report PDF could not be opened in the research browser, so that item uses the official project page and model metadata. Earlier bilingual issues were checked for duplicate titles and arXiv identifiers.</span><span data-copy="zh" lang="zh-Hans">仓库和模型检索仅抽查带标签的记录及相关发布。IEEE 出版商页面可访问内容有限，研究浏览工具也未能打开 HWM-0 报告 PDF，因此该条采用官方项目主页与模型元数据。已使用标题和 arXiv 编号与此前的双语日报去重。</span></p>
+          <p><span data-copy="en" lang="en">A separate reader-suggestion check recovered eight papers by title and project name. RUIBench’s first submission predates the November 27 catch-up start. The other seven were submitted December 8–10 in Beijing time and all have cs.CV as their primary category. FreeGround is cross-listed in cs.RO. The original daily search record does not show the individual reason each paper was missed. The reader check leaves the primary cutoff at 08:55 Beijing time.</span><span data-copy="zh" lang="zh-Hans">本次另按读者提供的标题和项目名补查，确认八篇论文。RUIBench 首版早于 11 月 27 日的补查起点。其余七篇于北京时间 12 月 8 日至 10 日投稿，主分类均为 cs.CV，其中 FreeGround 交叉列入 cs.RO。原有检索记录未保留各篇漏收的具体原因。本次补查的主要检索截止时间仍为北京时间 08:55。</span></p>
+          <p><a href="../index.html?guide=reader-backfills-2026-12-11"><span data-copy="en" lang="en">Read the eight nominated papers with the authors’ original figures</span><span data-copy="zh" lang="zh-Hans">查看八篇读者推荐及论文作者原图</span></a></p>
+          <p><a href="../WATCHLIST.md"><span data-copy="en" lang="en">Reader watchlist and pending author clues</span><span data-copy="zh" lang="zh-Hans">读者追踪清单与待核实的作者线索</span></a></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/list/cs.RO/new"><span data-copy="en" lang="en">arXiv Robotics announcements</span><span data-copy="zh" lang="zh-Hans">arXiv 机器人研究公告</span></a></li>
+            <li><a href="https://arxiv.org/list/cs.RO/2026-11?show=2000"><span data-copy="en" lang="en">November Robotics archive</span><span data-copy="zh" lang="zh-Hans">11 月机器人研究归档</span></a></li>
+            <li><a href="https://arxiv.org/list/cs.RO/2026-12?show=2000"><span data-copy="en" lang="en">December Robotics archive</span><span data-copy="zh" lang="zh-Hans">12 月机器人研究归档</span></a></li>
+            <li><a href="https://github.com/topics/robotics"><span data-copy="en" lang="en">GitHub Robotics</span><span data-copy="zh" lang="zh-Hans">GitHub 机器人项目</span></a></li>
+            <li><a href="https://huggingface.co/datasets?other=robotics"><span data-copy="en" lang="en">Hugging Face robotics datasets</span><span data-copy="zh" lang="zh-Hans">Hugging Face 机器人数据集</span></a></li>
+          </ul>
+        </footer>
+      </div></div></div>
+    </details>
+    <details>
+      <summary><time datetime="2026-12-10"><span data-copy="en" lang="en">December 10, 2026</span><span data-copy="zh" lang="zh-Hans">2026年12月10日</span></time><span class="count"><span data-copy="en" lang="en">15 findings</span><span data-copy="zh" lang="zh-Hans">15 项发现</span></span></summary>
+      <div class="digest"><header>
+      <p class="meta"><span data-copy="en" lang="en">Primary window December 9 at 16:17 to <time datetime="2026-12-10T09:46:47+08:00">December 10 at 09:46 Beijing time</time></span><span data-copy="zh" lang="zh-Hans">主要检索窗口为北京时间 12 月 9 日 16:17 至 <time datetime="2026-12-10T09:46:47+08:00">12 月 10 日 09:46</time></span></p>
+      <p class="summary"><span data-copy="en" lang="en">WE-Dream remains the top-ranked finding, with 72.5% success on four unseen skill combinations on a physical humanoid. The expanded search added four benchmark studies, including RoboDeliberator, which found a larger human–agent gap on tasks that combine several capabilities than on tasks that test each capability separately.</span><span data-copy="zh" lang="zh-Hans">WE-Dream 在真实人形机器人上完成四项未见技能组合，成功率为 72.5%，仍位列本期首位。扩大检索后新增四项基准研究。其中 RoboDeliberator 发现，组合多种能力的任务比逐项测试能力的任务更能拉开智能体与人类的差距。</span></p>
+      <p class="meta"><span data-copy="en" lang="en">Editorial score out of 10. Evidence is worth 4 points, contribution 3, and practical usefulness 3. Ties favor evidence, then contribution, then title.</span><span data-copy="zh" lang="zh-Hans">编辑评分满分 10 分。证据占 4 分，贡献占 3 分，实用性占 3 分。同分时依次按证据、贡献和原题字母顺序排列。</span></p>
+    </header>
+<div class="layout"><nav aria-labelledby="2026-12-10-contents">
+        <h2 id="2026-12-10-contents"><span data-copy="en" lang="en">In this issue</span><span data-copy="zh" lang="zh-Hans">本期目录</span></h2>
+        <ol>
+          <li><a href="#2026-12-10-we-dream"><span data-copy="en" lang="en">WE-Dream · 10/10</span><span data-copy="zh" lang="zh-Hans">WE-Dream · 10/10</span></a></li>
+          <li><a href="#2026-12-10-robots-last-exam"><span data-copy="en" lang="en">Robots’ Last Exam · Backfill · 9/10</span><span data-copy="zh" lang="zh-Hans">Robots’ Last Exam 工作流程基准 · 补录 · 9/10</span></a></li>
+          <li><a href="#2026-12-10-k9d"><span data-copy="en" lang="en">K9D-v2 · 9/10</span><span data-copy="zh" lang="zh-Hans">K9D-v2 · 9/10</span></a></li>
+          <li><a href="#2026-12-10-robodeliberator"><span data-copy="en" lang="en">RoboDeliberator · Backfill · 9/10</span><span data-copy="zh" lang="zh-Hans">RoboDeliberator · 补录 · 9/10</span></a></li>
+          <li><a href="#2026-12-10-spatialtom"><span data-copy="en" lang="en">SpatialToM · Backfill · 9/10</span><span data-copy="zh" lang="zh-Hans">SpatialToM · 补录 · 9/10</span></a></li>
+          <li><a href="#2026-12-10-sight-rlt"><span data-copy="en" lang="en">Sight-RLT · 9/10</span><span data-copy="zh" lang="zh-Hans">Sight-RLT · 9/10</span></a></li>
+          <li><a href="#2026-12-10-robometrix"><span data-copy="en" lang="en">RoboMetriX · Backfill · 8/10</span><span data-copy="zh" lang="zh-Hans">RoboMetriX · 补录 · 8/10</span></a></li>
+          <li><a href="#2026-12-10-simnet"><span data-copy="en" lang="en">SimNet++ · 8/10</span><span data-copy="zh" lang="zh-Hans">SimNet++ · 8/10</span></a></li>
+          <li><a href="#2026-12-10-evaluation-design-guide"><span data-copy="en" lang="en">Manipulation evaluation design guide · Backfill · 8/10</span><span data-copy="zh" lang="zh-Hans">操控评估设计指南 · 补录 · 8/10</span></a></li>
+          <li><a href="#2026-12-10-crowd-bench"><span data-copy="en" lang="en">MuJoCo Crowd Bench · 8/10</span><span data-copy="zh" lang="zh-Hans">MuJoCo 群体仿真基准 · 8/10</span></a></li>
+          <li><a href="#2026-12-10-navigation-stop"><span data-copy="en" lang="en">Navigation stopping audit · 8/10</span><span data-copy="zh" lang="zh-Hans">语言导航停止误差分析 · 8/10</span></a></li>
+          <li><a href="#2026-12-10-agentic-embodiment"><span data-copy="en" lang="en">Agentic embodied intelligence survey · 7/10</span><span data-copy="zh" lang="zh-Hans">智能体具身智能综述 · 7/10</span></a></li>
+          <li><a href="#2026-12-10-egosteer-lance"><span data-copy="en" lang="en">EgoSteer Lance conversion · 7/10</span><span data-copy="zh" lang="zh-Hans">EgoSteer Lance 数据转换 · 7/10</span></a></li>
+          <li><a href="#2026-12-10-lend-hands"><span data-copy="en" lang="en">Lend Me Your Hands annotations · 7/10</span><span data-copy="zh" lang="zh-Hans">Lend Me Your Hands 标注 · 7/10</span></a></li>
+          <li><a href="#2026-12-10-vla-steering"><span data-copy="en" lang="en">OpenVLA weight steering · 6/10</span><span data-copy="zh" lang="zh-Hans">OpenVLA 权重引导 · 6/10</span></a></li>
+        </ol>
+        <a href="#2026-12-10-coverage"><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></a>
+      </nav><div>
+        <article id="2026-12-10-we-dream">
+          <h2><span data-copy="en" lang="en">WE-Dream learns whole-body control from first-person video</span><span data-copy="zh" lang="zh-Hans">WE-Dream 从第一视角视频中学习全身控制</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention</cite> · <span data-copy="en" lang="en">Backfill · Preprint · Liang Heng, Boqian Li et al., WorldEngine AI and USC · Submitted December 7</span><span data-copy="zh" lang="zh-Hans">补录 · 预印本 · WorldEngine AI 和南加州大学的 Liang Heng、Boqian Li 等 · 12 月 7 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The 16-billion-parameter model learns latent actions from up to 10,000 hours of human first-person video and adapts them to a Unitree G1. Routed attention supports action prediction without generating video at inference time.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 这款 160 亿参数模型从最多 1 万小时的第一视角人类视频中学习潜在动作，再适配到宇树 G1。路由注意力支持推理时直接预测动作，无需生成视频。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Physical G1 success reached 90.0% on nine familiar tasks (90 trials), 86.7% across six changed conditions (60 trials), and 72.5% on four unseen skill combinations (40 trials). The strongest external baseline in each setting reached 47.8%, 35.0%, and 7.5%, respectively. Action-only inference took about 260 ms per chunk on an RTX 5090 and sustained a 30 Hz action stream.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> G1 真机在九项熟悉任务（90 次试验）、六种变化条件（60 次）和四项未见技能组合（40 次）上的成功率分别为 90.0%、86.7% 和 72.5%。各设置中最强的外部基线分别为 47.8%、35.0% 和 7.5%。RTX 5090 上仅预测动作时，每个动作块约耗时 260 毫秒，可维持 30 Hz 的动作流。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The physical experiments support transfer from first-person video on this robot. The composition test covers four tasks on one platform, and the action-stream rate reflects chunked execution.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 真机试验支持第一视角视频到该机器人的迁移。组合测试仅涉及一个平台上的四项任务，动作流频率也受分块执行方式影响。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.10741v1"><span data-copy="en" lang="en">Paper · Figure 1 and Tables XIII–XIV</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 XIII–XIV</span></a></li>
+            <li><a href="https://yuewangwe.github.io/WE-Dream/"><span data-copy="en" lang="en">Author-listed project and releases</span><span data-copy="zh" lang="zh-Hans">作者提供的项目与发布材料</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-robots-last-exam">
+          <h2><span data-copy="en" lang="en">Robots’ Last Exam measures where simulated workplace tasks break down</span><span data-copy="zh" lang="zh-Hans">Robots’ Last Exam 测量机器人在模拟工作流程的哪些环节失败</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>A Pilot of Robots’ Last Exam</cite> · <span data-copy="en" lang="en">Catch-up backfill · Benchmark preprint · Yutao Ouyang et al. · Submitted December 2</span><span data-copy="zh" lang="zh-Hans">检索补录 · 基准预印本 · Yutao Ouyang 等 · 12 月 2 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The pilot reconstructs workplaces and functional devices in simulation and judges completion from the resulting workspace state. It compares direct gripper control with a robot-constrained interface while holding work orders and acceptance criteria fixed.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 该试点在仿真中重建工作场所和可操作的设备，根据最终工作环境的状态判定任务是否完成。它保持工作指令和验收标准一致，比较直接控制夹爪与受机器人运动约束的两种接口。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Nine models were tested across eight of ten pilot workplaces. The strongest agent-mode result was 5 of 16 complete workflows and 46 of 80 independently initialized subtasks. No evaluated model completed a workflow in embodied mode.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 九种模型在十个试点工作场所中的八个接受评估。直接控制模式下表现最好的模型完成了 16 个完整流程中的 5 个，以及 80 个独立初始化子任务中的 46 个。受机器人运动约束时，所有参评模型均未完成完整流程。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The pilot exposes failures that isolated subtask testing misses. The modes differ in what the controller can do, and the headline workflow results come from simulation. The paper separately evaluates hardware transfer with task-specific policies.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 完整流程测试可以发现独立子任务未暴露的失败。两种模式提供的控制能力不同，主要工作流程结果来自仿真。论文还用面向特定任务的策略单独评估了真机迁移。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.04318v1"><span data-copy="en" lang="en">Paper · Figure 4 and Table 2, workflow and subtask results</span><span data-copy="zh" lang="zh-Hans">论文 · 图 4 与表 2，完整流程和子任务结果</span></a></li>
+            <li><a href="https://robots-last-exam.com/"><span data-copy="en" lang="en">Project and leaderboard</span><span data-copy="zh" lang="zh-Hans">项目与排行榜</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-k9d">
+          <h2><span data-copy="en" lang="en">K9D-v2 plans once and grounds task objects in every episode</span><span data-copy="zh" lang="zh-Hans">K9D-v2 为每项任务只规划一次，每轮重新定位目标</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO</cite> · <span data-copy="en" lang="en">Backfill · Preprint and evaluation artifacts · Aarav Jaisingh · Submitted December 5</span><span data-copy="zh" lang="zh-Hans">补录 · 预印本和评估材料 · Aarav Jaisingh · 12 月 5 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A language model prepares a plan per task. At execution time, the system localizes named objects in 3D from its cameras and executes programmed skills with completion checks. Plans and code were frozen before evaluation.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 语言模型按任务生成计划。执行时，系统用相机在三维空间定位计划中指名的物体，再执行预编程技能并检查完成状态。计划和代码在评估前已固定。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The author reports 93.8% on simulated LIBERO-PRO across 200 tasks and 50 initial states per task (10,000 episodes), versus 73% for the best published vision-language-action baseline cited in the paper. Scores ranged from 90.4% to 97.1% across perturbation types.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 作者报告，LIBERO-PRO 仿真的 200 项任务各使用 50 个初始状态，共 1 万轮，成功率为 93.8%。论文引用的最佳视觉语言动作基线为 73%。不同扰动类型的成功率为 90.4%–97.1%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Fixed plans combined with fresh object grounding performed well under these conditions. The system relies on programmed skills, and the paper provides no corresponding physical-robot evaluation.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 固定计划与每轮的物体定位相结合，在所测条件下表现良好。系统依赖预编程技能，论文没有相应的真机评估。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.08663v1"><span data-copy="en" lang="en">Paper · Figure 2 and Table 2</span><span data-copy="zh" lang="zh-Hans">论文 · 图 2 与表 2</span></a></li>
+            <li><a href="https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2"><span data-copy="en" lang="en">Code and logs</span><span data-copy="zh" lang="zh-Hans">代码与日志</span></a></li>
+            <li><a href="https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results"><span data-copy="en" lang="en">Evaluation data</span><span data-copy="zh" lang="zh-Hans">评估数据</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-robodeliberator">
+          <h2><span data-copy="en" lang="en">RoboDeliberator tests how robot agents verify and recover</span><span data-copy="zh" lang="zh-Hans">RoboDeliberator 评估机器人智能体的验证与恢复能力</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>RoboDeliberator: Benchmarking Agentic Cognitive Capabilities in Interactive Embodied Tasks</cite> · <span data-copy="en" lang="en">Catch-up backfill · Benchmark preprint · Yuanshuai Li et al. · Submitted December 7 · arXiv cs.AI</span><span data-copy="zh" lang="zh-Hans">检索补录 · 基准预印本 · Yuanshuai Li 等 · 12 月 7 日投稿 · arXiv 人工智能分类。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A simulated humanoid uses first-person vision and a shared action interface. The test progresses from basic operation to tasks isolating information gathering, memory, physical reasoning, or verification and recovery, then combines those capabilities in multi-step tasks.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 仿真人形机器人使用第一视角视觉和共享动作接口。测试从基本操作入手，分别考查信息获取、记忆、物理推理或验证与恢复，再考查如何在多步任务中组合这些能力。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Across 240 tasks in 23 BEHAVIOR-based simulated scenes, the authors compared 24 agent configurations with human reference scores. GPT-6 Astra with Codex matched the human average of 85.0% on single-capability tasks. On the 20 tasks that combined capabilities, it reached 60.0% versus 93.3% for humans.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 作者在基于 BEHAVIOR 的 23 个仿真场景中设置了 240 项任务，对比 24 种智能体配置和人类参考成绩。GPT-6 Astra 搭配 Codex 在单项能力任务上达到人类平均的 85.0%；在涉及能力组合的 20 项任务上，成绩为 60.0%，人类为 93.3%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The separate levels help identify failures that aggregate success hides. The study observed repeated blocked actions and missed verification. The interface abstracts motor control, the trials are simulated, and the paper says code release is planned.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 分层测试揭示了总成功率难以反映的问题，例如重复受阻动作、遗漏结果验证。接口抽象了底层运动控制，试验在仿真中完成，论文称代码计划公开。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.10561v1"><span data-copy="en" lang="en">Paper · Figure 5, failure categories, and experiments</span><span data-copy="zh" lang="zh-Hans">论文 · 图 5，失败类别与实验</span></a></li>
+            <li><a href="https://arxiv.org/abs/2612.10561"><span data-copy="en" lang="en">arXiv record</span><span data-copy="zh" lang="zh-Hans">arXiv 记录</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-spatialtom">
+          <h2><span data-copy="en" lang="en">SpatialToM tests what an embodied agent knows about another agent’s view</span><span data-copy="zh" lang="zh-Hans">SpatialToM 测试具身智能体能否理解另一方的视角</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>SpatialToM: Modeling Multi-Agent Theory of Mind for Embodied Spatial Intelligence</cite> · <span data-copy="en" lang="en">Reader-requested backfill · Benchmark preprint · Han Yin et al. · Submitted November 27, revised December 2.</span><span data-copy="zh" lang="zh-Hans">读者建议补录 · 基准预印本 · Han Yin 等 · 11 月 27 日投稿，12 月 2 日修订。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> In VirtualHome, two agents see different parts of the same room. The benchmark asks vision-language models to infer what a partner saw, revise beliefs as the scene changes, and use the partner’s likely knowledge to choose a complementary action.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 在 VirtualHome 中，两名智能体看到同一房间的不同部分。该基准要求视觉语言模型推断搭档看到了什么，根据场景变化修正信念，并利用搭档掌握的信息来选择互补行动。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The benchmark has 1,172 questions across 14 task types and uses 812 unique video clips. In Table 2, the best model and prompting configuration reached 71.65% macro accuracy. On a separate 280-question subset, GPT-6 Astra rose from 61.1% to 87.1% when video was replaced with complete simulator records. That test changes both how information is presented and how much is available.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 基准有 14 类任务、1,172 道问题和 812 段不同的视频。表 2 中，最佳模型和提示配置的宏平均准确率为 71.65%。在另外 280 道题上，将视频替换为完整仿真记录后，GPT-6 Astra 的准确率从 61.1% 升至 87.1%。这同时改变了信息的呈现方式与可获得的信息量。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Correctly describing another agent’s beliefs can still leave a coordination gap. The paper illustrates it with two simulated scenarios in which the model predicted a partner’s destination when asked but proposed the same action in both cases. The plans were unexecuted, and the main benchmark measures visual question answering.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 能描述搭档的信念，仍可能无法据此协调。两个仿真案例中，模型在被问及时正确预测了搭档的目的地，却在两种情况下提出相同动作。计划未实际执行，主基准测量的是视觉问答表现。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2611.36849"><span data-copy="en" lang="en">arXiv record and revision history</span><span data-copy="zh" lang="zh-Hans">arXiv 记录与修订历史</span></a></li>
+            <li><a href="https://arxiv.org/html/2611.36849v2"><span data-copy="en" lang="en">Full paper · Figure 1 and Tables 2 and 4</span><span data-copy="zh" lang="zh-Hans">论文全文 · 图 1 与表 2、表 4</span></a></li>
+            <li><a href="https://spatialtom-bench.github.io/"><span data-copy="en" lang="en">Project page</span><span data-copy="zh" lang="zh-Hans">项目主页</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-sight-rlt">
+          <h2><span data-copy="en" lang="en">Sight-RLT refines precision manipulation with a lightweight controller</span><span data-copy="zh" lang="zh-Hans">Sight-RLT 用轻量级控制器改善精细操控</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models</cite> · <span data-copy="en" lang="en">New code and simulation artifacts · Zixuan Huang et al. · GitHub repository created December 9 at 22:44 Beijing time. Preprint submitted December 4.</span><span data-copy="zh" lang="zh-Hans">新发布的代码和仿真材料 · Zixuan Huang 等 · GitHub 仓库于北京时间 12 月 9 日 22:44 创建，预印本于 12 月 4 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> An online reinforcement-learning controller combines channel averages from a frozen vision-language-action model with a learned attention readout that highlights local cues. Each branch receives the robot’s control context before fusion.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 一个在线强化学习控制器结合冻结的视觉语言动作模型的通道均值和学习得到的注意力读出，后者突出局部线索。两条分支均先接收机器人控制上下文，再进行融合。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Across four ManiSkill-Fine tasks, success on unseen starts was 40.52% versus 31.98% for RLT, averaged over five training seeds. Across three real-robot assembly tasks with 30 trials per method per task, Sight-RLT reached 67.8% versus 53.3% for RLT and 33.3% for the base policy.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 ManiSkill-Fine 的四项任务上，未见初始状态的成功率平均为 40.52%，RLT 为 31.98%，结果取五个训练随机种子的平均值。三项真机装配任务中，每个方法在每项任务上试验 30 次，Sight-RLT 为 67.8%，RLT 为 53.3%，基础策略为 33.3%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The simulation comparisons hold interaction budgets fixed. The hardware evidence covers three tasks, and the newly posted training and evaluation pipeline is described for simulation.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 仿真比较采用相同的交互预算。真机证据来自三项任务，新发布的训练和评估流程面向仿真。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.07033v1"><span data-copy="en" lang="en">Paper · Figure 1 and Tables 1 and 3</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 1、表 3</span></a></li>
+            <li><a href="https://github.com/theSleepyPig/Sight-RLT"><span data-copy="en" lang="en">Code, tasks and checkpoints</span><span data-copy="zh" lang="zh-Hans">代码、任务与模型权重</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-robometrix">
+          <h2><span data-copy="en" lang="en">RoboMetriX tests whether robots can act on exact measurements</span><span data-copy="zh" lang="zh-Hans">RoboMetriX 测试机器人能否按精确测量结果行动</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models</cite> · <span data-copy="en" lang="en">Catch-up backfill · Benchmark preprint · Yuchen Gong et al. · Submitted December 5</span><span data-copy="zh" lang="zh-Hans">检索补录 · 基准预印本 · Yuchen Gong 等 · 12 月 5 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> RoboMetriX uses 20 simulated manipulation tasks with episode-specific length, angle, area, or volume goals. Matched initial scenes pair a measurement question with a task requiring the robot to realize the requested outcome.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> RoboMetriX 使用 20 项仿真操控任务，每轮设定具体的长度、角度、面积或体积目标。相同的初始场景分别用于回答测量问题和执行指定操作。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> In Isaac Lab, the authors collected 3,600 trajectories across nine vision-language models. GPT-6 Astra scored 83.32 out of 100 on the measurement questions and 53.19 on execution. GPT-6.1 Sol scored 74.29 and 32.20, respectively. These are benchmark points on two protocols.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 作者用九种视觉语言模型在 Isaac Lab 中收集了 3,600 条轨迹。GPT-6 Astra 的测量问答和执行得分分别为 83.32 和 53.19，GPT-6.1 Sol 分别为 74.29 和 32.20。两项协议各按百分制计分。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The paired design exposes a gap between estimating a quantity and achieving it with a robot controller. Reported results use the simulator and a shared robot tool interface. Code and trajectory release were announced as future work.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 配对测试揭示了估算物理量与操控机器人实现该目标之间的差距。所报告结果依赖仿真和共享机器人接口，代码和轨迹计划后续发布。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.08560v1"><span data-copy="en" lang="en">Paper · Figure 1 and Tables 2–3, measurement and execution</span><span data-copy="zh" lang="zh-Hans">论文 · 图 1 与表 2–3，测量和执行结果</span></a></li>
+            <li><a href="https://arxiv.org/abs/2612.08560"><span data-copy="en" lang="en">arXiv record</span><span data-copy="zh" lang="zh-Hans">arXiv 记录</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-simnet">
+          <h2><span data-copy="en" lang="en">SimNet++ converts captured rooms into editable physics scenes</span><span data-copy="zh" lang="zh-Hans">SimNet++ 将实拍房间转为可编辑的物理仿真场景</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>SimNet++: From Real Captures to Physically Interactive Worlds</cite> · <span data-copy="en" lang="en">Cross-listed preprint · Quan Meng, Snehal Jauhri and Angela Dai · Submitted December 8 UTC. Indexed December 9, exact public listing time unverified.</span><span data-copy="zh" lang="zh-Hans">交叉列入的预印本 · Quan Meng、Snehal Jauhri 和 Angela Dai · UTC 12 月 8 日投稿，12 月 9 日被索引，公开公告的准确时间未经核实。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The system turns multiview room photographs into reusable object programs with parts, joints and physical properties. It aligns geometry to the captures and checks assembled simulations for overlap, instability and blocked articulation.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 系统根据房间多视角照片生成可复用的物体程序，描述部件、关节和物理属性。它将几何与采集图像对齐，再检查组装后的场景是否存在重叠、失稳或关节受阻。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The project reconstructs all 1,006 ScanNet++ scenes with roughly 189,000 object instances. Table 3 compares 100 scenes per dataset under a shared MuJoCo evaluator. It gives 89.8% free-object stability for SimNet++ versus 98.1% for ProcTHOR. The surrounding prose gives a different SimNet++ value, so that exact rate needs clarification.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 项目重建了全部 1,006 个 ScanNet++ 场景，包含约 18.9 万个物体实例。表 3 用同一 MuJoCo 评估器比较各数据集的 100 个场景，给出的自由物体稳定率为 SimNet++ 89.8%、ProcTHOR 98.1%。相邻正文给出了另一个 SimNet++ 数值，准确结果有待澄清。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Captured layouts supply realistic clutter and support relations. Mass and friction are inferred, the robot interactions are simulated, and the project page lists the full dataset as coming soon.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 实拍布局保留了真实的杂物和支撑关系。质量和摩擦由系统推断，机器人交互在仿真中进行，项目页面显示完整数据集即将发布。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.13621v1"><span data-copy="en" lang="en">Paper · Figure 5, reconstruction views, and Table 3</span><span data-copy="zh" lang="zh-Hans">论文 · 图 5，重建视图与表 3</span></a></li>
+            <li><a href="https://kaldir.vc.cit.tum.de/simnetpp/"><span data-copy="en" lang="en">TUM project and dataset status</span><span data-copy="zh" lang="zh-Hans">慕尼黑工业大学项目与数据集状态</span></a></li>
+            <li><a href="https://github.com/quan-meng/simnetpp"><span data-copy="en" lang="en">GitHub</span><span data-copy="zh" lang="zh-Hans">GitHub</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-evaluation-design-guide">
+          <h2><span data-copy="en" lang="en">A manipulation evaluation guide shows how aggregation changes rankings</span><span data-copy="zh" lang="zh-Hans">操控评估指南说明汇总方式如何改变排名</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Application-Oriented Evaluation of Embodied Manipulation: A Capability-Centered Review and Design Guide</cite> · <span data-copy="en" lang="en">Catch-up backfill · Review and design guide · Yehui Yang, Zhongpu Xia and Wenrui Hu · Submitted December 1</span><span data-copy="zh" lang="zh-Hans">检索补录 · 综述和设计指南 · Yehui Yang、Zhongpu Xia 和 Wenrui Hu · 12 月 1 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The review maps benchmark designs to application requirements and proposes a five-step procedure for fixing the test sample, metrics, and acceptance criteria before the scored run.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 综述将基准设计与应用需求对应，并提出五步流程，在正式评分前确定测试样本、指标和验收条件。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The authors purposively selected 18 manipulation benchmarks, a simulation platform, and an action-representation benchmark. Reanalyses of published results show that changing aggregation weights can reverse some model rankings while the component scores stay fixed.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 作者有目的地选择了 18 个操控基准、一个仿真平台和一个动作表征基准。对既有结果的再分析表明，即使分项成绩不变，调整汇总权重也可能让部分模型的名次互换。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Component scores and pre-specified weights make a ranking easier to interpret for a particular deployment. The purposive sample illustrates evaluation design choices and supports no estimate of how common rank reversals are across robotics benchmarks.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 报告各分项得分并事先确定权重，有助于解释排名是否适用于具体部署。这种定向取样用于说明评估设计选择，无法估算名次逆转在机器人基准中出现的频率。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.01333v1"><span data-copy="en" lang="en">Review · Sections 3 and 4, scoring and benchmark design</span><span data-copy="zh" lang="zh-Hans">综述 · 第 3、4 节，评分与基准设计</span></a></li>
+            <li><a href="https://arxiv.org/abs/2612.01333"><span data-copy="en" lang="en">arXiv record</span><span data-copy="zh" lang="zh-Hans">arXiv 记录</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-crowd-bench">
+          <h2><span data-copy="en" lang="en">MuJoCo Crowd Bench tracks the speed cost of robot contacts</span><span data-copy="zh" lang="zh-Hans">MuJoCo 群体仿真基准衡量机器人接触对速度的影响</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>MuJoCo Crowd Bench</cite> · <span data-copy="en" lang="en">New Hugging Face benchmark · Spinworks Tech · Uploaded December 10 at 08:51 Beijing time</span><span data-copy="zh" lang="zh-Hans">新发布的 Hugging Face 基准 · Spinworks Tech · 北京时间 12 月 10 日 08:51 上传。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The benchmark measures legged-robot simulation throughput under different physics engines and policy execution setups. It labels whether robots can touch every other robot, only their shard, or none. A fidelity check compares falls and, where available, joint tracking error with a reference.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 基准在不同物理引擎和策略执行方式下测量足式机器人仿真的吞吐量，标注机器人可与全体接触、只可与同组接触，或完全不接触。保真度检查将跌倒和可测的关节跟踪误差与参考设置比较。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The release lists 180 configurations. At 256 G1s, a full-contact GPU loop ran at 1.07 times real time versus 0.25 for its CPU reference. The 4,096-G1 configuration that reached 1.08 times real time used independent worlds without robot contacts.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 数据列出 180 种配置。256 台 G1 完全接触时，GPU 循环速度为实时的 1.07 倍，对应 CPU 设置为 0.25 倍。4,096 台 G1 达到 1.08 倍实时速度时使用彼此隔离的仿真环境，机器人无法接触。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Throughput should be read alongside the contact model. Most configurations have one run, so the dataset characterizes the reported hardware and policies with limited replication.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 衡量吞吐量时应同时说明接触模型。大多数配置仅运行一次，这些结果描述的是特定硬件与策略，重复验证有限。</span></p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/spinworks-tech/mujoco-crowd-bench"><span data-copy="en" lang="en">Dataset card and measured configurations</span><span data-copy="zh" lang="zh-Hans">数据卡与实测配置</span></a></li>
+            <li><a href="https://huggingface.co/spaces/spinworks-tech/mujoco-crowd-bench"><span data-copy="en" lang="en">Interactive benchmark</span><span data-copy="zh" lang="zh-Hans">交互式基准</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-navigation-stop">
+          <h2><span data-copy="en" lang="en">A navigation audit isolates errors that make robots stop early</span><span data-copy="zh" lang="zh-Hans">语言导航评估区分使机器人过早停止的误差</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Which Errors Change the Stop? Exact Stopping Diagnostics for Vision-and-Language Navigation</cite> · <span data-copy="en" lang="en">Backfill · Preprint · Shilin Zhang · Submitted December 4</span><span data-copy="zh" lang="zh-Hans">补录 · 预印本 · Shilin Zhang · 12 月 4 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The audit classifies trajectories by whether they enter the goal region and where they stop. It tests distance errors separately for offline stop selection and a controller that stops at the first threshold crossing.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 研究按轨迹是否进入目标区及停止位置分类，分别测试距离误差对离线停止点选择和实时首次越阈值停止策略的影响。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On the same 154 Room-Across-Room trajectories, a 13% scale underestimate reduced successful threshold stops from 129 to 20. On six feasible closed-loop simulated rollouts, acceptable scale bands were 3–7% wide and disjoint.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在相同的 154 条 Room-Across-Room 轨迹上，距离尺度低估 13% 时，成功停止次数从 129 降至 20。六次可行的仿真闭环试验中，可接受的尺度区间宽度为 3%–7%，彼此不重合。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Separating goal retrieval, calibration and stopping makes failures easier to diagnose. The closed-loop sample is small and simulated, so its sensitivity should be checked on other systems.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 分别评估目标查找、尺度校准和停止决策，有助于诊断失败。闭环仿真样本很少，敏感性仍需在其他系统上验证。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.07064v1"><span data-copy="en" lang="en">Paper and per-episode stopping analysis</span><span data-copy="zh" lang="zh-Hans">论文与逐回合停止误差分析</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-agentic-embodiment">
+          <h2><span data-copy="en" lang="en">A survey proposes tests for how robots use autonomy</span><span data-copy="zh" lang="zh-Hans">综述提出评估机器人如何运用自主能力的方法</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>Towards Agentic Embodied Intelligence</cite> · <span data-copy="en" lang="en">Backfill · Survey preprint · Shengjun Zhang et al. · Submitted November 30</span><span data-copy="zh" lang="zh-Hans">补录 · 综述预印本 · Shengjun Zhang 等 · 11 月 30 日投稿。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors describe a loop in which a robot grounds a goal in physical observations, plans, acts and revises its behavior. They distinguish the level of human involvement in an autonomous system from the reasoning demands of a benchmark.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者描述了一个闭环：机器人根据物理观测确定目标、规划、行动，再调整行为。综述分别分析人在自治系统中的介入程度，以及基准对推理能力的要求。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Table 1 describes six autonomy levels, from direct teleoperation to more open-ended operation. Figure 13 proposes five benchmark regimes based on why a task is difficult. The evidence comes from a synthesis of existing methods and benchmarks.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 表 1 从直接遥控到较开放的自主运行划分六个等级。图 13 按任务为何困难，提出五类基准设置。依据来自对既有方法和基准的综合分析。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The framework helps design tests that reveal why an agent succeeds, such as resolving ambiguity before acting or recovering after an error. The proposed levels and regimes remain a research agenda with open empirical validation.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 框架有助于设计能够说明智能体为何成功的测试，例如行动前消除歧义或出错后恢复。所提出的等级和基准类型仍待跨系统实证验证。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2611.40518"><span data-copy="en" lang="en">Survey · Table 1 and Figure 13</span><span data-copy="zh" lang="zh-Hans">综述 · 表 1 与图 13</span></a></li>
+            <li><a href="https://arxiv.org/abs/2611.40518"><span data-copy="en" lang="en">arXiv record</span><span data-copy="zh" lang="zh-Hans">arXiv 记录</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-egosteer-lance">
+          <h2><span data-copy="en" lang="en">EgoSteer adds searchable access to real bimanual demonstrations</span><span data-copy="zh" lang="zh-Hans">EgoSteer 真实双臂操作示范增加检索能力</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 1/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 1/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>EgoSteer RealWorld in Lance</cite> · <span data-copy="en" lang="en">New Hugging Face data conversion · Lance Format · Uploaded December 10 at 05:45 Beijing time</span><span data-copy="zh" lang="zh-Hans">新发布的 Hugging Face 数据转换 · Lance Format · 北京时间 12 月 10 日 05:45 上传。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The conversion reorganizes upstream real-world episodes in Lance tables and adds a semantic index over task labels. It retrieves RGB and depth video on demand from a pinned upstream revision.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 转换将上游真机操作记录重组为 Lance 表，为任务标签增加语义索引，并按需从固定版本的上游数据读取 RGB 和深度视频。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The card reports 54,454 episodes across 193 tasks and 20,750,677 frames, with the original training and validation splits preserved. The source includes two camera views, depth, and 74-value action and state vectors.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 数据卡报告 54,454 段记录，涵盖 193 项任务和 20,750,677 帧，保留原训练集与验证集划分。源数据包含两个相机视角、深度，以及各含 74 个数值的动作和状态向量。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The conversion makes an existing dataset easier to query and supplies provenance metadata. The card gives no controlled measurement of search speed or downstream training gains.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 转换提高了既有数据的可检索性，并提供来源元数据。数据卡未给出搜索速度或下游训练收益的受控测量。</span></p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/lance-format/egosteer-realworld-lance"><span data-copy="en" lang="en">Lance conversion and examples</span><span data-copy="zh" lang="zh-Hans">Lance 转换数据与示例</span></a></li>
+            <li><a href="https://huggingface.co/datasets/EgoSteer/EgoSteer-RealWorld"><span data-copy="en" lang="en">Original data</span><span data-copy="zh" lang="zh-Hans">原始数据</span></a></li>
+            <li><a href="https://arxiv.org/abs/2607.09701"><span data-copy="en" lang="en">Underlying research paper</span><span data-copy="zh" lang="zh-Hans">原始研究论文</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-lend-hands">
+          <h2><span data-copy="en" lang="en">Lend Me Your Hands releases egocentric pretraining annotations</span><span data-copy="zh" lang="zh-Hans">Lend Me Your Hands 发布第一视角预训练标注</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 2/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 2/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Lend Me Your Hands — Processed Egocentric Annotations</cite> · <span data-copy="en" lang="en">New Hugging Face annotation release · Lend Me Your Hands project · Uploaded December 9 at 23:54 Beijing time</span><span data-copy="zh" lang="zh-Hans">新发布的 Hugging Face 标注 · Lend Me Your Hands 项目 · 北京时间 12 月 9 日 23:54 上传。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The release provides processed human-motion annotations for two existing first-person video datasets. A companion script aligns the annotations with upstream media and reconstructs the training action representation.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 此次发布为两个既有第一视角视频数据集提供处理过的人体动作标注。配套脚本将标注与上游媒体对齐，并重建训练用的动作表示。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The dataset card lists 1,494.4 hours from OpenAoE and 1,659.0 hours from Gen-HumanEgo, totaling 3,153.4 hours of upstream footage covered. It records source pointers and separate terms for each subset.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 数据卡列出 OpenAoE 的 1,494.4 小时和 Gen-HumanEgo 的 1,659.0 小时，共覆盖 3,153.4 小时上游素材。文件提供源数据指针及各子集的许可条款。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The annotations make this part of the pretraining mixture reusable. Underlying videos come from the upstream sources, and the public release covers two subsets of the training mixture.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 这些标注支持复用预训练混合数据中的一部分。用户需从上游获取视频，公开标注覆盖两个训练子集。</span></p>
+          <ul class="links">
+            <li><a href="https://huggingface.co/datasets/kevin0002/LendMeYourHands-data"><span data-copy="en" lang="en">Dataset card and subset terms</span><span data-copy="zh" lang="zh-Hans">数据卡与子集许可</span></a></li>
+            <li><a href="https://github.com/kevin2000A/LendMeYourHands"><span data-copy="en" lang="en">Code and documentation</span><span data-copy="zh" lang="zh-Hans">代码与文档</span></a></li>
+          </ul>
+        </article>
+        <article id="2026-12-10-vla-steering">
+          <h2><span data-copy="en" lang="en">Editing OpenVLA weights changes speed on a simulated benchmark</span><span data-copy="zh" lang="zh-Hans">编辑 OpenVLA 权重可改变仿真动作速度</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 6/10</strong> · Evidence 2/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 6/10</strong> · 证据 2/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models</cite> · <span data-copy="en" lang="en">Cross-listed workshop preprint · Sweta Jena, Shruthi Muthukumar et al. · Submitted December 8 UTC. Indexed December 9, exact public listing time unverified.</span><span data-copy="zh" lang="zh-Hans">交叉列入的研讨会预印本 · Sweta Jena、Shruthi Muthukumar 等 · UTC 12 月 8 日投稿，12 月 9 日被索引，公开公告的准确时间未经核实。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors train a sparse autoencoder on OpenVLA weight vectors and use selected directions to steer the policy toward faster or slower motion.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者在 OpenVLA 权重向量上训练稀疏自编码器，再选择方向来引导策略加快或减慢动作。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On LIBERO-10, Table I reports 46% success and 10.54 s mean completion time among successes without steering. One edit strength produced 62% and 9.56 s, while another produced 52% and 8.81 s. Each strength used five trials per task across ten tasks. The strongest edits produced no successes.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 表 I 中，LIBERO-10 仿真无引导时成功率为 46%，成功试次平均耗时 10.54 秒。一种编辑强度下为 62% 和 9.56 秒，另一种为 52% 和 8.81 秒。每种强度覆盖十项任务，每项试验五次。最强编辑下无成功试次。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Weight edits changed simulated behavior and became disruptive at high strengths. The results cover one model and one benchmark, and measured times are conditional on success.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 权重编辑改变了仿真行为，强度过高会破坏任务执行。结果涉及一个模型和一个基准，耗时仅针对成功试次计算。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/html/2612.13645v1"><span data-copy="en" lang="en">Paper · Table I and Figure 2, speed and success</span><span data-copy="zh" lang="zh-Hans">论文 · 表 I 与图 2，速度与成功率</span></a></li>
+            <li><a href="https://github.com/sweta-98/RSAI_VLA_interp"><span data-copy="en" lang="en">Code</span><span data-copy="zh" lang="zh-Hans">代码</span></a></li>
+          </ul>
+        </article>
+        <footer id="2026-12-10-coverage">
+          <h2><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></h2>
+          <p><span data-copy="en" lang="en">The primary search runs from December 9 at 16:17 to December 10 at 09:46 Beijing time. The daily overlap starts December 7. This issue also uses a targeted catch-up from November 26 through the cutoff, with November and December arXiv Robotics archive checks and a dedicated search for surveys and perspectives on agentic robotics and embodied autonomy.</span><span data-copy="zh" lang="zh-Hans">主要检索窗口为北京时间 12 月 9 日 16:17 至 12 月 10 日 09:46。每日回看从 12 月 7 日开始。本期还定向补查了 11 月 26 日以来的资料，查看 arXiv 11 月和 12 月的机器人研究目录，并专门检索智能体机器人与具身自主性的综述和观点文章。</span></p>
+          <p><span data-copy="en" lang="en">The 09:46 rerun repeated the primary window and the targeted November 26 catch-up. It searched for embodied spatial and multi-step benchmarks separately from surveys, reviewing Robotics, Computer Vision, AI and Computational Linguistics listings and candidate full texts. Four findings qualified as backfills. A GitHub and Hugging Face recheck yielded no additional qualifying release from the time after 09:03. The latest rolling arXiv listings still showed December 9 announcements.</span><span data-copy="zh" lang="zh-Hans">09:46 重跑覆盖了原主要窗口和 11 月 26 日以来的补查窗口，独立检索具身空间和多步骤基准，并检查机器人、计算机视觉、人工智能、计算与语言分类及候选论文全文。新增四项补录。复查 GitHub 和 Hugging Face 后，09:03 之后没有新增符合条件的发布。可查的 arXiv 滚动列表仍显示 12 月 9 日公告。</span></p>
+          <p><span data-copy="en" lang="en">SpatialToM was within the 14-day catch-up but outside the daily overlap. The original catch-up emphasized surveys and perspectives, and this computer-vision-primary benchmark, cross-listed in Robotics, surfaced in a follow-up search for embodied spatial intelligence and multi-agent perspective taking.</span><span data-copy="zh" lang="zh-Hans">SpatialToM 落在 14 天补查范围内，早于每日回看窗口。初次补查侧重综述和观点文章。这项以计算机视觉为主分类、交叉列入机器人的基准，是在后续检索具身空间智能与多智能体视角理解时找到的。</span></p>
+          <p><span data-copy="en" lang="en">The sources checked include arXiv Robotics and related Artificial Intelligence and Computer Vision listings, author and lab pages, IEEE Robotics and Automation Letters discovery results, GitHub repositories and release documentation, and recent Hugging Face robotics model and dataset listings. English and Chinese searches surfaced papers and release leads. The rolling arXiv pages available for verification showed December 9 listings. The two cross-listed preprints were included from the overlap because the exact announcement times were unavailable.</span><span data-copy="zh" lang="zh-Hans">本期查阅了 arXiv 机器人及相关人工智能和计算机视觉列表、作者和实验室页面、IEEE Robotics and Automation Letters 的检索结果、GitHub 仓库及发布文档，以及 Hugging Face 近期机器人模型和数据集。中英文搜索用于发现线索。用于核实的 arXiv 滚动页显示 12 月 9 日列表。两篇交叉列入的论文在回看窗口内收录，具体公告时间未能确认。</span></p>
+          <p><span data-copy="en" lang="en">GitHub and Hugging Face discovery was limited to a sample of recent tagged records and linked releases. The IEEE publisher page had limited access, and the Reflection Robotics RM-1 announcement lacked verifiable primary technical details in the material reviewed. Earlier reports were checked for duplicate titles and identifiers. Results are author-reported.</span><span data-copy="zh" lang="zh-Hans">GitHub 和 Hugging Face 只抽查了近期带标签的记录与相关发布。IEEE 出版商页面的可访问内容有限，所查 Reflection Robotics RM-1 公告没有足够的原始技术资料供核实。已用标题与标识符对既有日报去重。实验结果由作者报告。</span></p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/list/cs.RO/new"><span data-copy="en" lang="en">arXiv Robotics announcements</span><span data-copy="zh" lang="zh-Hans">arXiv 机器人研究公告</span></a></li>
+            <li><a href="https://arxiv.org/list/cs.RO/2026-11?show=2000"><span data-copy="en" lang="en">November Robotics archive</span><span data-copy="zh" lang="zh-Hans">11 月机器人研究归档</span></a></li>
+            <li><a href="https://arxiv.org/list/cs.RO/2026-12?show=2000"><span data-copy="en" lang="en">December Robotics archive</span><span data-copy="zh" lang="zh-Hans">12 月机器人研究归档</span></a></li>
+            <li><a href="https://github.com/topics/robotics"><span data-copy="en" lang="en">GitHub Robotics</span><span data-copy="zh" lang="zh-Hans">GitHub 机器人项目</span></a></li>
+            <li><a href="https://huggingface.co/datasets?other=robotics"><span data-copy="en" lang="en">Hugging Face robotics datasets</span><span data-copy="zh" lang="zh-Hans">Hugging Face 机器人数据集</span></a></li>
+          </ul>
+        </footer>
+      </div></div></div>
+    </details>
+    <details>
+      <summary><time datetime="2026-12-09"><span data-copy="en" lang="en">December 9, 2026</span><span data-copy="zh" lang="zh-Hans">2026年12月9日</span></time><span class="count"><span data-copy="en" lang="en">9 findings</span><span data-copy="zh" lang="zh-Hans">9 项发现</span></span></summary>
+      <div class="digest"><header>
+      <p class="meta"><span data-copy="en" lang="en">Search cutoff <time datetime="2026-12-09T16:17:00+08:00">16:17 Beijing time</time> · Primary window 24 hours</span><span data-copy="zh" lang="zh-Hans">检索截止 <time datetime="2026-12-09T16:17:00+08:00">北京时间 16:17</time> · 主要窗口为此前 24 小时</span></p>
+      <p class="summary"><span data-copy="en" lang="en">VAGA uses changes in robot motion to label subtasks in videos and publishes human annotations for comparison. GemNav’s on-board tests show that four-bit quantization can save memory while slowing inference. A soft-gripper dataset records exactly which simulated grasps changed outcome when replayed.</span><span data-copy="zh" lang="zh-Hans">VAGA 利用机器人动作变化标注视频子任务，并公开人工标注以供对照。GemNav 的机载实验发现，四位量化节省内存却会减慢推理。软体夹爪数据集逐项记录了仿真抓取回放中结果发生变化的试次。</span></p>
+      <p class="meta"><span data-copy="en" lang="en">Ranked by editorial score out of 10. Evidence is worth 4 points, contribution 3, and practical usefulness 3. Ties favor evidence, then contribution, then title.</span><span data-copy="zh" lang="zh-Hans">编辑评分满分 10 分。证据占 4 分，贡献占 3 分，实用性占 3 分。同分时依次按证据、贡献和原题字母顺序排列。</span></p>
     </header>
 <div class="layout"><nav aria-labelledby="2026-12-09-contents">
-        <h2 id="2026-12-09-contents">In this issue</h2>
+        <h2 id="2026-12-09-contents"><span data-copy="en" lang="en">In this issue</span><span data-copy="zh" lang="zh-Hans">本期目录</span></h2>
         <ol>
-          <li><a href="#2026-12-09-vaga">VAGA subtask labels · 10/10</a></li>
-          <li><a href="#2026-12-09-gemnav">GemNav on embedded hardware · 9/10</a></li>
-          <li><a href="#2026-12-09-awomo">Awomo-0.5 world-action model · 8/10</a></li>
-          <li><a href="#2026-12-09-agentic-robotics">Agentic robotics survey · Backfill · 8/10</a></li>
-          <li><a href="#2026-12-09-soft-gripper">Soft-gripper simulation replays · 7/10</a></li>
-          <li><a href="#2026-12-09-pace-matching">Robot conversation pacing · 7/10</a></li>
-          <li><a href="#2026-12-09-vitacdex">ViTacDex in-hand rotation · 7/10</a></li>
-          <li><a href="#2026-12-09-kin-pi">Kin-Π humanoid control · 7/10</a></li>
-          <li><a href="#2026-12-09-gen-1-6">GEN-1.6 pretraining · 5/10</a></li>
+          <li><a href="#2026-12-09-vaga"><span data-copy="en" lang="en">VAGA subtask labels · 10/10</span><span data-copy="zh" lang="zh-Hans">VAGA 子任务标注 · 10/10</span></a></li>
+          <li><a href="#2026-12-09-gemnav"><span data-copy="en" lang="en">GemNav on embedded hardware · 9/10</span><span data-copy="zh" lang="zh-Hans">GemNav 机载导航 · 9/10</span></a></li>
+          <li><a href="#2026-12-09-awomo"><span data-copy="en" lang="en">Awomo-0.5 world-action model · 8/10</span><span data-copy="zh" lang="zh-Hans">Awomo-0.5 世界动作模型 · 8/10</span></a></li>
+          <li><a href="#2026-12-09-agentic-robotics"><span data-copy="en" lang="en">Agentic robotics survey · Backfill · 8/10</span><span data-copy="zh" lang="zh-Hans">智能体机器人综述 · 补录 · 8/10</span></a></li>
+          <li><a href="#2026-12-09-soft-gripper"><span data-copy="en" lang="en">Soft-gripper simulation replays · 7/10</span><span data-copy="zh" lang="zh-Hans">软体夹爪仿真回放 · 7/10</span></a></li>
+          <li><a href="#2026-12-09-pace-matching"><span data-copy="en" lang="en">Robot conversation pacing · 7/10</span><span data-copy="zh" lang="zh-Hans">机器人对话节奏 · 7/10</span></a></li>
+          <li><a href="#2026-12-09-vitacdex"><span data-copy="en" lang="en">ViTacDex in-hand rotation · 7/10</span><span data-copy="zh" lang="zh-Hans">ViTacDex 手内旋转 · 7/10</span></a></li>
+          <li><a href="#2026-12-09-kin-pi"><span data-copy="en" lang="en">Kin-Π humanoid control · 7/10</span><span data-copy="zh" lang="zh-Hans">Kin-Π 人形机器人控制 · 7/10</span></a></li>
+          <li><a href="#2026-12-09-gen-1-6"><span data-copy="en" lang="en">GEN-1.6 pretraining · 5/10</span><span data-copy="zh" lang="zh-Hans">GEN-1.6 预训练 · 5/10</span></a></li>
         </ol>
-        <a href="#2026-12-09-coverage">Source coverage</a>
+        <a href="#2026-12-09-coverage"><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></a>
       </nav><div>
         <article id="2026-12-09-vaga">
-          <h2>VAGA detects action boundaries to label robot subtasks</h2>
-          <p class="meta"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</p>
-          <p class="meta"><cite>VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models</cite> · Preprint, code and dataset · Zijing Hu et al. · Submitted December 8. Benchmark uploaded December 9 at 00:32 Beijing time.</p>
-          <p><strong>Method.</strong> VAGA detects changes in the motion of robot body parts across main and wrist camera views. A vision-language model uses frames around those boundaries to group events such as reaching, making contact and closing a gripper into a single subtask.</p>
-          <p><strong>Evidence.</strong> The benchmark has 150 episodes from 13 sources, 407 camera videos and 712 human-labeled subtasks. Mean intersection over union against human annotations was <strong>64.51%</strong>, versus <strong>54.27%</strong> for Flora, the strongest baseline on that metric.</p>
-          <p><strong>Conclusion.</strong> VAGA improves temporal alignment on this benchmark. At a stricter overlap threshold of 0.7, F1 falls to <strong>39.10%</strong>, so precise boundaries remain difficult. The repository ships boundary inference and evaluation code, with full event extraction and subtask aggregation on the roadmap.</p>
+          <h2><span data-copy="en" lang="en">VAGA detects action boundaries to label robot subtasks</span><span data-copy="zh" lang="zh-Hans">VAGA 从机器人动作的变化中识别子任务边界</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 10/10</strong> · Evidence 4/4 · Contribution 3/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 10/10</strong> · 证据 4/4 · 贡献 3/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models</cite> · <span data-copy="en" lang="en">Preprint, code and dataset · Zijing Hu et al. · Submitted December 8. Benchmark uploaded December 9 at 00:32 Beijing time.</span><span data-copy="zh" lang="zh-Hans">预印本、代码和数据集 · Zijing Hu 等 · 12 月 8 日投稿，基准于北京时间 12 月 9 日 00:32 上传。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> VAGA detects changes in the motion of robot body parts across main and wrist camera views. A vision-language model uses frames around those boundaries to group events such as reaching, making contact and closing a gripper into a single subtask.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> VAGA 从主相机和腕部相机的画面中检测机器人各部位的动作变化。视觉语言模型根据边界前后的画面，将伸手、接触和闭合夹爪等动作归为一个子任务。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The benchmark has 150 episodes from 13 sources, 407 camera videos and 712 human-labeled subtasks. Mean intersection over union against human annotations was <strong>64.51%</strong>, versus <strong>54.27%</strong> for Flora, the strongest baseline on that metric.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 基准包含来自 13 个来源的 150 段操作记录、407 段相机视频和 712 个人工标注的子任务。与人工区间相比，平均交并比为 64.51%，该指标最强的对照方法 Flora 为 54.27%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> VAGA improves temporal alignment on this benchmark. At a stricter overlap threshold of 0.7, F1 falls to <strong>39.10%</strong>, so precise boundaries remain difficult. The repository ships boundary inference and evaluation code, with full event extraction and subtask aggregation on the roadmap.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> VAGA 在这个基准上提高了时间对齐的准确性。重合阈值提高到 0.7 时，F1 降至 39.10%，精确定位边界仍有难度。仓库提供边界推理和评估代码，完整的事件提取和子任务聚合功能尚在计划中。</span></p>
           <ul class="links">
-            <li><a href="https://arxiv.org/html/2612.13611v1#S3.T1">Paper · Table 1</a></li>
-            <li><a href="https://arxiv.org/html/2612.13611v1#S1.F1">Figure 1 · Motion and human labels</a></li>
-            <li><a href="https://github.com/hu-zijing/VAGA">GitHub</a></li>
-            <li><a href="https://huggingface.co/datasets/zj-hu/VAGA-Bench">Benchmark data</a></li>
-            <li><a href="https://huggingface.co/zj-hu/VAGA-ABD">Model weights</a></li>
+            <li><a href="https://arxiv.org/html/2612.13611v1#S3.T1"><span data-copy="en" lang="en">Paper · Table 1</span><span data-copy="zh" lang="zh-Hans">论文 · 表 1</span></a></li>
+            <li><a href="https://arxiv.org/html/2612.13611v1#S1.F1"><span data-copy="en" lang="en">Figure 1 · Motion and human labels</span><span data-copy="zh" lang="zh-Hans">图 1 · 动作与人工标注</span></a></li>
+            <li><a href="https://github.com/hu-zijing/VAGA"><span data-copy="en" lang="en">GitHub</span><span data-copy="zh" lang="zh-Hans">GitHub</span></a></li>
+            <li><a href="https://huggingface.co/datasets/zj-hu/VAGA-Bench"><span data-copy="en" lang="en">Benchmark data</span><span data-copy="zh" lang="zh-Hans">基准数据</span></a></li>
+            <li><a href="https://huggingface.co/zj-hu/VAGA-ABD"><span data-copy="en" lang="en">Model weights</span><span data-copy="zh" lang="zh-Hans">模型权重</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-gemnav">
-          <h2>GemNav runs on-board, with a cost to four-bit quantization</h2>
-          <p class="meta"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 3/3</p>
-          <p class="meta"><cite>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</cite> · Preprint · Peter Böhm et al., CSIRO · Submitted December 7. Listed December 9.</p>
-          <p><strong>Method.</strong> The team replaced autoregressive action decoding with a single forward pass and assigned precision per component in TensorRT. A behavior check tested whether the robot changed its route in response to goal images, catching exports that ran while failing to use visual input.</p>
-          <p><strong>Evidence.</strong> A control tick took <strong>261 ms</strong> on Jetson Thor and <strong>398 ms</strong> on Orin. The paper reports <strong>962 ms</strong> for autoregressive decoding with the same checkpoint. In the tested configurations, four-bit weights reduced peak memory by about <strong>30%</strong> while adding <strong>42–138%</strong> latency and losing image-goal navigation. The paper includes closed-loop trials on a physical Spot robot.</p>
-          <p><strong>Conclusion.</strong> Measure latency and task behavior on the target device. The results depend on the tested hardware, model and export path.</p>
-          <ul class="links"><li><a href="https://arxiv.org/html/2612.12066v1">Paper and physical robot trials</a></li></ul>
+          <h2><span data-copy="en" lang="en">GemNav runs on-board, with a cost to four-bit quantization</span><span data-copy="zh" lang="zh-Hans">GemNav 可在机载硬件上运行，四位量化增加了延迟</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 9/10</strong> · Evidence 4/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 9/10</strong> · 证据 4/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware</cite> · <span data-copy="en" lang="en">Preprint · Peter Böhm et al., CSIRO · Submitted December 7. Listed December 9.</span><span data-copy="zh" lang="zh-Hans">预印本 · CSIRO 的 Peter Böhm 等 · 12 月 7 日投稿，12 月 9 日列入公告。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The team replaced autoregressive action decoding with a single forward pass and assigned precision per component in TensorRT. A behavior check tested whether the robot changed its route in response to goal images, catching exports that ran while failing to use visual input.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 团队用一次前向计算代替自回归动作解码，并在 TensorRT 中为不同组件设置精度。部署测试检查机器人会否根据目标图像调整路线，以发现推理引擎能运行却忽略视觉输入的情况。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> A control tick took <strong>261 ms</strong> on Jetson Thor and <strong>398 ms</strong> on Orin. The paper reports <strong>962 ms</strong> for autoregressive decoding with the same checkpoint. In the tested configurations, four-bit weights reduced peak memory by about <strong>30%</strong> while adding <strong>42–138%</strong> latency and losing image-goal navigation. The paper includes closed-loop trials on a physical Spot robot.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> Jetson Thor 的单个控制周期耗时 261 毫秒，Orin 为 398 毫秒。同一权重采用自回归解码时耗时 962 毫秒。四位量化节省约 30% 峰值内存，但延迟增加 42%–138%，并失去图像目标导航能力。论文还给出了 Spot 真机闭环试验。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Measure latency and task behavior on the target device. The results depend on the tested hardware, model and export path.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 最好在目标设备上同时测量延迟和任务表现。这里的结果取决于硬件、模型和导出方式。</span></p>
+          <ul class="links"><li><a href="https://arxiv.org/html/2612.12066v1"><span data-copy="en" lang="en">Paper and physical robot trials</span><span data-copy="zh" lang="zh-Hans">论文与真机试验</span></a></li></ul>
         </article>
         <article id="2026-12-09-awomo">
-          <h2>Awomo-0.5 predicts future images and robot actions together</h2>
-          <p class="meta"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</p>
-          <p class="meta"><cite>Awomo-0.5 Technical Report</cite> · Preprint · Awomo-WAM Team · Submitted October 23. Listed December 9.</p>
-          <p><strong>Method.</strong> The image-based variant encodes action chunks as image-like patches and predicts them alongside future frames. Pretraining draws on more than <strong>36,000 hours</strong> across real robot trajectories, simulated demonstrations, egocentric footage and handheld demonstrations.</p>
-          <p><strong>Evidence.</strong> Awomo-0.5I reached <strong>64.4%</strong> overall success in RoboCasa365 simulation and <strong>79.7%</strong> across 69 evaluation entries on a physical Piper robot. After adaptation using demonstrations of individual skills, it succeeded on <strong>5 of 6</strong> held-out combinations.</p>
-          <p><strong>Conclusion.</strong> The Piper evaluation shows that learned skills can be recombined in the tested setting. Six held-out combinations give a limited estimate of how often that will work on unfamiliar tasks.</p>
+          <h2><span data-copy="en" lang="en">Awomo-0.5 predicts future images and robot actions together</span><span data-copy="zh" lang="zh-Hans">Awomo-0.5 同时预测未来图像和机器人动作</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 3/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 3/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>Awomo-0.5 Technical Report</cite> · <span data-copy="en" lang="en">Preprint · Awomo-WAM Team · Submitted October 23. Listed December 9.</span><span data-copy="zh" lang="zh-Hans">预印本 · Awomo-WAM 团队 · 10 月 23 日投稿，12 月 9 日列入公告。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The image-based variant encodes action chunks as image-like patches and predicts them alongside future frames. Pretraining draws on more than <strong>36,000 hours</strong> across real robot trajectories, simulated demonstrations, egocentric footage and handheld demonstrations.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 图像版模型将一段动作编码为类似图像块的表示，并将其与未来画面一起预测。预训练使用超过 3.6 万小时的真机轨迹、仿真示范、第一视角视频和手持示教记录。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Awomo-0.5I reached <strong>64.4%</strong> overall success in RoboCasa365 simulation and <strong>79.7%</strong> across 69 evaluation entries on a physical Piper robot. After adaptation using demonstrations of individual skills, it succeeded on <strong>5 of 6</strong> held-out combinations.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> Awomo-0.5I 在 RoboCasa365 仿真中的总体成功率为 64.4%，在 Piper 真机的 69 个评估条目上为 79.7%。只用单项技能示范完成适配后，6 项留出的组合任务中成功完成了 5 项。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The Piper evaluation shows that learned skills can be recombined in the tested setting. Six held-out combinations give a limited estimate of how often that will work on unfamiliar tasks.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> Piper 的结果表明，已学习的技能能在所测条件下组合使用。组合任务只有 6 项，对陌生任务成功率的估计仍有限。</span></p>
           <ul class="links">
-            <li><a href="https://arxiv.org/abs/2612.11741">Paper</a></li>
-            <li><a href="https://arxiv.org/html/2612.11741v1#S0.F1">Figure 1 · Training data and model architecture</a></li>
+            <li><a href="https://arxiv.org/abs/2612.11741"><span data-copy="en" lang="en">Paper</span><span data-copy="zh" lang="zh-Hans">论文</span></a></li>
+            <li><a href="https://arxiv.org/html/2612.11741v1#S0.F1"><span data-copy="en" lang="en">Figure 1 · Training data and model architecture</span><span data-copy="zh" lang="zh-Hans">图 1 · 训练数据与模型架构</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-agentic-robotics">
-          <h2>Agentic Robotics surveys how robots plan, act and recover</h2>
-          <p class="meta"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</p>
-          <p class="meta"><cite>Agentic Robotics: A Functional Perspective</cite> · Survey preprint · Shaoli Hu et al. · Submitted November 29, revised December 1. Backfilled December 9 after a reader flagged it.</p>
-          <p><strong>Method.</strong> The authors organize existing systems around four functions: representing the environment, exposing actions the robot can execute, choosing and coordinating those actions, and using feedback to recover or improve future behavior. They trace how foundation models, classical planners and learned controllers can share these functions.</p>
-          <p><strong>Evidence.</strong> The paper synthesizes existing benchmarks and reported results. For example, Table 10 contrasts Embodied First Exam settings with unrestricted resets and full simulator state against settings that restrict observations and resets. Its real-time variant also advances the world while the agent deliberates. This changes what a reported success rate measures.</p>
-          <p><strong>Conclusion.</strong> Evaluation should state exactly what observations, skills, controllers and reset opportunities the system receives. To assess improvement over time, measure both gains on new tasks and regressions on established ones. The survey relies on published results under heterogeneous conditions, which limits comparisons across systems.</p>
+          <h2><span data-copy="en" lang="en">Agentic Robotics surveys how robots plan, act and recover</span><span data-copy="zh" lang="zh-Hans">从功能角度梳理机器人如何规划、执行与恢复</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 8/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 8/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Agentic Robotics: A Functional Perspective</cite> · <span data-copy="en" lang="en">Survey preprint · Shaoli Hu et al. · Submitted November 29, revised December 1. Backfilled December 9 after a reader flagged it.</span><span data-copy="zh" lang="zh-Hans">综述预印本 · Shaoli Hu 等 · 11 月 29 日投稿，12 月 1 日修订。经读者提示，于 12 月 9 日补录。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors organize existing systems around four functions: representing the environment, exposing actions the robot can execute, choosing and coordinating those actions, and using feedback to recover or improve future behavior. They trace how foundation models, classical planners and learned controllers can share these functions.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者从四项功能梳理现有系统：表征环境、提供机器人可以执行的动作、选择并协调这些动作，以及用反馈恢复或改进后续行为。基础模型、传统规划器和学习型控制器可共同承担这些功能。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The paper synthesizes existing benchmarks and reported results. For example, Table 10 contrasts Embodied First Exam settings with unrestricted resets and full simulator state against settings that restrict observations and resets. Its real-time variant also advances the world while the agent deliberates. This changes what a reported success rate measures.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 论文综合了既有基准与实验。表 10 比较 Embodied First Exam 中提供完整仿真状态、允许无限重置的设置，以及限制观察和重置的设置。实时模式还会在智能体思考时推进环境。这些差异会改变成功率的含义。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Evaluation should state exactly what observations, skills, controllers and reset opportunities the system receives. To assess improvement over time, measure both gains on new tasks and regressions on established ones. The survey relies on published results under heterogeneous conditions, which limits comparisons across systems.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 评估应说明系统能获取哪些观测、技能、控制器和重置机会。测量持续改进时，可同时检查新任务的增益和原有任务的退步。综述引用的研究条件各异，跨系统比较受到限制。</span></p>
           <ul class="links">
-            <li><a href="https://arxiv.org/abs/2611.39572">arXiv submission and revision history</a></li>
-            <li><a href="https://arxiv.org/html/2611.39572v2">Full survey · Figure 1 and benchmark tables</a></li>
-            <li><a href="https://github.com/Agentic-Robotics/Agentic-Robotics">Companion bibliography on GitHub</a></li>
+            <li><a href="https://arxiv.org/abs/2611.39572"><span data-copy="en" lang="en">arXiv submission and revision history</span><span data-copy="zh" lang="zh-Hans">arXiv 投稿与修订记录</span></a></li>
+            <li><a href="https://arxiv.org/html/2611.39572v2"><span data-copy="en" lang="en">Full survey · Figure 1 and benchmark tables</span><span data-copy="zh" lang="zh-Hans">综述全文 · 图 1 与基准比较表</span></a></li>
+            <li><a href="https://github.com/Agentic-Robotics/Agentic-Robotics"><span data-copy="en" lang="en">Companion bibliography on GitHub</span><span data-copy="zh" lang="zh-Hans">GitHub 配套参考文献</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-soft-gripper">
-          <h2>Soft-gripper dataset records where simulation replays diverged</h2>
-          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
-          <p class="meta"><cite>Soft three-finger gripper grasp trials (SOFA FEM)</cite> · Hugging Face dataset · Albertro13 · Uploaded December 9 at 03:34 Beijing time.</p>
-          <p><strong>Method.</strong> The dataset records finite-element simulations across five object shapes, three sizes and tests such as lifting, rolling and placing. Its index includes the original and replay verdicts for each trial run from the same inputs.</p>
-          <p><strong>Evidence.</strong> The fine-grasp lift test recorded <strong>33 successes in 78</strong> original trials and <strong>30</strong> on replay. Table placement had 45 versus 44 successes across 69 trials, with three individual verdicts changing. Overall, <strong>6 of 395</strong> verdicts differed.</p>
-          <p><strong>Conclusion.</strong> The recordings make contact-sensitive cases easy to inspect. Some trials were replayed on a different computer, and the records leave the cause of each discrepancy unresolved.</p>
+          <h2><span data-copy="en" lang="en">Soft-gripper dataset records where simulation replays diverged</span><span data-copy="zh" lang="zh-Hans">软体夹爪数据记录了仿真回放结果发生变化的试次</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>Soft three-finger gripper grasp trials (SOFA FEM)</cite> · <span data-copy="en" lang="en">Hugging Face dataset · Albertro13 · Uploaded December 9 at 03:34 Beijing time.</span><span data-copy="zh" lang="zh-Hans">Hugging Face 数据集 · Albertro13 · 北京时间 12 月 9 日 03:34 上传。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The dataset records finite-element simulations across five object shapes, three sizes and tests such as lifting, rolling and placing. Its index includes the original and replay verdicts for each trial run from the same inputs.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 数据记录有限元仿真中的抓取，涉及五种物体形状、三种尺寸，以及提起、翻转和放置等测试。索引逐条列出相同输入下的原始和回放判定。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> The fine-grasp lift test recorded <strong>33 successes in 78</strong> original trials and <strong>30</strong> on replay. Table placement had 45 versus 44 successes across 69 trials, with three individual verdicts changing. Overall, <strong>6 of 395</strong> verdicts differed.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 精细抓取提起测试中，原始 78 次试验成功 33 次，回放成功 30 次。69 次桌面放置中，两次运行分别成功 45 和 44 次，具体有 3 次判定变化。总计 395 次中有 6 次判定不同。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The recordings make contact-sensitive cases easy to inspect. Some trials were replayed on a different computer, and the records leave the cause of each discrepancy unresolved.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 这些记录便于检查对接触条件敏感的案例。部分回放换了电脑，记录本身无法确定每次差异的原因。</span></p>
           <ul class="links">
-            <li><a href="https://huggingface.co/datasets/Albertro13/soft-gripper-grasp-trials">Dataset card and recordings</a></li>
-            <li><a href="https://huggingface.co/spaces/Albertro13/soft-gripper-grasp-trials-viewer">Interactive replay</a></li>
+            <li><a href="https://huggingface.co/datasets/Albertro13/soft-gripper-grasp-trials"><span data-copy="en" lang="en">Dataset card and recordings</span><span data-copy="zh" lang="zh-Hans">数据卡与记录</span></a></li>
+            <li><a href="https://huggingface.co/spaces/Albertro13/soft-gripper-grasp-trials-viewer"><span data-copy="en" lang="en">Interactive replay</span><span data-copy="zh" lang="zh-Hans">交互式回放</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-pace-matching">
-          <h2>Matching a person’s conversational pace reduces interruptions</h2>
-          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
-          <p class="meta"><cite>Sync or Sink: Conversational Pace Matching for Human-Robot Collaboration</cite> · Preprint · Yifan Yin et al. · Submitted December 8. Listed December 9.</p>
-          <p><strong>Method.</strong> The authors studied two human collaboration corpora, then programmed a social robot to adjust its speech rate, utterance length and lexical density to its partner.</p>
-          <p><strong>Evidence.</strong> In a study with <strong>43 participants</strong>, people interrupted the adaptive robot less often. <strong>33 of 43 (76.7%)</strong> preferred it for repeating the task, and <strong>27 of 43 (62.8%)</strong> preferred it for different tasks.</p>
-          <p><strong>Conclusion.</strong> The clearest benefit was the experience of working with the robot. Ratings of task outcome and confidence showed no statistically significant improvement, leaving the effect on team performance uncertain.</p>
-          <ul class="links"><li><a href="https://arxiv.org/html/2612.12466v1">Paper, study design and results</a></li></ul>
+          <h2><span data-copy="en" lang="en">Matching a person’s conversational pace reduces interruptions</span><span data-copy="zh" lang="zh-Hans">跟随对话者的节奏可减少机器人被打断</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>Sync or Sink: Conversational Pace Matching for Human-Robot Collaboration</cite> · <span data-copy="en" lang="en">Preprint · Yifan Yin et al. · Submitted December 8. Listed December 9.</span><span data-copy="zh" lang="zh-Hans">预印本 · Yifan Yin 等 · 12 月 8 日投稿，12 月 9 日列入公告。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors studied two human collaboration corpora, then programmed a social robot to adjust its speech rate, utterance length and lexical density to its partner.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者分析了两套人类协作对话语料，再让社交机器人根据搭档调整语速、说话长度和词汇密度。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> In a study with <strong>43 participants</strong>, people interrupted the adaptive robot less often. <strong>33 of 43 (76.7%)</strong> preferred it for repeating the task, and <strong>27 of 43 (62.8%)</strong> preferred it for different tasks.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 43 人的研究中，参与者打断自适应机器人的次数更少。33 人（76.7%）在重复原任务时更愿选择它，27 人（62.8%）在更换任务时也更愿选择它。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The clearest benefit was the experience of working with the robot. Ratings of task outcome and confidence showed no statistically significant improvement, leaving the effect on team performance uncertain.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 最明确的收益是协作体验。参与者对任务结果和信心的评分未显示显著改善，团队实际表现的变化仍不确定。</span></p>
+          <ul class="links"><li><a href="https://arxiv.org/html/2612.12466v1"><span data-copy="en" lang="en">Paper, study design and results</span><span data-copy="zh" lang="zh-Hans">论文、研究设计与结果</span></a></li></ul>
         </article>
         <article id="2026-12-09-vitacdex">
-          <h2>ViTacDex tests whether touch helps a dexterous hand when vision is limited</h2>
-          <p class="meta"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</p>
-          <p class="meta"><cite>ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation</cite> · Preprint · Max Yang, Wenhao He et al., University of Bristol · Submitted December 8. Listed December 9.</p>
-          <p><strong>Method.</strong> The authors train a teacher in simulation and distill it into a policy that uses sensors available on the real robot. An Allegro hand with tactile fingertips and a wrist depth camera combines contact cues, a partial point cloud and object pose when visible.</p>
-          <p><strong>Evidence.</strong> On the physical robot, cumulative success average for a ball-shaped object was <strong>5.13</strong> with vision and touch, <strong>4.69</strong> with vision and <strong>4.62</strong> with touch. For a container, vision scored <strong>3.69</strong> and the combined policy scored <strong>3.38</strong>. The metric measures cumulative performance per episode.</p>
-          <p><strong>Conclusion.</strong> Touch can help sustain manipulation under occlusion, with the advantage varying by object and sensing condition.</p>
+          <h2><span data-copy="en" lang="en">ViTacDex tests whether touch helps a dexterous hand when vision is limited</span><span data-copy="zh" lang="zh-Hans">ViTacDex 测试视觉受限时触觉能否帮助灵巧手</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 3/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 3/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>ViTacDex: Visuo-Tactile Policy Learning for Dexterous In-hand Object Reorientation</cite> · <span data-copy="en" lang="en">Preprint · Max Yang, Wenhao He et al., University of Bristol · Submitted December 8. Listed December 9.</span><span data-copy="zh" lang="zh-Hans">预印本 · 布里斯托大学 Max Yang、Wenhao He 等 · 12 月 8 日投稿，12 月 9 日列入公告。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The authors train a teacher in simulation and distill it into a policy that uses sensors available on the real robot. An Allegro hand with tactile fingertips and a wrist depth camera combines contact cues, a partial point cloud and object pose when visible.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 作者在仿真中训练教师策略，再蒸馏出只使用真机传感器的策略。带触觉指尖和腕部深度相机的 Allegro 灵巧手综合利用接触信息、局部点云和可见时的物体姿态。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> On the physical robot, cumulative success average for a ball-shaped object was <strong>5.13</strong> with vision and touch, <strong>4.69</strong> with vision and <strong>4.62</strong> with touch. For a container, vision scored <strong>3.69</strong> and the combined policy scored <strong>3.38</strong>. The metric measures cumulative performance per episode.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 真机对球形物体的每回合平均累计成功指标为视觉加触觉 5.13，仅视觉 4.69，仅触觉 4.62。对容器，仅视觉为 3.69，融合后为 3.38。该指标反映每回合的累计表现。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> Touch can help sustain manipulation under occlusion, with the advantage varying by object and sensing condition.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 遮挡条件下，触觉有时能帮助保持操控。收益随物体和感知条件而变。</span></p>
           <ul class="links">
-            <li><a href="https://arxiv.org/html/2612.12760v1#S5.T3">Paper · Table III, physical robot results</a></li>
-            <li><a href="https://arxiv.org/html/2612.12760v1#S1.F1">Figure 1 · Sensors and rotation task</a></li>
+            <li><a href="https://arxiv.org/html/2612.12760v1#S5.T3"><span data-copy="en" lang="en">Paper · Table III, physical robot results</span><span data-copy="zh" lang="zh-Hans">论文 · 表 III，真机结果</span></a></li>
+            <li><a href="https://arxiv.org/html/2612.12760v1#S1.F1"><span data-copy="en" lang="en">Figure 1 · Sensors and rotation task</span><span data-copy="zh" lang="zh-Hans">图 1 · 传感器与旋转任务</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-kin-pi">
-          <h2>Kin-Π releases weights for cross-humanoid control</h2>
-          <p class="meta"><strong>Score 7/10</strong> · Evidence 2/4 · Contribution 2/3 · Usefulness 3/3</p>
-          <p class="meta"><cite>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</cite> · GitHub release · Mohamed Adjel, NaturalPad · v1.0.0 released December 8 at 23:16 Beijing time.</p>
-          <p><strong>Method.</strong> A kinematic tree represents the robot’s joints, and normalization by mass, length and gravity lets one policy handle different body sizes. Training used 40 parametric human models and six robot models. The release includes three checkpoints of about 13 MB each.</p>
-          <p><strong>Evidence.</strong> Across <strong>12 unseen robot models</strong> and 100 motion clips in MuJoCo, the authors report a <strong>95.0%</strong> no-fall rate and an <strong>83.7%</strong> pass rate under their stricter criterion for the default checkpoint.</p>
-          <p><strong>Conclusion.</strong> The results support transfer across simulated robots. Corresponding hardware pass rates are unreported, and the project documents a failure with a tilted-hip configuration.</p>
+          <h2><span data-copy="en" lang="en">Kin-Π releases weights for cross-humanoid control</span><span data-copy="zh" lang="zh-Hans">Kin-Π 发布跨人形机器人控制权重</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 7/10</strong> · Evidence 2/4 · Contribution 2/3 · Usefulness 3/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 7/10</strong> · 证据 2/4 · 贡献 2/3 · 实用性 3/3</span></p>
+          <p class="meta"><cite>Kin-Π: Physics-Normalized Policies for Zero-Shot Humanoid Control</cite> · <span data-copy="en" lang="en">GitHub release · Mohamed Adjel, NaturalPad · v1.0.0 released December 8 at 23:16 Beijing time.</span><span data-copy="zh" lang="zh-Hans">GitHub 发布 · NaturalPad 的 Mohamed Adjel · v1.0.0 于北京时间 12 月 8 日 23:16 发布。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> A kinematic tree represents the robot’s joints, and normalization by mass, length and gravity lets one policy handle different body sizes. Training used 40 parametric human models and six robot models. The release includes three checkpoints of about 13 MB each.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 方法以运动学树表示关节，并按质量、长度和重力归一化，使同一策略适配不同体型。训练使用 40 种参数化人体和 6 种机器人模型，发布包含 3 组各约 13 MB 的权重。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Across <strong>12 unseen robot models</strong> and 100 motion clips in MuJoCo, the authors report a <strong>95.0%</strong> no-fall rate and an <strong>83.7%</strong> pass rate under their stricter criterion for the default checkpoint.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 在 MuJoCo 上使用 12 种训练中未见的机器人模型和 100 段动作片段测试，默认权重的不跌倒率为 95.0%，按更严格标准计算的通过率为 83.7%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The results support transfer across simulated robots. Corresponding hardware pass rates are unreported, and the project documents a failure with a tilted-hip configuration.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 结果支持跨仿真模型迁移。项目没有公布相应的真机通过率，并记录了倾斜髋关节构型上的失败。</span></p>
           <ul class="links">
-            <li><a href="https://github.com/Naturalpad-studio/kin-pi/releases/tag/v1.0.0">Release and weights</a></li>
-            <li><a href="https://github.com/Naturalpad-studio/kin-pi">GitHub methods and limitations</a></li>
-            <li><a href="https://naturalpad-studio.github.io/kin-pi/">Interactive demos</a></li>
+            <li><a href="https://github.com/Naturalpad-studio/kin-pi/releases/tag/v1.0.0"><span data-copy="en" lang="en">Release and weights</span><span data-copy="zh" lang="zh-Hans">发布版本与权重</span></a></li>
+            <li><a href="https://github.com/Naturalpad-studio/kin-pi"><span data-copy="en" lang="en">GitHub methods and limitations</span><span data-copy="zh" lang="zh-Hans">GitHub 方法与局限</span></a></li>
+            <li><a href="https://naturalpad-studio.github.io/kin-pi/"><span data-copy="en" lang="en">Interactive demos</span><span data-copy="zh" lang="zh-Hans">交互式演示</span></a></li>
           </ul>
         </article>
         <article id="2026-12-09-gen-1-6">
-          <h2>Generalist reports lower pretraining compute for GEN-1.6</h2>
-          <p class="meta"><strong>Score 5/10</strong> · Evidence 1/4 · Contribution 2/3 · Usefulness 2/3</p>
-          <p class="meta"><cite>GEN-1.6 / Accelerating Pretraining</cite> · Research blog · Generalist Team · Dated December 8. The blog gives no time or timezone, so its position relative to the 24-hour cutoff is uncertain.</p>
-          <p><strong>Method.</strong> The team attributes the gain to changes in the training algorithms and model architecture. It reports training the new model from scratch in one day.</p>
-          <p><strong>Evidence.</strong> Compared with GEN-1.5, the team reports using <strong>1.4%</strong> of the compute and achieving <strong>15%</strong> lower average next-action prediction error on held-out physical tasks. Long-context retrieval reached <strong>99%</strong>, versus about <strong>20%</strong> on prior models.</p>
-          <p><strong>Conclusion.</strong> The reported gains cover prediction and memory tests. Reproduction cost and the effect on physical task success remain open because the blog gives no absolute compute, hardware scale or comparable closed-loop success rates.</p>
-          <ul class="links"><li><a href="https://generalistai.com/blog/gen-1.6">Official post and Figure 1 · Prediction error and recall</a></li></ul>
+          <h2><span data-copy="en" lang="en">Generalist reports lower pretraining compute for GEN-1.6</span><span data-copy="zh" lang="zh-Hans">Generalist 报告 GEN-1.6 降低了预训练算力需求</span></h2>
+          <p class="meta"><span data-copy="en" lang="en"><strong>Score 5/10</strong> · Evidence 1/4 · Contribution 2/3 · Usefulness 2/3</span><span data-copy="zh" lang="zh-Hans"><strong>评分 5/10</strong> · 证据 1/4 · 贡献 2/3 · 实用性 2/3</span></p>
+          <p class="meta"><cite>GEN-1.6 / Accelerating Pretraining</cite> · <span data-copy="en" lang="en">Research blog · Generalist Team · Dated December 8. The blog gives no time or timezone, so its position relative to the 24-hour cutoff is uncertain.</span><span data-copy="zh" lang="zh-Hans">研究博客 · Generalist 团队 · 标注 12 月 8 日，具体时间和时区未公布，是否落在 24 小时窗口内无法确认。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Method.</strong> The team attributes the gain to changes in the training algorithms and model architecture. It reports training the new model from scratch in one day.</span><span data-copy="zh" lang="zh-Hans"><strong>方法。</strong> 团队将改进归因于训练算法和模型架构的调整，并报告从头训练新模型用时一天。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Evidence.</strong> Compared with GEN-1.5, the team reports using <strong>1.4%</strong> of the compute and achieving <strong>15%</strong> lower average next-action prediction error on held-out physical tasks. Long-context retrieval reached <strong>99%</strong>, versus about <strong>20%</strong> on prior models.</span><span data-copy="zh" lang="zh-Hans"><strong>证据。</strong> 相比 GEN-1.5，团队报告计算量为原来的 1.4%，在留出的物理任务上，下一步动作预测平均误差降低 15%。长上下文检索达到 99%，既有模型约为 20%。</span></p>
+          <p><span data-copy="en" lang="en"><strong>Conclusion.</strong> The reported gains cover prediction and memory tests. Reproduction cost and the effect on physical task success remain open because the blog gives no absolute compute, hardware scale or comparable closed-loop success rates.</span><span data-copy="zh" lang="zh-Hans"><strong>结论。</strong> 报告的改善涉及预测和记忆测试。博客没有公开绝对算力、硬件规模或可比较的真机闭环成功率，复现成本和对实际任务成功率的影响仍有待确认。</span></p>
+          <ul class="links"><li><a href="https://generalistai.com/blog/gen-1.6"><span data-copy="en" lang="en">Official post and Figure 1 · Prediction error and recall</span><span data-copy="zh" lang="zh-Hans">官方文章与图 1 · 预测误差与检索结果</span></a></li></ul>
         </article>
         <footer id="2026-12-09-coverage">
-          <h2>Source coverage</h2>
-          <p>This issue checked arXiv’s robotics announcements, the selected papers, author blogs, new repositories and release pages on GitHub, and newly uploaded models and datasets tagged robotics on Hugging Face. Conference and journal pages and English- and Chinese-language media served as discovery sources. Papers are dated by their public arXiv listing where applicable, with submission dates shown separately. Repositories and datasets use platform timestamps.</p>
-          <p>Tag searches can miss untagged projects, and the GitHub search did not cover every release in existing repositories. Papers, code and data for the same work count as one entry. Results are drawn from the cited authors, release notes and data cards.</p>
-          <p>The reader-requested survey was already in the November arXiv robotics listing, with its December 1 revision outside this issue’s initial 24-hour search and the workflow’s three-day overlap. It is dated above as a backfill.</p>
+          <h2><span data-copy="en" lang="en">Source coverage</span><span data-copy="zh" lang="zh-Hans">来源覆盖</span></h2>
+          <p><span data-copy="en" lang="en">This issue checked arXiv’s robotics announcements, the selected papers, author blogs, new repositories and release pages on GitHub, and newly uploaded models and datasets tagged robotics on Hugging Face. Conference and journal pages and English- and Chinese-language media served as discovery sources. Papers are dated by their public arXiv listing where applicable, with submission dates shown separately. Repositories and datasets use platform timestamps.</span><span data-copy="zh" lang="zh-Hans">本期查阅了 arXiv 机器人研究公告、入选论文、作者博客、GitHub 新仓库和发布页，以及 Hugging Face 上近期上传且带机器人标签的模型与数据集。会议、期刊和中英文媒体用于发现线索。论文在适用时按 arXiv 公告日期收录，并单独列出投稿日期。仓库和数据集采用平台时间。</span></p>
+          <p><span data-copy="en" lang="en">Tag searches can miss untagged projects, and the GitHub search did not cover every release in existing repositories. Papers, code and data for the same work count as one entry. Results are drawn from the cited authors, release notes and data cards.</span><span data-copy="zh" lang="zh-Hans">标签检索可能漏掉未添加标签的项目，GitHub 检索也未覆盖既有仓库的所有更新。同一项工作的论文、代码和数据合并为一条。结果来自所引用的作者、发布说明和数据卡。</span></p>
+          <p><span data-copy="en" lang="en">The reader-requested survey was already in the November arXiv robotics listing, with its December 1 revision outside this issue’s initial 24-hour search and the workflow’s three-day overlap. It is dated above as a backfill.</span><span data-copy="zh" lang="zh-Hans">读者提示的综述已列入 arXiv 11 月机器人研究目录，12 月 1 日的修订早于本期最初的 24 小时窗口和工作流的三天回看范围，因此作为补录收录。</span></p>
           <ul class="links">
-            <li><a href="https://arxiv.org/list/cs.RO/new">arXiv robotics announcements</a></li>
-            <li><a href="https://github.com/topics/robotics">GitHub Robotics</a></li>
-            <li><a href="https://huggingface.co/models?pipeline_tag=robotics">Hugging Face robotics models</a></li>
+            <li><a href="https://arxiv.org/list/cs.RO/new"><span data-copy="en" lang="en">arXiv robotics announcements</span><span data-copy="zh" lang="zh-Hans">arXiv 机器人研究公告</span></a></li>
+            <li><a href="https://github.com/topics/robotics"><span data-copy="en" lang="en">GitHub Robotics</span><span data-copy="zh" lang="zh-Hans">GitHub 机器人项目</span></a></li>
+            <li><a href="https://huggingface.co/models?pipeline_tag=robotics"><span data-copy="en" lang="en">Hugging Face robotics models</span><span data-copy="zh" lang="zh-Hans">Hugging Face 机器人模型</span></a></li>
           </ul>
         </footer>
       </div></div></div>

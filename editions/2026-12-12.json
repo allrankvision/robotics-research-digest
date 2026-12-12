@@ -1,0 +1,859 @@
+{
+  "date": "2026-12-12",
+  "window_start": "2026-11-22",
+  "intro": {
+    "en": "Five studies examine what a robot can infer from contact, camera views and simulation. Three catch-up entries retain their original submission dates.",
+    "zh": "本期五项研究关注机器人怎样利用接触、视觉与仿真判断任务进度和操作结果。其中三项为回查补录，保留原始投稿日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which errors survive simulation?",
+        "zh": "仿真会保留哪些失误？"
+      },
+      "summary": {
+        "en": "MIRACLE tests policies on a physical arm. WorldTruth tests whether a generated video shows the same failure as a simulated reference.",
+        "zh": "MIRACLE 追踪策略移到真机后的表现，WorldTruth 则检查生成视频能否保留参考执行中的失败。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.16936",
+          "label": {
+            "en": "MIRACLE",
+            "zh": "MIRACLE"
+          }
+        },
+        {
+          "id": "arxiv:2612.11851",
+          "label": {
+            "en": "WorldTruth",
+            "zh": "WorldTruth"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When is an observation trustworthy?",
+        "zh": "何时需要重新观察？"
+      },
+      "summary": {
+        "en": "RoboLiveMem advances the scene while a model thinks. C-WARP moves the camera when the estimated goal is uncertain.",
+        "zh": "RoboLiveMem 在模型思考时继续推进场景，C-WARP 则在目标位置不确定时主动改变视角。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2611.30047",
+          "label": {
+            "en": "RoboLiveMem",
+            "zh": "RoboLiveMem"
+          }
+        },
+        {
+          "id": "arxiv:2612.13812",
+          "label": {
+            "en": "C-WARP",
+            "zh": "C-WARP"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.16936",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Ali Younes et al. · arXiv v1",
+      "title": {
+        "en": "MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift",
+        "zh": "MIRACLE: A Benchmark for Robot Imitation from Actionless Demonstrations under Embodiment Shift"
+      },
+      "summary": {
+        "en": "A perfect simulation score left a wide range of outcomes on the Franka arm.",
+        "zh": "同样在仿真中拿到满分，策略换到 Franka 机械臂上后，操作成绩却相差很大。"
+      },
+      "problem": {
+        "en": "Can a robot learn from demonstrations recorded with a different body when the demonstrator’s actions are unavailable?",
+        "zh": "示范来自另一种机器人，而且没有记录动作指令。仅观察轨迹，策略能学会多少？"
+      },
+      "method": {
+        "en": "MIRACLE gives several bodies the same 2D demonstrations, varies initial conditions, then transfers policies from a calibrated point-mass simulator to a Franka arm without hardware training.",
+        "zh": "作者让不同形态的机器人观察同一组二维示范，改变任务初始状态，再把质点仿真中训练的策略直接部署到 Franka 机械臂。"
+      },
+      "outcome": {
+        "en": "Across 600 physical trials, reaching transferred better than object interaction. Checkpoints scoring 1.00 in simulation scored between 0.00 and 0.70 on hardware for object interaction.",
+        "zh": "600 次真机试验中，无接触到达的迁移效果较好。在物体交互中，部分仿真得分为 1.00 的策略在真机上仅得 0.00 至 0.70。"
+      },
+      "caveat": {
+        "en": "The physical test covers one arm and a tabletop setup. Reset replay points to orientation and contact mismatch as possible causes.",
+        "zh": "真机验证限于一台机械臂和桌面环境。重放初始状态的结果提示物体朝向与接触差异可能影响迁移。"
+      },
+      "topics": [
+        "benchmarks",
+        "sim-to-real",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16936v1",
+          "label": {
+            "en": "Versioned paper and results",
+            "zh": "论文首版与评测结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16936v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16936v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "caption": {
+            "en": "The overview traces shared 2D demonstrations through different robot bodies and initial states to a physical Franka arm.",
+            "zh": "原图展示不同机器人与初始状态如何共用二维示范，并标出 Franka 真机验证环节。"
+          },
+          "alt": {
+            "en": "The overview traces shared 2D demonstrations through different robot bodies and initial states to a physical Franka arm.",
+            "zh": "原图展示不同机器人与初始状态如何共用二维示范，并标出 Franka 真机验证环节。"
+          },
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.16936v1/imgs/intro.png",
+          "credit": {
+            "en": "Ali Younes et al. · original figure",
+            "zh": "作者原图 · Ali Younes et al."
+          }
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Reported results",
+            "zh": "论文结果"
+          },
+          "caption": {
+            "en": "Franka hardware evaluation in Section VII. Scores are on a 0–1 scale.",
+            "zh": "第七节的 Franka 真机评测。得分范围为 0 至 1。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Physical trials",
+                "zh": "真机试验次数"
+              },
+              "values": [
+                "600"
+              ]
+            },
+            {
+              "label": {
+                "en": "Simulation score of the compared checkpoints",
+                "zh": "所比较策略的仿真得分"
+              },
+              "values": [
+                "1.00"
+              ]
+            },
+            {
+              "label": {
+                "en": "Physical object-interaction scores for those checkpoints",
+                "zh": "同批策略的真机物体交互得分"
+              },
+              "values": [
+                "0.00–0.70"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "PEARL Lab, TU Darmstadt",
+            "zh": "达姆施塔特工业大学 PEARL 实验室"
+          },
+          {
+            "en": "Hessian.AI",
+            "zh": "Hessian.AI"
+          },
+          {
+            "en": "Lund University",
+            "zh": "隆德大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Repeated hardware trials expose failures that the simulation score hides.",
+          "zh": "重复真机试验揭示了单看仿真得分会遗漏的接触问题。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.17163",
+      "type": "paper",
+      "published": "2026-12-11",
+      "byline": "Zijian Wu et al. · arXiv v1",
+      "title": {
+        "en": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events",
+        "zh": "TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events"
+      },
+      "summary": {
+        "en": "TouchMeter uses contact signals during training so an RGB-only model can score progress through a manipulation task.",
+        "zh": "TouchMeter 在训练时借助接触信号，使模型在推理时仅看 RGB 画面也能判断操作进度。"
+      },
+      "problem": {
+        "en": "Arm motion can continue even when a grasp has failed. How can a reward model distinguish movement from progress?",
+        "zh": "抓取失败后机械臂仍可能继续移动。奖励模型怎样判断任务是否真的向前推进？"
+      },
+      "method": {
+        "en": "Tactile changes and gripper transitions identify contact events. A 4B model combines visual history with a pretrained encoder to estimate progress, event timing and time to the next event.",
+        "zh": "作者用触觉变化和夹爪状态切换定位接触事件，再用 40 亿参数模型结合视觉历史与预训练编码器，估计进度、事件发生时刻及距下一事件的时间。"
+      },
+      "outcome": {
+        "en": "On held-out RBM-EVAL data, the RGB-only model reached 0.95 on VOC-last and 0.74 on trajectory ranking. On the same protocol VLAC-8B scored 0.77 and 0.03.",
+        "zh": "在 RBM-EVAL 分布外数据上，仅使用 RGB 的模型在 VOC-last 上得到 0.95，轨迹排序相关性为 0.74；同一协议下 VLAC-8B 分别为 0.77 和 0.03。"
+      },
+      "caveat": {
+        "en": "These two scores measure progress estimation and ranking on recorded trajectories. They do not measure the success rate of a deployed robot.",
+        "zh": "这两个数值衡量既有轨迹上的进度估计和排序。实际部署的任务成功率需要另行评测。"
+      },
+      "topics": [
+        "robot-models",
+        "manipulation",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17163v1",
+          "label": {
+            "en": "Versioned paper and results",
+            "zh": "论文首版与评测结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.17163v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17163v1#S3.F4",
+          "label": {
+            "en": "Figure 4",
+            "zh": "图 4"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 4",
+            "zh": "图 4"
+          },
+          "caption": {
+            "en": "The diagram follows touch and gripper signals through pretraining and shows the three predictions made from visual history.",
+            "zh": "原图标出触觉、夹爪信号进入预训练的位置，以及模型如何根据视觉历史做出三项预测。"
+          },
+          "alt": {
+            "en": "The diagram follows touch and gripper signals through pretraining and shows the three predictions made from visual history.",
+            "zh": "原图标出触觉、夹爪信号进入预训练的位置，以及模型如何根据视觉历史做出三项预测。"
+          },
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2612.17163v1/framework.png",
+          "credit": {
+            "en": "Zijian Wu et al. · original figure",
+            "zh": "作者原图 · Zijian Wu et al."
+          }
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Reported results",
+            "zh": "论文结果"
+          },
+          "caption": {
+            "en": "Table 4, RGB-only out-of-distribution evaluation. Higher is better for both measures.",
+            "zh": "表 4，仅输入 RGB 的分布外评测，两项指标均越高越好。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "TouchMeter · VOC-last",
+                "zh": "TouchMeter · VOC-last"
+              },
+              "values": [
+                "0.95"
+              ]
+            },
+            {
+              "label": {
+                "en": "VLAC-8B · VOC-last",
+                "zh": "VLAC-8B · VOC-last"
+              },
+              "values": [
+                "0.77"
+              ]
+            },
+            {
+              "label": {
+                "en": "TouchMeter · Kendall τₐ",
+                "zh": "TouchMeter · Kendall τₐ"
+              },
+              "values": [
+                "0.74"
+              ]
+            },
+            {
+              "label": {
+                "en": "VLAC-8B · Kendall τₐ",
+                "zh": "VLAC-8B · Kendall τₐ"
+              },
+              "values": [
+                "0.03"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "SIMATE",
+            "zh": "SIMATE"
+          },
+          {
+            "en": "Caltech",
+            "zh": "加州理工学院"
+          },
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          },
+          {
+            "en": "SUSTech",
+            "zh": "南方科技大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "HKUST",
+            "zh": "香港科技大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The shared ranking protocol directly tests the RGB-only reward estimator.",
+          "zh": "统一的轨迹排序协议可以直接检验仅看 RGB 的奖励估计器。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2611.30047",
+      "type": "paper",
+      "published": "2026-11-23",
+      "byline": "Yunbei Zhang et al. · arXiv v1",
+      "title": {
+        "en": "RoboLiveMem: Is Robot Memory Solved When the World Does Not Wait?",
+        "zh": "RoboLiveMem: Is Robot Memory Solved When the World Does Not Wait?"
+      },
+      "summary": {
+        "en": "On simulated household tasks, eight models averaged 97% success when the world paused during decisions and 50% when it kept moving.",
+        "zh": "在仿真家居任务中，模型思考期间若暂停环境，八个模型平均成功率为 97%；让环境继续运行后降至 50%。"
+      },
+      "problem": {
+        "en": "A remembered object may have moved between the last observation and the robot’s action.",
+        "zh": "从最后一次观察到实际行动之间，记忆中的物体可能已经移动。"
+      },
+      "method": {
+        "en": "RoboLiveMem pairs paused and live runs. Matched cases keep a change visible, hide it, or leave the scene unchanged so the authors can probe stale observations and memory separately.",
+        "zh": "作者配对运行暂停与实时两种模式，另设变化可见、变化被遮挡和状态不变的样例，区分观测过时与记忆失误。"
+      },
+      "outcome": {
+        "en": "The full evaluation covers 16 models and 34,176 episodes. The 97% and 50% comparison concerns eight Claude and GPT models on realistic scenes with a changed object.",
+        "zh": "整套评测含 16 个模型、34,176 个回合。97% 与 50% 对应其中八个 Claude 和 GPT 模型在较逼真场景中物体发生变化的子集。"
+      },
+      "caveat": {
+        "en": "All three environments are simulated. The aggregate does not describe every model or every task family.",
+        "zh": "三档环境均为仿真。该均值仅针对指定模型和任务子集。"
+      },
+      "topics": [
+        "spatial-memory",
+        "simulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.30047v1",
+          "label": {
+            "en": "Versioned paper and results",
+            "zh": "论文首版与评测结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.30047v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.30047v1#S2.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          },
+          "caption": {
+            "en": "Original scenes and object marks from the three tiers show what an agent sees before a decision.",
+            "zh": "三档环境的场景与物体标记展示了智能体决策前实际看到的信息。"
+          },
+          "alt": {
+            "en": "Original scenes and object marks from the three tiers show what an agent sees before a decision.",
+            "zh": "三档环境的场景与物体标记展示了智能体决策前实际看到的信息。"
+          },
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2611.30047v1/fig_tiers.png",
+          "credit": {
+            "en": "Yunbei Zhang et al. · original figure",
+            "zh": "作者原图 · Yunbei Zhang et al."
+          }
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Reported results",
+            "zh": "论文结果"
+          },
+          "caption": {
+            "en": "Average success for eight models, realistic tier with a change to the remembered object.",
+            "zh": "较逼真场景中记忆对象发生变化时，八个模型的平均任务成功率。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "World paused",
+                "zh": "思考时暂停"
+              },
+              "values": [
+                "97%"
+              ]
+            },
+            {
+              "label": {
+                "en": "World running",
+                "zh": "思考时继续运行"
+              },
+              "values": [
+                "50%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tulane University",
+            "zh": "杜兰大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Amazon",
+            "zh": "亚马逊"
+          },
+          {
+            "en": "UC San Diego",
+            "zh": "加州大学圣迭戈分校"
+          },
+          {
+            "en": "MIT",
+            "zh": "麻省理工学院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired clocks isolate a timing assumption common in memory benchmarks.",
+          "zh": "同一任务配对使用两种时钟，揭示了记忆基准中暂停环境这一假设的影响。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.11851",
+      "type": "paper",
+      "published": "2026-12-07",
+      "byline": "WorldMind Team · arXiv v1",
+      "title": {
+        "en": "WorldTruth: Benchmarking Failure Fidelity in Robotic World Models",
+        "zh": "WorldTruth: Benchmarking Failure Fidelity in Robotic World Models"
+      },
+      "summary": {
+        "en": "WorldTruth checks whether a simulated video preserves a manipulation failure after a robot takes the wrong action.",
+        "zh": "机器人做错动作后，生成的视频会如实呈现失败吗？WorldTruth 用仿真执行记录逐项检验这一点。"
+      },
+      "problem": {
+        "en": "A plausible video of a successful grasp can mislead a planner if the reference action actually missed the object.",
+        "zh": "如果参考动作抓空，生成视频却显示抓取成功，规划器可能因此高估动作的效果。"
+      },
+      "method": {
+        "en": "The authors build 506 task-specific failure templates and compare reference and generated videos across approach, contact, coordination and placement errors.",
+        "zh": "作者编制 506 个针对具体任务的失败模板，对照参考执行视频与生成视频，检查接近、接触、协调和放置阶段的错误是否保留。"
+      },
+      "outcome": {
+        "en": "In Table S5, Ctrl-World preserved the reference failure on 66.53% of scorable pairs with text and 62.90% without text.",
+        "zh": "补充表 S5 中，Ctrl-World 加入文本时在 66.53% 的可评分视频对中保留了参考失败；移除文本后为 62.90%。"
+      },
+      "caveat": {
+        "en": "The measure uses simulated references and excludes unknown judgments. It cannot establish the failure rate of a physical robot.",
+        "zh": "该指标使用仿真参考视频，分母仅含能够判定的视频对，无法据此推算真机故障率。"
+      },
+      "topics": [
+        "world-models",
+        "simulation",
+        "manipulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.11851v1",
+          "label": {
+            "en": "Versioned paper and results",
+            "zh": "论文首版与评测结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.11851v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://worldtruth-benchmark.github.io/",
+          "label": {
+            "en": "Project and author team",
+            "zh": "作者项目页与团队"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.11851v1#S1.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          },
+          "caption": {
+            "en": "Paired frames highlight where the intended error appears during each type of failed manipulation.",
+            "zh": "各组视频帧标出操作失误出现的位置，便于对照不同失败类型。"
+          },
+          "alt": {
+            "en": "Paired frames highlight where the intended error appears during each type of failed manipulation.",
+            "zh": "各组视频帧标出操作失误出现的位置，便于对照不同失败类型。"
+          },
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2612.11851v1/failure_taxonomy.png",
+          "credit": {
+            "en": "WorldMind Team · original figure",
+            "zh": "作者原图 · WorldMind Team"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Reported results",
+            "zh": "论文结果"
+          },
+          "caption": {
+            "en": "Table S5, failure-event preservation on valid judgments for Ctrl-World.",
+            "zh": "补充表 S5，Ctrl-World 在可判定样本上保留失败事件的比例。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Action and text",
+                "zh": "动作与文本"
+              },
+              "values": [
+                "66.53%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Action without text",
+                "zh": "仅动作"
+              },
+              "values": [
+                "62.90%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tongji University",
+            "zh": "同济大学"
+          },
+          {
+            "en": "WorldMind",
+            "zh": "WorldMind"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Failure-specific references reveal errors that visual similarity alone can miss.",
+          "zh": "逐项失败参考可揭示仅比较画面相似度时容易遗漏的错误。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.13812",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Sumin Hu et al. · arXiv v1",
+      "title": {
+        "en": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+        "zh": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots"
+      },
+      "summary": {
+        "en": "C-WARP steers a wheeled robot toward a goal image even when the goal temporarily leaves the camera view.",
+        "zh": "即使目标暂时移出视野，C-WARP 仍能依据一张目标图像引导轮式机器人。"
+      },
+      "problem": {
+        "en": "A long detour keeps the goal visible, while a shorter route can leave the robot with an unreliable pose estimate.",
+        "zh": "绕远路可以让目标持续可见，但走近路时目标位姿估计可能不可靠。"
+      },
+      "method": {
+        "en": "A visual SLAM map stores the estimated goal. A learned confidence model decides whether to approach it or choose a new view that should improve localization.",
+        "zh": "视觉 SLAM 地图保存目标位姿估计。学习得到的置信度模型决定是开始接近目标，还是先移动到更有利于定位的视角。"
+      },
+      "outcome": {
+        "en": "Across 1,200 simulated start–goal pairs, success rose from 69.3% to 84.3% in one scene and from 61.0% to 77.7% in the other.",
+        "zh": "在两处仿真场景共 1,200 对起终点上，成功率分别从 69.3% 提高到 84.3%、从 61.0% 提高到 77.7%。"
+      },
+      "caveat": {
+        "en": "The authors also demonstrate an onboard implementation on a one-fifth-scale car. The quoted success rates come from the two simulated scenes.",
+        "zh": "作者另用五分之一比例的小车展示了车载运行。上述成功率来自两个仿真场景。"
+      },
+      "topics": [
+        "navigation",
+        "sim-to-real"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.13812v1",
+          "label": {
+            "en": "Paper and evaluation",
+            "zh": "论文与评测"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.13812v1#page=1",
+          "label": {
+            "en": "Figure 1 and author affiliation",
+            "zh": "图 1 与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.13812v1",
+          "label": {
+            "en": "Version and license",
+            "zh": "版本与授权"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "The University of Texas at Austin",
+            "zh": "德克萨斯大学奥斯汀分校"
+          }
+        ]
+      },
+      "backfill": "discovery",
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched simulated trials support the navigation comparison, with a separate hardware demonstration.",
+          "zh": "配对仿真试验支持导航成功率比较，另有独立真机演示。"
+        }
+      },
+      "visuals": [
+        {
+          "kind": "image",
+          "asset": "cwarp-2612-13812-v1-fig1.webp",
+          "source": 1,
+          "title": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          },
+          "alt": {
+            "en": "Starting and goal views share 14 matches. The three paths illustrate the trade-off between when the goal is localized and how far the robot drives.",
+            "zh": "起点与目标图像仅有 14 个匹配点。图中三条路线对照了定位目标的时机与行驶距离。"
+          },
+          "caption": {
+            "en": "Starting and goal views share 14 matches. The three paths illustrate the trade-off between when the goal is localized and how far the robot drives.",
+            "zh": "起点与目标图像仅有 14 个匹配点。图中三条路线对照了定位目标的时机与行驶距离。"
+          },
+          "credit": {
+            "en": "Sumin Hu et al. · original Figure 1, rendered from the authors’ PDF",
+            "zh": "Sumin Hu 等 · 由作者的图 1 PDF 转为网页图像"
+          },
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "kind": "table",
+          "source": 0,
+          "title": {
+            "en": "Navigation success",
+            "zh": "导航成功率"
+          },
+          "caption": {
+            "en": "Author baseline followed by C-WARP for the two Gaussian-splatting scenes.",
+            "zh": "两个高斯泼溅仿真场景中的作者基线与 C-WARP 成功率。"
+          },
+          "row_heading": {
+            "en": "Scene",
+            "zh": "场景"
+          },
+          "columns": [
+            {
+              "en": "Baseline → C-WARP",
+              "zh": "基线 → C-WARP"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "First scene",
+                "zh": "第一处"
+              },
+              "values": [
+                "69.3% → 84.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Second scene",
+                "zh": "第二处"
+              },
+              "values": [
+                "61.0% → 77.7%"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
