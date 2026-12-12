@@ -8,7 +8,7 @@ Send a paper title, project name, or source link in the digest chat, or add it t
 
 | Reader clue / 线索 | Added / 加入 | Last checked / 最近核查 | Status / 状态 |
 | --- | --- | --- | --- |
-| Van Gool | 2026-12-11 | 2026-12-11 | Likely an author clue for Luc Van Gool. Plausible matches include [PlanSimArt](https://arxiv.org/abs/2612.06124), [PanoPact](https://arxiv.org/abs/2612.08809), and [Asynchronous Reasoning and Control for Efficient Robot Manipulation](https://arxiv.org/abs/2611.05155). The intended paper is unresolved. / 可能指作者 Luc Van Gool。已找到多篇候选，仍需标题或链接确认。 |
+| Van Gool | 2026-12-11 | 2026-12-12 | Likely an author clue for Luc Van Gool. Plausible matches include [PlanSimArt](https://arxiv.org/abs/2612.06124), [PanoPact](https://arxiv.org/abs/2612.08809), and [Asynchronous Reasoning and Control for Efficient Robot Manipulation](https://arxiv.org/abs/2611.05155). The intended paper is unresolved. / 可能指作者 Luc Van Gool。已找到多篇候选，仍需标题或链接确认。 |
 
 ## Included / 已收录
 
