@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from scripts.screen_world_models import validate_screening
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
 RATING_WEIGHTS = {"evidence": 10, "contribution": 6, "relevance": 4}
@@ -329,6 +331,11 @@ def main(expected_latest=None):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
             validate_discovery(record, date.fromisoformat(path.stem), topics, editions_by_date.get(path.stem))
+            if path.stem >= "2026-12-13" and path.stem in editions_by_date:
+                ledger = ROOT / "screening" / path.name
+                if not ledger.is_file():
+                    raise ValueError(f"Missing screening/{path.name}. Run scripts/screen_world_models.py first")
+                validate_screening(record, json.loads(ledger.read_text(encoding="utf-8")))
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
@@ -337,7 +344,7 @@ def main(expected_latest=None):
             for candidate in record["candidates"] if candidate["decision"] != "selected"
         )
     for edition in editions:
-        if "briefing" in edition and edition["date"] not in recorded_dates:
+        if edition["date"] not in recorded_dates and ("briefing" in edition or edition["date"] >= "2026-12-13"):
             raise SystemExit(f"Missing discovery record for edition {edition['date']}")
     for edition in editions:
         edition["items"].sort(key=lambda item: (

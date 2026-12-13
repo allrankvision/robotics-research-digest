@@ -2,8 +2,8 @@
   "date": "2026-12-13",
   "window_start": "2026-11-23",
   "intro": {
-    "en": "Four verified backfills examine robot memory, navigation through clutter, contact simulation and scene revisits. Original submission dates are preserved.",
-    "zh": "本期回查补录 4 项研究，关注机器人记忆、清障导航、接触仿真与场景重访。各篇保留原始投稿日期。"
+    "en": "Four discovery backfills and one reader nomination cover memory, navigation, contact simulation and multi-agent worlds.",
+    "zh": "本期回查补录 4 项、读者补录 1 项，关注机器人记忆、清障导航、接触仿真与多人共享的世界模型。"
   },
   "briefing": [
     {
@@ -12,8 +12,8 @@
         "zh": "机器人究竟要记住什么？"
       },
       "summary": {
-        "en": "GPS-VLA tests whether an arm can return an object. PersistentMem asks whether a simulated camera returns to the same scene.",
-        "zh": "GPS-VLA 检验机械臂能否把物体放回原位，PersistentMem 检验仿真镜头回到原处时场景是否一致。"
+        "en": "GPS-VLA tests object return. PersistentMem checks whether a scene stays consistent on revisit. Twin-in-the-Loop asks whether someone else’s changes persist too.",
+        "zh": "GPS-VLA 检验机械臂能否将物体放回原处。PersistentMem 检查重访时场景能否保持一致，Twin-in-the-Loop 进一步追问，别人移过的物体是否也会随之更新。"
       },
       "links": [
         {
@@ -28,6 +28,13 @@
           "label": {
             "en": "PersistentMem",
             "zh": "PersistentMem"
+          }
+        },
+        {
+          "id": "arxiv:2612.13701",
+          "label": {
+            "en": "Twin-in-the-Loop",
+            "zh": "Twin-in-the-Loop"
           }
         }
       ]
@@ -726,6 +733,196 @@
           "en": "Multiple horizons test consistency. Robot navigation remains untested in this comparison.",
           "zh": "多种序列长度检验了重访一致性，尚未验证导航收益。"
         }
+      }
+    },
+    {
+      "id": "arxiv:2612.13701",
+      "type": "paper",
+      "published": "2026-12-09",
+      "backfill": "reader",
+      "byline": "Byungjun Kim et al. · arXiv v1",
+      "title": {
+        "en": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+        "zh": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models"
+      },
+      "topics": [
+        "world-models",
+        "spatial-memory",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.13701v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13701v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13701v1#S4.T3",
+          "label": {
+            "en": "Table 3",
+            "zh": "表 3"
+          }
+        },
+        {
+          "url": "https://twin-in-the-loop.github.io/",
+          "label": {
+            "en": "Project and videos",
+            "zh": "项目与演示"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.13701",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.13701v1/fig1_teaser_filmstrip.png",
+          "title": {
+            "en": "Figure 1 · Two viewpoints, one updated scene",
+            "zh": "图 1 · 两个视角共享同一场景"
+          },
+          "caption": {
+            "en": "A pulls out a chair and B opens a microwave. Dashed and solid outlines in the twin mark the old and new states that the next views must reflect.",
+            "zh": "甲拉出椅子，乙打开微波炉门。中间的虚线与实线标出变化前后的状态，右侧可检查双方随后能否看到对方的改动。"
+          },
+          "alt": {
+            "en": "A pulls out a chair and B opens a microwave. Dashed and solid outlines in the twin mark the old and new states that the next views must reflect.",
+            "zh": "甲拉出椅子，乙打开微波炉门。中间的虚线与实线标出变化前后的状态，右侧可检查双方随后能否看到对方的改动。"
+          },
+          "credit": {
+            "en": "Byungjun Kim et al. · arXiv v1",
+            "zh": "Byungjun Kim et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Delayed observation by another participant",
+            "zh": "另一人稍后看到的物体状态"
+          },
+          "caption": {
+            "en": "Table 3. CRS fractions converted to percentages over 55 eligible cases. Omission and duplication are separate outcomes.",
+            "zh": "表 3，55 个可评分案例，CRS 比例换算为百分数。物体消失或同时出现在新旧位置另计。"
+          },
+          "row_heading": {
+            "en": "State source",
+            "zh": "状态来源"
+          },
+          "columns": [
+            {
+              "en": "New only",
+              "zh": "仅新状态"
+            },
+            {
+              "en": "Old only",
+              "zh": "仅旧状态"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "No update",
+                "zh": "不更新"
+              },
+              "values": [
+                "18.2%",
+                "29.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "MuJoCo state",
+                "zh": "MuJoCo 状态"
+              },
+              "values": [
+                "29.1%",
+                "12.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Twin-in-the-Loop",
+                "zh": "Twin-in-the-Loop"
+              },
+              "values": [
+                "40.0%",
+                "3.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Reference poses",
+                "zh": "写入真实位姿（诊断）"
+              },
+              "values": [
+                "45.5%",
+                "0.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达"
+          },
+          {
+            "en": "RLWRLD",
+            "zh": "RLWRLD"
+          }
+        ]
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Delayed observation tests shared state directly, with only 55 eligible cases and known geometry.",
+          "zh": "延迟观察直接检验了跨人状态共享，但只含 55 个可评分案例，物体几何已知。"
+        }
+      },
+      "summary": {
+        "en": "A shared digital twin lets one participant see what another changed while out of sight.",
+        "zh": "数字孪生记录物体的变化，让另一位参与者稍后也能看到同一结果。"
+      },
+      "problem": {
+        "en": "If a person pulls out a chair while a partner looks away, where will the partner see it on turning back? Both videos can look convincing in isolation yet disagree about whether the passage is clear.",
+        "zh": "一个人把椅子拉到过道上，同伴当时正看向别处。等同伴回头，椅子还在桌下吗？两段视频各自看起来都很自然，却可能对同一条过道能否通行给出相反答案。"
+      },
+      "method": {
+        "en": "The generator uses body motions and renders of a shared scene to produce two first-person videos together. An interpreter matches pixels to known objects using identity, local coordinates and depth. It combines both views to estimate poses and writes them back into the scene before generating the next segment.",
+        "zh": "生成器根据两人的身体动作和同一场景的渲染图，同时生成两路第一视角视频。系统再从画面估计物体身份、表面坐标和深度，把两人看到的局部线索对应到已知三维模型。合并两路证据后，系统把物体的新位置和朝向写回数字孪生，再生成下一段视频。"
+      },
+      "outcome": {
+        "en": "In 55 eligible delayed observations, only the new state appeared in 40.0% of cases versus 18.2% without updates and 29.1% with MuJoCo state. The 21.8-point gain over no update is meaningful, but showing only the old state in 3.6% does not imply success elsewhere. The object can disappear or appear twice.",
+        "zh": "在 55 个可评分的延迟观察案例中，另一人只看到新状态的比例由不更新时的 18.2% 提高到 40.0%，比写入 MuJoCo 状态的 29.1% 高 10.9 个百分点。只看到旧状态的比例降至 3.6%，但其余画面也可能漏掉物体，或在新旧位置各生成一个。"
+      },
+      "caveat": {
+        "en": "Even supplying reference poses yielded only 45.5% correct, so storing the right state cannot guarantee a faithful image. The twin requires known geometry and models rigid poses and joints, leaving deformable objects and liquids outside its scope. The test measures generated views, not robot collaboration success.",
+        "zh": "即使直接写入真实位姿，正确呈现率也只有 45.5%，说明状态记对了，画面仍可能画错。系统依赖已知几何，能记录刚体位姿与关节状态，尚不能表示形变或液体流动。实验衡量生成画面的一致性，尚未验证真机协作成功率。"
       }
     }
   ]

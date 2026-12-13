@@ -3,8 +3,8 @@
   "mode": "recorded",
   "cutoff": "2026-12-13T09:04:47+08:00",
   "note": {
-    "en": "Four previously pending papers verified. Latest category announcements were December 11. No newly submitted work selected after the previous cutoff.",
-    "zh": "核实前期待查论文 4 篇。分类公告最新为 12 月 11 日，本期未收录上次截止后新提交的论文。"
+    "en": "Four previously pending papers verified. Latest category announcements were December 11. No newly submitted work selected after the previous cutoff. Reader nomination recovered Twin-in-the-Loop from the CV results without advancing the cutoff. Replayed ten Atom scans. Of 779 unique hits, 34 triggered review, including two selected papers and 32 pending checks.",
+    "zh": "核实前期待查论文 4 篇。分类公告最新为 12 月 11 日，本期未收录上次截止后新提交的论文。 另经读者提名补录当天检索已命中但漏选的 Twin-in-the-Loop，原检索截止时间不变。 重放十组检索，去重后 779 条，34 条触发复核，其中 2 篇已收录，32 篇待核验。"
   },
   "coverage": [
     {
@@ -90,11 +90,14 @@
         "https://raw.githubusercontent.com/allrankvision/robotics-research-digest/main/WATCHLIST.md",
         "https://arxiv.org/abs/2612.06124",
         "https://arxiv.org/abs/2612.08809",
-        "https://arxiv.org/abs/2611.05155"
+        "https://arxiv.org/abs/2611.05155",
+        "https://arxiv.org/html/2612.13701v1",
+        "https://twin-in-the-loop.github.io/",
+        "https://twin-in-the-loop.github.io/media/gen_strip.mp4"
       ],
       "note": {
-        "en": "Three Van Gool matches remain ambiguous. No new nominations.",
-        "zh": "Van Gool 对应多篇论文，尚不能唯一定位。本期没有新增提名。"
+        "en": "Van Gool remains ambiguous. Twin-in-the-Loop verified against the paper and project demo.",
+        "zh": "Van Gool 仍不明确。已核对 Twin-in-the-Loop 论文及项目演示。"
       },
       "status": "checked",
       "window_start": "2026-11-23"
@@ -339,6 +342,547 @@
       "reason": {
         "en": "Covered December 12",
         "zh": "已于 12 月 12 日收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13701",
+      "work_id": "arxiv:2612.13701",
+      "title": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.13701v1",
+      "channels": [
+        "arxiv-world-models-cv",
+        "reader"
+      ],
+      "topics": [
+        "world-models",
+        "spatial-memory",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Delayed observation tests shared state directly, with only 55 eligible cases and known geometry.",
+        "zh": "延迟观察直接检验了跨人状态共享，但只含 55 个可评分案例，物体几何已知。"
+      }
+    },
+    {
+      "id": "arxiv:2611.30042",
+      "work_id": "arxiv:2611.30042",
+      "title": "SWAM: State-aware World Action Model for Multi-Agent 3D Environments",
+      "published": "2026-11-23",
+      "primary_url": "https://arxiv.org/abs/2611.30042",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "work_id": "arxiv:2611.31098",
+      "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2611.31239",
+      "work_id": "arxiv:2611.31239",
+      "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.31239",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.32445",
+      "work_id": "arxiv:2611.32445",
+      "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.32445",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33035",
+      "work_id": "arxiv:2611.33035",
+      "title": "Hybrid AI for AI-Native RAN Control: A Functional Perspective",
+      "published": "2026-11-25",
+      "primary_url": "https://arxiv.org/abs/2611.33035",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.35062",
+      "work_id": "arxiv:2611.35062",
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.35062",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38893",
+      "work_id": "arxiv:2611.38893",
+      "title": "MultiControl: A Geometry-Aware Multi-Agent Egocentric Video World Model with 3D Full-Body Pose Control",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38893",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39285",
+      "work_id": "arxiv:2611.39285",
+      "title": "Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39285",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39423",
+      "work_id": "arxiv:2611.39423",
+      "title": "Online World-Model-Boosted Planning for Multi-Agent Quadruped Soccer",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39423",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40451",
+      "work_id": "arxiv:2611.40451",
+      "title": "StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40451",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41270",
+      "work_id": "arxiv:2611.41270",
+      "title": "WMem: Learning to Remember by Modeling Memory Dynamics with World Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41270",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01376",
+      "work_id": "arxiv:2612.01376",
+      "title": "CounterStrike-25K: A Large, Multi-View Gameplay Dataset for Multi-Agent Imitation Learning & Shared World Modeling",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01376",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01946",
+      "work_id": "arxiv:2612.01946",
+      "title": "ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01946",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02040",
+      "work_id": "arxiv:2612.02040",
+      "title": "Recovering Humans in Context: Joint 4D Scene and Human Body Reconstruction from Monocular Video",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.02040",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02742",
+      "work_id": "arxiv:2612.02742",
+      "title": "Towards Self-Supervised, Generalizable and Decomposable 4D Driving Scene Reconstruction",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.02742",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03884",
+      "work_id": "arxiv:2612.03884",
+      "title": "Learning over Imagined Observations for N-Agent Ad Hoc Teamwork",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03884",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04049",
+      "work_id": "arxiv:2612.04049",
+      "title": "PhysVerse: Deformable Simulation-Ready 4D World Modeling from Monocular Videos",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.04049",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04228",
+      "work_id": "arxiv:2612.04228",
+      "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04228",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05986",
+      "work_id": "arxiv:2612.05986",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.05986",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06631",
+      "work_id": "arxiv:2612.06631",
+      "title": "Ithaca: Geometry-Aware 3D Memory for Revisiting Generated Worlds",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06631",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "State or memory match. Check for measured persistence across views or revisits.",
+        "zh": "命中共享状态或持久记忆。待核查跨视角或重访一致性的量化实验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07444",
+      "work_id": "arxiv:2612.07444",
+      "title": "Building New York City with Agents",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07444",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08155",
+      "work_id": "arxiv:2612.08155",
+      "title": "CS:WM: A Coactive Code World Model for Multi-Agent Environments",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.08155",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08422",
+      "work_id": "arxiv:2612.08422",
+      "title": "A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08422",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08570",
+      "work_id": "arxiv:2612.08570",
+      "title": "Learning to imagine the engagement: a world model for planning asset defense under partial observability",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08570",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08637",
+      "work_id": "arxiv:2612.08637",
+      "title": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08637",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09071",
+      "work_id": "arxiv:2612.09071",
+      "title": "Ensemble World Models for Multi-Agent Reinforcement Learning in Cooperative Robotics",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09071",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09618",
+      "work_id": "arxiv:2612.09618",
+      "title": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09618",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10655",
+      "work_id": "arxiv:2612.10655",
+      "title": "SparCity: Grounding 3D Generative Priors with Sparse Satellite Observations for Training-Free City-Scale Gaussian Splatting",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10655",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10940",
+      "work_id": "arxiv:2612.10940",
+      "title": "OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10940",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin match. Verify whether the replica is evaluated on a physical task or scene consistency.",
+        "zh": "命中数字孪生。待核查是否评测了具体物理任务或场景一致性。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11927",
+      "work_id": "arxiv:2612.11927",
+      "title": "CoWorld: Expanding World Modeling to Diverse and Realistic Multi-Agent Environments",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11927",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15307",
+      "work_id": "arxiv:2612.15307",
+      "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15307",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17162",
+      "work_id": "arxiv:2612.17162",
+      "title": "DONK: Multiplayer World Models with Generative World State",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17162",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
       }
     }
   ]
