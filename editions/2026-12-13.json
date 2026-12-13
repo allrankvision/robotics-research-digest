@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-13",
+  "window_start": "2026-11-23",
+  "intro": {
+    "en": "Four verified backfills examine robot memory, navigation through clutter, contact simulation and scene revisits. Original submission dates are preserved.",
+    "zh": "本期回查补录 4 项研究，关注机器人记忆、清障导航、接触仿真与场景重访。各篇保留原始投稿日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What should a robot remember?",
+        "zh": "机器人究竟要记住什么？"
+      },
+      "summary": {
+        "en": "GPS-VLA tests whether an arm can return an object. PersistentMem asks whether a simulated camera returns to the same scene.",
+        "zh": "GPS-VLA 检验机械臂能否把物体放回原位，PersistentMem 检验仿真镜头回到原处时场景是否一致。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.14078",
+          "label": {
+            "en": "GPS-VLA",
+            "zh": "GPS-VLA"
+          }
+        },
+        {
+          "id": "arxiv:2612.16990",
+          "label": {
+            "en": "PersistentMem",
+            "zh": "PersistentMem"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When contact changes the result",
+        "zh": "接触动作怎样改变结果？"
+      },
+      "summary": {
+        "en": "INOVG counts failed obstacle removal on hardware. AssetWeave changes which contacts are sampled in simulation.",
+        "zh": "INOVG 将真机清障失败计入总成绩，AssetWeave 则在仿真中主动挑选需要练习的接触条件。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.16268",
+          "label": {
+            "en": "INOVG",
+            "zh": "INOVG"
+          }
+        },
+        {
+          "id": "arxiv:2612.16464",
+          "label": {
+            "en": "AssetWeave",
+            "zh": "AssetWeave"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.14078",
+      "type": "paper",
+      "published": "2026-12-09",
+      "backfill": "discovery",
+      "byline": "Kumar Manas et al. · arXiv v1",
+      "title": {
+        "en": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+        "zh": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models"
+      },
+      "summary": {
+        "en": "GPS-VLA remembers what happened and where. Returning a sponge still proves harder than retrieving it.",
+        "zh": "GPS-VLA 让机械臂记住做过什么、物体原来在哪。拿到海绵后，放回原处仍是难点。"
+      },
+      "problem": {
+        "en": "After one scoop and after two, the arm and camera may return to the same state. How can a policy tell whether to repeat the action or stop, while also recalling where to put a displaced object?",
+        "zh": "机械臂舀完一次和两次后，姿态和画面可能完全一样。策略怎样判断还要不要再舀一次？如果任务要求把挪走的物体放回原处，它还能记住精确位置吗？"
+      },
+      "method": {
+        "en": "A visual pathway retains spatial detail from earlier frames. A symbolic record tracks events such as which object is held. The authors remove each pathway separately in RoboMME simulation, then compare the full system against two other policies on three Franka tasks.",
+        "zh": "视觉记忆保留早先画面中的空间细节，符号记忆记录手里拿着什么、下一步该做什么。作者在 RoboMME 仿真中分别去掉一路记忆，再用 Franka 机械臂在三项任务上对比完整系统与另外两种策略。"
+      },
+      "outcome": {
+        "en": "On RoboMME with benchmark demonstrations alone, the dual system averaged 77.7% across three seeds versus 50.1% with vision alone and 57.8% with symbols alone. On hardware it completed 75% of 60 trials. In the sponge task it retrieved the sponge in 19 of 20 trials but returned it correctly in only nine.",
+        "zh": "仅用基准示范训练时，双记忆在 RoboMME 上三个随机种子的平均成功率为 77.7%，仅视觉为 50.1%，仅符号为 57.8%。真机 60 次试验中完整任务成功率为 75%。其中海绵任务有 19 次拿到海绵，却只有 9 次放回原位。"
+      },
+      "caveat": {
+        "en": "The hardware setup kept frame rate and side camera pose fixed. Time is represented in frames and position in image coordinates, so changes in either could affect recall. Varying the camera and sampling rate separately would test that sensitivity.",
+        "zh": "真机实验固定了帧率和侧面相机位姿。系统用帧数表示时间、用图像坐标表示位置，换相机角度或采样频率可能影响记忆的可用性。还需分别改变这两个条件，检验计时和定位是否稳定。"
+      },
+      "topics": [
+        "robot-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14078v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14078v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.14078v1#page=1",
+          "label": {
+            "en": "Affiliations",
+            "zh": "署名出处"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14078v1#S4.F3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14078",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://kumarmanas.github.io/GPS-VLA/",
+          "label": {
+            "en": "Robot demonstrations",
+            "zh": "真机演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.14078v1/teaser_full_avg.png",
+          "title": {
+            "en": "Figure 1 · GPS-VLA",
+            "zh": "图 1 · GPS-VLA"
+          },
+          "caption": {
+            "en": "The tasks require remembering both past observations and completed steps.",
+            "zh": "示例展示机器人如何同时利用早先看到的细节和已经完成的步骤。"
+          },
+          "alt": {
+            "en": "The tasks require remembering both past observations and completed steps.",
+            "zh": "示例展示机器人如何同时利用早先看到的细节和已经完成的步骤。"
+          },
+          "credit": {
+            "en": "Kumar Manas et al. · arXiv v1",
+            "zh": "Kumar Manas et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Figure 3. Full-task success across three physical tasks with 20 trials each.",
+            "zh": "图 3，三项真机任务各 20 次，按完整任务成功计分。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPS-VLA",
+                "zh": "GPS-VLA"
+              },
+              "values": [
+                "75.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Memory-free π0.5",
+                "zh": "无记忆 π0.5"
+              },
+              "values": [
+                "8.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "MemoryVLA",
+                "zh": "MemoryVLA"
+              },
+              "values": [
+                "6.7%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "PEARL Lab, TU Darmstadt",
+            "zh": "达姆施塔特工业大学 PEARL 实验室"
+          },
+          {
+            "en": "Qualcomm AI Research",
+            "zh": "高通 AI 研究院"
+          },
+          {
+            "en": "Intuitive Robots Lab, Karlsruhe Institute of Technology",
+            "zh": "卡尔斯鲁厄理工学院 Intuitive Robots 实验室"
+          },
+          {
+            "en": "Robotics Institute Germany",
+            "zh": "德国机器人研究院"
+          },
+          {
+            "en": "Hessian.AI",
+            "zh": "Hessian.AI"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Ablations and matched hardware comparisons support the result under fixed camera conditions.",
+          "zh": "消融与真机对照相互补充，摄像机条件固定。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.16268",
+      "type": "paper",
+      "published": "2026-12-10",
+      "backfill": "discovery",
+      "byline": "Siyuan Li et al. · arXiv v1",
+      "title": {
+        "en": "Interactive Navigation for Open-Vocabulary Object Goals in Cluttered Environments",
+        "zh": "Interactive Navigation for Open-Vocabulary Object Goals in Cluttered Environments"
+      },
+      "summary": {
+        "en": "INOVG uses likely landmarks to find an object, then moves obstacles if needed.",
+        "zh": "INOVG 先借助相关地标寻找目标，遇到堵塞再判断能否移开障碍物。"
+      },
+      "problem": {
+        "en": "Knowing where a bottle might be does little good if a chair blocks the doorway. Can a robot search for a freely named object and decide when to clear a path to it?",
+        "zh": "机器人即使推断出瓶子可能在哪个房间，也可能被门口的椅子挡住。面对用户随口说出的目标名称，它怎样缩小搜索范围，又该在什么情况下主动清障？"
+      },
+      "method": {
+        "en": "INOVG links the requested object to landmarks associated with its use. RGB-D observations populate maps of objects and possible interactions. A Unitree B2 with a Z1 arm can push or pick up obstacles on the route.",
+        "zh": "系统先把目标与用途相关的地标联系起来，确定优先探索的位置。再用彩色和深度图像记录物体位置及可执行的交互。实验中的宇树 B2 四足机器人配备 Z1 机械臂，可以推开或拿起挡路物体。"
+      },
+      "outcome": {
+        "en": "Across ten unseen two-room scenes, INOVG reached the goal eight times versus three for OVNav+ADIN. Excluding interaction execution failures leaves 8/8 and 3/6 respectively. That second comparison changes the denominator for each method.",
+        "zh": "在十个未见过的双房间场景中，INOVG 到达目标 8 次，OVNav+ADIN 到达 3 次。若排除清障动作执行失败的回合，两者分别为 8/8 和 3/6。后一个口径各自剔除的回合数不同，部署时应优先看完整十次的表现。"
+      },
+      "caveat": {
+        "en": "Both INOVG failures involved action execution. Ten trials with similar narrow passages give little information about heavier clutter or multiple blocked routes. A larger test should report route planning and manipulation failures separately.",
+        "zh": "INOVG 的两次失败都涉及交互动作执行。十个场景都采用狭窄通道连接两个房间，很难据此判断多条通道同时受阻时的表现。扩大试验时还应分别统计选路失误和清障失败。"
+      },
+      "topics": [
+        "navigation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16268v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16268v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.16268v1#page=1",
+          "label": {
+            "en": "Affiliations",
+            "zh": "署名出处"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16268v1#S5.T5",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16268",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16268v1/fig1_5.png",
+          "title": {
+            "en": "Figure 1 · INOVG",
+            "zh": "图 1 · INOVG"
+          },
+          "caption": {
+            "en": "A free-form object request and a blocked passage pose different navigation problems.",
+            "zh": "目标名称不在预设词表中，通往目标的走道又被杂物堵住。"
+          },
+          "alt": {
+            "en": "A free-form object request and a blocked passage pose different navigation problems.",
+            "zh": "目标名称不在预设词表中，通往目标的走道又被杂物堵住。"
+          },
+          "credit": {
+            "en": "Siyuan Li et al. · arXiv v1",
+            "zh": "Siyuan Li et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Hardware results including execution failures. SPL weights success by path efficiency.",
+            "zh": "真机结果保留执行失败回合。SPL 按实际路径相对最短路径的效率加权。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Success · OVNav+ADIN → INOVG",
+                "zh": "到达次数 · 基线 → INOVG"
+              },
+              "values": [
+                "3/10 → 8/10"
+              ]
+            },
+            {
+              "label": {
+                "en": "SPL · OVNav+ADIN → INOVG",
+                "zh": "路径效率加权成功率 · 基线 → INOVG"
+              },
+              "values": [
+                "23.23% → 59.79%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Harbin Institute of Technology",
+            "zh": "哈尔滨工业大学"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical trials expose execution failures, though only ten scenes were tested.",
+          "zh": "真机对照揭示了执行环节的失败，场景只有十个。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.16464",
+      "type": "paper",
+      "published": "2026-12-10",
+      "backfill": "discovery",
+      "byline": "Zhifei Teng et al. · arXiv v1",
+      "title": {
+        "en": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning",
+        "zh": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning"
+      },
+      "summary": {
+        "en": "On a simulated vault door, feedback helped select more useful demonstrations under the same trial budget.",
+        "zh": "在仿真金库门任务中，同样的采集预算下，利用学习反馈挑选示范提高了开门成功率。"
+      },
+      "problem": {
+        "en": "A demonstration can look clean yet reveal little about when a mechanism jams or slips. With a limited simulation budget, should the robot collect more easy successes or seek conditions that expose gaps in its current policy?",
+        "zh": "一条顺利开门的示范，可能没有暴露机构何时卡住、手指何时打滑。仿真次数有限时，是多收集容易成功的动作，还是针对策略当前的薄弱环节安排下一次试验？"
+      },
+      "method": {
+        "en": "AssetWeave varies mechanical properties and separates contact simulation from tactile readout. WeaveLab uses a world model with access to simulator state and feedback from the learner to choose new trials. The comparison fixes collection attempts rather than the number of usable demonstrations.",
+        "zh": "AssetWeave 可以调整物体机械参数，并把接触物理计算与触觉读出分开。WeaveLab 结合可读取仿真内部状态的世界模型和学习器反馈，选择下一轮采集条件。对照实验固定采集次数，允许不同方法获得不同数量的有效示范。"
+      },
+      "outcome": {
+        "en": "With 50 attempts, WeaveLab obtained 36 usable demonstrations against 40 for random collection, yet succeeded on 13 of 20 tests versus eight. With 100 attempts the gap was seven successes across 50 tests, or 14 percentage points.",
+        "zh": "采集 50 次时，WeaveLab 获得 36 条有效示范，随机采集有 40 条。尽管少了 4 条示范，前者在 20 个测试场景中成功 13 次，后者只有 8 次。采集 100 次时，前者在 50 个测试场景中多成功 7 次，领先 14 个百分点。"
+      },
+      "caveat": {
+        "en": "The two budgets use different test sets, so their percentages cannot establish a learning curve. The comparison concerns a simulated mechanism. Transfer requires testing physical locks with independently measured friction and load.",
+        "zh": "两个预算对应的测试场景数不同，不能把两组成功率连成学习曲线。实验使用仿真门锁，模型还能读取内部状态。若要检验真机迁移，需要在实测摩擦与负载条件下重复开门对照。"
+      },
+      "topics": [
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16464v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16464v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.16464v1#page=1",
+          "label": {
+            "en": "Affiliations",
+            "zh": "署名出处"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16464v1#S5.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16464",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16464v1/fig1.png",
+          "title": {
+            "en": "Figure 1 · AssetWeave",
+            "zh": "图 1 · AssetWeave"
+          },
+          "caption": {
+            "en": "Asset settings determine contact responses. The learner’s errors inform the next experiment.",
+            "zh": "仿真物体的参数决定接触响应，学习器的误差再影响下一次实验。"
+          },
+          "alt": {
+            "en": "Asset settings determine contact responses. The learner’s errors inform the next experiment.",
+            "zh": "仿真物体的参数决定接触响应，学习器的误差再影响下一次实验。"
+          },
+          "credit": {
+            "en": "Zhifei Teng et al. · arXiv v1",
+            "zh": "Zhifei Teng et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Collection attempts and evaluation scenarios are counted separately.",
+            "zh": "表 II，采集预算与测试场景数分开计数。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "50 attempts · Random → WeaveLab",
+                "zh": "采集 50 次 · 随机 → WeaveLab"
+              },
+              "values": [
+                "8/20 → 13/20"
+              ]
+            },
+            {
+              "label": {
+                "en": "100 attempts · Random → WeaveLab",
+                "zh": "采集 100 次 · 随机 → WeaveLab"
+              },
+              "values": [
+                "24/50 → 31/50"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "Geely",
+            "zh": "吉利"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two matched budgets support the sampling comparison on one simulated mechanism.",
+          "zh": "两档等预算对照支持采集策略比较，验证局限于仿真机构。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.16990",
+      "type": "paper",
+      "published": "2026-12-11",
+      "backfill": "discovery",
+      "byline": "Jiaxing Yu et al. · arXiv v1",
+      "title": {
+        "en": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models",
+        "zh": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models"
+      },
+      "summary": {
+        "en": "PersistentMem keeps color and depth observations in a common 3D frame to make revisits more consistent.",
+        "zh": "PersistentMem 将颜色与深度记录对齐到同一三维空间，减少镜头返回原处时的画面变化。"
+      },
+      "problem": {
+        "en": "A simulated camera turns away and comes back. If the doorway moves in the generated view, a navigation policy encounters a different layout on its return. How can a video model recover old geometry after it leaves the recent frame window?",
+        "zh": "仿真相机转过一圈回到原处，如果生成画面中的门框换了位置，导航策略返程时面对的就是另一套布局。旧画面已经滑出短期上下文，视频模型怎样找回当时的几何结构？"
+      },
+      "method": {
+        "en": "The model aligns color and depth observations in 3D and stores them incrementally. It retrieves geometry visible from the next camera pose to condition generation. Revisit tests compare views of the same location after different generation lengths.",
+        "zh": "模型持续对齐并保存颜色和深度观测，根据下一时刻相机位姿，取出当前视野能看见的三维结构，再据此生成画面。作者让相机在不同生成长度后重访同一位置，比较两次观察的一致性。"
+      },
+      "outcome": {
+        "en": "For two to six chunks, PersistentMem reduced average perceptual distance from OctWorld’s 0.3876 to 0.3519 and raised structural similarity from 0.4368 to 0.5169. At 14 chunks the corresponding perceptual distances were 0.3853 and 0.6577 for PersistentMem and OctWorld respectively.",
+        "zh": "生成 2 至 6 段视频后重访，PersistentMem 的平均感知距离为 0.3519，低于 OctWorld 的 0.3876，结构相似度也从 0.4368 提高到 0.5169。表 3 的长序列实验中，生成 14 段后，两者的感知距离分别为 0.3853 和 0.6577。"
+      },
+      "caveat": {
+        "en": "Similar images can still place the doorway at an incorrect distance. These metrics assess visual consistency. A navigation test would also need metric geometry errors and route completion under a fixed policy.",
+        "zh": "两张画面即使很像，门框到相机的实际距离仍可能有误。论文这组指标衡量视觉一致性。要判断这种记忆能否改善机器人导航，还需测量几何距离误差，并固定策略比较路线完成率。"
+      },
+      "topics": [
+        "world-models",
+        "spatial-memory",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16990v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16990v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.16990v1#page=1",
+          "label": {
+            "en": "Affiliations",
+            "zh": "署名出处"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16990v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16990",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16990v1#S4.T3",
+          "label": {
+            "en": "Long revisits",
+            "zh": "长序列重访"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16990v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · PersistentMem",
+            "zh": "图 1 · PersistentMem"
+          },
+          "caption": {
+            "en": "Camera paths return to previously generated views. Compare the geometry across visits.",
+            "zh": "沿相机轨迹回到看过的位置，对照两次画面的场景结构。"
+          },
+          "alt": {
+            "en": "Camera paths return to previously generated views. Compare the geometry across visits.",
+            "zh": "沿相机轨迹回到看过的位置，对照两次画面的场景结构。"
+          },
+          "credit": {
+            "en": "Jiaxing Yu et al. · arXiv v1",
+            "zh": "Jiaxing Yu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2. Scene averages over two to six chunks. Lower LPIPS and higher SSIM indicate closer agreement.",
+            "zh": "表 2，生成 2 至 6 段后的跨场景均值。LPIPS 越低、SSIM 越高表示画面越接近。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LPIPS · OctWorld → PersistentMem",
+                "zh": "LPIPS · OctWorld → PersistentMem"
+              },
+              "values": [
+                "0.3876 → 0.3519"
+              ]
+            },
+            {
+              "label": {
+                "en": "SSIM · OctWorld → PersistentMem",
+                "zh": "SSIM · OctWorld → PersistentMem"
+              },
+              "values": [
+                "0.4368 → 0.5169"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "Mogo Ace",
+            "zh": "Mogo Ace"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Multiple horizons test consistency. Robot navigation remains untested in this comparison.",
+          "zh": "多种序列长度检验了重访一致性，尚未验证导航收益。"
+        }
+      }
+    }
+  ]
+}

@@ -152,20 +152,20 @@
         "zh": "同样在仿真中拿到满分，策略换到 Franka 机械臂上后，操作成绩却相差很大。"
       },
       "problem": {
-        "en": "Can a robot learn from demonstrations recorded with a different body when the demonstrator’s actions are unavailable?",
-        "zh": "示范来自另一种机器人，而且没有记录动作指令。仅观察轨迹，策略能学会多少？"
+        "en": "A trajectory shows where a demonstrator moved but omits its control commands. A different body may need very different commands to trace that path. Can a learner still complete the task from a new starting point? Does a perfect simulation score predict performance once the robot must push an object?",
+        "zh": "示范只记录了运动轨迹，缺少电机指令。换一种机械结构，同一条轨迹可能需要完全不同的控制动作。学习者究竟学会了完成任务，还是只能在熟悉的起点复现路径？一旦需要推动物体，仿真满分还能预测真机表现吗？"
       },
       "method": {
-        "en": "MIRACLE gives several bodies the same 2D demonstrations, varies initial conditions, then transfers policies from a calibrated point-mass simulator to a Franka arm without hardware training.",
-        "zh": "作者让不同形态的机器人观察同一组二维示范，改变任务初始状态，再把质点仿真中训练的策略直接部署到 Franka 机械臂。"
+        "en": "The authors varied starting conditions across bodies learning from common 2D demonstrations. They transferred policies from a calibrated point-mass simulation directly to a Franka arm. The main test contrasted reaching with object interaction. For reaching, they distinguished entering the region, finishing inside it and the fraction of time spent there.",
+        "zh": "作者让不同形态的机器人学习同一组二维示范，改变初始状态，再将质点仿真中训练的策略直接部署到 Franka 机械臂。主实验比较无接触到达和接触操作。对到达任务，作者分别记录是否进入目标区、结束时是否仍在区内，以及停留时间占比。"
       },
       "outcome": {
-        "en": "Across 600 physical trials, reaching transferred better than object interaction. Checkpoints scoring 1.00 in simulation scored between 0.00 and 0.70 on hardware for object interaction.",
-        "zh": "600 次真机试验中，无接触到达的迁移效果较好。在物体交互中，部分仿真得分为 1.00 的策略在真机上仅得 0.00 至 0.70。"
+        "en": "Across 600 main hardware trials, even equal reaching scores hid different behavior. In the Demo condition, LAPO* and LABCO entered the region in all 30 trials each, yet finished inside in 0 and 24 trials respectively. On FixColour, 13 Demo checkpoints that scored 1.00 in simulation scored between 0.00 and 0.70 on hardware.",
+        "zh": "主实验共 600 次真机试验。在示范起点条件下，LAPO* 和 LABCO 各 30 次都进入过目标区，结束时仍在区内的却分别为 0 次和 24 次。差异也出现在接触任务 FixColour 上，仿真得分均为 1.00 的 13 个策略检查点，真机得分从 0.00 到 0.70 不等。"
       },
       "caveat": {
-        "en": "The physical test covers one arm and a tabletop setup. Reset replay points to orientation and contact mismatch as possible causes.",
-        "zh": "真机验证限于一台机械臂和桌面环境。重放初始状态的结果提示物体朝向与接触差异可能影响迁移。"
+        "en": "Each checkpoint had ten hardware trials, and final positions varied across training seeds. Replaying measured resets and actions implicates object orientation and contact differences without isolating a single cause. For tasks requiring a stable stop, check final position and dwell time separately from first entry.",
+        "zh": "每个检查点仅做 10 次真机试验，换一个训练随机种子，结束位置也会变化。重放实测初始状态与动作提示，物体朝向和接触差异可能影响迁移。若任务要求机械臂停稳，应单独检查末态和停留时间，不能只看是否到达过。"
       },
       "topics": [
         "benchmarks",
@@ -310,20 +310,20 @@
         "zh": "TouchMeter 从触觉与夹爪状态学习交互事件，改善仅用 RGB 图像的任务进度估计。"
       },
       "problem": {
-        "en": "Arm motion can look like progress even when a grasp or release has not happened.",
-        "zh": "机械臂移动看起来像有进展，实际抓取或释放却可能尚未发生。"
+        "en": "A gripper approaching an object can look like progress even when it closes on air. Can touch during training teach a camera-only evaluator which events advance a task? Can it also tell which instruction a visually similar trajectory fulfills?",
+        "zh": "夹爪靠近物体时，画面看起来很像任务即将完成，但夹爪可能已经抓空。若部署时只能看到 RGB 视频，训练阶段的触觉能否帮助模型识别真正改变任务进度的瞬间？模型还能分辨相似视频对应的不同指令吗？"
       },
       "method": {
-        "en": "Pretrain an encoder across visual, tactile and gripper-state subsets, then fuse its frozen tokens with a 4B multimodal model. Predict task progress, interaction keyframes and the time to the next event.",
-        "zh": "在视觉、触觉与夹爪状态的不同模态子集上预训练编码器，将冻结的令牌与 4B 多模态模型融合，联合预测任务进度、交互关键帧和距下个事件的时间。"
+        "en": "The authors pretrain encoders on combinations of vision, touch and gripper state, then feed frozen features to a 4B multimodal model. It predicts progress, interaction keyframes and time to the next event. RGB-only testing asks how much of that event information transfers to vision.",
+        "zh": "作者用视觉、触觉和夹爪状态的不同组合预训练编码器，再冻结编码器，把特征交给 4B 多模态模型。除了估计完成度，模型还要找出交互关键帧、预测距下一事件还有多久。测试时只提供 RGB，用来检验这些线索是否能从画面中恢复。"
       },
       "outcome": {
-        "en": "On RGB-only RBM-EVAL out-of-distribution evaluation, TouchMeter reports VOC-last 0.95 and Kendall tau-a 0.74. In language-video matching on 233 successful OOD trajectories paired with 41 instructions, Top-1 is 90.77% versus 64.96% for RynnValue-4B.",
-        "zh": "在仅用 RGB 的 RBM-EVAL 分布外评测中，TouchMeter 的 VOC-last 为 0.95，Kendall tau-a 为 0.74。将 233 条成功的分布外轨迹与 41 条指令配对做语言视频匹配，Top-1 为 90.77%，RynnValue-4B 为 64.96%。"
+        "en": "On RGB-only RBM-EVAL out-of-distribution evaluation, TouchMeter reports VOC-last 0.95 and Kendall tau-a 0.74. In language-video matching on 233 successful OOD trajectories paired with 41 instructions, Top-1 is 90.77% versus 64.96% for RynnValue-4B. The 25.81-point Top-1 gap measures how well the models distinguish instructions on these successful trajectories.",
+        "zh": "在仅用 RGB 的 RBM-EVAL 分布外评测中，TouchMeter 的 VOC-last 为 0.95，Kendall tau-a 为 0.74。将 233 条成功的分布外轨迹与 41 条指令配对做语言视频匹配，Top-1 为 90.77%，RynnValue-4B 为 64.96%。两者相差 25.81 个百分点，说明模型在这批成功轨迹上更能区分任务指令。"
       },
       "caveat": {
-        "en": "Progress correlation and language-video matching measure a reward model's predictions. They do not directly give a robot policy's task success rate. The paper promises model, code and dataset releases.",
-        "zh": "进度相关性与语言视频匹配衡量奖励模型的预测，策略任务成功率需要另行评测。论文承诺后续发布模型、代码与数据。"
+        "en": "The matching set contains successful trajectories only. It cannot show how quickly a score falls after a missed grasp. Testing recovery would require a policy that uses the reward signal and a comparison of recovery and final task success.",
+        "zh": "匹配实验只使用成功轨迹，因此无法直接回答抓空后模型能否及时下调进度分。要判断奖励信号能否帮助机器人纠错，还需让策略实际使用该信号，比较失败恢复率和最终任务成功率。"
       },
       "topics": [
         "robot-models",
@@ -507,20 +507,20 @@
         "zh": "在仿真家居任务中，模型思考期间若暂停环境，八个模型平均成功率为 97%；让环境继续运行后降至 50%。"
       },
       "problem": {
-        "en": "A remembered object may have moved between the last observation and the robot’s action.",
-        "zh": "从最后一次观察到实际行动之间，记忆中的物体可能已经移动。"
+        "en": "Imagine a target moving across a table while the robot deliberates. Perfect recall of its earlier location can still lead to a miss. The benchmark asks whether the model misremembered the scene or acted on an accurate observation that had expired.",
+        "zh": "机器人刚看见目标放在桌上，模型思考期间有人挪动了它。此时准确记住旧位置，仍可能让机器人抓空。评测要分清两个问题：模型有没有记错，以及它决定行动时，记住的状态是否还有效。"
       },
       "method": {
-        "en": "RoboLiveMem pairs paused and live runs. Matched cases keep a change visible, hide it, or leave the scene unchanged so the authors can probe stale observations and memory separately.",
-        "zh": "作者配对运行暂停与实时两种模式，另设变化可见、变化被遮挡和状态不变的样例，区分观测过时与记忆失误。"
+        "en": "Paired runs freeze the simulation during reasoning or let it advance. Visible changes, occluded changes and unchanged objects help distinguish stale observations from recall errors. A separate check looks at the target just before execution and requests a new decision if the scene has changed.",
+        "zh": "同一场景配对运行两次，一次在模型思考时暂停仿真，另一次让场景继续变化。作者再比较变化可见、变化被遮挡和物体未动的情形。最后增加执行前复查，让机器人再看一眼目标，若状态改变就用新画面重新决策。"
       },
       "outcome": {
-        "en": "The full evaluation covers 16 models and 34,176 episodes. The 97% and 50% comparison concerns eight Claude and GPT models on realistic scenes with a changed object.",
-        "zh": "整套评测含 16 个模型、34,176 个回合。97% 与 50% 对应其中八个 Claude 和 GPT 模型在较逼真场景中物体发生变化的子集。"
+        "en": "The study covers 16 models and 34,176 episodes. On realistic episodes with a relevant change, eight Claude and GPT models averaged 97% success paused and 50% live, a 47-point gap. In a separate test on 13 eligible scenes, checking again raised Opus from 62% to 97% on hidden changes under the live clock.",
+        "zh": "共评测 16 个模型、34,176 个回合。在较逼真场景中目标状态发生变化的子集里，8 个 Claude 和 GPT 模型平均成功率从暂停时的 97% 降至实时的 50%，相差 47 个百分点。另在可执行复查的 13 个场景中，Opus 在变化被遮挡的实时条件下从 62% 提高到 97%。"
       },
       "caveat": {
-        "en": "All three environments are simulated. The aggregate does not describe every model or every task family.",
-        "zh": "三档环境均为仿真。该均值仅针对指定模型和任务子集。"
+        "en": "The two 97% figures come from different populations. The check does not establish full recovery across models. All three environments are simulated, and the check needs a fresh view of the target. Its benefit on hardware with persistent occlusion or continued motion remains open.",
+        "zh": "两组实验的场景和模型范围不同，不能把复查后的 97% 当成全部模型恢复到暂停水平。三档环境均为仿真，复查还要求执行前能再次看到目标。真机上若视线受阻，或复查后目标继续移动，效果仍需验证。"
       },
       "topics": [
         "spatial-memory",
@@ -665,20 +665,20 @@
         "zh": "机器人做错动作后，生成的视频会如实呈现失败吗？WorldTruth 用仿真执行记录逐项检验这一点。"
       },
       "problem": {
-        "en": "A plausible video of a successful grasp can mislead a planner if the reference action actually missed the object.",
-        "zh": "如果参考动作抓空，生成视频却显示抓取成功，规划器可能因此高估动作的效果。"
+        "en": "A generated clip might show an object lifting after the gripper missed it. A planner could then prefer an ineffective action. Does the video preserve how and where the attempt failed, especially when the prompt describes a successful goal?",
+        "zh": "如果机器人明明抓空，世界模型却生成物体随夹爪抬起的画面，规划器就可能选中错误动作。评测要追问，模型能否保留失败发生的阶段和方式，尤其当文字指令描述的是成功目标时？"
       },
       "method": {
-        "en": "The authors build 506 task-specific failure templates and compare reference and generated videos across approach, contact, coordination and placement errors.",
-        "zh": "作者编制 506 个针对具体任务的失败模板，对照参考执行视频与生成视频，检查接近、接触、协调和放置阶段的错误是否保留。"
+        "en": "The authors use 506 task-specific failure templates and pair each simulated reference with a generated clip. They check errors in approach, contact, coordination and placement. Comparing Ctrl-World with actions alone and with actions plus text tests whether prompting changes failure preservation.",
+        "zh": "作者设计 506 个针对具体任务的失败模板，将同一尝试的仿真参考视频与生成视频配对，逐项检查接近、接触、协调和放置时的错误。对 Ctrl-World 再比较输入动作与文本、只输入动作两种条件，观察文字提示是否改变失败的呈现。"
       },
       "outcome": {
-        "en": "In Table S5, Ctrl-World preserved the reference failure on 66.53% of scorable pairs with text and 62.90% without text.",
-        "zh": "补充表 S5 中，Ctrl-World 加入文本时在 66.53% 的可评分视频对中保留了参考失败；移除文本后为 62.90%。"
+        "en": "In Table S5, Ctrl-World preserved the reference failure in 66.53% of judged pairs with text and 62.90% with actions alone, a 3.63-point difference. Even with text, roughly a third of judged pairs did not reproduce the reference failure.",
+        "zh": "补充表 S5 显示，Ctrl-World 加入文本后，保留参考失败的视频对占 66.53%，只输入动作时为 62.90%，相差 3.63 个百分点。即使在得分较高的条件下，约三分之一可判定的视频对仍未复现参考失败。"
       },
       "caveat": {
-        "en": "The measure uses simulated references and excludes unknown judgments. It cannot establish the failure rate of a physical robot.",
-        "zh": "该指标使用仿真参考视频，分母仅含能够判定的视频对，无法据此推算真机故障率。"
+        "en": "Of 506 pairs per condition, one with text and two without were excluded as unknown. A mismatch could depict a different error. The score therefore measures neither how often failure becomes apparent success nor how often hardware fails.",
+        "zh": "每种条件均有 506 对视频，加文本时有 1 对无法判定，只用动作时有 2 对，主指标将它们排除。未匹配也可能是生成了另一种错误。这个比例不能解释为模型把失败变成成功的频率，更不能当作真机故障率。"
       },
       "topics": [
         "world-models",
@@ -819,20 +819,20 @@
         "zh": "即使目标暂时移出视野，C-WARP 仍能依据一张目标图像引导轮式机器人。"
       },
       "problem": {
-        "en": "A long detour keeps the goal visible, while a shorter route can leave the robot with an unreliable pose estimate.",
-        "zh": "绕远路可以让目标持续可见，但走近路时目标位姿估计可能不可靠。"
+        "en": "A wheeled robot has one goal photo. Keeping the goal in sight can require a detour, while a shortcut may take it out of view. When is the stored goal estimate reliable enough to approach, and when is another viewpoint worth the trip?",
+        "zh": "轮式机器人只拿到一张目标照片。为了始终看见目标而绕行会增加路程，直接走捷径又可能在转弯后失去目标。机器人怎样判断地图中的位置估计是否可靠，什么时候值得先换个视角确认？"
       },
       "method": {
-        "en": "A visual SLAM map stores the estimated goal. A learned confidence model decides whether to approach it or choose a new view that should improve localization.",
-        "zh": "视觉 SLAM 地图保存目标位姿估计。学习得到的置信度模型决定是开始接近目标，还是先移动到更有利于定位的视角。"
+        "en": "Visual SLAM stores the estimated goal pose so navigation can continue when the goal leaves view. A learned confidence model guides the choice between approaching directly and moving to a viewpoint that can improve localization before approach.",
+        "zh": "视觉 SLAM 在地图中保存目标位姿，使机器人在看不到目标时仍有导航依据。学习得到的模型评估定位置信度。把握足够时就驶向目标，定位不稳时先移动到有利于再次观测的位置，再决定如何接近。"
       },
       "outcome": {
-        "en": "Across 1,200 simulated start–goal pairs, success rose from 69.3% to 84.3% in one scene and from 61.0% to 77.7% in the other.",
-        "zh": "在两处仿真场景共 1,200 对起终点上，成功率分别从 69.3% 提高到 84.3%、从 61.0% 提高到 77.7%。"
+        "en": "Across 1,200 simulated start–goal pairs in two Gaussian-splatting scenes, C-WARP improved on the authors’ baseline from 69.3% to 84.3% and from 61.0% to 77.7%. The gains were similar across scenes at 15.0 and 16.7 percentage points.",
+        "zh": "两处高斯泼溅仿真场景共测试 1,200 对起终点。与作者基线相比，C-WARP 在第一处的成功率从 69.3% 提高到 84.3%，第二处从 61.0% 提高到 77.7%，分别增加 15.0 和 16.7 个百分点。两处场景的提升幅度接近。"
       },
       "caveat": {
-        "en": "The authors also demonstrate an onboard implementation on a one-fifth-scale car. The quoted success rates come from the two simulated scenes.",
-        "zh": "作者另用五分之一比例的小车展示了车载运行。上述成功率来自两个仿真场景。"
+        "en": "A one-fifth-scale vehicle demonstrates onboard operation. Establishing comparable gains on hardware would require repeated runs from matched real starting points to the same goals, including the extra distance spent improving localization.",
+        "zh": "五分之一比例的小车演示说明系统可以在车上运行。要判断实车能否获得同样的提升，还需在同一组真实起终点上重复比较两种方法，并记录为了重新定位额外行驶的距离。"
       },
       "topics": [
         "navigation",
@@ -961,20 +961,20 @@
         "zh": "持续收集人工纠正并即时更新策略，缩短双臂新任务的学习时间。"
       },
       "problem": {
-        "en": "Offline demonstrations and separate training stages add wall-clock time before a robot can learn from intervention.",
-        "zh": "离线示范采集和独立训练阶段，会增加机器人开始从人工干预中学习之前的等待时间。"
+        "en": "Batch demonstrations delay the first chance to see where a new bimanual policy fails. Can a robot use corrections while the operator is still teaching it? What happens on tasks where even the operator struggles to demonstrate the right correction?",
+        "zh": "双臂机器人学习新任务时，往往要先收集一批示范，等训练完成后才能发现策略在哪一步出错。能否让操作者一边纠正错误，一边让机器人立即用上新经验？当人也很难准确示范时，这种学习方式还够用吗？"
       },
       "method": {
-        "en": "Start with a random policy, train concurrently with intervention collection, and serve the newest weights at every query, including mid-episode. Use the collected experience to seed residual RL when precise corrections are difficult.",
-        "zh": "从随机策略开始，在收集人工干预的同时训练，每次策略查询都加载最新权重，回合中也可更新。难以准确纠正的任务进一步用已有经验启动残差强化学习。"
+        "en": "Training begins with a random policy and runs alongside human interventions. Each action query reads the latest weights, so a correction can influence later actions in the same episode. For hard-to-demonstrate adjustments, the authors use accumulated experience to start residual reinforcement learning.",
+        "zh": "机器人从随机策略开始，操作者在执行过程中接管纠错，训练同步进行。每次请求动作都读取最新权重，因此本回合早些时候的纠正就可能影响后续动作。对人工难以精确纠正的任务，作者再用已有经验启动残差强化学习，进一步调整动作。"
       },
       "outcome": {
-        "en": "Across nine physical bimanual tasks, seven reach 88–100% success in 17–40 minutes from power-on. The two hardest reach 63–69% within an hour. At matched online-learning time, the method with optional RL exceeds prior human-in-the-loop methods by 12–25 percentage points.",
-        "zh": "九项双臂真机任务中，七项在开机后 17–40 分钟达到 88%–100% 成功率，两项最难任务在一小时内达到 63%–69%。按相同在线学习时间比较，含可选强化学习的方法比既有人工在环方法高 12–25 个百分点。"
+        "en": "Across nine physical bimanual tasks, seven reach 88–100% success in 17–40 minutes from power-on. The two hardest reach 63–69% within an hour. At matched online-learning time, the method with optional RL exceeds prior human-in-the-loop methods by 12–25 percentage points. The clock starts at power-on and includes data collection.",
+        "zh": "九项双臂真机任务中，七项在开机后 17–40 分钟达到 88%–100% 成功率，两项最难任务在一小时内达到 63%–69%。按相同在线学习时间比较，含可选强化学习的方法比既有人工在环方法高 12–25 个百分点。这一区间按开机后的实际用时计算，包含采集示范的时间。"
       },
       "caveat": {
-        "en": "Human interventions remain part of training. Reported time includes power-on and data collection, and the two hardest tasks retain substantial failures. The success range combines imitation and optional RL variants.",
-        "zh": "训练仍依赖人工干预。计时包括开机和采集数据，两项最难任务仍有较多失败。成功率范围涵盖模仿学习及可选强化学习变体。"
+        "en": "Equal elapsed time need not mean equal operator effort. The reported range also includes variants with reinforcement learning. Deployment estimates should separate intervention time, the use of reinforcement learning and the failures remaining after an hour.",
+        "zh": "相同的在线学习时间不代表操作者投入了相同的精力。汇总结果还包含可选的强化学习阶段。估算部署成本时，应分开看每项任务的接管时间、是否启用强化学习，以及一小时后仍会失败的比例。"
       },
       "topics": [
         "manipulation",
@@ -1133,20 +1133,20 @@
         "zh": "PhAIL 在估计可比较的任务完成率时，显式处理任务与测试批次的差异。"
       },
       "problem": {
-        "en": "Raw averages mix policy ability with unequal task difficulty and session conditions.",
-        "zh": "直接取平均会把策略能力与不同任务难度、测试批次条件混在一起。"
+        "en": "A policy assigned easier tasks can outrank one tested in a tougher batch. How can a lab estimate comparable completion rates from uneven trials, and which test should it spend the next minute of robot time on?",
+        "zh": "一套策略多做了简单任务，另一套恰好赶上更难的测试批次，直接比较平均完成率就可能排错名次。真机时间有限，怎样在任务分配不均时公平估计策略能力，又该把下一分钟用在哪个测试上？"
       },
       "method": {
-        "en": "Run multiple policies on shared tabletop setups, fit an additive log-odds model for policy, task and session, then choose the next tests by expected information per minute. Report calibrated completion rates and 95% confidence intervals.",
-        "zh": "在共享桌面场景运行多种策略，用加性对数几率模型区分策略、任务和批次影响，再按每分钟预期信息增益安排下一轮测试，报告校准完成率及 95% 置信区间。"
+        "en": "Policies share a tabletop setup. An additive log-odds model estimates policy, task and batch effects separately and gives calibrated completion rates with 95% confidence intervals. The next test is selected for expected information gain per minute of robot time.",
+        "zh": "多种策略在共享桌面场景中接受测试。作者在对数几率尺度上分别估计策略、任务难度和测试批次的影响，再计算校准完成率与 95% 置信区间。安排下一轮时，优先选择单位时间内预计最能减少估计不确定性的测试。"
       },
       "outcome": {
-        "en": "The paper evaluates 3,800 physical trials across 289 DROID tasks and validates the estimator on a 10,000-run simulation bank. Its paper snapshot reports human teleoperation at 95.6% and the leading autonomous model at 81.1%; every autonomous paradigm remains at or below 37% on multi-step tasks.",
-        "zh": "论文包含 289 项 DROID 任务上的 3,800 次真机试验，并用 10,000 次仿真运行验证估计方法。论文快照中人工遥操作为 95.6%，最强自主模型为 81.1%；各类自主方法在多步骤任务上均不超过 37%。"
+        "en": "The paper evaluates 3,800 physical trials across 289 DROID tasks and validates the estimator on a 10,000-run simulation bank. Its paper snapshot reports human teleoperation at 95.6% and the leading autonomous model at 81.1%; every autonomous paradigm remains at or below 37% on multi-step tasks. The best autonomous model trails teleoperation by 14.5 points overall. The multistep subset exposes a much lower ceiling for autonomous performance.",
+        "zh": "论文包含 289 项 DROID 任务上的 3,800 次真机试验，并用 10,000 次仿真运行验证估计方法。论文快照中人工遥操作为 95.6%，最强自主模型为 81.1%；各类自主方法在多步骤任务上均不超过 37%。总体上最强自主模型与人工相差 14.5 个百分点，多步骤子集进一步暴露了连续完成多个操作的困难。"
       },
       "caveat": {
-        "en": "These are calibrated estimates from the versioned paper. The live leaderboard has a different dated snapshot and different values. Rankings depend on the task distribution, reference policies and estimator assumptions.",
-        "zh": "这些数值是版本论文中的校准估计。在线榜单采用另一日期快照，数值有所不同。排名依赖任务分布、参考策略和估计模型假设。"
+        "en": "These are calibrated estimates from the versioned paper. The live leaderboard has a different dated snapshot and different values. Rankings depend on the task distribution, reference policies and estimator assumptions. A single aggregate can hide specialization. For deployment, inspect the relevant task subset and uncertainty intervals alongside the overall ranking.",
+        "zh": "这些数值是版本论文中的校准估计。在线榜单采用另一日期快照，数值有所不同。排名依赖任务分布、参考策略和估计模型假设。若某策略只在某类任务上特别强，单一总体分数容易掩盖这种差异。选择部署方案时，应同时查看目标任务子集和置信区间。"
       },
       "topics": [
         "benchmarks",
@@ -1305,20 +1305,20 @@
         "zh": "WM4VLA 预测下一段动作执行时机器人将看到的画面。"
       },
       "problem": {
-        "en": "Asynchronous VLA inference avoids waiting but plans from images captured before the actions will execute.",
-        "zh": "异步 VLA 推理减少等待，但规划所依据的图像早于动作实际执行时刻。"
+        "en": "A conveyor keeps moving while a policy plans. Executing old actions in parallel avoids waiting, but the grasp location in the input image may already be stale when the next command starts. Can the policy plan from a predicted view of that instant without spending too long generating it?",
+        "zh": "传送带上的物体在模型推理时仍在移动。即使机器人边执行旧动作边规划下一段动作，等新指令生效时，图像里的抓取位置也可能已经过时。能否让策略提前看到执行那一刻的场景，同时把预测本身的耗时控制住？"
       },
       "method": {
-        "en": "Forecast the observation at a latency-dependent horizon while committed actions execute, then run the VLA on that forecast. A horizon-conditioned model skips intermediate frames and uses distillation and inference acceleration.",
-        "zh": "在机器人执行已提交动作期间，按推理延迟确定预测跨度，生成未来观测后交给 VLA。按跨度条件化的模型跳过中间帧，并结合蒸馏与推理加速。"
+        "en": "While committed actions run, the system uses inference latency to estimate when the next action segment will begin. A world model predicts that view for the vision-language-action policy. Direct prediction skips intermediate frames, and distillation and runtime optimizations reduce generation cost.",
+        "zh": "机器人继续执行已经下发的动作，系统根据推理延迟估计下一段动作开始的时刻。世界模型直接生成该时刻的画面，交给视觉语言动作模型规划。为了减少额外等待，作者跳过中间帧，并用蒸馏和推理优化压缩生成时间。"
       },
       "outcome": {
-        "en": "On physical conveyor picking, WM4VLA succeeds in 31/50 trials (62%) versus RTC's 26/50 (52%). Mean completion time among successes is 18.04 s versus 19.72 s. The world-model component takes 31.3 ms on an RTX 4090, down from 4,178.7 ms before acceleration.",
-        "zh": "真机传送带抓取中，WM4VLA 为 31/50 次成功（62%），RTC 为 26/50（52%）；成功试验的平均完成时间分别为 18.04 秒和 19.72 秒。RTX 4090 上世界模型组件从加速前的 4,178.7 毫秒降至 31.3 毫秒。"
+        "en": "On physical conveyor picking, WM4VLA succeeds in 31/50 trials (62%) versus RTC's 26/50 (52%). Mean completion time among successes is 18.04 s versus 19.72 s. The world-model component takes 31.3 ms on an RTX 4090, down from 4,178.7 ms before acceleration. That amounts to five additional successes in 50 attempts and 1.68 seconds saved per successful trial.",
+        "zh": "真机传送带抓取中，WM4VLA 为 31/50 次成功（62%），RTC 为 26/50（52%）；成功试验的平均完成时间分别为 18.04 秒和 19.72 秒。RTX 4090 上世界模型组件从加速前的 4,178.7 毫秒降至 31.3 毫秒。两组各试 50 次，预测画面组多成功 5 次，成功回合平均快 1.68 秒。"
       },
       "caveat": {
-        "en": "The physical comparison uses 50 trials per method on one dynamic picking setup. The 31.3 ms figure measures the world model component; the reported mean end-to-end latency is 144.71 ms.",
-        "zh": "真机比较集中于一个动态抓取场景，每种方法 50 次试验。31.3 毫秒衡量世界模型组件，论文报告的平均端到端延迟为 144.71 毫秒。"
+        "en": "The physical comparison uses 50 trials per method on one dynamic picking setup. The 31.3 ms figure measures the world model component; the reported mean end-to-end latency is 144.71 ms. Timing only successful trials leaves hourly throughput with failures and retries unresolved.",
+        "zh": "真机比较集中于一个动态抓取场景，每种方法 50 次试验。31.3 毫秒衡量世界模型组件，论文报告的平均端到端延迟为 144.71 毫秒。完成时间只统计成功回合，无法从中推算计入失败与重试后的每小时吞吐量。"
       },
       "topics": [
         "robot-models",
@@ -1479,20 +1479,20 @@
         "zh": "RoboLINE 学习在走向目的地的同时，转向当前说话者。"
       },
       "problem": {
-        "en": "Human head turns mix navigation and conversational attention, while robot movement has different physical constraints.",
-        "zh": "人的头部转动混合了导航与对话注意，机器人运动还受不同的物理约束限制。"
+        "en": "While walking, a person might turn to face a speaker or to change course. A robot that confuses the two could veer off its route whenever someone speaks beside it. Can it orient toward a speaker at the right time while staying on course?",
+        "zh": "人在边走边交谈时，转头可能是为了看说话者，也可能是为了改变行进方向。若机器人把两种动作混在一起，听到侧面有人说话就可能走偏。怎样让机器人在恰当时刻转头，同时保持原来的导航目标？"
       },
       "method": {
-        "en": "Use egocentric human video and spatial audio to track entities, identify speakers and forecast gaze. Separate timed Look commands from root motion, then adapt human motion through real-to-sim RL and retargeting.",
-        "zh": "利用人类第一视角视频与空间音频追踪实体、识别话者并预测视线，将定时 Look 指令与根部运动分开，再通过真实数据到仿真的强化学习和重定向适配动作。"
+        "en": "The authors track people, identify speakers and estimate gaze from human first-person video and spatial audio. Timed Look commands specify whom to face and when, separately from body motion. Reinforcement learning in simulation and retargeting coordinate the two under robot motion constraints.",
+        "zh": "作者利用人类第一视角视频与空间音频追踪人物、识别当前说话者并预测视线。系统把何时看向谁编码为定时 Look 指令，将它与身体整体移动分开，再通过仿真强化学习和动作重定向，让机器人在自身运动约束下协调两者。"
       },
       "outcome": {
-        "en": "On zero-shot Social-MP3D, adding timed Look changes RoboLINE arrival success from 53.47% to 52.08%, a 1.39-point drop. SocialNav-Map falls from 52.89% to 46.23%, a 6.66-point drop; Falcon falls from 48.76% to 31.80%, a 16.96-point drop.",
-        "zh": "在零样本 Social-MP3D 上，加入定时 Look 后，RoboLINE 到达成功率从 53.47% 变为 52.08%，下降 1.39 个百分点。SocialNav-Map 从 52.89% 降至 46.23%，下降 6.66 点；Falcon 从 48.76% 降至 31.80%，下降 16.96 点。"
+        "en": "On zero-shot Social-MP3D, adding timed Look changes RoboLINE arrival success from 53.47% to 52.08%, a 1.39-point drop. SocialNav-Map falls from 52.89% to 46.23%, a 6.66-point drop; Falcon falls from 48.76% to 31.80%, a 16.96-point drop. Relative to each system’s own starting point, RoboLINE loses the least navigation success when turning is added.",
+        "zh": "在零样本 Social-MP3D 上，加入定时 Look 后，RoboLINE 到达成功率从 53.47% 变为 52.08%，下降 1.39 个百分点。SocialNav-Map 从 52.89% 降至 46.23%，下降 6.66 点；Falcon 从 48.76% 降至 31.80%，下降 16.96 点。按各自关闭 Look 时的表现计算，RoboLINE 为兼顾转头付出的到达率代价最小。"
       },
       "caveat": {
-        "en": "These are simulated navigation results driven by recorded human audiovisual data. The project visualizes a simulated G1. The table compares navigation success with Look enabled; speaker-orientation quality is evaluated separately.",
-        "zh": "这些结果来自使用人类录制视听数据的仿真导航，项目演示为仿真 G1。该表比较启用 Look 后的导航成功率，朝向话者的质量另有评测。"
+        "en": "These are simulated navigation results driven by recorded human audiovisual data. The project visualizes a simulated G1. The table compares navigation success with Look enabled; speaker-orientation quality is evaluated separately. A robot could reach the goal while looking straight ahead. Speaker orientation must be checked separately to establish that it actually followed the conversation.",
+        "zh": "这些结果来自使用人类录制视听数据的仿真导航，项目演示为仿真 G1。该表比较启用 Look 后的导航成功率，朝向话者的质量另有评测。即使机器人始终直行也可能到达终点，因此还需结合朝向准确性评判它是否真的在关注说话者。"
       },
       "topics": [
         "navigation",
@@ -1648,20 +1648,20 @@
         "zh": "LTA 学习在较长生成视频中保持更一致的相机控制。"
       },
       "problem": {
-        "en": "Locally valid latent actions between pairs of views can disagree when composed across a long camera route.",
-        "zh": "视角对之间局部有效的潜在动作，在组成长相机路径时可能相互矛盾。"
+        "en": "Each short camera move can look plausible while a long sequence drifts off the planned route. For a simulator generating views along a robot’s path, how can successive viewpoint changes compose consistently over time?",
+        "zh": "相机沿长路径移动时，每两帧之间的视角变化都可能看似合理，累积起来却让镜头偏离计划路线。若要用生成视频模拟机器人沿途看到的画面，怎样让多次视角变化组合后仍指向预期位置？"
       },
       "method": {
-        "en": "Represent latent actions as orthogonal matrices and use relative transforms inside attention. Train on novel-view reconstruction, then transfer the frozen action encoder to a video diffusion model.",
-        "zh": "把潜在动作表示为正交矩阵，在注意力内部使用相对变换。先通过新视角重建训练，再将冻结的动作编码器迁移到视频扩散模型。"
+        "en": "Orthogonal matrices represent latent actions so successive view changes can be composed by multiplication. Attention uses relative transformations between views. After training on novel-view reconstruction, the authors freeze the action encoder and transfer it to a video diffusion model for longer sequences.",
+        "zh": "作者用正交矩阵表示潜在动作，使连续的视角变化可以通过矩阵相乘组合。注意力层使用视角之间的相对变换。先用新视角重建任务学习这种表示，再冻结动作编码器并接入视频扩散模型，检验同一表示能否控制长视频。"
       },
       "outcome": {
-        "en": "For 192-frame video generation in Table 4, camera-pose AUC at 30 degrees is 51.7 in frames 1–64 and 42.0 in frames 129–192, an 18.8% relative drop. XFactor+Compose falls from 51.0 to 28.0, a 45.1% drop. LTA also reports NVS pose-transfer FID 6.75 versus XFactor's 6.22.",
-        "zh": "表 4 的 192 帧生成中，30 度阈值相机位姿 AUC 在第 1–64 帧为 51.7，第 129–192 帧为 42.0，相对下降 18.8%；XFactor+Compose 从 51.0 降至 28.0，下降 45.1%。另一个新视角位姿迁移评测中，LTA 的 FID 为 6.75，XFactor 为 6.22。"
+        "en": "For 192-frame video generation in Table 4, camera-pose AUC at 30 degrees is 51.7 in frames 1–64 and 42.0 in frames 129–192, an 18.8% relative drop. XFactor+Compose falls from 51.0 to 28.0, a 45.1% drop. LTA also reports NVS pose-transfer FID 6.75 versus XFactor's 6.22. The pose gap grows from 0.7 points at the start to 14.0 in the final segment, highlighting the difference in long-range control.",
+        "zh": "表 4 的 192 帧生成中，30 度阈值相机位姿 AUC 在第 1–64 帧为 51.7，第 129–192 帧为 42.0，相对下降 18.8%；XFactor+Compose 从 51.0 降至 28.0，下降 45.1%。另一个新视角位姿迁移评测中，LTA 的 FID 为 6.75，XFactor 为 6.22。两种方法开头的位姿分数只差 0.7 分，到末段已相差 14.0 分，主要差异出现在长程控制上。"
       },
       "caveat": {
-        "en": "The evidence measures camera control and synthesized views, with no robot policy evaluation. Pose consistency and image-distribution quality are different objectives. Its robotics connection is controllable scene generation for visual simulation.",
-        "zh": "证据衡量相机控制与合成视角，没有机器人策略评测。位姿一致性和图像分布质量是不同目标，与机器人的关联在于视觉仿真所需的可控场景生成。"
+        "en": "Lower FID generally indicates closer agreement with the reference image distribution, and LTA did not lead on this metric. Camera control alone cannot establish realistic object contact. The paper evaluates no robot policy, leaving transfer to hardware untested.",
+        "zh": "FID 越低通常表示生成图像的分布越接近参考图像，LTA 在这项指标上没有领先。即使镜头更听指令，画面中的物体也未必会按真实接触规律运动。论文没有测试机器人策略，尚无法判断这种仿真能否改善真机控制。"
       },
       "topics": [
         "world-models"

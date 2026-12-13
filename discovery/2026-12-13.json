@@ -1,0 +1,345 @@
+{
+  "date": "2026-12-13",
+  "mode": "recorded",
+  "cutoff": "2026-12-13T09:04:47+08:00",
+  "note": {
+    "en": "Four previously pending papers verified. Latest category announcements were December 11. No newly submitted work selected after the previous cutoff.",
+    "zh": "核实前期待查论文 4 篇。分类公告最新为 12 月 11 日，本期未收录上次截止后新提交的论文。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "urls": [
+        "https://arxiv.org/list/cs.RO/new",
+        "https://arxiv.org/list/cs.RO/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.RO/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.CV/new",
+        "https://arxiv.org/list/cs.CV/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.CV/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.AI/new",
+        "https://arxiv.org/list/cs.AI/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.AI/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.GR/new",
+        "https://arxiv.org/list/cs.GR/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.GR/2026-12?skip=0&show=2000",
+        "https://arxiv.org/list/cs.CL/new",
+        "https://arxiv.org/list/cs.CL/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.CL/2026-12?skip=0&show=2000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202612100144+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=0",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=100",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=200",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.RO+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=300",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202612100144+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.GR+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202612100144+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.GR+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22agentic%20robotics%22+OR+all:%22perspective%20taking%22+OR+all:%22theory%20of%20mind%22+OR+all:%22multi-agent%20coordination%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=200",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.AI+AND+%28all:%22agentic%20robotics%22+OR+all:%22perspective%20taking%22+OR+all:%22theory%20of%20mind%22+OR+all:%22multi-agent%20coordination%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=200",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CL+AND+%28all:%22agentic%20robotics%22+OR+all:%22perspective%20taking%22+OR+all:%22theory%20of%20mind%22+OR+all:%22multi-agent%20coordination%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=200"
+      ],
+      "note": {
+        "en": "December 11 was the latest listing. Screened new, cross-list and replacement sections and first monthly pages. Daily/rolling geometry and memory hits RO 15/356, AI 11/200, GR 1/17. Survey API yielded no usable responses. Supplemented with web searches and Chinese terms for 3D memory, cross-view association, novel views and reconstruction.",
+        "zh": "最新公告为 12 月 11 日。筛查新稿、交叉列表、修订和跨月首批条目。几何与记忆检索日窗及回查分别为 RO 15/356、AI 11/200、GR 1/17。综述接口未返回可用数据，另检索智能体综述、对象级三维记忆、跨视角物体关联、新视角合成与场景重建。"
+      },
+      "status": "partial",
+      "window_start": "2026-11-23"
+    },
+    {
+      "id": "arxiv-world-models-cv",
+      "urls": [
+        "https://arxiv.org/list/cs.CV/new",
+        "https://arxiv.org/list/cs.CV/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.CV/2026-12?skip=0&show=2000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202612100144+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=0",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=100",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=200",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=300",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.CV+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=100&start=400"
+      ],
+      "note": {
+        "en": "Beijing Dec 10 09:44 and Nov 23 00:00 to Dec 13 09:04. World models, camera control, geometry and memory. Screened 22/464 daily/rolling results across all returned pages, including SWM2 in the rolling set. Full texts sampled.",
+        "zh": "北京时间 12 月 10 日 09:44 与 11 月 23 日零时起至 12 月 13 日 09:04。世界模型、相机控制、几何与记忆日窗及回查命中 22/464，逐页筛查，回查含 SWM2。仅部分核对全文。"
+      },
+      "status": "partial",
+      "window_start": "2026-11-23"
+    },
+    {
+      "id": "arxiv-world-models-lg",
+      "urls": [
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/2026-11?skip=0&show=2000",
+        "https://arxiv.org/list/cs.LG/2026-12?skip=0&show=2000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.LG+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202612100144+TO+202612130104%5D&max_results=1000",
+        "https://export.arxiv.org/api/query?search_query=cat:cs.LG+AND+%28all:%22world%20model%22+OR+all:%22world-action%20model%22+OR+all:%22world%20simulator%22+OR+all:%22camera-conditioned%22+OR+all:%22camera%20control%22+OR+all:%22novel%20view%22+OR+all:%22geospatial%20simulation%22+OR+all:%22real-to-sim%22+OR+all:%223D%20memory%22+OR+all:%22cross-view%20identity%22+OR+all:%22monocular%20scene%20memory%22+OR+all:%22embodied%20spatial%20reasoning%22+OR+all:%22scene%20reconstruction%22+OR+all:%22street-to-aerial%22+OR+all:%22city-scale%22%29+AND+submittedDate:%5B202611221600+TO+202612130104%5D&max_results=1000"
+      ],
+      "note": {
+        "en": "Beijing Dec 10 09:44 and Nov 23 00:00 to Dec 13 09:04. World models, camera control, geometry and memory. Screened 4/133 daily/rolling results across all returned pages, including SWM2 in the rolling set. Full texts sampled.",
+        "zh": "北京时间 12 月 10 日 09:44 与 11 月 23 日零时起至 12 月 13 日 09:04。世界模型、相机控制、几何与记忆日窗及回查命中 4/133，逐页筛查，回查含 SWM2。仅部分核对全文。"
+      },
+      "status": "partial",
+      "window_start": "2026-11-23"
+    },
+    {
+      "id": "reader",
+      "urls": [
+        "https://raw.githubusercontent.com/allrankvision/robotics-research-digest/main/WATCHLIST.md",
+        "https://arxiv.org/abs/2612.06124",
+        "https://arxiv.org/abs/2612.08809",
+        "https://arxiv.org/abs/2611.05155"
+      ],
+      "note": {
+        "en": "Three Van Gool matches remain ambiguous. No new nominations.",
+        "zh": "Van Gool 对应多篇论文，尚不能唯一定位。本期没有新增提名。"
+      },
+      "status": "checked",
+      "window_start": "2026-11-23"
+    },
+    {
+      "id": "release",
+      "urls": [
+        "https://kumarmanas.github.io/GPS-VLA/",
+        "https://kumarmanas.github.io/GPS-VLA/assets/video/plant_r1.mp4",
+        "https://www.worldlabs.ai/blog",
+        "https://www.worldlabs.ai/blog/atlas-paper",
+        "https://github.com/huggingface/lerobot/releases",
+        "https://huggingface.co/papers/date/2026-12-11",
+        "https://proceedings.mlr.press/"
+      ],
+      "note": {
+        "en": "GPS-VLA project and Plant demo verified. Checked World Labs, LeRobot releases, HF Papers and PMLR index. Proceedings and dataset coverage incomplete.",
+        "zh": "核验 GPS-VLA 官网与 Plant 演示。抽查 World Labs、LeRobot 发布记录、HF 论文页和 PMLR 索引。会议与数据集覆盖不完整。"
+      },
+      "status": "partial",
+      "window_start": "2026-11-23"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2612.14078",
+      "work_id": "arxiv:2612.14078",
+      "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.14078v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "release"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Ablations and matched hardware comparisons support the result under fixed camera conditions.",
+        "zh": "消融与真机对照相互补充，摄像机条件固定。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16268",
+      "work_id": "arxiv:2612.16268",
+      "title": "Interactive Navigation for Open-Vocabulary Object Goals in Cluttered Environments",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.16268v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "navigation",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Physical trials expose execution failures, though only ten scenes were tested.",
+        "zh": "真机对照揭示了执行环节的失败，场景只有十个。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16464",
+      "work_id": "arxiv:2612.16464",
+      "title": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.16464v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two matched budgets support the sampling comparison on one simulated mechanism.",
+        "zh": "两档等预算对照支持采集策略比较，验证局限于仿真机构。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16990",
+      "work_id": "arxiv:2612.16990",
+      "title": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/html/2612.16990v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models",
+        "spatial-memory",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Multiple horizons test consistency. Robot navigation remains untested in this comparison.",
+        "zh": "多种序列长度检验了重访一致性，尚未验证导航收益。"
+      }
+    },
+    {
+      "id": "clue:van-gool",
+      "work_id": "clue:van-gool",
+      "title": "Van Gool",
+      "published": null,
+      "primary_url": "https://vision.insait.ai/publications/",
+      "channels": [
+        "reader"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "An author name matches several publications.",
+        "zh": "作者姓名对应多篇文献，仍待明确。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39572",
+      "work_id": "arxiv:2611.39572",
+      "title": "Agentic Robotics: A Functional Perspective",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39572",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Pending full evidence and original media review. Carried forward from December 12.",
+        "zh": "延续 12 月 12 日待查记录，尚需完成结果和原始媒体核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17323",
+      "work_id": "arxiv:2612.17323",
+      "title": "Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17323",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Pending full evidence and original media review. Carried forward from December 12.",
+        "zh": "延续 12 月 12 日待查记录，尚需完成结果和原始媒体核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17331",
+      "work_id": "arxiv:2612.17331",
+      "title": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17331",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Pending full evidence and original media review. Carried forward from December 12.",
+        "zh": "延续 12 月 12 日待查记录，尚需完成结果和原始媒体核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16782",
+      "work_id": "arxiv:2612.16782",
+      "title": "Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16782",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Pending full evidence and original media review. Carried forward from December 12.",
+        "zh": "延续 12 月 12 日待查记录，尚需完成结果和原始媒体核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12474",
+      "work_id": "arxiv:2612.12474",
+      "title": "Atlas: Autoregressive View Synthesis from Reconstruction to Generation",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12474v1",
+      "channels": [
+        "release"
+      ],
+      "topics": [
+        "world-models",
+        "embodied-reasoning"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Covered December 10",
+        "zh": "已于 12 月 10 日收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05086",
+      "work_id": "arxiv:2612.05086",
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05086",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "world-models",
+        "simulation",
+        "navigation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Covered December 11",
+        "zh": "已于 12 月 11 日收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17132",
+      "work_id": "arxiv:2612.17132",
+      "title": "Real-Time VLAs with World Model Foresight",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/html/2612.17132v1",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "robot-models",
+        "world-models",
+        "manipulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Covered December 12",
+        "zh": "已于 12 月 12 日收录。"
+      }
+    }
+  ]
+}
