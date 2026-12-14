@@ -1,0 +1,310 @@
+{
+  "title": {
+    "en": "Classic Reviews",
+    "zh": "经典综述"
+  },
+  "intro": {
+    "en": "Start with legged robotics. Card dates show the first arXiv submission. The byline gives the journal publication date.",
+    "zh": "从足式机器人读起。卡片日期为 arXiv 首次投稿日，署名行标注期刊发表日。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "From a single step to an inspection route",
+        "zh": "从一次落脚到一趟巡检"
+      },
+      "summary": {
+        "en": "Trace the control loop in Figure 2, then use Figure 4 to see how a field failure can inform future training.",
+        "zh": "先看图 2 中的控制回路，再用图 4 追踪一次真机失误如何变成下一轮训练数据。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2607.28952",
+          "label": {
+            "en": "Legged robots · Frey et al.",
+            "zh": "足式机器人 · Frey 等"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2607.28952",
+      "type": "paper",
+      "published": "2026-07-31",
+      "title": {
+        "en": "Advances, challenges, and opportunities for legged robots",
+        "zh": "Advances, challenges, and opportunities for legged robots"
+      },
+      "byline": "Jonas Frey et al. · Science Robotics 11 (116) · 2026-07-29",
+      "affiliations": {
+        "source": 1,
+        "organizations": [
+          {
+            "en": "ETH Zurich",
+            "zh": "苏黎世联邦理工学院"
+          },
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "UC Berkeley",
+            "zh": "加州大学伯克利分校"
+          },
+          {
+            "en": "School of Informatics, University of Edinburgh",
+            "zh": "爱丁堡大学信息学院"
+          },
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达"
+          },
+          {
+            "en": "University of Tübingen",
+            "zh": "蒂宾根大学"
+          },
+          {
+            "en": "Max Planck Institute for Intelligent Systems",
+            "zh": "马克斯·普朗克智能系统研究所"
+          },
+          {
+            "en": "University of Oxford",
+            "zh": "牛津大学"
+          },
+          {
+            "en": "Monash University",
+            "zh": "莫纳什大学"
+          },
+          {
+            "en": "ARC Centre of Excellence for Automated Decision-Making and Society",
+            "zh": "澳大利亚研究理事会自动化决策与社会卓越中心"
+          },
+          {
+            "en": "RAI Institute",
+            "zh": "RAI Institute"
+          }
+        ]
+      },
+      "topics": [
+        "locomotion",
+        "humanoids",
+        "sim-to-real",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "url": "https://doi.org/10.1126/scirobotics.aee0787",
+          "label": {
+            "en": "Journal article",
+            "zh": "期刊原文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2607.28952v1#page=1",
+          "label": {
+            "en": "Authors and affiliations",
+            "zh": "作者及机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28952v1#Sx1.F2",
+          "label": {
+            "en": "Fig. 2 · Locomotion",
+            "zh": "图 2 · 运动控制"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28952v1#Sx3.F4",
+          "label": {
+            "en": "Fig. 4 · Data and simulation",
+            "zh": "图 4 · 数据与仿真"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28952v1#Sx2.p1.1",
+          "label": {
+            "en": "Control rates",
+            "zh": "分层控制频率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2607.28952v1#Sx7.SSx1.p1.1",
+          "label": {
+            "en": "Commercial platforms",
+            "zh": "商用平台数据"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2607.28952",
+          "label": {
+            "en": "Version history",
+            "zh": "版本记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 2,
+          "preview_url": "https://arxiv.org/html/2607.28952v1/locomotion.png",
+          "title": {
+            "en": "Figure 2 · From simulation to physical steps",
+            "zh": "图 2 · 从仿真训练到真机落脚"
+          },
+          "caption": {
+            "en": "Follow the joint targets, motor torques and next observation. The simulator computes the consequences of each action so the policy can learn where to step next.",
+            "zh": "沿着关节目标、力矩和下一帧观测读图。仿真器负责计算动作后果，策略用这些反馈学习下一步怎么落脚。"
+          },
+          "alt": {
+            "en": "Follow the joint targets, motor torques and next observation. The simulator computes the consequences of each action so the policy can learn where to step next.",
+            "zh": "沿着关节目标、力矩和下一帧观测读图。仿真器负责计算动作后果，策略用这些反馈学习下一步怎么落脚。"
+          },
+          "credit": {
+            "en": "Jonas Frey et al., arXiv v1",
+            "zh": "Jonas Frey 等，arXiv 首版"
+          }
+        },
+        {
+          "kind": "hosted_image",
+          "source": 3,
+          "preview_url": "https://arxiv.org/html/2607.28952v1/simulation.png",
+          "title": {
+            "en": "Figure 4 · Which data must come from the robot?",
+            "zh": "图 4 · 哪些经验必须从机器人身上获得？"
+          },
+          "caption": {
+            "en": "The pyramid relates data volume to task specificity. The feedback loop shows how deployment failures can guide the next round of collection and training.",
+            "zh": "左侧按获取规模和任务针对性区分数据。右侧展示如何把部署中暴露的问题带回采集与训练环节。"
+          },
+          "alt": {
+            "en": "The pyramid relates data volume to task specificity. The feedback loop shows how deployment failures can guide the next round of collection and training.",
+            "zh": "左侧按获取规模和任务针对性区分数据。右侧展示如何把部署中暴露的问题带回采集与训练环节。"
+          },
+          "credit": {
+            "en": "Jonas Frey et al., arXiv v1",
+            "zh": "Jonas Frey 等，arXiv 首版"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 4,
+          "title": {
+            "en": "Three timescales of control",
+            "zh": "控制系统的三个时间尺度"
+          },
+          "caption": {
+            "en": "Typical update rates for different functions. These values do not rank whole robots.",
+            "zh": "典型更新频率。各层处理不同任务，频率不能直接用来给整机性能排名。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "项目"
+          },
+          "columns": [
+            {
+              "en": "Range in the review",
+              "zh": "综述列举的范围"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Actuator control",
+                "zh": "执行器控制"
+              },
+              "values": [
+                "≈ 200–1,000 Hz"
+              ]
+            },
+            {
+              "label": {
+                "en": "Locomotion",
+                "zh": "运动控制"
+              },
+              "values": [
+                "≈ 50–200 Hz"
+              ]
+            },
+            {
+              "label": {
+                "en": "Scene understanding, planning and navigation",
+                "zh": "场景理解、规划与导航"
+              },
+              "values": [
+                "< 30 Hz"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "source": 5,
+          "title": {
+            "en": "Operating ranges for commercial quadrupeds",
+            "zh": "商用四足机器人的工作范围"
+          },
+          "caption": {
+            "en": "The review cites walking platforms such as Unitree B2 and Spot. The upper bounds come from different configurations and cannot be combined into one specification.",
+            "zh": "综述以 Unitree B2、Spot 等行走型平台为例。各区间来自不同配置，不能将上限拼成一台机器人的规格。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "项目"
+          },
+          "columns": [
+            {
+              "en": "Range in the review",
+              "zh": "综述列举的范围"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Battery runtime",
+                "zh": "单次充电续航时间"
+              },
+              "values": [
+                "90 min – 6 h"
+              ]
+            },
+            {
+              "label": {
+                "en": "Travel range",
+                "zh": "续航里程"
+              },
+              "values": [
+                "4–20 km"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "How far is climbing one step from completing an inspection shift? The review connects joint control to endurance, human intervention and responsibility in shared spaces.",
+        "zh": "能跨过一道台阶，离独立完成一班巡检还有多远？这篇综述从关节控制一路追到续航、人工接管和公共空间中的责任。"
+      },
+      "problem": {
+        "en": "Stairs and rubble give legs an advantage where wheels struggle. Yet a quadruped that clears an obstacle may run out of power carrying sensors along a full inspection route and back. Which advances have brought quadrupeds and humanoids into the field, and what still limits sustained autonomy?",
+        "zh": "楼梯和碎石让足式机器人有机会进入轮式平台难以到达的地方。但一台四足机器人即使能越过障碍，也可能在背负传感器、连续巡检和返程时耗尽电量。作者追问，哪些进步已经让四足和人形机器人走出实验室，哪些瓶颈仍会限制长期自主作业？"
+      },
+      "method": {
+        "en": "The authors trace how a step is produced, from actuator capabilities and sensing to the ways model-based control and reinforcement learning choose foot placement. For transfer, system identification calibrates a simulator from measurements. Varying parameters such as friction and mass during training then exposes the policy to plausible mismatches. Inspection and mobile manipulation examples connect these choices to data costs, privacy and accountability.",
+        "zh": "作者沿着一次动作的产生过程梳理文献，先看驱动器能提供多少力、传感器能看到什么，再比较基于动力学模型的控制与强化学习如何决定落脚。以仿真迁移为例，系统辨识用实测数据校准模型，训练时再改变摩擦、质量等参数，让策略接触多种可能的偏差。最后，作者结合巡检和移动操作案例，讨论硬件、数据成本以及人机共处带来的隐私与责任问题。"
+      },
+      "outcome": {
+        "en": "Typical actuator control runs at about 200–1,000 Hz, an update every 1–5 milliseconds. With planning typically below 30 Hz, the lower layer can make several corrections before the next plan arrives. That timing helps explain why slipping feet need local feedback. At the route level, the cited commercial quadrupeds span 4–20 km of travel, making the return journey part of the energy budget.",
+        "zh": "综述给出的典型执行器控制频率约为 200–1,000 Hz，相当于每 1–5 毫秒更新一次。高层规划通常低于 30 Hz，等下一次规划完成时，底层已经能做出多次调整。这解释了为什么机器人脚下打滑时需要快速局部反馈。换到整条巡检路线，作者列举的商用四足平台续航里程跨度达 4–20 公里，路线设计还要给返程留出余量。"
+      },
+      "caveat": {
+        "en": "The review combines studies and product examples without a common payload, terrain or speed protocol. The quadruped ranges cannot establish humanoid endurance or the energy advantage of a control algorithm. For procurement, a useful follow-up would repeat the same route and measure unassisted round trips, energy per kilometer and recovery time after failures.",
+        "zh": "这篇综述汇集了跨平台的研究与产品案例，没有在相同载荷、地形和速度下对所有平台做统一测试。不能据此推断人形机器人也能达到四足平台的续航，或认定某种控制算法一定更省电。若要为巡检选型，建议在同一路线上重复测试，记录无人接管往返成功率、每公里耗电量和故障恢复时间。"
+      }
+    }
+  ]
+}

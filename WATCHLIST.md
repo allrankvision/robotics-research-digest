@@ -10,6 +10,10 @@ Send a paper title, project name, or source link in the digest chat, or add it t
 | --- | --- | --- | --- |
 | Van Gool | 2026-12-11 | 2026-12-14 | Likely an author clue for Luc Van Gool. Plausible matches include [PlanSimArt](https://arxiv.org/abs/2612.06124), [PanoPact](https://arxiv.org/abs/2612.08809), and [Asynchronous Reasoning and Control for Efficient Robot Manipulation](https://arxiv.org/abs/2611.05155). The intended paper is unresolved. / 可能指作者 Luc Van Gool。已找到多篇候选，仍需标题或链接确认。 |
 
+## Classic reviews / 经典综述
+
+- [Advances, challenges, and opportunities for legged robots](https://doi.org/10.1126/scirobotics.aee0787) · Science Robotics, 2026-07-29 · [arXiv:2607.28952](https://arxiv.org/abs/2607.28952), 2026-07-31 · Nominated 2026-12-14 · [经典综述 / Classic Reviews](index.html?guide=classic-reviews#research-arxiv%3A2607.28952)
+
 ## Included / 已收录
 
 The December 11 reading guide in the digest contains the eight entries below with their original figures.
