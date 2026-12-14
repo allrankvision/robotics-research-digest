@@ -1,0 +1,1501 @@
+{
+  "date": "2026-12-14",
+  "window_start": "2026-11-24",
+  "items": [
+    {
+      "id": "arxiv:2612.16100",
+      "type": "paper",
+      "published": "2026-12-10",
+      "title": {
+        "en": "DebrisBench: Evaluating and Improving Robotic Grasping and Sorting of Construction and Demolition Waste",
+        "zh": "DebrisBench: Evaluating and Improving Robotic Grasping and Sorting of Construction and Demolition Waste"
+      },
+      "byline": "Jiuyi Xu, Meida Chen, Yuhai Wang, Yang Ye and Yangming Shi · arXiv v1",
+      "topics": [
+        "benchmarks",
+        "manipulation",
+        "simulation",
+        "sim-to-real"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2612.16100v1",
+          "label": {
+            "en": "PDF title page and affiliations",
+            "zh": "PDF 署名页与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16100v1#S3.F1",
+          "label": {
+            "en": "Original Figure 1 · Benchmark overview",
+            "zh": "原文图 1 · 基准概览"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16100v1#S5.T1",
+          "label": {
+            "en": "Original Table 1 · Simulated clearance",
+            "zh": "原文表 1 · 仿真清除率"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16100v1#S5.T3",
+          "label": {
+            "en": "Original Table 3 · Physical Franka and simulated twin",
+            "zh": "原文表 3 · Franka 真机与仿真孪生"
+          }
+        },
+        {
+          "url": "https://github.com/jiuyixu25/DebrisBench",
+          "label": {
+            "en": "Author repository",
+            "zh": "作者仓库"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "asset": "debrisbench-v1-figure-1.png",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Separating grasping and sorting",
+            "zh": "图 1 · 分开评估抓取和分类"
+          },
+          "caption": {
+            "en": "The benchmark tests pile clearance in simulation and estimates the impact of real-photo recognition errors on sorting.",
+            "zh": "基准在仿真中测试料堆清除，并估计真照片识别错误对分类的影响。"
+          },
+          "alt": {
+            "en": "The benchmark tests pile clearance in simulation and estimates the impact of real-photo recognition errors on sorting.",
+            "zh": "基准在仿真中测试料堆清除，并估计真照片识别错误对分类的影响。"
+          },
+          "credit": {
+            "en": "Xu et al., DebrisBench, arXiv v1, Fig. 1 · CC BY 4.0",
+            "zh": "Xu et al., DebrisBench, arXiv v1, Fig. 1 · CC BY 4.0"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Debris subset · selected columns from Table 1",
+            "zh": "碎料子集 · 节选表 1"
+          },
+          "caption": {
+            "en": "Two attempts per object in the simulated test scenes. Clearance counts pieces removed. Grasp success counts attempts that succeeded.",
+            "zh": "仿真测试场景中每个物件可尝试两次。清除率按移走的物件统计，抓取成功率按成功的尝试统计。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "Cleared",
+              "zh": "清除率"
+            },
+            {
+              "en": "Grasp success",
+              "zh": "抓取成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Depth only (TD-D)",
+                "zh": "仅深度（TD-D）"
+              },
+              "values": [
+                "84.8%",
+                "49%"
+              ]
+            },
+            {
+              "label": {
+                "en": "With failure memory",
+                "zh": "加入失败记忆"
+              },
+              "values": [
+                "94.3%",
+                "59%"
+              ]
+            },
+            {
+              "label": {
+                "en": "With predictor",
+                "zh": "加入预测器"
+              },
+              "values": [
+                "95.6%",
+                "66%"
+              ]
+            },
+            {
+              "label": {
+                "en": "With rejection",
+                "zh": "允许拒绝抓取"
+              },
+              "values": [
+                "90.9%",
+                "98%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Colorado School of Mines",
+            "zh": "科罗拉多矿业学院"
+          },
+          {
+            "en": "USC Institute for Creative Technologies",
+            "zh": "南加州大学创意技术研究所"
+          },
+          {
+            "en": "Northeastern University",
+            "zh": "美国东北大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "Recording failed grasps raised simulated clearance from 84.8% to 94.3%. Rejecting risky picks produced 98% grasp success but left more debris behind.",
+        "zh": "记录失败抓取后，仿真清除率从 84.8% 升至 94.3%。拒绝高风险抓取后，单次抓取成功率达到 98%，但留下的碎料更多。"
+      },
+      "problem": {
+        "en": "Planners that do well on regular household objects can repeatedly fail on jagged or overlapping debris.",
+        "zh": "在规则家居物件上表现良好的规划器，面对不规则或互相叠压的碎料时可能反复失败。"
+      },
+      "method": {
+        "en": "The authors added a memory of failed attempts to a depth-only planner, then trained a predictor to score candidates. They tracked how much debris was removed and how often each attempted grasp succeeded.",
+        "zh": "作者给只用深度信息的规划器加入失败记忆，再训练预测器给候选抓取打分。试验同时统计移走了多少碎料，以及尝试抓取时有多大概率成功。"
+      },
+      "outcome": {
+        "en": "With a predictor, the planner cleared 95.6% of simulated debris. Rejecting risky grasps cut clearance to 90.9% while grasp success rose from 66% to 98%. In separate Franka tests, the memory and rejection variants cleared 42/42 and 41/42 pieces respectively.",
+        "zh": "加入预测器后，仿真清除率达到 95.6%。允许拒绝高风险抓取后，清除率降至 90.9%，单次抓取成功率却从 66% 升到 98%。在独立的 Franka 真机试验中，记忆版和拒绝抓取版分别清除了 42/42 和 41/42 件碎料。"
+      },
+      "caveat": {
+        "en": "The hardware tests used tabletop debris. The real-robot count is for clearing, while sorting performance combines photograph recognition and simulation.",
+        "zh": "真机试验使用桌面尺度碎料。真机计数衡量清除，分类表现则结合了照片识别与仿真。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Clear denominator definitions and controlled changes, plus physical clearance tests with limited scale.",
+          "zh": "分母明确，有受控改动和真机清除试验，但尺寸范围有限。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.16584",
+      "type": "paper",
+      "published": "2026-12-10",
+      "title": {
+        "en": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware",
+        "zh": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware"
+      },
+      "byline": "Liangzhi Shi, Yinghan Wang, Yitao Wang et al. · arXiv v1",
+      "topics": [
+        "reinforcement-learning",
+        "simulation",
+        "sim-to-real",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16584v1",
+          "label": {
+            "en": "Versioned paper and affiliations",
+            "zh": "版本论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16584v1#S1.F1",
+          "label": {
+            "en": "Original Figure 1 · Asynchronous co-training",
+            "zh": "原文图 1 · 异步协同训练"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16584v1#S4.T1",
+          "label": {
+            "en": "Original Table I · Successful trial durations",
+            "zh": "原文表 I · 成功试验耗时"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16584v1#S4.T2",
+          "label": {
+            "en": "Original Table II · PPO update throughput",
+            "zh": "原文表 II · PPO 更新吞吐"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "image",
+          "source": 1,
+          "asset": "asrc-v1-figure-1.svg",
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "title": {
+            "en": "Figure 1 · Asynchronous sim-real co-training",
+            "zh": "图 1 · 异步仿真与真机协同训练"
+          },
+          "caption": {
+            "en": "Simulation and hardware collect into separate buffers. The learner samples according to availability and tracks policy freshness.",
+            "zh": "仿真和真机分别写入不同缓存区，学习器根据数据可用性采样，并跟踪策略版本的新鲜度。"
+          },
+          "alt": {
+            "en": "Simulation and hardware collect into separate buffers. The learner samples according to availability and tracks policy freshness.",
+            "zh": "仿真和真机分别写入不同缓存区，学习器根据数据可用性采样，并跟踪策略版本的新鲜度。"
+          },
+          "credit": {
+            "en": "Shi et al., ASRC, arXiv v1, Fig. 1 · CC BY 4.0",
+            "zh": "Shi et al., ASRC, arXiv v1, Fig. 1 · CC BY 4.0"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Physical execution time · Table I",
+            "zh": "真机执行时间 · 原文表 I"
+          },
+          "caption": {
+            "en": "Seconds, mean ± SD over 15 successful CNN-policy trials per method and task. Failures are excluded from these timing means.",
+            "zh": "单位为秒。每种方法每项任务统计 CNN 策略的 15 次成功试验，数值为均值 ± 标准差，不含失败试验。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "Pick and place",
+              "zh": "抓取与放置"
+            },
+            {
+              "en": "Pour marbles",
+              "zh": "倾倒弹珠"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Sim-real BC",
+                "zh": "Sim-real BC"
+              },
+              "values": [
+                "17.44 ± 2.99",
+                "14.11 ± 4.57"
+              ]
+            },
+            {
+              "label": {
+                "en": "RL-Co",
+                "zh": "RL-Co"
+              },
+              "values": [
+                "14.07 ± 1.98",
+                "12.96 ± 3.09"
+              ]
+            },
+            {
+              "label": {
+                "en": "ASRC",
+                "zh": "ASRC"
+              },
+              "values": [
+                "11.23 ± 1.29",
+                "5.75 ± 0.22"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Huawei Technologies Co., Ltd.",
+            "zh": "华为技术有限公司"
+          }
+        ]
+      },
+      "summary": {
+        "en": "ASRC keeps PPO updates moving when the only physical robot is paused. In the successful CNN-policy trials, mean marble-pouring time was 5.75 s, versus 12.96 s for RL-Co.",
+        "zh": "唯一的真机暂停时，ASRC 仍能推进 PPO 更新。在 CNN 策略成功倾倒弹珠的试验中，平均耗时 5.75 秒，RL-Co 为 12.96 秒。"
+      },
+      "problem": {
+        "en": "One physical robot can stop a synchronous training loop every time it needs a reset or feedback. The simulator can still generate experience during these pauses, but that experience ages as the policy changes.",
+        "zh": "只有一台真机时，每次复位或等待反馈都可能让同步训练暂停。此时仿真器还能继续采样，但随着策略更新，早先采集的数据也会过时。"
+      },
+      "method": {
+        "en": "The simulator and physical robot collect experience independently. ASRC adjusts the mix to match available data and tracks policy versions so PPO can continue updating while the robot resets.",
+        "zh": "仿真环境和真机各自采集经验。ASRC 根据可用数据调整采样比例并跟踪策略版本，让 PPO 在真机复位时继续更新。"
+      },
+      "outcome": {
+        "en": "On peg insertion with 32 simulated environments and a 5% target share of real data, throughput rose from 0.431 to 1.275 updates per minute. That is 2.96 times the synchronous rate. The table measures execution time on two separate tasks.",
+        "zh": "插销训练使用 32 个并行仿真环境，目标真机数据占比为 5%。每分钟更新次数从 0.431 增至 1.275，达到同步训练的 2.96 倍。表中另两项任务测量的是执行耗时。"
+      },
+      "caveat": {
+        "en": "Evaluation uses three tabletop tasks and one Franka Research 3. Faster execution in successful trials is a separate metric from success rate.",
+        "zh": "评估覆盖三项桌面操作和一台 Franka Research 3。成功试验的执行速度与任务成功率是不同指标。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Tracks both physical behavior and training throughput, with a single hardware platform.",
+          "zh": "同时量化真机动作与训练吞吐，但仅使用一个硬件平台。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.16065",
+      "type": "paper",
+      "published": "2026-12-10",
+      "title": {
+        "en": "Hold with a Plate, Act with Two Digits: An Asymmetric Hand for Supported Dexterity",
+        "zh": "Hold with a Plate, Act with Two Digits: An Asymmetric Hand for Supported Dexterity"
+      },
+      "byline": "Yirui Yuan, Chenxu Zhang, Wolin Liang, Zhanpeng Jin and Yang Gao · arXiv v1",
+      "topics": [
+        "manipulation",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16065v1",
+          "label": {
+            "en": "Versioned paper and affiliation",
+            "zh": "版本论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16065v1#S4.F2",
+          "label": {
+            "en": "Original Fig. 2 · 11-actuator hand design",
+            "zh": "原文图 2 · 11 执行器手部设计"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16065v1#S5.T4",
+          "label": {
+            "en": "Original Table IV · Teleoperated simulation",
+            "zh": "原文表 IV · 遥操作仿真"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16065v1/main_figure.png",
+          "title": {
+            "en": "Figure 2 · HASP’s actuator allocation",
+            "zh": "图 2 · HASP 的执行器分配"
+          },
+          "caption": {
+            "en": "An exploded view shows four actuators each for the thumb and index finger and three for the support plate.",
+            "zh": "爆炸图展示拇指和食指各用四个执行器，支撑板用三个执行器。"
+          },
+          "alt": {
+            "en": "An exploded view shows four actuators each for the thumb and index finger and three for the support plate.",
+            "zh": "爆炸图展示拇指和食指各用四个执行器，支撑板用三个执行器。"
+          },
+          "credit": {
+            "en": "Yirui Yuan, Chenxu Zhang, Wolin Liang, Zhanpeng Jin and Yang Gao · arXiv v1",
+            "zh": "Yirui Yuan, Chenxu Zhang, Wolin Liang, Zhanpeng Jin and Yang Gao · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Hold-and-pull results · selected columns from Table IV",
+            "zh": "持稳再拉操作 · 节选表 IV"
+          },
+          "caption": {
+            "en": "One teleoperator and ten simulated trials per design after warm-up. Times are medians among successful trials.",
+            "zh": "一名操作者，每种设计热身后在仿真中试验 10 次。用时为成功试验的中位数。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "Successes",
+              "zh": "成功次数"
+            },
+            {
+              "en": "Lost after lift",
+              "zh": "提起后脱落次数"
+            },
+            {
+              "en": "Time",
+              "zh": "用时"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Five-finger reference",
+                "zh": "五指基线"
+              },
+              "values": [
+                "1/10",
+                "9/10",
+                "2.4 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Narrow support",
+                "zh": "窄支撑基线"
+              },
+              "values": [
+                "3/10",
+                "6/10",
+                "2.7 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "HASP",
+                "zh": "HASP"
+              },
+              "values": [
+                "7/10",
+                "1/10",
+                "3.5 s"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "South China University of Technology",
+            "zh": "华南理工大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "HASP assigns 11 actuators to two dexterous digits and a support plate. It completed 7 of 10 simulated hold-and-pull trials, versus 3 and 1 for the two comparison hands.",
+        "zh": "HASP 把 11 个执行器分配给两根可灵活操作的手指和一块支撑板。在仿真持稳再拉任务中，它成功 7/10 次，两种对照手分别成功 3 次和 1 次。"
+      },
+      "problem": {
+        "en": "Some tasks need simultaneous stabilization and dexterous operation. A hand with many independently actuated fingers may still be poorly configured for them.",
+        "zh": "有些任务需要同时稳住物体并灵活操作。独立驱动的手指很多，也未必适合这种任务。"
+      },
+      "method": {
+        "en": "Keep independent control in the thumb and index and replace the other fingers with a wide, actively positioned support. The geometry search balances manipulation and holding.",
+        "zh": "保留拇指和食指的独立控制，用宽面主动支撑板替代其余手指，再通过几何搜索兼顾操作与持稳。"
+      },
+      "outcome": {
+        "en": "HASP lost the object after lifting in 1 of 10 trials, versus 6 of 10 with narrow support. Its median time among successes was longer at 3.5 seconds versus 2.7 seconds.",
+        "zh": "提起后，HASP 有 1/10 次脱落，窄支撑对照有 6/10 次。只看成功试验，HASP 的中位耗时更长，为 3.5 秒，对照为 2.7 秒。"
+      },
+      "caveat": {
+        "en": "Results come from one teleoperator and a small simulation study. The paper identifies tools requiring an independent middle finger as a potential limitation.",
+        "zh": "结果来自一名遥操作员和小规模仿真。论文指出，需要中指单独运动的工具可能超出该结构的能力。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Clear mechanical hypothesis and a direct comparison, with early simulation-only evidence.",
+          "zh": "机械设计假设明确，有直接对照，但仍是早期仿真证据。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.07016",
+      "type": "paper",
+      "published": "2026-12-04",
+      "title": {
+        "en": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model",
+        "zh": "EleNav: Sim-to-Real Social Navigation in Dynamic Elevator Scenes with a Code World Model"
+      },
+      "byline": "Yitong Li, Zhen Luo, Luyang Mei et al. · arXiv v1",
+      "topics": [
+        "navigation",
+        "world-models",
+        "simulation",
+        "sim-to-real"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.07016v1",
+          "label": {
+            "en": "Versioned paper and affiliations",
+            "zh": "版本论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07016v1#S2.F3",
+          "label": {
+            "en": "Original Figure 3 · Elevator navigation pipeline",
+            "zh": "原文图 3 · 电梯导航流程"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07016v1#S3.T1",
+          "label": {
+            "en": "Original Table I · Simulated closed-loop results",
+            "zh": "原文表 I · 仿真闭环结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.07016v1#S6",
+          "label": {
+            "en": "Physical Unitree A2-W trials",
+            "zh": "Unitree A2-W 真机试验"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.07016v1/fig02-framework-v8-fe424eeddf08.png",
+          "title": {
+            "en": "Figure 3 · Elevator navigation pipeline",
+            "zh": "图 3 · 电梯导航流程"
+          },
+          "caption": {
+            "en": "Camera and LiDAR observations feed the learned policy and the world-model verification step.",
+            "zh": "相机和激光雷达观测用于学习策略及世界模型验证环节。"
+          },
+          "alt": {
+            "en": "Camera and LiDAR observations feed the learned policy and the world-model verification step.",
+            "zh": "相机和激光雷达观测用于学习策略及世界模型验证环节。"
+          },
+          "credit": {
+            "en": "Yitong Li, Zhen Luo, Luyang Mei et al. · arXiv v1",
+            "zh": "Yitong Li, Zhen Luo, Luyang Mei et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Navigation success · selected columns from Table I",
+            "zh": "导航成功率 · 节选表 I"
+          },
+          "caption": {
+            "en": "Mean ± sample SD over three seeds. Each setting has 480 worlds per seed. Real-trajectory replays still run in simulation.",
+            "zh": "三种随机种子的均值 ± 样本标准差。每个设置对每个种子测试 480 个场景。真实行人轨迹回放仍在仿真中进行。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "Simulated worlds",
+              "zh": "仿真测试场景"
+            },
+            {
+              "en": "Recorded-trajectory replays",
+              "zh": "真实轨迹回放"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "EleNav",
+                "zh": "EleNav"
+              },
+              "values": [
+                "94.6 ± 1.0%",
+                "91.7 ± 3.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "ACT",
+                "zh": "ACT"
+              },
+              "values": [
+                "89.0 ± 2.2%",
+                "80.2 ± 4.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Diffusion Policy",
+                "zh": "扩散策略"
+              },
+              "values": [
+                "83.5 ± 4.7%",
+                "85.4 ± 9.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flow Matching",
+                "zh": "Flow Matching"
+              },
+              "values": [
+                "88.4 ± 2.6%",
+                "77.1 ± 4.8%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "NeoWa Robotics",
+            "zh": "NeoWa Robotics"
+          },
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "EleNav trains in elevator simulations and checks motions before executing them around people. It completed 56 of 60 trials in a real elevator lobby.",
+        "zh": "EleNav 在电梯仿真中学习，并在与行人交互时预先检查动作。在真实电梯厅中完成 56/60 次试验。"
+      },
+      "problem": {
+        "en": "At a narrow elevator door, a robot must decide when to let people leave before entering. A plan that was clear a moment ago can become blocked as pedestrians move.",
+        "zh": "在狭窄的电梯门口，机器人要判断何时让人先出、自己再进。行人一动，刚才还畅通的路径就可能被堵住。"
+      },
+      "method": {
+        "en": "A simulator generates encounters between pedestrians and an elevator. A learned policy proposes short motion sequences, then a local model projects nearby movement to check each sequence before execution.",
+        "zh": "仿真器生成行人与电梯交互的场景。策略提出短动作序列，局部模型预测周围行人的运动，在执行前逐段检查。"
+      },
+      "outcome": {
+        "en": "EleNav reached 94.6% mean success on simulated test worlds and 91.7% in simulated replays of measured pedestrian trajectories. The physical A2-W result was 93.3%.",
+        "zh": "EleNav 在仿真测试场景中平均成功率为 94.6%，在仿真回放实测行人轨迹时为 91.7%，A2-W 真机成功率为 93.3%。"
+      },
+      "caveat": {
+        "en": "The hardware trials used one platform and a real lobby. The strongest matched comparison is in simulation and replay.",
+        "zh": "真机试验使用一个平台和一个真实电梯厅。最严格的同条件对照来自仿真及轨迹回放。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Multiple simulated settings and a separately counted physical test with a limited deployment scope.",
+          "zh": "区分多种仿真设置与单独计数的真机试验，部署范围有限。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.09653",
+      "type": "paper",
+      "published": "2026-12-06",
+      "title": {
+        "en": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models",
+        "zh": "TouchWAM: Unification Unlocks Scale for Tactile Dexterous World Action Models"
+      },
+      "byline": "Jianyi Zhou, Yunhao Li, Jiangbo Pei et al. · arXiv v1",
+      "topics": [
+        "world-models",
+        "robot-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09653v1",
+          "label": {
+            "en": "Versioned paper and affiliations",
+            "zh": "版本论文与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09653v1#S0.F1",
+          "label": {
+            "en": "Original Fig. 1 · Touch and action unification",
+            "zh": "原文图 1 · 触觉和动作统一"
+          }
+        },
+        {
+          "url": "https://github.com/PhanesAI/TouchWAM",
+          "label": {
+            "en": "Official code and release links",
+            "zh": "官方代码和发布链接"
+          }
+        },
+        {
+          "url": "https://huggingface.co/collections/PHANES-AI/touchwam-datasets",
+          "label": {
+            "en": "Official dataset collection",
+            "zh": "官方数据集集合"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09653v1#S6.T10",
+          "label": {
+            "en": "Original Table 10 · Physical task completion",
+            "zh": "原文表 10 · 真机任务完成率"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.09653v1/fig_teaser_reflex.png",
+          "title": {
+            "en": "Figure 1 · Touch and action unification",
+            "zh": "图 1 · 触觉与动作统一"
+          },
+          "caption": {
+            "en": "The authors show how different sensor and actuator formats enter a common model with tactile feedback.",
+            "zh": "作者展示不同传感器及执行器格式如何进入具备触觉反馈的统一模型。"
+          },
+          "alt": {
+            "en": "The authors show how different sensor and actuator formats enter a common model with tactile feedback.",
+            "zh": "作者展示不同传感器及执行器格式如何进入具备触觉反馈的统一模型。"
+          },
+          "credit": {
+            "en": "Jianyi Zhou, Yunhao Li, Jiangbo Pei et al. · arXiv v1",
+            "zh": "Jianyi Zhou, Yunhao Li, Jiangbo Pei et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 4,
+          "title": {
+            "en": "Physical task completion · selected results from Table 10",
+            "zh": "真机任务完成率 · 节选表 10"
+          },
+          "caption": {
+            "en": "The mean weights ten tasks equally. Stacking and sorting use 60 trials each per policy, with 50 trials each on the other tasks. Counts for the two tasks are also reported in the text.",
+            "zh": "平均值对十项任务等权。每种策略在叠杯和物品分类上各试验 60 次，在其余任务上各试验 50 次。两项任务的次数也见正文。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "OpenWAM",
+              "zh": "OpenWAM"
+            },
+            {
+              "en": "TouchWAM",
+              "zh": "TouchWAM"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Ten-task mean",
+                "zh": "十项任务平均"
+              },
+              "values": [
+                "45.8%",
+                "60.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Cup stacking",
+                "zh": "叠杯"
+              },
+              "values": [
+                "42/60 (70.0%)",
+                "55/60 (91.7%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Object sorting",
+                "zh": "物品分类"
+              },
+              "values": [
+                "36/60 (60.0%)",
+                "49/60 (81.7%)"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harbin Institute of Technology, Shenzhen",
+            "zh": "哈尔滨工业大学（深圳）"
+          },
+          {
+            "en": "PHANES AI",
+            "zh": "破晓智能（PHANES AI）"
+          }
+        ]
+      },
+      "summary": {
+        "en": "TouchWAM combines robot and human data into one world-action model and adjusts actions using touch feedback. It averaged 60.1% on ten physical tasks, versus 45.8% for OpenWAM.",
+        "zh": "TouchWAM 将机器人与人类数据纳入同一世界动作模型，并用触觉反馈修正动作。十项真机任务平均成功率为 60.1%，OpenWAM 为 45.8%。"
+      },
+      "problem": {
+        "en": "Dexterous manipulation demonstrations are expensive to collect. Differences in finger joints, arm coordinates and touch sensors make it difficult to pool demonstrations from different hands.",
+        "zh": "灵巧操作示范的采集成本很高。不同机械手的手指关节、机械臂坐标系和触觉传感器格式各异，已有数据也很难合并使用。"
+      },
+      "method": {
+        "en": "Unify formats across 8,048 hours of robot and human data. Jointly predict video, actions and touch, then let a small tactile reflex adjust actions as contact changes.",
+        "zh": "将 8,048 小时的机器人和人类数据统一格式。联合预测视频、动作与触觉，再用轻量触觉反射应对接触变化。"
+      },
+      "outcome": {
+        "en": "TouchWAM gained 14.3 percentage points over OpenWAM on the ten-task mean. On physical cup stacking it completed 55 of 60 trials, up from 42. The separate simulated HandsOn Core-50 comparison was 43.0% versus 29.1% for the strongest VLA or WAM baseline.",
+        "zh": "十项真机任务的平均成功率比 OpenWAM 高 14.3 个百分点。叠杯任务同为 60 次试验，成功次数从 42 增至 55。另在 HandsOn Core-50 仿真中，TouchWAM 成功率为 43.0%，该对照中最强的 VLA 或 WAM 基线为 29.1%。"
+      },
+      "caveat": {
+        "en": "The benchmark uses specific sensors and tasks. The 8,048 hours refer to the pretraining corpus. Individual public releases may cover only a subset.",
+        "zh": "评测依赖特定的传感器和任务配置。8,048 小时指预训练语料规模，单次公开发布可能只涵盖其中一部分。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Incorporates multiple benchmarks and reports physical trial counts across ten tasks. Comparisons remain system-specific.",
+          "zh": "涵盖多个基准及十项真机任务的试验次数。对照仍依赖各系统配置。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "blog:nvidia-srl:state-of-robot-vla-wam-iclr-2027",
+      "type": "blog",
+      "published": "2026-12-10",
+      "title": {
+        "en": "State of Robot VLA/WAM Research at ICLR 2027",
+        "zh": "State of Robot VLA/WAM Research at ICLR 2027"
+      },
+      "byline": "Moritz Reuss · NVIDIA Seattle Robotics Lab",
+      "topics": [
+        "benchmarks",
+        "robot-models",
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/",
+          "label": {
+            "en": "Original lab post, byline and Figure 2",
+            "zh": "实验室原文、署名与图 2"
+          }
+        },
+        {
+          "url": "https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/#benchmark-use-at-iclr-2026-vs-2027",
+          "label": {
+            "en": "Original Figure 2 · Benchmark usage",
+            "zh": "原文图 2 · 基准使用情况"
+          }
+        },
+        {
+          "url": "https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/#how-i-counted-benchmark-usage",
+          "label": {
+            "en": "Original counting rules",
+            "zh": "原文统计口径"
+          }
+        },
+        {
+          "url": "https://x.com/moritz_reuss/status/2130704628904001697",
+          "label": {
+            "en": "Author announcement · Dec 10 Beijing time",
+            "zh": "作者发布公告 · 北京时间 12 月 10 日"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/images/iclr2027_benchmark_usage.svg",
+          "title": {
+            "en": "Figure 2 · Benchmark use at ICLR",
+            "zh": "图 2 · ICLR 投稿中的基准使用"
+          },
+          "caption": {
+            "en": "The author compares reported benchmark use across the 2026 and 2027 submission cohorts.",
+            "zh": "作者比较 2026 年和 2027 年两届投稿所报告的基准使用情况。"
+          },
+          "alt": {
+            "en": "The author compares reported benchmark use across the 2026 and 2027 submission cohorts.",
+            "zh": "作者比较 2026 年和 2027 年两届投稿所报告的基准使用情况。"
+          },
+          "credit": {
+            "en": "Moritz Reuss · NVIDIA Seattle Robotics Lab",
+            "zh": "Moritz Reuss · NVIDIA Seattle Robotics Lab"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "Reported benchmark use · selected counts from Figure 2",
+            "zh": "基准使用次数 · 节选图 2"
+          },
+          "caption": {
+            "en": "The screened cohorts were 193 for ICLR 2026 and 1,162 for ICLR 2027. Each submission counts once per benchmark.",
+            "zh": "ICLR 2026 和 2027 分别筛查 193 篇和 1,162 篇。同一篇投稿对同一基准只计一次。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "ICLR 2026",
+              "zh": "ICLR 2026"
+            },
+            {
+              "en": "ICLR 2027",
+              "zh": "ICLR 2027"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LIBERO",
+                "zh": "LIBERO"
+              },
+              "values": [
+                "91",
+                "562"
+              ]
+            },
+            {
+              "label": {
+                "en": "RoboTwin 2.0",
+                "zh": "RoboTwin 2.0"
+              },
+              "values": [
+                "11",
+                "230"
+              ]
+            },
+            {
+              "label": {
+                "en": "LIBERO-Plus",
+                "zh": "LIBERO-Plus"
+              },
+              "values": [
+                "1",
+                "215"
+              ]
+            },
+            {
+              "label": {
+                "en": "RoboCasa",
+                "zh": "RoboCasa"
+              },
+              "values": [
+                "13",
+                "138"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "NVIDIA Seattle Robotics Lab",
+            "zh": "英伟达西雅图机器人实验室"
+          }
+        ]
+      },
+      "summary": {
+        "en": "This lab post maps which benchmarks robotics policy papers report. It finds that standard LIBERO remains common, while RoboTwin 2.0 and LIBERO-Plus have grown sharply.",
+        "zh": "这篇实验室文章统计机器人策略论文采用的基准。标准 LIBERO 仍常用，RoboTwin 2.0 和 LIBERO-Plus 的使用明显增加。"
+      },
+      "problem": {
+        "en": "Raw paper growth makes it hard to tell which benchmarks are gaining adoption and which merely appear in more papers.",
+        "zh": "机器人投稿总量增长后，仅看次数很难判断哪些基准确实更流行。"
+      },
+      "method": {
+        "en": "The author re-screens two ICLR submission cohorts with stated criteria and counts each reported benchmark once per paper.",
+        "zh": "作者按公开准则重新筛查两届 ICLR 投稿，每篇论文对所用各基准分别只计一次。"
+      },
+      "outcome": {
+        "en": "RoboTwin 2.0 appeared in 11 of 193 submissions in the first group and 230 of 1,162 in the second. Its share rose from 5.7% to 19.8%. Standard LIBERO was much steadier at 47.2% and 48.4%.",
+        "zh": "RoboTwin 2.0 在两届受查投稿中分别出现 11/193 次和 230/1,162 次，占比由 5.7% 升至 19.8%。标准 LIBERO 的占比变化较小，分别为 47.2% 和 48.4%。"
+      },
+      "caveat": {
+        "en": "The counts measure benchmark use in screened submissions. They tell us little about acceptance or policy quality. The post lists a month, so the date follows the author’s public announcement in Beijing time.",
+        "zh": "统计反映受查投稿的基准使用情况，无法据此推断录用率或策略质量。原文只标月份，日期取作者公开发布公告的北京时间。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The post gives explicit counting rules, denominators and a direct view of robotics evaluation choices.",
+          "zh": "给出明确统计口径和分母，能直接观察机器人研究的评测选择。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.17052",
+      "type": "paper",
+      "published": "2026-12-11",
+      "title": {
+        "en": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
+        "zh": "Diagnose Before You Distill: Few-Step World-Action Models Without Training"
+      },
+      "byline": "Zihan Su · arXiv v1",
+      "topics": [
+        "world-models",
+        "robot-models",
+        "manipulation",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17052v1",
+          "label": {
+            "en": "Versioned paper and affiliation",
+            "zh": "版本论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17052v1#S5.F2",
+          "label": {
+            "en": "Original Fig. 2 · Video-to-action conditioning",
+            "zh": "原文图 2 · 视频到动作条件传递"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17052v1#S6.T3",
+          "label": {
+            "en": "Original Table 3 · Paired comparisons with distilled models",
+            "zh": "原文表 3 · 与蒸馏模型的配对对照"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.17052v1/fig2_handoff_v10.png",
+          "title": {
+            "en": "Figure 2 · Video-to-action correction",
+            "zh": "图 2 · 视频到动作的校正"
+          },
+          "caption": {
+            "en": "The authors contrast the released one-step conditioning with a corrected noise level and label.",
+            "zh": "作者对照发布版的单步条件传递与匹配噪声水平及标签的校正版。"
+          },
+          "alt": {
+            "en": "The authors contrast the released one-step conditioning with a corrected noise level and label.",
+            "zh": "作者对照发布版的单步条件传递与匹配噪声水平及标签的校正版。"
+          },
+          "credit": {
+            "en": "Zihan Su · arXiv v1",
+            "zh": "Zihan Su · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "RoboTwin 2.0 randomized scenes · selected rows from Table 3",
+            "zh": "RoboTwin 2.0 随机场景 · 节选表 3"
+          },
+          "caption": {
+            "en": "The three rows use the same 2,399 paired episodes. Times are the paper’s reported inference values.",
+            "zh": "三行使用同一组 2,399 个配对回合。时间沿用论文的推理指标。"
+          },
+          "row_heading": {
+            "en": "Setting or method",
+            "zh": "场景或方法"
+          },
+          "columns": [
+            {
+              "en": "Success",
+              "zh": "成功率"
+            },
+            {
+              "en": "Inference time",
+              "zh": "推理时间"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LingBot-VA · training-free correction",
+                "zh": "LingBot-VA · 免训练校正"
+              },
+              "values": [
+                "88.6%",
+                "0.203 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flash-WAM",
+                "zh": "Flash-WAM"
+              },
+              "values": [
+                "84.0%",
+                "0.208 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Flash-WAM · with correction",
+                "zh": "Flash-WAM · 加校正"
+              },
+              "values": [
+                "88.2%",
+                "0.203 s"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          }
+        ]
+      },
+      "summary": {
+        "en": "An inference-side correction let the authors run LingBot-VA at 10.3× the speed of its released configuration and achieve 88.6% success on randomized RoboTwin 2.0 scenes.",
+        "zh": "作者在推理阶段做校正，使 LingBot-VA 相对发布配置提速 10.3 倍，并在 RoboTwin 2.0 随机场景中达到 88.6% 成功率。"
+      },
+      "problem": {
+        "en": "Fewer denoising steps can speed up a world-action model. A rough video estimate may then arrive at the action decoder with a misleading noise label, making it hard to tell whether the model actually needs retraining.",
+        "zh": "减少去噪步数能加快世界动作模型的推理。此时动作解码器可能收到噪声标签不准确的视频估计，难以判断模型是否确实需要重新训练。"
+      },
+      "method": {
+        "en": "In a single video denoising step, the estimated frame remains uncertain. The correction adds calibrated noise and supplies the matching noise label to the action model. The authors compare methods on the same simulated episodes with model weights fixed during correction.",
+        "zh": "视频只去噪一步时，估计画面仍有不确定性。作者先加入校准过的噪声，再把对应的噪声标签交给动作模型。在同一批仿真回合上比较方法，校正过程中保持模型权重不变。"
+      },
+      "outcome": {
+        "en": "In 2,399 paired randomized episodes the corrected LingBot-VA reached 88.6% versus 84.0% for the distilled Flash-WAM. The gap was 4.6 percentage points with a 95% confidence interval of 3.1 to 6.2 points.",
+        "zh": "在 2,399 个配对随机场景回合中，校正后的 LingBot-VA 成功率为 88.6%，蒸馏版 Flash-WAM 为 84.0%。差值为 4.6 个百分点，95% 置信区间为 3.1 至 6.2 个百分点。"
+      },
+      "caveat": {
+        "en": "The reported comparisons are simulated. Another model, Fast-WAM, still benefited from distillation under its clean-scene test.",
+        "zh": "对比均来自仿真。在另一模型 Fast-WAM 的干净场景测试中，蒸馏仍带来收益。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Large paired simulation comparisons with confidence intervals and comparable time measurements.",
+          "zh": "配对仿真测试规模大，同时报告置信区间和可对照的耗时。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.17331",
+      "type": "paper",
+      "published": "2026-12-11",
+      "title": {
+        "en": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering",
+        "zh": "DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering"
+      },
+      "byline": "Clinton Enwerem, John S. Baras and Calin Belta · arXiv v1",
+      "topics": [
+        "manipulation",
+        "simulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.17331v1",
+          "label": {
+            "en": "Paper and author affiliations",
+            "zh": "论文与作者机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17331v1#S6.F6",
+          "label": {
+            "en": "Figure 6 · Comparative results",
+            "zh": "图 6 · 对照结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.17331v1#S6.T2",
+          "label": {
+            "en": "Table II · Matched transfers",
+            "zh": "表 II · 配对搬运试验"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "University of Maryland, College Park · Department of Electrical and Computer Engineering and Institute for Systems Research",
+            "zh": "马里兰大学帕克分校 · 电气与计算机工程系及系统研究所"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.17331v1/matched177_summary.svg",
+          "title": {
+            "en": "Figure 6 · Transfer completion and component tests",
+            "zh": "图 6 · 搬运完成率与模块对照"
+          },
+          "caption": {
+            "en": "The left panel compares four arm–hand combinations on 177 objects. The right panel isolates planning and grasp generation on a 24-object subset.",
+            "zh": "左图比较四种臂手组合在 177 件物体上的搬运表现，右图用其中 24 件物体区分轨迹规划和抓取生成各自的贡献。"
+          },
+          "alt": {
+            "en": "The left panel compares four arm–hand combinations on 177 objects. The right panel isolates planning and grasp generation on a 24-object subset.",
+            "zh": "左图比较四种臂手组合在 177 件物体上的搬运表现，右图用其中 24 件物体区分轨迹规划和抓取生成各自的贡献。"
+          },
+          "credit": {
+            "en": "Clinton Enwerem, John S. Baras and Calin Belta · arXiv v1",
+            "zh": "Clinton Enwerem, John S. Baras and Calin Belta · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table II · Completed simulated transfers",
+            "zh": "表 II · 仿真搬运完成次数"
+          },
+          "caption": {
+            "en": "Each column uses 1,593 trials per assembly across 177 objects, three seeds and three grasps. Completion includes placement, release and withdrawal.",
+            "zh": "每种臂手组合、每种方法均有 1,593 次试验，覆盖 177 件物体、3 个随机种子和 3 种抓取。完成标准包含放置、松手和撤臂。"
+          },
+          "row_heading": {
+            "en": "Arm and hand",
+            "zh": "臂手组合"
+          },
+          "columns": [
+            {
+              "en": "Decoupled",
+              "zh": "分开规划"
+            },
+            {
+              "en": "Static capacity",
+              "zh": "静态能力排序"
+            },
+            {
+              "en": "DexReach",
+              "zh": "DexReach"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Franka–Ability",
+                "zh": "Franka–Ability"
+              },
+              "values": [
+                "711",
+                "770",
+                "885"
+              ]
+            },
+            {
+              "label": {
+                "en": "Franka–LEAP",
+                "zh": "Franka–LEAP"
+              },
+              "values": [
+                "357",
+                "425",
+                "551"
+              ]
+            },
+            {
+              "label": {
+                "en": "xArm7–LEAP",
+                "zh": "xArm7–LEAP"
+              },
+              "values": [
+                "345",
+                "428",
+                "577"
+              ]
+            },
+            {
+              "label": {
+                "en": "A7–L6 (L)",
+                "zh": "A7–L6 (L)"
+              },
+              "values": [
+                "122",
+                "302",
+                "344"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Planning the grasp together with arm motion raised simulated transfer completion by 10.9 to 14.6 percentage points across four arm–hand combinations.",
+        "zh": "在四种臂手组合上，联合规划抓取和机械臂运动后，仿真搬运完成率提高了 10.9 至 14.6 个百分点。"
+      },
+      "problem": {
+        "en": "A grasp can look stable when the hand is evaluated alone. The arm may be unable to reach that pose or sustain the load during transport.",
+        "zh": "单看手指接触点，抓取姿势可能很稳。装上机械臂后，手可能够不到这个姿势，也可能在搬运中无法维持受力。"
+      },
+      "method": {
+        "en": "DexReach generates grasps subject to the full arm’s posture and load constraints. It checks candidate motions through release and withdrawal, then ranks them using simulated perturbations.",
+        "zh": "DexReach 在生成抓取时就考虑整条机械臂的姿态和负载约束。它检查直至松手撤臂的完整轨迹，再根据带扰动的仿真结果排序。"
+      },
+      "outcome": {
+        "en": "With xArm7–LEAP, completion rose from 345 to 577 of 1,593 simulated transfers. The paired gain was 14.6 percentage points, with a 95% bootstrap interval of 11.6 to 17.6 points.",
+        "zh": "在 xArm7–LEAP 的 1,593 次仿真搬运中，完成次数从 345 增至 577。配对差值为 14.6 个百分点，自助法估计的 95% 置信区间为 11.6 至 17.6 个百分点。"
+      },
+      "caveat": {
+        "en": "The table covers simulated 200 mm transfers. Estimating a hardware gain of the same size would require matched physical trials on these objects and platforms.",
+        "zh": "表中统计的是搬运距离为 200 毫米的仿真试验。要判断真机收益是否同样大，还需在这些物体和平台上进行配对实测。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched tasks and object-level uncertainty estimates cover four assemblies. The numerical gains shown here come from simulation.",
+          "zh": "四种臂手组合使用配对任务并按物体估计不确定性。此处列出的量化增益来自仿真。"
+        }
+      },
+      "backfill": "discovery"
+    }
+  ],
+  "briefing": [
+    {
+      "title": {
+        "en": "What happens after a grasp?",
+        "zh": "抓住之后，还能顺利放下吗？"
+      },
+      "summary": {
+        "en": "DexReach follows each transfer through release and arm withdrawal. DebrisBench separates the share of debris removed from the success rate per grasp. HASP tracks objects that slip after lifting.",
+        "zh": "DexReach 跟踪搬运直到松手撤臂。DebrisBench 分开统计清除的物件比例和每次抓取的成功率。HASP 还记录提起后滑落的次数。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.17331",
+          "label": {
+            "en": "DexReach",
+            "zh": "DexReach"
+          }
+        },
+        {
+          "id": "arxiv:2612.16100",
+          "label": {
+            "en": "DebrisBench",
+            "zh": "DebrisBench"
+          }
+        },
+        {
+          "id": "arxiv:2612.16065",
+          "label": {
+            "en": "HASP",
+            "zh": "HASP"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Three ways to measure transfer",
+        "zh": "怎样衡量仿真到真机的迁移？"
+      },
+      "summary": {
+        "en": "EleNav reports 56 successes in 60 lobby trials. TouchWAM averages ten physical tasks equally. ASRC times successful trials and measures training throughput separately.",
+        "zh": "EleNav 在真实电梯厅完成 60 次试验中的 56 次。TouchWAM 对十项真机任务等权平均。ASRC 分开报告成功试验的执行耗时和训练吞吐。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.07016",
+          "label": {
+            "en": "EleNav",
+            "zh": "EleNav"
+          }
+        },
+        {
+          "id": "arxiv:2612.09653",
+          "label": {
+            "en": "TouchWAM",
+            "zh": "TouchWAM"
+          }
+        },
+        {
+          "id": "arxiv:2612.16584",
+          "label": {
+            "en": "ASRC",
+            "zh": "ASRC"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Why the benchmark matters",
+        "zh": "如何解读基准成绩？"
+      },
+      "summary": {
+        "en": "RoboTwin 2.0 appeared in 19.8% of the screened ICLR 2027 submissions. A separate study uses paired episodes on that simulator to compare an inference correction with distillation.",
+        "zh": "在受查的 ICLR 2027 投稿中，19.8% 使用了 RoboTwin 2.0。另一项研究用该仿真器中的配对回合，对比推理校正与模型蒸馏。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.17052",
+          "label": {
+            "en": "LingBot-VA",
+            "zh": "LingBot-VA"
+          }
+        },
+        {
+          "id": "blog:nvidia-srl:state-of-robot-vla-wam-iclr-2027",
+          "label": {
+            "en": "ICLR benchmark usage",
+            "zh": "ICLR 基准使用"
+          }
+        }
+      ]
+    }
+  ],
+  "intro": {
+    "en": "Eight studies from the 21-day review. How far can simulation predict physical performance, and which measurements show where a robot fails?",
+    "zh": "本期从 21 天回查中补录 8 项研究。仿真成绩能在多大程度上预测真机表现？哪些指标能定位机器人失败的环节？"
+  }
+}
