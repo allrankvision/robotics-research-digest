@@ -1,0 +1,1218 @@
+{
+  "date": "2026-12-15",
+  "window_start": "2026-11-25",
+  "intro": {
+    "en": "Seven studies examine how robots locate targets, navigate uneven ground and coordinate with partners. Four backfills retain their original dates.",
+    "zh": "本期七项研究关注机器人如何找准目标、通过复杂地形并与同伴协作。其中四项为回查补录，保留原投稿日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Which object, and where?",
+        "zh": "选对物体，还要找准位置"
+      },
+      "summary": {
+        "en": "Spotlight-WAM marks the active target. Uni-StereoX estimates metric locations. InSpatio measures what survives transfer to a physical workcell.",
+        "zh": "Spotlight-WAM 标记当前目标，Uni-StereoX 估计空间位置。InSpatio 则检验换到真机后还剩多少能力。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.22905",
+          "label": {
+            "en": "Spotlight-WAM",
+            "zh": "Spotlight-WAM"
+          }
+        },
+        {
+          "id": "arxiv:2612.22483",
+          "label": {
+            "en": "Uni-StereoX",
+            "zh": "Uni-StereoX"
+          }
+        },
+        {
+          "id": "arxiv:2612.21930",
+          "label": {
+            "en": "InSpatio-R2S2R",
+            "zh": "InSpatio-R2S2R"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What makes a team effective?",
+        "zh": "如何判断协作有效？"
+      },
+      "summary": {
+        "en": "Separate human motion forecasts, intact delivery and task completion with a human partner.",
+        "zh": "分开看人体动作预测、共同搬运的完整送达率和人机搭档的任务成功率。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.08637",
+          "label": {
+            "en": "TeamEgoWAM",
+            "zh": "TeamEgoWAM"
+          }
+        },
+        {
+          "id": "arxiv:2612.09071",
+          "label": {
+            "en": "WMRG",
+            "zh": "WMRG"
+          }
+        },
+        {
+          "id": "arxiv:2612.19197",
+          "label": {
+            "en": "Human–robot collaboration",
+            "zh": "Human–robot collaboration"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Will the legs fit?",
+        "zh": "腿能通过吗？"
+      },
+      "summary": {
+        "en": "The Go2 trials separate route progress from finishing the course.",
+        "zh": "Go2 真机实验区分了路线进度与完成全程。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.19473",
+          "label": {
+            "en": "NBA",
+            "zh": "NBA"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.22483",
+      "type": "paper",
+      "published": "2026-12-14",
+      "byline": "Zhaolin Sun et al. · arXiv v1",
+      "title": {
+        "en": "Uni-StereoX: Metric Point Clouds as Shared State for Robot-Use Agents",
+        "zh": "Uni-StereoX: Metric Point Clouds as Shared State for Robot-Use Agents"
+      },
+      "summary": {
+        "en": "A planner and a controller use the same metric point cloud built from wrist RGB images.",
+        "zh": "规划器和控制器共用腕部彩色相机构建的三维点云，能在同一坐标系中查询物体位置。"
+      },
+      "problem": {
+        "en": "A camera may show that a plug faces a socket without telling the gripper how many millimeters remain. Can ordinary wrist motion supply the missing measurements and keep them current as objects move?",
+        "zh": "图像可以看出插头对着插座，却难以直接读出还差几毫米。只靠机械臂正常移动时拍到的画面，能否补出这段距离，并在物体移位后及时更新？"
+      },
+      "method": {
+        "en": "The system estimates depth from pairs of wrist views, records each point’s age and precision, and discards points contradicted by newer observations. The authors swap planners while holding perception and control fixed on the same five layouts per task.",
+        "zh": "系统将不同位置的腕部图像配对估计深度，为每个点记录精度和观测时间，新证据与旧位置冲突时就删除旧点。作者固定感知与控制模块，在每项任务相同的五种布局上替换规划器。"
+      },
+      "outcome": {
+        "en": "On 230 matched RoboDojo episodes per planner, Astra scored 91.02 out of 100 and Neon 77.79. Binary success was 85.7% versus 67.0%, an 18.7-point gap. Neon alone completed the full 1,700-episode evaluation with 68.9% success.",
+        "zh": "在 RoboDojo 每个规划器各 230 个配对仿真回合中，Astra 和 Neon 的分级得分为 91.02 和 77.79 分。按任务是否完成计算，成功率分别为 85.7% 和 67.0%，相差 18.7 个百分点。只有 Neon 跑完全部 1,700 回合，成功率为 68.9%。"
+      },
+      "caveat": {
+        "en": "Both planners use the map. Their gap cannot isolate the value of point clouds. That would require testing the same planner with and without the map, then checking depth errors on hardware.",
+        "zh": "两个规划器都能用点云，二者差距无法单独说明点云带来多少收益。要回答这个问题，需要固定规划器、开关地图输入，再用真机测量深度误差。"
+      },
+      "topics": [
+        "robot-models",
+        "manipulation",
+        "spatial-memory"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22483v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22483v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22483v1#A1.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22483",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.22483v1/fig_method.png",
+          "title": {
+            "en": "Figure 2 · Uni-StereoX",
+            "zh": "图 2 · Uni-StereoX"
+          },
+          "caption": {
+            "en": "Moving wrist cameras supply depth estimates and uncertainty to a common map.",
+            "zh": "腕部相机从不同位置观察同一物体，将深度估计及其不确定性写进地图。"
+          },
+          "alt": {
+            "en": "Moving wrist cameras supply depth estimates and uncertainty to a common map.",
+            "zh": "腕部相机从不同位置观察同一物体，将深度估计及其不确定性写进地图。"
+          },
+          "credit": {
+            "en": "Zhaolin Sun et al. · arXiv v1",
+            "zh": "Zhaolin Sun et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Matched layouts only. Graded score and success use different scales.",
+            "zh": "表 3，仅比较相同布局。分级得分和成功率采用不同口径。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Astra → Neon · score",
+                "zh": "Astra → Neon · 分级得分"
+              },
+              "values": [
+                "91.02 → 77.79"
+              ]
+            },
+            {
+              "label": {
+                "en": "Astra → Neon · success",
+                "zh": "Astra → Neon · 成功率"
+              },
+              "values": [
+                "85.7% → 67.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "UniX AI",
+            "zh": "UniX AI"
+          },
+          {
+            "en": "Yale University",
+            "zh": "耶鲁大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched layouts support planner comparisons within simulation.",
+          "zh": "配对布局支持仿真内的规划器比较。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.21930",
+      "type": "paper",
+      "published": "2026-12-14",
+      "byline": "InSpatio Team · arXiv v1",
+      "title": {
+        "en": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+        "zh": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation"
+      },
+      "summary": {
+        "en": "Simulated demonstrations suffice for tabletop transfer in this calibrated workcell. A lighting change separates the policies.",
+        "zh": "在校准过的工作台上，仿真示范可以支持真机取放。光照改变后，不同策略的表现明显分化。"
+      },
+      "problem": {
+        "en": "A policy trained in a virtual copy of a workcell may rely on familiar lighting. Can it still pick up objects when lighting changes or an unfamiliar object arrives, without real demonstrations of that task?",
+        "zh": "在虚拟工作台上学会抓取的策略可能记住了固定光照。没有真实任务示范时，换灯光和换物体哪一种更容易让策略失手？"
+      },
+      "method": {
+        "en": "The team calibrates cameras and arm bases and turns photographs into simulation assets. Two learned policies use the same 4,400 simulated demonstrations across 22 objects. A dual-arm platform tests familiar conditions, changed lighting and held-out objects separately.",
+        "zh": "团队标定相机与机械臂基座，再用照片生成仿真物体。两种学习策略共用覆盖 22 件物体的 4,400 条仿真示范。在双臂真机上，作者分开测试熟悉条件、光照变化和未参与训练的物体。"
+      },
+      "outcome": {
+        "en": "Under changed lighting, π0.5 fell 3.4 percentage points and INTACT fell 37.5. With held-out objects π0.5 achieved 80.0%, twelve points below its familiar-condition result. The harder shift depends on the policy.",
+        "zh": "改变光照后，π0.5 下降 3.4 个百分点，INTACT 下降 37.5 个百分点。面对未见物体，π0.5 成功率为 80.0%，比熟悉条件低 12 个百分点。两种变化中哪一种更难，取决于具体策略。"
+      },
+      "caveat": {
+        "en": "The setup still needs calibration and a simulation expert with access to privileged state. Moving to a new workcell may incur both costs again. Trials on other platforms would clarify how much work can be reused.",
+        "zh": "省去真机示范后，系统仍需工作台标定和能读取仿真内部状态的专家策略。换工作台时可能需要重新完成这两步，跨平台复用成本还需单独测量。"
+      },
+      "topics": [
+        "sim-to-real",
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.21930v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21930v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.21930v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.21930",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://r2s2r.inspatio.com",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.21930v1/figures/fig_teaser.jpg",
+          "title": {
+            "en": "Figure 1 · InSpatio-R2S2R",
+            "zh": "图 1 · InSpatio-R2S2R"
+          },
+          "caption": {
+            "en": "A simulated training pipeline leads to physical pick-and-place trials.",
+            "zh": "在仿真中生成示范，随后在真实双臂平台上验证取放。"
+          },
+          "alt": {
+            "en": "A simulated training pipeline leads to physical pick-and-place trials.",
+            "zh": "在仿真中生成示范，随后在真实双臂平台上验证取放。"
+          },
+          "credit": {
+            "en": "InSpatio Team · arXiv v1",
+            "zh": "InSpatio Team · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Real robot under familiar → changed lighting.",
+            "zh": "表 3，真机在熟悉条件与更换光照后的成功率。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "π0.5",
+                "zh": "π0.5"
+              },
+              "values": [
+                "92.0% → 88.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "INTACT",
+                "zh": "INTACT"
+              },
+              "values": [
+                "80.7% → 43.2%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "InSpatio Team",
+            "zh": "InSpatio Team"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Shared demonstrations and physical trials support comparison within one workcell.",
+          "zh": "共用示范和真机对照支持同一工作台内的比较。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.22905",
+      "type": "paper",
+      "published": "2026-12-15",
+      "byline": "Shin-Fang Chng et al. · arXiv v1",
+      "title": {
+        "en": "Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation",
+        "zh": "Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation"
+      },
+      "summary": {
+        "en": "Marking the active object improves one-shot manipulation, though the matched long-task score stays flat.",
+        "zh": "标出当前该操作的物体，有助于只看一次示范的策略找准对象，但严格配对的长任务得分没有变化。"
+      },
+      "problem": {
+        "en": "A robot may know how to grasp but reach for the wrong object, or act on the right one too early. Can one demonstration teach both what to manipulate and when the target should change?",
+        "zh": "机器人可能会抓，却拿错了物体，或者提前执行了下一步。每个任务只有一次示范时，怎样让策略既知道要操作什么，又知道何时切换对象？"
+      },
+      "method": {
+        "en": "A signed distance map encodes how far pixels lie inside or outside the active target. The model receives the current map and predicts future maps alongside actions. The matched LIBERO comparison uses 40 demonstrations, simulator masks and no point maps for either method.",
+        "zh": "研究者用带符号距离图记录像素在目标轮廓内外的位置和距离。模型读取当前图，同时预测未来的目标图与动作。LIBERO 配对实验中，两种方法都用 40 条示范和仿真器提供的掩码，都不加入三维点图。"
+      },
+      "outcome": {
+        "en": "Across ten rollouts per task, mean success rose 10.3 percentage points over Mask-WAM. On the Goal subset it rose from 59% to 79%, yet both methods reached 45% on LIBERO-10. The benefit varied substantially with the task.",
+        "zh": "每个任务测试 10 次，平均成功率比 Mask-WAM 高 10.3 个百分点。目标子集从 59% 提高到 79%，但两者在长任务 LIBERO-10 上均为 45%。找准对象带来的收益集中在部分任务中。"
+      },
+      "caveat": {
+        "en": "The matched rows use privileged masks. Replacing them with estimated targets changes the perception problem. The paper also tests robot pretraining and point maps, so its higher scores under those settings cannot be credited solely to target encoding.",
+        "zh": "配对行依赖仿真器提供的掩码，真机却需要先估计目标区域。论文其他配置还加入了机器人预训练或三维点图，不能把更高的得分全部归因于距离图。"
+      },
+      "topics": [
+        "manipulation",
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22905v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22905v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22905v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.22905",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://gtk-lab-sw.github.io/SpotlightWAM/",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.22905v1/architecture_img.png",
+          "title": {
+            "en": "Figure 2 · Spotlight-WAM",
+            "zh": "图 2 · Spotlight-WAM"
+          },
+          "caption": {
+            "en": "The current target map guides the action, and the model predicts how that map will change.",
+            "zh": "当前目标图引导动作，模型还要预测这张图接下来如何变化。"
+          },
+          "alt": {
+            "en": "The current target map guides the action, and the model predicts how that map will change.",
+            "zh": "当前目标图引导动作，模型还要预测这张图接下来如何变化。"
+          },
+          "credit": {
+            "en": "Shin-Fang Chng et al. · arXiv v1",
+            "zh": "Shin-Fang Chng et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. Mask-WAM → Spotlight-WAM with matched inputs.",
+            "zh": "表 1，输入条件一致的 Mask-WAM 与 Spotlight-WAM。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LIBERO mean",
+                "zh": "LIBERO 平均"
+              },
+              "values": [
+                "64.5% → 74.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "LIBERO-10",
+                "zh": "LIBERO-10"
+              },
+              "values": [
+                "45.0% → 45.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Goertek Alpha Labs",
+            "zh": "歌尔 Alpha Labs"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A matched control isolates an effect under simulator masks, with limited evidence for long tasks.",
+          "zh": "控制输入后可以比较编码方式，长任务收益仍有限。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.19473",
+      "type": "paper",
+      "published": "2026-12-12",
+      "byline": "Yuanjie Lu et al. · arXiv v1",
+      "title": {
+        "en": "Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain",
+        "zh": "Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain"
+      },
+      "summary": {
+        "en": "A planner that accounts for leg motion can steer a quadruped through tight spaces on rough ground.",
+        "zh": "规划路线时把腿的实际摆动算进去，四足机器人更有机会通过崎岖地形中的窄道。"
+      },
+      "problem": {
+        "en": "A path may clear the torso but leave no room for a swinging leg. If the robot also drifts from its commands on uneven ground, how can a planner estimate the space it will actually occupy?",
+        "zh": "机身能通过的缝隙，未必容得下摆动的腿。地面起伏还会使实际运动偏离指令。规划器如何提前判断机器人下一步真正占用的空间？"
+      },
+      "method": {
+        "en": "A terrain-conditioned model predicts body pose and joint angles under the current walking policy. NBA reconstructs the resulting body shape and checks high-risk parts in detail. The authors test planning on a Unitree Go2 with two walking policies.",
+        "zh": "模型根据地形和当前步态策略预测机身位姿与关节角，再重建机器人所占的空间。系统把精细碰撞检查集中在风险高的部位。作者在宇树 Go2 上换用两套行走策略检验规划表现。"
+      },
+      "outcome": {
+        "en": "With a 150-second limit, NBA finished three of four MoE-CTS runs and all four DreamWaQ runs. Both baselines finished none under either policy. Even with no finishes, FDM averaged 60% route progress under DreamWaQ.",
+        "zh": "每次限时 150 秒。NBA 配合 MoE-CTS 完成 4 次中的 3 次，配合 DreamWaQ 完成全部 4 次。两个基线在两种策略下都未跑完全程，但 FDM 配合 DreamWaQ 仍平均走完 60% 的路线。"
+      },
+      "caveat": {
+        "en": "One trial changes the observed rate by 25 points. Completion times average successful runs only, and the table assigns 150 seconds to methods with no finishes. Those times cannot establish a speed advantage across all attempts.",
+        "zh": "每组只有 4 次，一次成败就会改变 25 个百分点。论文仅对成功回合计算耗时，零成功时填入限时 150 秒。直接比较这些数字会混淆能否完成和完成速度。"
+      },
+      "topics": [
+        "locomotion",
+        "navigation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.19473v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19473v1#fig1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19473v1#S5.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.19473",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://navigate-by-abstraction.github.io/nba-official-website/",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.19473v1/figure2.png",
+          "title": {
+            "en": "Figure 1 · NBA",
+            "zh": "图 1 · NBA"
+          },
+          "caption": {
+            "en": "NBA predicts the posture of a moving Go2 before checking which limbs might hit surrounding obstacles.",
+            "zh": "NBA 先预测 Go2 行走时的姿态，再检查哪些部位可能碰到障碍物。"
+          },
+          "alt": {
+            "en": "NBA predicts the posture of a moving Go2 before checking which limbs might hit surrounding obstacles.",
+            "zh": "NBA 先预测 Go2 行走时的姿态，再检查哪些部位可能碰到障碍物。"
+          },
+          "credit": {
+            "en": "Yuanjie Lu et al. · arXiv v1",
+            "zh": "Yuanjie Lu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Physical route completions, FDM → NBA.",
+            "zh": "表 II，真机完成全程次数，FDM → NBA。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "MoE-CTS",
+                "zh": "MoE-CTS"
+              },
+              "values": [
+                "0/4 → 3/4"
+              ]
+            },
+            {
+              "label": {
+                "en": "DreamWaQ",
+                "zh": "DreamWaQ"
+              },
+              "values": [
+                "0/4 → 4/4"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "George Mason University",
+            "zh": "乔治梅森大学"
+          },
+          {
+            "en": "Microsoft Research Asia",
+            "zh": "微软亚洲研究院"
+          },
+          {
+            "en": "Rutgers University",
+            "zh": "罗格斯大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Hardware runs under two policies expose planning differences, with four attempts per cell.",
+          "zh": "两套步态均有真机对照，但每组仅四次。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.19197",
+      "type": "paper",
+      "published": "2026-12-11",
+      "byline": "Amanuel Ergogo et al. · arXiv v1",
+      "title": {
+        "en": "Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models",
+        "zh": "Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models"
+      },
+      "summary": {
+        "en": "Human–robot pairs finished sooner on average but made more mistakes than pairs of people.",
+        "zh": "人机搭档平均用时更短，完成任务的成功率却低于两人搭档。"
+      },
+      "problem": {
+        "en": "When two partners share a packing task, moving quickly can leave too little time to clarify who will pick up what. How well do policies developed for solo manipulation coordinate with a person?",
+        "zh": "两人分工装配物品时，谁来拿哪一件需要协调。擅长独立操作的策略换成人类搭档后，能否避免双方同时拿取或互相等待？"
+      },
+      "method": {
+        "en": "Each of 32 participants completed three trials per condition in a prescription kitting study. They worked with a person or a robot controlled by ACT or Diffusion Policy. Four coders used video to classify collaboration failures.",
+        "zh": "32 名参与者在模拟配药装盒任务中分别与人类、ACT 控制的机器人、扩散策略控制的机器人配合，每种条件各做 3 次。四名编码员查看录像，归类合作中出现的失误。"
+      },
+      "outcome": {
+        "en": "Human pairs achieved 99% success in 23.3 seconds on average. ACT pairs averaged 16.6 seconds but lost 18 percentage points of success. The authors identified 95 coordination failures in six categories and attributed much of the time gap to communication.",
+        "zh": "两人合作的成功率为 99%，平均耗时 23.3 秒。ACT 搭档平均只需 16.6 秒，但成功率低了 18 个百分点。录像分析识别出 95 个协作失误，分为六类。作者认为，沟通占用了人类搭档的部分时间。"
+      },
+      "caveat": {
+        "en": "A coded incident need not correspond to a failed trial. The comparison covers one task and does not isolate the effect of communication. A controlled test could vary confirmation cues while keeping the policy fixed.",
+        "zh": "同一回合可能出现多种失误，不能把 95 个事件直接换算成失败回合数。单项任务也无法分离沟通本身的影响。进一步实验可固定策略，仅改变双方确认分工的提示。"
+      },
+      "topics": [
+        "manipulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.19197v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19197v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19197v1#abstract1.1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.19197",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://huggingface.co/spaces/therarelab/hrc-failures",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.19197v1/failure_gallery_3x6_compressed.png",
+          "title": {
+            "en": "Figure 1 · Human–robot collaboration",
+            "zh": "图 1 · Human–robot collaboration"
+          },
+          "caption": {
+            "en": "Six examples illustrate coordination failures such as waiting for a partner or retrieving the same object twice.",
+            "zh": "六组画面展示了被动等待、重复拿取等协作失误。"
+          },
+          "alt": {
+            "en": "Six examples illustrate coordination failures such as waiting for a partner or retrieving the same object twice.",
+            "zh": "六组画面展示了被动等待、重复拿取等协作失误。"
+          },
+          "credit": {
+            "en": "Amanuel Ergogo et al. · arXiv v1",
+            "zh": "Amanuel Ergogo et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Reported task success and mean time across three partner conditions.",
+            "zh": "三种搭档条件下的任务成功率与平均用时。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Human pair",
+                "zh": "两人搭档"
+              },
+              "values": [
+                "99% · 23.3 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Human + ACT",
+                "zh": "人类与 ACT"
+              },
+              "values": [
+                "81% · 16.6 s"
+              ]
+            },
+            {
+              "label": {
+                "en": "Human + Diffusion",
+                "zh": "人类与扩散策略"
+              },
+              "values": [
+                "75% · 19 s"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "RARE Lab, University of South Florida",
+            "zh": "南佛罗里达大学 RARE 实验室"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Within-person comparisons and video coding reveal a tradeoff on one task.",
+          "zh": "同一批人参与三种条件，并配有视频编码，但任务类型单一。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.09071",
+      "type": "paper",
+      "published": "2026-12-06",
+      "backfill": "discovery",
+      "byline": "Mubai Ding et al. · arXiv v1",
+      "title": {
+        "en": "Ensemble World Models for Multi-Agent Reinforcement Learning in Cooperative Robotics",
+        "zh": "Ensemble World Models for Multi-Agent Reinforcement Learning in Cooperative Robotics"
+      },
+      "summary": {
+        "en": "Three simulated humanoids share a load. The policy with the highest return does not deliver it intact most often.",
+        "zh": "三台仿真人形机器人合抬一块板。训练回报最高的策略，完整送达率却没有排在第一。"
+      },
+      "problem": {
+        "en": "When one carrier turns, the board transmits the change to its partners. A learning update can look favorable for the team while pointing one robot in the wrong direction. Does checking each carrier separately improve delivery?",
+        "zh": "一个搬运者转身，板子就会把影响传给同伴。即使两种学习信号对整个团队的建议一致，它们对某一台机器人也可能给出相反方向。逐台检查这种分歧，能否让团队更稳地把板子送到终点？"
+      },
+      "method": {
+        "en": "In MuJoCo, two of three Unitree G1 robots learn corrections to planar velocity and yaw while the third follows a fixed policy. Short world-model predictions adjust the training signal. The authors compare variants with equal environment interactions and common starting conditions in two scenes.",
+        "zh": "在 MuJoCo 中，三台宇树 G1 共同搬运硬板，两台学习修正平面速度和转向，第三台沿用固定策略。世界模型预测短期运动，帮助调整训练信号。作者统一环境交互预算和初始条件，在两处场景中比较不同修正方式。"
+      },
+      "outcome": {
+        "en": "WMRG-UG raised return from 36.9 to 40.8 over SAC–SVG and cut falls or drops by 7.5 percentage points. WMRG-CA earned the highest return at 42.7, but its 11.3% intact delivery rate trailed Mean-CA at 12.2%.",
+        "zh": "相较 SAC–SVG，WMRG-UG 将回报从 36.9 提高到 40.8，摔倒或掉落率降低 7.5 个百分点。WMRG-CA 的回报最高，达到 42.7，但完整送达率为 11.3%，低于 Mean-CA 的 12.2%。"
+      },
+      "caveat": {
+        "en": "Even the best intact delivery rate was only 12.2%. Progress along a route can raise return without completing the task. Hardware tests with different loads and partners are needed before judging reliability.",
+        "zh": "最高完整送达率也只有 12.2%。沿途走得更远就可能提高回报，机器人却仍未抵达终点。实验仅在仿真中进行，还需更换载荷和协作伙伴，在真机上检验可靠性。"
+      },
+      "topics": [
+        "humanoids",
+        "reinforcement-learning",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09071v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09071v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.09071",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09071v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.09071v1/method.png",
+          "title": {
+            "en": "Figure 1 · WMRG",
+            "zh": "图 1 · WMRG"
+          },
+          "caption": {
+            "en": "Training uses short predictions of the team’s motion to adjust individual control commands.",
+            "zh": "训练时利用对团队运动的短期预测，调整各台机器人的控制指令。"
+          },
+          "alt": {
+            "en": "Training uses short predictions of the team’s motion to adjust individual control commands.",
+            "zh": "训练时利用对团队运动的短期预测，调整各台机器人的控制指令。"
+          },
+          "credit": {
+            "en": "Mubai Ding et al. · arXiv v1",
+            "zh": "Mubai Ding et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table I. Both simulated scenes receive equal weight.",
+            "zh": "表 I，两处仿真场景等权计分。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Fall or drop · SAC–SVG → WMRG-UG",
+                "zh": "摔倒或掉落率 · SAC–SVG → WMRG-UG"
+              },
+              "values": [
+                "41.6% → 34.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Intact delivery · Mean-CA → WMRG-CA",
+                "zh": "完整送达率 · Mean-CA → WMRG-CA"
+              },
+              "values": [
+                "12.2% → 11.3%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Fudan University",
+            "zh": "复旦大学"
+          },
+          {
+            "en": "University of Pennsylvania",
+            "zh": "宾夕法尼亚大学"
+          },
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched budgets separate training gains from completion, with no hardware validation.",
+          "zh": "等预算对照揭示了回报与完成率的差异，尚无真机验证。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.08637",
+      "type": "paper",
+      "published": "2026-12-05",
+      "backfill": "discovery",
+      "byline": "Junjue Liao et al. · arXiv v1",
+      "title": {
+        "en": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams",
+        "zh": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams"
+      },
+      "summary": {
+        "en": "TeamEgoWAM predicts how people move relative to one another, including when group size changes.",
+        "zh": "TeamEgoWAM 预测多人之间的相对运动，并测试不同团队规模下的表现。"
+      },
+      "problem": {
+        "en": "Two individual pose forecasts may look plausible yet put both people in the same place. Can a model predict relative positions as well as body movements from a brief history of first-person observations?",
+        "zh": "单看每个人的姿势预测都可能很自然，叠在一起时两人却可能占据同一位置。仅凭短暂的第一视角观察，模型能否同时预判各人的动作和彼此间的相对位置？"
+      },
+      "method": {
+        "en": "Each view uses its own observations and all participants’ movement histories. A common predictor forecasts 3D actions and future visual features. In groups of two to four, the authors give it 0.25 seconds of history and score three horizons up to 0.75 seconds.",
+        "zh": "每个视角都使用自己的观察和全员动作历史，共享预测器联合推断三维动作与后续视觉特征。在两至四人的小组中，作者输入 0.25 秒历史，在未来 0.25、0.5 和 0.75 秒三个时刻评分。"
+      },
+      "outcome": {
+        "en": "On EgoHumans and Harmony4D, joint position error fell from ST-MoE’s 156.1 to 135.4 mm. Error in the vector connecting two people’s pelvis positions fell from 185.6 to 159.6 mm. On six-person Mix1, joint error rose from 110 to 113.4 mm.",
+        "zh": "在 EgoHumans 和 Harmony4D 上，相比 ST-MoE，关节位置误差从 156.1 降至 135.4 毫米，两人骨盆间相对位置的误差从 185.6 降至 159.6 毫米。六人 Mix1 上关节误差则由 110 增至 113.4 毫米。"
+      },
+      "caveat": {
+        "en": "Mix1 uses a longer history and a different prediction protocol, so the reversal cannot be attributed to group size alone. These human motion forecasts leave open how often a robot could safely coordinate with a partner using noisy live observations.",
+        "zh": "Mix1 使用更长的历史和不同预测协议，结果反转不能单独归因于人数增加。这里量化的是人体运动预测误差，仍需在观测有噪声的机器人协作任务中检验动作配合效果。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.08637v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08637v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.08637",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.08637v1#S3.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.08637v1/schematic.png",
+          "title": {
+            "en": "Figure 2 · TeamEgoWAM",
+            "zh": "图 2 · TeamEgoWAM"
+          },
+          "caption": {
+            "en": "The shared predictor combines each wearer’s observations with everyone’s action histories.",
+            "zh": "共享预测器将佩戴者所见与所有人的动作历史结合。"
+          },
+          "alt": {
+            "en": "The shared predictor combines each wearer’s observations with everyone’s action histories.",
+            "zh": "共享预测器将佩戴者所见与所有人的动作历史结合。"
+          },
+          "credit": {
+            "en": "Junjue Liao et al. · arXiv v1",
+            "zh": "Junjue Liao et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. Errors in millimeters on EgoHumans and Harmony4D. Lower is better.",
+            "zh": "表 1，EgoHumans 与 Harmony4D 上的误差，单位为毫米，越低越好。"
+          },
+          "row_heading": {
+            "en": "Metric",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Reported value",
+              "zh": "报告值"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Joint error · ST-MoE → TeamEgoWAM",
+                "zh": "关节误差 · ST-MoE → TeamEgoWAM"
+              },
+              "values": [
+                "156.1 → 135.4 mm"
+              ]
+            },
+            {
+              "label": {
+                "en": "Inter-person error · ST-MoE → TeamEgoWAM",
+                "zh": "人际相对位置误差 · ST-MoE → TeamEgoWAM"
+              },
+              "values": [
+                "185.6 → 159.6 mm"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "University of Cambridge",
+            "zh": "剑桥大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          },
+          {
+            "en": "Joy Future Academy, JD.com",
+            "zh": "京东 Joy Future Academy"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "University College London",
+            "zh": "伦敦大学学院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 3,
+        "rationale": {
+          "en": "Explicit relative-position metrics are informative, but the task is human motion prediction.",
+          "zh": "单独测量相对位置有助于分析协作，实验仍限于人体动作预测。"
+        }
+      }
+    }
+  ]
+}
