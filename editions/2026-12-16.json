@@ -1,0 +1,909 @@
+{
+  "date": "2026-12-16",
+  "window_start": "2026-11-26",
+  "intro": {
+    "en": "Five studies revisit how robots recover from mistakes and how results change across platforms and viewpoints. All five retain their original submission dates.",
+    "zh": "本期回查补录五项研究，关注机器人如何从失误中恢复，以及换平台、换视角后评测结论是否成立。均保留原投稿日期。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "When should a robot retry?",
+        "zh": "什么时候值得重试？"
+      },
+      "summary": {
+        "en": "Compare immediate tactile correction with changing contact after a failed push and learning across attempts.",
+        "zh": "从指尖即时纠偏、双机推物换位到跨轮提取示范，比较三种利用反馈的时间尺度。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.19742",
+          "label": {
+            "en": "Fin-Ray",
+            "zh": "Fin-Ray"
+          }
+        },
+        {
+          "id": "arxiv:2612.19599",
+          "label": {
+            "en": "QuadCoop",
+            "zh": "QuadCoop"
+          }
+        },
+        {
+          "id": "arxiv:2612.20074",
+          "label": {
+            "en": "Self-Shot",
+            "zh": "Self-Shot"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What survives a change of perspective?",
+        "zh": "换个视角，结论还成立吗？"
+      },
+      "summary": {
+        "en": "Check whether model rankings transfer across robots and whether generated views agree across agents.",
+        "zh": "看模型排名能否跨机器人保持，再看两个智能体生成的场景能否在空间上对齐。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.19531",
+          "label": {
+            "en": "CurrentDojo",
+            "zh": "CurrentDojo"
+          }
+        },
+        {
+          "id": "arxiv:2612.09618",
+          "label": {
+            "en": "Worlds at Anchor",
+            "zh": "Worlds at Anchor"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.19742",
+      "type": "paper",
+      "published": "2026-12-12",
+      "byline": "Maria Luise Buschmann et al. · arXiv v1",
+      "title": {
+        "en": "Tactile sensors on Fin-Ray fingers for high-speed, high-accuracy robotic assembly",
+        "zh": "Tactile sensors on Fin-Ray fingers for high-speed, high-accuracy robotic assembly"
+      },
+      "summary": {
+        "en": "Pressure readings help correct a misplaced grasp before the robot starts searching for the opening.",
+        "zh": "抓偏后，机械臂能先根据指尖压力修正位置，减少在孔口搜索的时间。"
+      },
+      "problem": {
+        "en": "A compliant finger absorbs small collisions but also bends as it closes. Can the robot infer the resulting part displacement early enough to insert it without a slow search?",
+        "zh": "柔性手指能缓冲碰撞，但夹紧时也会变形。即使机械臂精确到位，手中的零件仍可能偏离孔口。能否在插入前就估出偏移，省去沿孔口反复试探的时间？"
+      },
+      "method": {
+        "en": "The team located the grasp from the pressure centroid on sensorized Fin-Ray fingers. They varied horizontal offsets and yaw separately, tried each setting ten times and compared correction with and without a spiral search.",
+        "zh": "团队在 Fin-Ray 手指上加装触觉传感器，根据压力分布的重心估计零件在手中的位置。实验分别改变横向、纵向偏移和偏转角，每个设置试十次，比较直接插入、触觉纠偏和纠偏后螺旋搜索。"
+      },
+      "outcome": {
+        "en": "With grasp offsets, correction alone added 59.75 percentage points. Adding a spiral gained another 5.5 points but increased the separately timed motion from 0.948 to 1.880 seconds.",
+        "zh": "当偏差来自被抓方块时，仅靠触觉纠偏就把插入成功率从 24.75% 提到 84.50%。再加螺旋搜索能多取得 5.5 个百分点，但另测的动作耗时从 0.948 秒增至 1.880 秒。"
+      },
+      "caveat": {
+        "en": "Timing at 250 mm/s covers jaw closure to placement before release. Measuring complete cycles with simultaneous rotation and translation would better estimate throughput.",
+        "zh": "计时采用 250 毫米每秒的指令速度，只覆盖夹爪闭合到放置后松爪前这段动作。要估算产线吞吐量，还需让平移和旋转偏差同时出现，并把松爪、复位和失败重试计入周期。"
+      },
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.19742v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19742v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19742v1#S6.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.19742",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://youtube.com/shorts/Vry2bCzNbG0",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.19742v1/KS3.png",
+          "title": {
+            "en": "Figure 1 · Fin-Ray",
+            "zh": "图 1 · Fin-Ray"
+          },
+          "caption": {
+            "en": "A compliant finger bends around the part while sensors measure contact.",
+            "zh": "柔性手指贴合零件，传感器同时测量接触情况。"
+          },
+          "alt": {
+            "en": "A compliant finger bends around the part while sensors measure contact.",
+            "zh": "柔性手指贴合零件，传感器同时测量接触情况。"
+          },
+          "credit": {
+            "en": "Maria Luise Buschmann et al. · arXiv v1",
+            "zh": "Maria Luise Buschmann et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2, offsets in the grasped block, all separate sweeps pooled.",
+            "zh": "表 2，偏差来自被抓方块，汇总三个方向各自扫描的结果。"
+          },
+          "row_heading": {
+            "en": "Strategy",
+            "zh": "插入策略"
+          },
+          "columns": [
+            {
+              "en": "Insertion success",
+              "zh": "方块插入成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "No correction or search",
+                "zh": "直接插入"
+              },
+              "values": [
+                "24.75%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tactile correction",
+                "zh": "触觉纠偏"
+              },
+              "values": [
+                "84.50%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Correction plus spiral",
+                "zh": "纠偏后螺旋搜索"
+              },
+              "values": [
+                "90.00%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "TU Berlin",
+            "zh": "柏林工业大学"
+          },
+          {
+            "en": "Fraunhofer IPK",
+            "zh": "弗劳恩霍夫生产设备与设计技术研究所"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Real insertions isolate the benefit and time cost of search.",
+          "zh": "真机对照展示了搜索带来的收益及耗时。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.19531",
+      "type": "paper",
+      "published": "2026-12-12",
+      "byline": "Yaxuan Li et al. · arXiv v1",
+      "title": {
+        "en": "Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands",
+        "zh": "Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands"
+      },
+      "summary": {
+        "en": "The model that leads on fixed arms loses its lead when walking or finger coordination enters the task.",
+        "zh": "桌面双臂测试中的领先模型，在需要行走或多指配合的任务上被反超。"
+      },
+      "problem": {
+        "en": "A tabletop arm can often reach a visible target immediately. Does a model that handles this well also know when to move for a better view or shift its weight before reaching?",
+        "zh": "桌面机械臂往往能直接够到眼前的目标。换成人形机器人，模型得先判断是否需要换个视角，或移动身体才能伸手。桌面排名还能预测这类任务的表现吗？"
+      },
+      "method": {
+        "en": "CurrentDojo tests eight models on 18 tasks across four platforms in over 1,000 scored trials. The comparison below tracks two models across three platforms using mean credit for partial task completion.",
+        "zh": "团队在四种平台上用 18 项任务评测八个模型，共计超过一千次计分试验。下表跟踪其中两个模型在三种平台上的平均得分，完成部分步骤也能得分。"
+      },
+      "outcome": {
+        "en": "Neon led Astra by 7.9 points on fixed arms. Astra led by 51 points on the humanoid and 33.3 on dexterous hands, winning all six tasks in those two groups.",
+        "zh": "固定双臂上 Neon 领先 Astra 7.9 分。换成人形机器人后，Astra 反超 51 分，在灵巧手上领先 33.3 分。这两组共六个任务，Astra 每项都排第一。"
+      },
+      "caveat": {
+        "en": "Tasks change with hardware, so the reversal cannot be attributed solely to walking. Repeating a matched reach at fixed and mobile starting poses would help isolate locomotion.",
+        "zh": "平台与任务内容同时改变，排名反转不能单独归因于行走。若让同一平台从能直接够到和必须先移动的两个位置完成相同取物任务，就能更好地分离移动带来的影响。"
+      },
+      "topics": [
+        "benchmarks",
+        "humanoids",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.19531v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19531v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19531v1#S4.F4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.19531",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://current-robotics.com/currentdojo",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.19531v1/task_overview_photos.png",
+          "title": {
+            "en": "Figure 1 · CurrentDojo",
+            "zh": "图 1 · CurrentDojo"
+          },
+          "caption": {
+            "en": "Real tasks span tabletop arms, mobile arms, a humanoid and dexterous hands.",
+            "zh": "真机任务覆盖固定双臂、移动双臂、人形机器人和灵巧手。"
+          },
+          "alt": {
+            "en": "Real tasks span tabletop arms, mobile arms, a humanoid and dexterous hands.",
+            "zh": "真机任务覆盖固定双臂、移动双臂、人形机器人和灵巧手。"
+          },
+          "credit": {
+            "en": "Yaxuan Li et al. · arXiv v1",
+            "zh": "Yaxuan Li et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Figure 4. Mean progress out of 100, with partial credit. Each row compares models on one platform.",
+            "zh": "图 4，每行比较同一平台上的两个模型。平均任务进度满分 100，允许部分得分。"
+          },
+          "row_heading": {
+            "en": "Platform",
+            "zh": "平台"
+          },
+          "columns": [
+            {
+              "en": "Mean progress · Gemini 4 Neon / GPT-6.2 Astra",
+              "zh": "平均进度分 · Gemini 4 Neon / GPT-6.2 Astra"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Fixed arms",
+                "zh": "固定双臂"
+              },
+              "values": [
+                "64.4 / 56.5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Humanoid",
+                "zh": "人形机器人"
+              },
+              "values": [
+                "36.3 / 87.3"
+              ]
+            },
+            {
+              "label": {
+                "en": "Dexterous hands",
+                "zh": "灵巧手"
+              },
+              "values": [
+                "45.0 / 78.3"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Current Robotics Research Team",
+            "zh": "Current Robotics 研究团队"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Broad real trials expose a platform-dependent ranking reversal.",
+          "zh": "跨平台真机试验揭示了模型排名反转。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.20074",
+      "type": "paper",
+      "published": "2026-12-13",
+      "byline": "Qihao Zhao et al. · arXiv v1",
+      "title": {
+        "en": "Self-Shot In-Context Learning for Robot-Use Agents",
+        "zh": "Self-Shot In-Context Learning for Robot-Use Agents"
+      },
+      "summary": {
+        "en": "A robot can keep the useful steps from a failed attempt and consult them on the next try.",
+        "zh": "机器人可以从失败的尝试中提取做对的步骤，供下次执行时参考。"
+      },
+      "problem": {
+        "en": "A robot may grasp the right object and still drop it at the wrong location. Can it reuse just the successful grasp when nobody has demonstrated the whole task?",
+        "zh": "机器人可能抓对物体，却放错位置。为每个任务和每种机械臂录制完整示范的成本很高。如果没有专家示范，能否仅保留这次抓取成功的片段来指导下一轮？"
+      },
+      "method": {
+        "en": "Self-Shot splits each trajectory at gripper interactions and compares images before and after contact. It saves actions for completed steps and revises the example after later attempts. The authors compare the same model on 42 simulated RoboDojo tasks.",
+        "zh": "Self-Shot 按夹爪交互切分轨迹，对照动作前后的图像识别已完成步骤，把相应动作编成示范。后续尝试可以更新或淘汰这些片段。作者在 RoboDojo 的 42 个仿真任务上固定底层模型比较不同示范方式。"
+      },
+      "outcome": {
+        "en": "Across 42 tasks, mean progress rose from 40.91 to 53.82. On the 34 tasks with expert examples, Self-Shot scored 51.00 against 56.44 with an expert, despite a small lead on memory tasks.",
+        "zh": "全部 42 项任务的平均进度从 40.91 分升至 53.82 分。只看六项记忆任务，自制示范略高于专家示范。但扩大到有专家示范的 34 项任务时，自制示范得 51.00 分，仍落后专家 5.44 分。"
+      },
+      "caveat": {
+        "en": "The robot accumulates experience over multiple attempts. A first-attempt evaluation and a comparison at equal interaction cost would show how soon collecting examples pays off.",
+        "zh": "自制示范需要多轮尝试才能积累，平均进度无法说明首次部署能否成功。还需单列首轮表现，并在相同交互预算下比较各轮得分，才能判断多试几次是否划算。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "manipulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.20074v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20074v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.20074v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.20074",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://ai-nuts.github.io/self-shot/",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.20074v1/fig1_overview.png",
+          "title": {
+            "en": "Figure 1 · Self-Shot",
+            "zh": "图 1 · Self-Shot"
+          },
+          "caption": {
+            "en": "Three ways to start a task, with no example, an expert example or examples from the robot’s own attempts.",
+            "zh": "对照三种示范来源，分别为无示范、专家示范和机器人从自身尝试中整理的示范。"
+          },
+          "alt": {
+            "en": "Three ways to start a task, with no example, an expert example or examples from the robot’s own attempts.",
+            "zh": "对照三种示范来源，分别为无示范、专家示范和机器人从自身尝试中整理的示范。"
+          },
+          "credit": {
+            "en": "Qihao Zhao et al. · arXiv v1",
+            "zh": "Qihao Zhao et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2, six memory tasks only, GPT-6.2 Astra. Each task contributes equally.",
+            "zh": "表 2，仅取六个记忆任务，模型为 GPT-6.2 Astra，各任务等权。"
+          },
+          "row_heading": {
+            "en": "Example source",
+            "zh": "示范来源"
+          },
+          "columns": [
+            {
+              "en": "Mean progress (0–100)",
+              "zh": "平均任务进度（满分 100）"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "None",
+                "zh": "无示范"
+              },
+              "values": [
+                "44.42"
+              ]
+            },
+            {
+              "label": {
+                "en": "One expert example",
+                "zh": "一条专家示范"
+              },
+              "values": [
+                "70.83"
+              ]
+            },
+            {
+              "label": {
+                "en": "Self-Shot",
+                "zh": "自制示范"
+              },
+              "values": [
+                "71.79"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "Microsoft Research",
+            "zh": "微软研究院"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "An expert baseline shows where self-generated examples still fall short.",
+          "zh": "专家对照揭示自制示范在哪些条件下仍有差距。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.19599",
+      "type": "paper",
+      "published": "2026-12-12",
+      "byline": "Shrish Choudhary · arXiv v1",
+      "title": {
+        "en": "Multi-agent Quadruped Cooperation: How Contact Choice and Team Size Affect Delivery",
+        "zh": "Multi-agent Quadruped Cooperation: How Contact Choice and Team Size Affect Delivery"
+      },
+      "summary": {
+        "en": "Remembering failed contact choices helps two quadrupeds push a T-shaped object but hurts performance on a sphere.",
+        "zh": "两台四足机器人协作推物时，记住失败接触点能改善 T 形物体的搬运，却降低了球体的送达率。"
+      },
+      "problem": {
+        "en": "When a push fails, a pair of robots can keep pushing or spend time walking to new contact points. Does avoiding recent failures help enough to justify the detour?",
+        "zh": "两台机器人推不动物体时，可以继续用力，也可以绕到别处重新接触。换位置会消耗有限的时间。把最近失败的接触点排到后面，能让更多物体按时到达吗？"
+      },
+      "method": {
+        "en": "The planner adds a cost for recent failures of a contact pair to its travel and motion estimates. In simulation, ten shapes each yield 48 combinations of mass, target and initial placement. Each combination runs twice for each planner and deadline.",
+        "zh": "规划器在估计移动耗时和推物效果时，给近期失败的接触点组合增加代价。仿真中每种形状组合四种质量、四个目标和三种初始摆位。每个规划器在每档时限下都将这 48 种设置各运行两次。"
+      },
+      "outcome": {
+        "en": "Across ten shapes the penalty changed success from 62.3% to 62.4% at 80 seconds. At 140 seconds the gain reached 3 points, with an 11.4-point gain on T shapes and a 5.2-point loss on spheres.",
+        "zh": "限时 80 秒时，十种形状的平均送达率仅从 62.3% 变为 62.4%。放宽至 140 秒后平均提高 3 个百分点，其中 T 形提高 11.4 个百分点，球体反而下降 5.2 个百分点。"
+      },
+      "caveat": {
+        "en": "These averages mix shapes with different contact geometry. Real trials tracking time spent repositioning and slipping would help explain the opposite effects.",
+        "zh": "不同形状可用的接触面差异很大，平均值会掩盖相反的效果。还需在真机上分别记录绕行时间和打滑次数，才能判断球体表现下降是否源于频繁换位。"
+      },
+      "topics": [
+        "locomotion",
+        "manipulation",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.19599v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19599v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19599v1#S7.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.19599",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/ShrishChou/QuadCoop",
+          "label": {
+            "en": "Project and demos",
+            "zh": "项目与演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.19599v1/figures/single_robot_start_positions.jpg",
+          "title": {
+            "en": "Figure 2 · QuadCoop",
+            "zh": "图 2 · QuadCoop"
+          },
+          "caption": {
+            "en": "Starting positions and goal locations around a T-shaped object.",
+            "zh": "围绕 T 形物体设置的起点与目标位置。"
+          },
+          "alt": {
+            "en": "Starting positions and goal locations around a T-shaped object.",
+            "zh": "围绕 T 形物体设置的起点与目标位置。"
+          },
+          "credit": {
+            "en": "Shrish Choudhary · arXiv v1",
+            "zh": "Shrish Choudhary · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table III, 140-second deadline. Success requires the target position and heading.",
+            "zh": "表 3，限时 140 秒，位置和朝向都要达标才算送达。"
+          },
+          "row_heading": {
+            "en": "Shape",
+            "zh": "物体形状"
+          },
+          "columns": [
+            {
+              "en": "Delivery success · original / penalty",
+              "zh": "送达率 · 原规划器 / 加入失败惩罚"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Ten shapes",
+                "zh": "十种形状平均"
+              },
+              "values": [
+                "71.8% / 74.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "T shape",
+                "zh": "T 形"
+              },
+              "values": [
+                "71.9% / 83.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Sphere",
+                "zh": "球体"
+              },
+              "values": [
+                "92.7% / 87.5%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "MIT EECS",
+            "zh": "麻省理工学院电气工程与计算机科学系"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Two deadlines reveal when changing contact is worthwhile in simulation.",
+          "zh": "两档时限展示了仿真中更换接触点的收益如何变化。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.09618",
+      "type": "paper",
+      "published": "2026-12-06",
+      "backfill": "discovery",
+      "byline": "Woonho Ko et al. · arXiv v1",
+      "title": {
+        "en": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
+        "zh": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors"
+      },
+      "summary": {
+        "en": "Several virtual cameras can agree on a previously unseen region by exchanging features at shared 3D locations.",
+        "zh": "多个虚拟相机通过共享三维位置交换信息，让初始画面以外的场景更一致。"
+      },
+      "problem": {
+        "en": "Two simulated agents round a corner from opposite ends. How can a generator put the same doorway in both views when neither camera saw it at the start?",
+        "zh": "两个仿真智能体从不同方向绕过拐角，起初都看不到拐角后的门。如何让各自生成的视频把门放在同一位置，避免两条探索路线拼出互相矛盾的地图？"
+      },
+      "method": {
+        "en": "Shared 3D anchors collect features from video patches and send them to corresponding views. SharedScene-Bench compares models adapted to the same backbone and inputs, separating static scenes from scenes with motion.",
+        "zh": "模型在三维空间设置共享锚点，汇集相关视频区域的特征，再传给能看到同一位置的其他视角。SharedScene-Bench 将各方法适配到相同骨干网络和输入条件，分开比较静态和动态场景。"
+      },
+      "outcome": {
+        "en": "Compared with MultiWorld, the TSED consistency score rose from 0.182 to 0.742 in static scenes and 0.213 to 0.822 in dynamic scenes. Dynamic reprojection error fell from 0.400 to 0.367, although Solaris scored slightly better at 0.366.",
+        "zh": "与 MultiWorld 相比，跨视角一致性指标 TSED 在静态场景由 0.182 升至 0.742，在动态场景由 0.213 升至 0.822。动态场景重投影误差也从 0.400 降到 0.367，Solaris 在这一指标上略优，为 0.366。"
+      },
+      "caveat": {
+        "en": "Agreement between views can coexist with an incorrect layout. These results assess generated videos. Evaluating robot mapping would require comparing reconstructed distances with ground truth and checking navigation on the resulting map.",
+        "zh": "多个视角可能一致地生成同一个错误布局。这里比较的是生成视频。判断它能否用于机器人建图，还需用真实距离校验几何精度，并测试机器人能否依照地图通行。"
+      },
+      "topics": [
+        "world-models",
+        "simulation",
+        "spatial-memory"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09618v1",
+          "label": {
+            "en": "Paper v1",
+            "zh": "首版论文"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09618v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.09618v1#page=1",
+          "label": {
+            "en": "Affiliations",
+            "zh": "署名出处"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09618v1#S3.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.09618",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://kowoonho.github.io/Worlds-at-Anchor/",
+          "label": {
+            "en": "Project demo",
+            "zh": "项目演示"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.09618v1/fig/overview.jpg",
+          "title": {
+            "en": "Figure 2 · Worlds at Anchor",
+            "zh": "图 2 · Worlds at Anchor"
+          },
+          "caption": {
+            "en": "Fixed anchors on visible surfaces and adjustable anchors along camera rays share information between views.",
+            "zh": "已见表面上的固定锚点与相机射线上的可调锚点一起传递跨视角信息。"
+          },
+          "alt": {
+            "en": "Fixed anchors on visible surfaces and adjustable anchors along camera rays share information between views.",
+            "zh": "已见表面上的固定锚点与相机射线上的可调锚点一起传递跨视角信息。"
+          },
+          "credit": {
+            "en": "Woonho Ko et al. · arXiv v1",
+            "zh": "Woonho Ko et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 3,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1, paper v1. Higher TSED indicates stronger geometric agreement.",
+            "zh": "首版表 1，TSED 越高表示几何一致性越好。"
+          },
+          "row_heading": {
+            "en": "Scene",
+            "zh": "场景"
+          },
+          "columns": [
+            {
+              "en": "TSED · MultiWorld → Anchors",
+              "zh": "几何一致性 TSED · MultiWorld → 锚点法"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Static",
+                "zh": "静态"
+              },
+              "values": [
+                "0.182 → 0.742"
+              ]
+            },
+            {
+              "label": {
+                "en": "Dynamic",
+                "zh": "动态"
+              },
+              "values": [
+                "0.213 → 0.822"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Yonsei University",
+            "zh": "延世大学"
+          }
+        ],
+        "source": 2
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched video baselines support the geometry comparison. Navigation remains untested.",
+          "zh": "统一视频基线支持几何比较，导航效果仍待验证。"
+        }
+      }
+    }
+  ]
+}

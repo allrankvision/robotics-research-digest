@@ -1,0 +1,2391 @@
+{
+  "date": "2026-12-16",
+  "mode": "recorded",
+  "cutoff": "2026-12-16T08:58:50+08:00",
+  "note": {
+    "en": "Five backfills, no new selections since the previous cutoff. Ten complete Atom scans yielded 802 distinct IDs and 105 mandatory reviews. Retained matching prior decisions. Listings still dated Dec 15.",
+    "zh": "上次截止后新增入选 0 篇，回查补录 5 篇。十组 Atom 检索去重后 802 篇，触发复核 105 篇。沿用未变化记录的既有决定。新稿列表仍为 12 月 15 日。"
+  },
+  "coverage": [
+    {
+      "id": "arxiv",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.RO/new",
+        "https://arxiv.org/list/cs.RO/2026-11",
+        "https://arxiv.org/list/cs.RO/2026-12",
+        "https://arxiv.org/list/cs.AI/new",
+        "https://arxiv.org/list/cs.AI/2026-11",
+        "https://arxiv.org/list/cs.AI/2026-12",
+        "https://arxiv.org/list/cs.GR/new",
+        "https://arxiv.org/list/cs.GR/2026-11",
+        "https://arxiv.org/list/cs.GR/2026-12",
+        "https://arxiv.org/list/cs.CL/new",
+        "https://arxiv.org/list/cs.CL/2026-11",
+        "https://arxiv.org/list/cs.CL/2026-12",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202612131210+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=70&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=140&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=210&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=280&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612131210+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=70&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=140&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=210&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.GR+AND+submittedDate%3A%5B202612131210+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.GR+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=250&sortBy=submittedDate&sortOrder=descending"
+      ],
+      "note": {
+        "en": "From Dec 13 20:10 and Nov 26 midnight through Dec 16 08:58 Beijing. RO 19/345, AI 13/223, GR 2/20. Dec 15 listings and Nov/Dec monthly first pages, survey and geometry checks. Rate limits resolved on retry.",
+        "zh": "北京时间 12 月 13 日 20:10 和 11 月 26 日零时起，至 12 月 16 日 08:58。RO 19/345, AI 13/223, GR 2/20。检查 15 日列表和跨月首页，抽查综述及几何。限流后重试完成。"
+      }
+    },
+    {
+      "id": "arxiv-world-models-cv",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.CV/new",
+        "https://arxiv.org/list/cs.CV/2026-11",
+        "https://arxiv.org/list/cs.CV/2026-12",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202612131210+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=100&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=170&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=240&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=310&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=380&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=450&max_results=70&sortBy=submittedDate&sortOrder=descending"
+      ],
+      "note": {
+        "en": "From Dec 13 20:10 and Nov 26 midnight through Dec 16 08:58 Beijing. 8 pages with 25/456 overlap/rolling hits after retries. SWM2 found. World models, camera geometry, shared state and memory. Full texts sampled.",
+        "zh": "北京时间 12 月 13 日 20:10 和 11 月 26 日零时起，至 12 月 16 日 08:58。重试后共 8 页，两窗命中 25/456 条，检出 SWM2。检索世界模型、相机几何、共享状态与空间记忆，全文抽查。"
+      }
+    },
+    {
+      "id": "arxiv-world-models-lg",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://arxiv.org/list/cs.LG/new",
+        "https://arxiv.org/list/cs.LG/2026-11",
+        "https://arxiv.org/list/cs.LG/2026-12",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612131210+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=70&max_results=70&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202611251600+TO+202612160058%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=140&max_results=70&sortBy=submittedDate&sortOrder=descending"
+      ],
+      "note": {
+        "en": "From Dec 13 20:10 and Nov 26 midnight through Dec 16 08:58 Beijing. 4 pages with 12/152 overlap/rolling hits after retries. SWM2 found. World models, camera geometry, shared state and memory. Full texts sampled.",
+        "zh": "北京时间 12 月 13 日 20:10 和 11 月 26 日零时起，至 12 月 16 日 08:58。重试后共 4 页，两窗命中 12/152 条，检出 SWM2。检索世界模型、相机几何、共享状态与空间记忆，全文抽查。"
+      }
+    },
+    {
+      "id": "reader",
+      "status": "checked",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://raw.githubusercontent.com/allrankvision/robotics-research-digest/main/WATCHLIST.md",
+        "https://arxiv.org/abs/2612.06124",
+        "https://arxiv.org/abs/2612.08809",
+        "https://arxiv.org/abs/2611.05155"
+      ],
+      "note": {
+        "en": "Van Gool still matches several works. No new nominations.",
+        "zh": "Van Gool 仍对应多篇，未见新提名。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://github.com/huggingface/lerobot/releases",
+        "https://github.com/ShrishChou/QuadCoop",
+        "https://github.com/leilegelei1/nav-rua"
+      ],
+      "note": {
+        "en": "LeRobot releases and two author repositories.",
+        "zh": "抽查 LeRobot 发布和两处作者仓库。"
+      }
+    },
+    {
+      "id": "huggingface",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://huggingface.co/papers/date/2026-12-16"
+      ],
+      "note": {
+        "en": "Daily papers listing sampled.",
+        "zh": "抽查每日论文列表。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://proceedings.mlr.press/"
+      ],
+      "note": {
+        "en": "PMLR index only.",
+        "zh": "仅检查 PMLR 索引。"
+      }
+    },
+    {
+      "id": "lab-blogs",
+      "status": "partial",
+      "window_start": "2026-11-26",
+      "urls": [
+        "https://www.worldlabs.ai/blog",
+        "https://youtube.com/shorts/Vry2bCzNbG0",
+        "https://current-robotics.com/currentdojo",
+        "https://ai-nuts.github.io/self-shot/",
+        "https://kowoonho.github.io/Worlds-at-Anchor/",
+        "https://madeagents.ai/",
+        "https://ai-nuts.github.io/self-shot/media/self-shot-en.mp4",
+        "https://kowoonho.github.io/Worlds-at-Anchor/site/static/videos/teaser.mp4"
+      ],
+      "note": {
+        "en": "Sampled World Labs and author pages. Video ranges verified for Self-Shot and Worlds at Anchor.",
+        "zh": "抽查 World Labs 与作者项目页，验证 Self-Shot 和 Worlds at Anchor 视频可读取。"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "arxiv:2611.30042",
+      "work_id": "arxiv:2611.30042",
+      "title": "SWAM: State-aware World Action Model for Multi-Agent 3D Environments",
+      "published": "2026-11-23",
+      "primary_url": "https://arxiv.org/abs/2611.30042",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Multi-participant modeling match. Check for an embodied evaluation with shared observations or coordinated actions.",
+        "zh": "命中多参与者建模。待核查是否包含共享观察或协同行动的具身评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.31098",
+      "work_id": "arxiv:2611.31098",
+      "title": "Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.31098",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.31239",
+      "work_id": "arxiv:2611.31239",
+      "title": "Lyris: Layout-Guided Long Video Generation with Persistent 3D Memory",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.31239",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.32445",
+      "work_id": "arxiv:2611.32445",
+      "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.32445",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33040",
+      "work_id": "arxiv:2611.33040",
+      "title": "At the Limit: Autonomous Vehicle Drifting under Generative Policies",
+      "published": "2026-11-25",
+      "primary_url": "https://arxiv.org/abs/2611.33040",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33143",
+      "work_id": "arxiv:2611.33143",
+      "title": "ROAM-Bench: Evaluating Embodied Active Spatial Intelligence through Evidence Verification",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.33143",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Rechecked the abstract. The evaluation protocol and original visual still need full verification.",
+        "zh": "已复查摘要，评测协议和原图仍待完整核验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.33145",
+      "work_id": "arxiv:2611.33145",
+      "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+      "published": "2026-11-24",
+      "primary_url": "https://arxiv.org/abs/2611.33145",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Rechecked the abstract. The evaluation protocol and original visual still need full verification.",
+        "zh": "已复查摘要，评测协议和原图仍待完整核验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.34848",
+      "work_id": "arxiv:2611.34848",
+      "title": "Put the World Back: Timestamps Matter in Time Series Reasoning",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.34848",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.34884",
+      "work_id": "arxiv:2611.34884",
+      "title": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.34884",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.34915",
+      "work_id": "arxiv:2611.34915",
+      "title": "Memory Is Not Ground Truth: Revising Navigation Authority under Unreliable VLM Evidence for Persistent Semantic Navigation",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.34915",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.35062",
+      "work_id": "arxiv:2611.35062",
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.35062",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.35186",
+      "work_id": "arxiv:2611.35186",
+      "title": "GSETS: Gaussian Smoothed Efficient Transition Sampling for Data-Driven Digital Twin Models",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.35186",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.35352",
+      "work_id": "arxiv:2611.35352",
+      "title": "GeArt: Global Explanation-Based Articulated Object Reconstruction",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.35352",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36169",
+      "work_id": "arxiv:2611.36169",
+      "title": "Building Conversational Digital Twins of Natural Ecosystems with Reactive Artificial Intelligence",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.36169",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers health or environmental analysis. No concrete robotics task was identified.",
+        "zh": "评测聚焦健康或环境分析，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36552",
+      "work_id": "arxiv:2611.36552",
+      "title": "Agent Smith in Action: Internet-scale, Automated Security Analysis of MCP Tools",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36552",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36935",
+      "work_id": "arxiv:2611.36935",
+      "title": "G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36935",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37136",
+      "work_id": "arxiv:2611.37136",
+      "title": "Recall or Recheck? Evaluating Memory-Augmented Agents in Evolving Mobile Environments",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37136",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37478",
+      "work_id": "arxiv:2611.37478",
+      "title": "A Scopus-Based Scoping Review of Semantic Web Technologies for Transport Decarbonisation",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37478",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers health or environmental analysis. No concrete robotics task was identified.",
+        "zh": "评测聚焦健康或环境分析，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37673",
+      "work_id": "arxiv:2611.37673",
+      "title": "Where Do You Mean? Relational Belief Communication for Functional Robot Cooperation",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.37673",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37906",
+      "work_id": "arxiv:2611.37906",
+      "title": "A Proactive Longitudinal Clinical Agent for ICU Monitoring",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.37906",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers health or environmental analysis. No concrete robotics task was identified.",
+        "zh": "评测聚焦健康或环境分析，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38064",
+      "work_id": "arxiv:2611.38064",
+      "title": "SCOPE-DT: Dependency-Aware Authority Containment and Recovery for Agentic Digital Twins",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.38064",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38067",
+      "work_id": "arxiv:2611.38067",
+      "title": "GATE-DT: Trust-Gated Operational Digital Twins for Secure Distributed Retail and E-Commerce",
+      "published": "2026-11-26",
+      "primary_url": "https://arxiv.org/abs/2611.38067",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38893",
+      "work_id": "arxiv:2611.38893",
+      "title": "MultiControl: A Geometry-Aware Multi-Agent Egocentric Video World Model with 3D Full-Body Pose Control",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38893",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38930",
+      "work_id": "arxiv:2611.38930",
+      "title": "BioAgent-World: Interactive Digital Twins for Scalable Robot Skill Learning",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38930",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39108",
+      "work_id": "arxiv:2611.39108",
+      "title": "Bootstrap Once, Then Update Conservatively: Simplifying State-based Online 3D Reconstruction",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39108",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39285",
+      "work_id": "arxiv:2611.39285",
+      "title": "Nav3R: Streaming Scene Reconstruction for Embodied Understanding and Navigation",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39285",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39423",
+      "work_id": "arxiv:2611.39423",
+      "title": "Online World-Model-Boosted Planning for Multi-Agent Quadruped Soccer",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39423",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39522",
+      "work_id": "arxiv:2611.39522",
+      "title": "Semantic Communications for 6G: From Deep Joint Source-Channel Coding to Foundation Models and Agentic AI",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39522",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers telecommunications. No concrete robotics task was identified.",
+        "zh": "评测聚焦通信系统，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39572",
+      "work_id": "arxiv:2611.39572",
+      "title": "Agentic Robotics: A Functional Perspective",
+      "published": null,
+      "primary_url": "https://arxiv.org/abs/2611.39572",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Rechecked the abstract. The evaluation protocol and original visual still need full verification.",
+        "zh": "已复查摘要，评测协议和原图仍待完整核验。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39819",
+      "work_id": "arxiv:2611.39819",
+      "title": "PhysCARD: Physics-Grounded Reaction-Diffusion Learning for Long-Horizon Electrophysiology Simulation in Cardiac Digital Twins",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.39819",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40380",
+      "work_id": "arxiv:2611.40380",
+      "title": "Physics Informed Digital Twin for RIS-assisted Wireless Communication System",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40380",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers telecommunications. No concrete robotics task was identified.",
+        "zh": "评测聚焦通信系统，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40451",
+      "work_id": "arxiv:2611.40451",
+      "title": "StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40451",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40678",
+      "work_id": "arxiv:2611.40678",
+      "title": "EnLA: Enriching Linear Attention for Diffusion Transformers",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40678",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40899",
+      "work_id": "arxiv:2611.40899",
+      "title": "SynSAR: A Scene-Scale Physics-Based SAR Simulator and Dataset for Remote Sensing",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40899",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41005",
+      "work_id": "arxiv:2611.41005",
+      "title": "TwinScaler: Scaling Up Real-world Robot Demonstrations via Automated Digital Twin Reconstruction, Identification, and Simulation",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41005",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41270",
+      "work_id": "arxiv:2611.41270",
+      "title": "WMem: Learning to Remember by Modeling Memory Dynamics with World Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41270",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41382",
+      "work_id": "arxiv:2611.41382",
+      "title": "Deterministic Conflict Resolution for Shared Memory in Multi-Agent LLM Systems",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41382",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41593",
+      "work_id": "arxiv:2611.41593",
+      "title": "HapTwin: Learning Articulated Object Dynamics from a Single Visuo-Haptic Hand Interaction",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41593",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00301",
+      "work_id": "arxiv:2612.00301",
+      "title": "Recurrence Strikes Back: Efficient Neural Decoding Beyond Transformers",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00301",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01070",
+      "work_id": "arxiv:2612.01070",
+      "title": "DRONE: Diffractive Optical Neural Networks for Ultra-Light-Weight Medical Image Segmentation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01070",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01376",
+      "work_id": "arxiv:2612.01376",
+      "title": "CounterStrike-25K: A Large, Multi-View Gameplay Dataset for Multi-Agent Imitation Learning & Shared World Modeling",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01376",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01380",
+      "work_id": "arxiv:2612.01380",
+      "title": "OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01380",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01788",
+      "work_id": "arxiv:2612.01788",
+      "title": "Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01788",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "navigation",
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify the multi-robot path planning comparison separately from network resource allocation.",
+        "zh": "需把多机器人路径规划实验与通信资源分配实验分开核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01798",
+      "work_id": "arxiv:2612.01798",
+      "title": "GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01798",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01946",
+      "work_id": "arxiv:2612.01946",
+      "title": "ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01946",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02040",
+      "work_id": "arxiv:2612.02040",
+      "title": "Recovering Humans in Context: Joint 4D Scene and Human Body Reconstruction from Monocular Video",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.02040",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "embodied-reasoning"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether the joint 4D scene and body reconstruction evaluation supports an embodied task.",
+        "zh": "需核查四维场景与人体联合重建评测是否涵盖具身任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02742",
+      "work_id": "arxiv:2612.02742",
+      "title": "Towards Self-Supervised, Generalizable and Decomposable 4D Driving Scene Reconstruction",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.02742",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03130",
+      "work_id": "arxiv:2612.03130",
+      "title": "Jev Digital Twin: Accurate, Cheap Twins of Individuals for Millions, via Theory of Mind Learned from Choices",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03130",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03233",
+      "work_id": "arxiv:2612.03233",
+      "title": "Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03233",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03496",
+      "work_id": "arxiv:2612.03496",
+      "title": "EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic Environments",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03496",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03535",
+      "work_id": "arxiv:2612.03535",
+      "title": "Toward Explainable Causal Digital Twins for Task-Oriented RAN Optimization",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03535",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03884",
+      "work_id": "arxiv:2612.03884",
+      "title": "Learning over Imagined Observations for N-Agent Ad Hoc Teamwork",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03884",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04049",
+      "work_id": "arxiv:2612.04049",
+      "title": "PhysVerse: Deformable Simulation-Ready 4D World Modeling from Monocular Videos",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.04049",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04228",
+      "work_id": "arxiv:2612.04228",
+      "title": "Synchro: Learning a Unified Video World Model with View-Time Autoregression",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04228",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04913",
+      "work_id": "arxiv:2612.04913",
+      "title": "Robust Site-Specific Learning for Cellular Positioning Using Digital Twins",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04913",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers telecommunications. No concrete robotics task was identified.",
+        "zh": "评测聚焦通信系统，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05037",
+      "work_id": "arxiv:2612.05037",
+      "title": "CoLE: Coordinated Learning and Evolution of Acceleration Policies for Video Diffusion",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05037",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05701",
+      "work_id": "arxiv:2612.05701",
+      "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05701",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify how the audit classified sustained improvement in the 24 systems.",
+        "zh": "需核实对 24 个系统的审查如何判定持续改进。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05768",
+      "work_id": "arxiv:2612.05768",
+      "title": "Z-Twin: From Anatomy Atlas to Physics Simulation of the Human Body - Contracting Soft-Tissue Muscles Produce Functional Movement",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05768",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers health or environmental analysis. No concrete robotics task was identified.",
+        "zh": "评测聚焦健康或环境分析，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05986",
+      "work_id": "arxiv:2612.05986",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.05986",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06631",
+      "work_id": "arxiv:2612.06631",
+      "title": "Ithaca: Geometry-Aware 3D Memory for Revisiting Generated Worlds",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06631",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06660",
+      "work_id": "arxiv:2612.06660",
+      "title": "Sensitivity-aware Digital Twins for CO2 Plume Monitoring under Rock-Physics Uncertainty",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06660",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers infrastructure or physical process modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦基础设施或物理过程建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06943",
+      "work_id": "arxiv:2612.06943",
+      "title": "DoubtMem: Operation-Level Faithfulness Rewards for Hallucination-Resistant Memory Extraction",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06943",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07166",
+      "work_id": "arxiv:2612.07166",
+      "title": "3D gaussian splatting in construction - fundamentals and applications",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07166",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07274",
+      "work_id": "arxiv:2612.07274",
+      "title": "Compatible Constraint Pools Direct Unseen Capability Formation",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07274",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07444",
+      "work_id": "arxiv:2612.07444",
+      "title": "Building New York City with Agents",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07444",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08155",
+      "work_id": "arxiv:2612.08155",
+      "title": "CS:WM: A Coactive Code World Model for Multi-Agent Environments",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.08155",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08422",
+      "work_id": "arxiv:2612.08422",
+      "title": "A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08422",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check TwinWM’s placement recall against the contact evaluation and the original comparison figure.",
+        "zh": "需结合接触评测和原始对照图核实 TwinWM 的放置召回率。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08570",
+      "work_id": "arxiv:2612.08570",
+      "title": "Learning to imagine the engagement: a world model for planning asset defense under partial observability",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08570",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08637",
+      "work_id": "arxiv:2612.08637",
+      "title": "TeamEgoWAM: A Joint World-Action Model for Egocentric Teams",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/html/2612.08637v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "embodied-reasoning",
+        "world-models"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Previously covered.",
+        "zh": "前期已收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09071",
+      "work_id": "arxiv:2612.09071",
+      "title": "Ensemble World Models for Multi-Agent Reinforcement Learning in Cooperative Robotics",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/html/2612.09071v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "humanoids",
+        "reinforcement-learning",
+        "simulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Previously covered.",
+        "zh": "前期已收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09618",
+      "work_id": "arxiv:2612.09618",
+      "title": "Worlds at Anchor: Consistent Multi-Agent World Generation with 3D Anchors",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/html/2612.09618v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "lab-blogs"
+      ],
+      "topics": [
+        "world-models",
+        "simulation",
+        "spatial-memory"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Matched video baselines support the geometry comparison. Navigation remains untested.",
+        "zh": "统一视频基线支持几何比较，导航效果仍待验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10379",
+      "work_id": "arxiv:2612.10379",
+      "title": "Reflective Dual-level Memory-augmented Agent for Long Video Comprehension",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10379",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10458",
+      "work_id": "arxiv:2612.10458",
+      "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10458",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check downstream closed-loop VLA evaluation and the original weight-editing comparison.",
+        "zh": "需核对 VLA 闭环评测和直接修改权重的原始对照。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10634",
+      "work_id": "arxiv:2612.10634",
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10634",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers health or environmental analysis. No concrete robotics task was identified.",
+        "zh": "评测聚焦健康或环境分析，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10655",
+      "work_id": "arxiv:2612.10655",
+      "title": "SparCity: Grounding 3D Generative Priors with Sparse Satellite Observations for Training-Free City-Scale Gaussian Splatting",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10655",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10940",
+      "work_id": "arxiv:2612.10940",
+      "title": "OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10940",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how OneExo uses the demonstration and which trials involve physical humanoids.",
+        "zh": "需核对 OneExo 如何使用示范，以及哪些试验涉及真实人形机器人。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11304",
+      "work_id": "arxiv:2612.11304",
+      "title": "FM-RAG Fusion: Globally Consistent Open-Vocabulary Hierarchical Spatial Memory for Online Robots",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11304",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the mapping drift and object accuracy comparisons against the same optimization settings.",
+        "zh": "需核实地图漂移与物体准确率对比所用的优化设置是否一致。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11456",
+      "work_id": "arxiv:2612.11456",
+      "title": "Valid only where tested: language-model agents revising a pumped-loop digital twin for energy systems",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11456",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers infrastructure or physical process modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦基础设施或物理过程建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11927",
+      "work_id": "arxiv:2612.11927",
+      "title": "CoWorld: Expanding World Modeling to Diverse and Realistic Multi-Agent Environments",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11927",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12095",
+      "work_id": "arxiv:2612.12095",
+      "title": "Rehearse, Then Act: Safe, Constrained Long-Horizon Manipulation with a Digital Twin",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12095",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify the five physical layouts separately from SafeLIBERO and simulated deadlines.",
+        "zh": "需分别核对五组真机布局、SafeLIBERO 和仿真时限试验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12580",
+      "work_id": "arxiv:2612.12580",
+      "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12580",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12850",
+      "work_id": "arxiv:2612.12850",
+      "title": "XR and AI for Sustainable Building Renovation: An Integrated Measure-Model-Make Approach",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12850",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12927",
+      "work_id": "arxiv:2612.12927",
+      "title": "Structured Experience Distillation for VLA Self-Improvement",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12927",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "spatial-memory"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the reported memory or shared-state metric against embodied observations and the original results table.",
+        "zh": "需对照具身观测和原始结果表核对记忆或共享状态指标。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13474",
+      "work_id": "arxiv:2612.13474",
+      "title": "CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13474",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13520",
+      "work_id": "arxiv:2612.13520",
+      "title": "Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13520",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers telecommunications. No concrete robotics task was identified.",
+        "zh": "评测聚焦通信系统，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13701",
+      "work_id": "arxiv:2612.13701",
+      "title": "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13701",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered on 2026-12-13. No material update was identified.",
+        "zh": "已在 2026-12-13 收录，未发现实质更新。"
+      }
+    },
+    {
+      "id": "arxiv:2612.14393",
+      "work_id": "arxiv:2612.14393",
+      "title": "Adaptive Policy Orchestration Across Temporal Boundaries in BVR Air-Combat Simulation",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14393",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers gameplay, media or domain-specific simulation. No concrete robotics task was identified.",
+        "zh": "评测聚焦游戏、媒体或特定领域仿真，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.14645",
+      "work_id": "arxiv:2612.14645",
+      "title": "PIGS: Sparse-View Urban Asset Mining with Pretrained Geometry and Promptable Segmentation",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14645",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15179",
+      "work_id": "arxiv:2612.15179",
+      "title": "AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15179",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15307",
+      "work_id": "arxiv:2612.15307",
+      "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15307",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify whether the multi-agent evaluation measures shared perception or coordinated action on a relevant embodied task.",
+        "zh": "需进一步核查多智能体评测是否在具身任务中衡量共享感知或协同动作。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15347",
+      "work_id": "arxiv:2612.15347",
+      "title": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15347",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15479",
+      "work_id": "arxiv:2612.15479",
+      "title": "RobotArena$\\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15479",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered on 2026-12-10. No material update was identified.",
+        "zh": "已在 2026-12-10 收录，未发现实质更新。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16502",
+      "work_id": "arxiv:2612.16502",
+      "title": "DTBrain: A Seven-Faculty Cognitive Substrate, Multi-Faculty Derivation, and Self-Model Architecture for Sovereign Digital Twins",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16502",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16509",
+      "work_id": "arxiv:2612.16509",
+      "title": "Observation-Rooted Digital Twins: A Formal Theory of Privacy and Decoupling",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16509",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Digital twin communication metrics need a link to physical task outcomes.",
+        "zh": "数字孪生通信指标与物理任务效果的关系仍需核对。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16747",
+      "work_id": "arxiv:2612.16747",
+      "title": "Adaptive Digital Twins of Social Media Users: A Reflective LLM Framework for Long-Horizon Behavior Modeling",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16747",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers software agents or human behavior modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦软件智能体或人类行为建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16782",
+      "work_id": "arxiv:2612.16782",
+      "title": "Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16782",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Rechecked the abstract. The evaluation protocol and original visual still need full verification.",
+        "zh": "已复查摘要，评测协议和原图仍待完整核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16983",
+      "work_id": "arxiv:2612.16983",
+      "title": "A Feasibility-Aware Attitude Trajectory Planner for Small Satellites",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16983",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16990",
+      "work_id": "arxiv:2612.16990",
+      "title": "PersistentMem: Continual 3D Memory for Long-Horizon Video World Models",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.16990",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models",
+        "simulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered on 2026-12-13. No material update was identified.",
+        "zh": "已在 2026-12-13 收录，未发现实质更新。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17098",
+      "work_id": "arxiv:2612.17098",
+      "title": "INSIGHTS: a High-Density, Multi-Metropolitan-Scale Aerial LiDAR Dataset for Transportation Digital Twins",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17098",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The digital twin needs a check of the physical evaluation, its baselines and the original figure.",
+        "zh": "数字孪生研究仍需核对物理任务的评测设置、基线和原图。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17162",
+      "work_id": "arxiv:2612.17162",
+      "title": "DONK: Multiplayer World Models with Generative World State",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17162",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Multiplayer world-state generation, with no direct robot task identified.",
+        "zh": "研究多人交互的世界状态生成，未发现直接机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17314",
+      "work_id": "arxiv:2612.17314",
+      "title": "Scaling Backward-Differentiable Beam Dynamics Simulations with the Adjoint Method: Reversibility Is All You Need",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17314",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The reported evaluation covers infrastructure or physical process modeling. No concrete robotics task was identified.",
+        "zh": "评测聚焦基础设施或物理过程建模，未找到具体机器人任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17323",
+      "work_id": "arxiv:2612.17323",
+      "title": "Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17323",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Rechecked the abstract. The evaluation protocol and original visual still need full verification.",
+        "zh": "已复查摘要，评测协议和原图仍待完整核验。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18012",
+      "work_id": "arxiv:2612.18012",
+      "title": "VGTT: Feed-Forward Visual Geometry Token Transmission for 6G Immersive Communication",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18012",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check quantitative evidence and visuals for 3D scene transmission.",
+        "zh": "待核验三维场景传输的量化结果与原始媒体。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18131",
+      "work_id": "arxiv:2612.18131",
+      "title": "VENOM: A Persistent Embodied Agent with Continuous Presence, Multi-Horizon Tasks, and Evidence-Preserving Memory",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18131",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "System architecture verified. Comparable long-horizon evaluation still unresolved.",
+        "zh": "已核验系统架构，长期交互的可比评测仍需核对。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18227",
+      "work_id": "arxiv:2612.18227",
+      "title": "Separating Weight-Derived and Activation-Dependent Components of Adjacent-Layer KV Dependencies for KV Cache Compression",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18227",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19018",
+      "work_id": "arxiv:2612.19018",
+      "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19018",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19380",
+      "work_id": "arxiv:2612.19380",
+      "title": "PurCA: a physics-based generative model for cardiac digital twins",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19380",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19471",
+      "work_id": "arxiv:2612.19471",
+      "title": "The Commitment Tail: Do In-Flight LLM Requests Need Rescue When an Edge Digital Twin Goes Stale?",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19471",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19531",
+      "work_id": "arxiv:2612.19531",
+      "title": "Tabletop Benchmarks Hide the Gap: Evaluating Frontier LLMs on Real Humanoids and Dexterous Hands",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/html/2612.19531v1",
+      "channels": [
+        "arxiv",
+        "lab-blogs"
+      ],
+      "topics": [
+        "benchmarks",
+        "humanoids",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Broad real trials expose a platform-dependent ranking reversal.",
+        "zh": "跨平台真机试验揭示了模型排名反转。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19599",
+      "work_id": "arxiv:2612.19599",
+      "title": "Multi-agent Quadruped Cooperation: How Contact Choice and Team Size Affect Delivery",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/html/2612.19599v1",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "locomotion",
+        "manipulation",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two deadlines reveal when changing contact is worthwhile in simulation.",
+        "zh": "两档时限展示了仿真中更换接触点的收益如何变化。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19742",
+      "work_id": "arxiv:2612.19742",
+      "title": "Tactile sensors on Fin-Ray fingers for high-speed, high-accuracy robotic assembly",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/html/2612.19742v1",
+      "channels": [
+        "arxiv",
+        "lab-blogs"
+      ],
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Real insertions isolate the benefit and time cost of search.",
+        "zh": "真机对照展示了搜索带来的收益及耗时。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19976",
+      "work_id": "arxiv:2612.19976",
+      "title": "Valen-Decision-1.5 Technical Report",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19976",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check quantitative evidence and visuals for embodied decisions.",
+        "zh": "待核验具身决策的量化结果与原始媒体。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20013",
+      "work_id": "arxiv:2612.20013",
+      "title": "MaTwin: A Digital Twin with Physics-Structured Discrepancy Learning and Matérn SPDE Uncertainty for Truncated CT Perfusion in Ischemic Stroke",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.20013",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20074",
+      "work_id": "arxiv:2612.20074",
+      "title": "Self-Shot In-Context Learning for Robot-Use Agents",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/html/2612.20074v1",
+      "channels": [
+        "arxiv",
+        "lab-blogs"
+      ],
+      "topics": [
+        "embodied-reasoning",
+        "manipulation",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "An expert baseline shows where self-generated examples still fall short.",
+        "zh": "专家对照揭示自制示范在哪些条件下仍有差距。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20681",
+      "work_id": "arxiv:2612.20681",
+      "title": "SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20681",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.21146",
+      "work_id": "arxiv:2612.21146",
+      "title": "OrthoCities: A Cross-City Aerial Benchmark and Height-Consistent Point Diffusion for Metric Roof Reconstruction",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21146",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check quantitative evidence and visuals for urban reconstruction.",
+        "zh": "待核验城市重建的量化结果与原始媒体。"
+      }
+    },
+    {
+      "id": "arxiv:2612.21565",
+      "work_id": "arxiv:2612.21565",
+      "title": "Buffer of Program: Reusing Executable Examples for LLM Reasoning",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21565",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22006",
+      "work_id": "arxiv:2612.22006",
+      "title": "A World-modelling Account of Long-term Theory of Mind in Humans and Machines",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22006",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check quantitative evidence and visuals for social inference.",
+        "zh": "待核验社会推理的量化结果与原始媒体。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22282",
+      "work_id": "arxiv:2612.22282",
+      "title": "CamTrace: Emergent Correspondence in Image-to-3D Generators Reveals the Camera Pose",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22282",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check quantitative evidence and visuals for object placement.",
+        "zh": "待核验物体定位的量化结果与原始媒体。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22426",
+      "work_id": "arxiv:2612.22426",
+      "title": "Predict, Reconcile, Direct: Three Skills for Digital-Twin Enabled Agentic 6G Base Stations",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22426",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22483",
+      "work_id": "arxiv:2612.22483",
+      "title": "Uni-StereoX: Metric Point Clouds as Shared State for Robot-Use Agents",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/html/2612.22483v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation",
+        "spatial-memory"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Previously covered.",
+        "zh": "前期已收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22920",
+      "work_id": "arxiv:2612.22920",
+      "title": "Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22920",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Abstract describes computing, communications or clinical modeling without a demonstrated robotics task.",
+        "zh": "摘要涉及计算、通信或临床建模，未见具体机器人任务验证。"
+      }
+    },
+    {
+      "id": "clue:van-gool",
+      "work_id": "clue:van-gool",
+      "title": "Van Gool",
+      "published": null,
+      "primary_url": "https://vision.insait.ai/publications/",
+      "channels": [
+        "reader"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "An author name matches several publications.",
+        "zh": "作者姓名对应多篇文献，仍待明确。"
+      }
+    },
+    {
+      "id": "dataset:savoji:flash-pi0-a10g-round-latency",
+      "work_id": "dataset:savoji:flash-pi0-a10g-round-latency",
+      "title": "FLASH latency trace",
+      "published": "2026-12-11",
+      "primary_url": "https://huggingface.co/datasets/savoji/flash-pi0-a10g-round-latency",
+      "channels": [
+        "huggingface"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "No representative original figure for this reproduction was verified on the release card.",
+        "zh": "尚未从发布记录中核实能代表此次复现实验的原图。"
+      }
+    },
+    {
+      "id": "github:tsinghuac3i:handson",
+      "work_id": "github:tsinghuac3i:handson",
+      "title": "HandsOn",
+      "published": null,
+      "primary_url": "https://github.com/TsinghuaC3I/HandsOn",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The repository describes task-reset and evaluation fixes. A substantive update date and comparable results are still to be verified.",
+        "zh": "仓库说明修正了任务重置和评估流程，实质更新日期与可比较结果仍待核实。"
+      }
+    },
+    {
+      "id": "release:rainybot:segowam-lerobot",
+      "work_id": "release:rainybot:segowam-lerobot",
+      "title": "SeGo-WAM LeRobot conversion",
+      "published": "2026-12-11",
+      "primary_url": "https://huggingface.co/RainyBot/SeGo-WAM-LeRobot-RoboTwin-Full",
+      "channels": [
+        "huggingface"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "No original visual showing this checkpoint conversion was verified.",
+        "zh": "尚未核实能展示本次权重转换的作者原图或演示。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20497",
+      "work_id": "arxiv:2612.20497",
+      "title": "Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/html/2612.20497v1",
+      "channels": [
+        "arxiv",
+        "github"
+      ],
+      "topics": [
+        "navigation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check affiliation and whether navigation evaluation protocols match.",
+        "zh": "待核查署名机构与导航评测协议的可比性。"
+      }
+    }
+  ]
+}
