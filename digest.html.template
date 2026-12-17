@@ -295,15 +295,16 @@
     return region;
   }
 
-  function isEmbeddedImage(visual) {
-    return visual.kind === "image" || visual.kind === "illustration";
+  function isFigureImage(visual) {
+    return visual.kind === "image" || visual.kind === "hosted_image" || visual.kind === "illustration";
   }
 
   function figureGraphic(visual) {
-    if (isEmbeddedImage(visual)) {
+    if (isFigureImage(visual)) {
       const image = element("img");
       image.alt = t(visual.alt);
-      image.src = visual.image_data;
+      if (visual.kind === "hosted_image") image.referrerPolicy = "no-referrer";
+      image.src = visual.image_data || visual.preview_url;
       image.loading = "lazy";
       return image;
     }
@@ -348,16 +349,15 @@
   function figure(visual, sources, ui) {
     const box = element("figure");
     box.append(element("h3", t(visual.title)));
-    if (visual.kind === "hosted_image" || visual.kind === "demo") {
-      const demo = visual.kind === "demo";
-      const preview = link({url: demo ? sources[visual.source].url : visual.preview_url}, "");
+    if (visual.kind === "demo") {
+      const preview = link({url: sources[visual.source].url}, "");
       preview.className = "figure-preview";
       const image = element("img");
       image.loading = "lazy";
       image.alt = t(visual.alt);
       image.addEventListener("error", () => image.remove(), {once: true});
       image.src = visual.preview_url;
-      preview.append(image, element("span", demo ? ui.watchDemo : ui.openOriginal));
+      preview.append(image, element("span", ui.watchDemo));
       const caption = element("figcaption", t(visual.caption) + " · ");
       caption.append(link(sources[visual.source], t(visual.credit)));
       box.append(preview, caption);
@@ -375,7 +375,7 @@
     if (visual.kind === "table") {
       box.append(graphic);
     } else {
-      const isImage = isEmbeddedImage(visual);
+      const isImage = isFigureImage(visual);
       const preview = element("button", undefined, isImage ? "figure-preview" : "figure-action");
       preview.type = "button";
       preview.setAttribute("aria-haspopup", "dialog");
@@ -384,6 +384,13 @@
       else {
         box.append(graphic);
         preview.textContent = ui.enlargeFigure;
+      }
+      if (visual.kind === "hosted_image") {
+        graphic.addEventListener("error", () => {
+          const original = link(sources[visual.source], ui.openOriginal);
+          original.setAttribute("aria-label", ui.openOriginal + " · " + t(visual.title));
+          preview.replaceWith(original);
+        }, {once: true});
       }
       preview.addEventListener("click", () => {
         const enlarged = graphic.cloneNode(true);
@@ -399,7 +406,7 @@
     }
     const caption = element("figcaption", t(visual.caption) + " · ");
     caption.append(link(sources[visual.source], visual.kind === "illustration" ? ui.openOriginal : ui.figureSource));
-    if (isEmbeddedImage(visual)) {
+    if (isFigureImage(visual)) {
       const credit = element("span", t(visual.credit), "figure-credit");
       if (visual.license) credit.append(" · ", link({url: visual.license}, ui.license));
       caption.append(credit);

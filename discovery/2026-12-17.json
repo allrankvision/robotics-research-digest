@@ -1,10 +1,6 @@
 {
   "date": "2026-12-17",
   "mode": "recorded",
-  "note": {
-    "en": "Eight newly listed papers from the overlap, one rolling backfill. 804 unique hits and 101 review flags across ten searches. Prior decisions carried forward for unchanged records.",
-    "zh": "重叠窗口中本轮新上榜八篇，回查补录一篇。十组检索去重后 804 项，触发复核 101 项，未变记录沿用既有决定。"
-  },
   "coverage": [
     {
       "id": "arxiv",
@@ -12,6 +8,9 @@
       "window_start": "2026-11-27",
       "urls": [
         "https://arxiv.org/list/cs.RO/new",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202612141600+TO+202612170056%5D&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202611261600+TO+202612170056%5D+AND+%28ti%3Abenchmark+OR+ti%3Asimulator+OR+ti%3Adataset+OR+ti%3Apolicy+OR+ti%3Ahardware+OR+ti%3Asim-to-real+OR+ti%3Arobotics%29&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
+        "https://arxiv.org/list/cs.AI/new",
         "https://arxiv.org/list/cs.RO/2026-11",
         "https://arxiv.org/list/cs.RO/2026-12",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202612140058+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
@@ -23,7 +22,6 @@
         "https://arxiv.org/list/cs.GR/2026-12",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.GR+AND+submittedDate%3A%5B202612140058+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.GR+AND+submittedDate%3A%5B202611261600+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
-        "https://arxiv.org/list/cs.AI/new",
         "https://arxiv.org/list/cs.AI/2026-11",
         "https://arxiv.org/list/cs.AI/2026-12",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.AI+AND+submittedDate%3A%5B202612140058+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
@@ -34,8 +32,8 @@
         "https://arxiv.org/list/cs.CL/2026-12"
       ],
       "note": {
-        "en": "Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts RO 35/349, GR 4/21, AI 17/214. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
-        "zh": "北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 RO 35/349, GR 4/21, AI 17/214。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
+        "en": "Local scan. Dec 16 new, cross-list and replacement listings in cs.RO (93/17/39) and cs.AI (128/170/155). Beijing time Dec 15–17 through 08:56 returned 130 robotics submissions. A targeted title search since Nov 27 returned 742. The AMiND HTML was missing, so we checked its PDF. GitHub scan. Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts RO 35/349, GR 4/21, AI 17/214. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
+        "zh": "本地检索。12 月 16 日新稿、交叉及修订公告，cs.RO 分别 93、17、39 条，cs.AI 分别 128、170、155 条。北京时间 12 月 15 日至 17 日 08:56 检出机器人投稿 130 篇。11 月 27 日起定向标题回查 742 篇。AMiND 网页缺失，已查看 PDF。 GitHub 检索。北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 RO 35/349, GR 4/21, AI 17/214。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
       }
     },
     {
@@ -44,6 +42,8 @@
       "window_start": "2026-11-27",
       "urls": [
         "https://arxiv.org/list/cs.CV/new",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202612141600+TO+202612170056%5D+AND+%28ti%3A%22world+model%22+OR+abs%3A%22world+model%22+OR+ti%3A%22world+models%22+OR+abs%3A%22world+models%22+OR+ti%3A%22world-action%22+OR+abs%3A%22world-action%22+OR+ti%3A%22world+action%22+OR+abs%3A%22world+action%22+OR+ti%3A%22world+simulator%22+OR+abs%3A%22world+simulator%22+OR+ti%3A%22camera-conditioned%22+OR+abs%3A%22camera-conditioned%22+OR+ti%3A%22camera+control%22+OR+abs%3A%22camera+control%22+OR+ti%3A%22novel+view%22+OR+abs%3A%22novel+view%22+OR+ti%3A%22geospatial+simulation%22+OR+abs%3A%22geospatial+simulation%22+OR+ti%3A%22real-to-sim%22+OR+abs%3A%22real-to-sim%22+OR+ti%3A%22spatial+memory%22+OR+abs%3A%22spatial+memory%22+OR+ti%3A%224D+reconstruction%22+OR+abs%3A%224D+reconstruction%22+OR+ti%3A%22digital+twin%22+OR+abs%3A%22digital+twin%22+OR+ti%3A%22shared+state%22+OR+abs%3A%22shared+state%22+OR+ti%3A%22persistent+memory%22+OR+abs%3A%22persistent+memory%22+OR+ti%3A%22cross-agent+consistency%22+OR+abs%3A%22cross-agent+consistency%22+OR+ti%3A%22multi-agent+video+generation%22+OR+abs%3A%22multi-agent+video+generation%22%29&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611261600+TO+202612170056%5D+AND+%28ti%3A%22world+model%22+OR+abs%3A%22world+model%22+OR+ti%3A%22world+models%22+OR+abs%3A%22world+models%22+OR+ti%3A%22world-action%22+OR+abs%3A%22world-action%22+OR+ti%3A%22world+action%22+OR+abs%3A%22world+action%22+OR+ti%3A%22world+simulator%22+OR+abs%3A%22world+simulator%22+OR+ti%3A%22camera-conditioned%22+OR+abs%3A%22camera-conditioned%22+OR+ti%3A%22camera+control%22+OR+abs%3A%22camera+control%22+OR+ti%3A%22novel+view%22+OR+abs%3A%22novel+view%22+OR+ti%3A%22geospatial+simulation%22+OR+abs%3A%22geospatial+simulation%22+OR+ti%3A%22real-to-sim%22+OR+abs%3A%22real-to-sim%22+OR+ti%3A%22spatial+memory%22+OR+abs%3A%22spatial+memory%22+OR+ti%3A%224D+reconstruction%22+OR+abs%3A%224D+reconstruction%22+OR+ti%3A%22digital+twin%22+OR+abs%3A%22digital+twin%22+OR+ti%3A%22shared+state%22+OR+abs%3A%22shared+state%22+OR+ti%3A%22persistent+memory%22+OR+abs%3A%22persistent+memory%22+OR+ti%3A%22cross-agent+consistency%22+OR+abs%3A%22cross-agent+consistency%22+OR+ti%3A%22multi-agent+video+generation%22+OR+abs%3A%22multi-agent+video+generation%22%29&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
         "https://arxiv.org/list/cs.CV/2026-11",
         "https://arxiv.org/list/cs.CV/2026-12",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202612140058+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
@@ -54,8 +54,8 @@
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.CV+AND+submittedDate%3A%5B202611261600+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=400&max_results=100&sortBy=submittedDate&sortOrder=descending"
       ],
       "note": {
-        "en": "Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts CV 40/454. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
-        "zh": "北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 CV 40/454。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
+        "en": "Local scan. cs.CV Dec 16 new/cross/revised 197/37/99. Independent title and abstract queries on world models, controllable views, geometry, simulation and spatial memory, with no robotics prefilter. Beijing Dec 15–17 through 08:56 returned 22 and Nov 27–Dec 17 returned 423. Each fit on one page and was screened in full, including outdoor and aerial work. SWM2 appeared in the rolling pass. GitHub scan. Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts CV 40/454. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
+        "zh": "本地检索。cs.CV 12 月 16 日新稿、交叉、修订公告 197/37/99。独立检索标题和摘要中的世界模型、可控视角、几何、仿真和空间记忆，不预设机器人关键词。北京时间 12 月 15 日至 17 日 08:56 得 22 条，11 月 27 日起回查 423 条。各一页，已完整筛查，涵盖室外及空中视角。回查命中 SWM2。 GitHub 检索。北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 CV 40/454。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
       }
     },
     {
@@ -64,14 +64,108 @@
       "window_start": "2026-11-27",
       "urls": [
         "https://arxiv.org/list/cs.LG/new",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612141600+TO+202612170056%5D+AND+%28ti%3A%22world+model%22+OR+abs%3A%22world+model%22+OR+ti%3A%22world+models%22+OR+abs%3A%22world+models%22+OR+ti%3A%22world-action%22+OR+abs%3A%22world-action%22+OR+ti%3A%22world+action%22+OR+abs%3A%22world+action%22+OR+ti%3A%22world+simulator%22+OR+abs%3A%22world+simulator%22+OR+ti%3A%22camera-conditioned%22+OR+abs%3A%22camera-conditioned%22+OR+ti%3A%22camera+control%22+OR+abs%3A%22camera+control%22+OR+ti%3A%22novel+view%22+OR+abs%3A%22novel+view%22+OR+ti%3A%22geospatial+simulation%22+OR+abs%3A%22geospatial+simulation%22+OR+ti%3A%22real-to-sim%22+OR+abs%3A%22real-to-sim%22+OR+ti%3A%22spatial+memory%22+OR+abs%3A%22spatial+memory%22+OR+ti%3A%224D+reconstruction%22+OR+abs%3A%224D+reconstruction%22+OR+ti%3A%22digital+twin%22+OR+abs%3A%22digital+twin%22+OR+ti%3A%22shared+state%22+OR+abs%3A%22shared+state%22+OR+ti%3A%22persistent+memory%22+OR+abs%3A%22persistent+memory%22+OR+ti%3A%22cross-agent+consistency%22+OR+abs%3A%22cross-agent+consistency%22+OR+ti%3A%22multi-agent+video+generation%22+OR+abs%3A%22multi-agent+video+generation%22%29&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
+        "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202611261600+TO+202612170056%5D+AND+%28ti%3A%22world+model%22+OR+abs%3A%22world+model%22+OR+ti%3A%22world+models%22+OR+abs%3A%22world+models%22+OR+ti%3A%22world-action%22+OR+abs%3A%22world-action%22+OR+ti%3A%22world+action%22+OR+abs%3A%22world+action%22+OR+ti%3A%22world+simulator%22+OR+abs%3A%22world+simulator%22+OR+ti%3A%22camera-conditioned%22+OR+abs%3A%22camera-conditioned%22+OR+ti%3A%22camera+control%22+OR+abs%3A%22camera+control%22+OR+ti%3A%22novel+view%22+OR+abs%3A%22novel+view%22+OR+ti%3A%22geospatial+simulation%22+OR+abs%3A%22geospatial+simulation%22+OR+ti%3A%22real-to-sim%22+OR+abs%3A%22real-to-sim%22+OR+ti%3A%22spatial+memory%22+OR+abs%3A%22spatial+memory%22+OR+ti%3A%224D+reconstruction%22+OR+abs%3A%224D+reconstruction%22+OR+ti%3A%22digital+twin%22+OR+abs%3A%22digital+twin%22+OR+ti%3A%22shared+state%22+OR+abs%3A%22shared+state%22+OR+ti%3A%22persistent+memory%22+OR+abs%3A%22persistent+memory%22+OR+ti%3A%22cross-agent+consistency%22+OR+abs%3A%22cross-agent+consistency%22+OR+ti%3A%22multi-agent+video+generation%22+OR+abs%3A%22multi-agent+video+generation%22%29&start=0&max_results=900&sortBy=submittedDate&sortOrder=descending",
         "https://arxiv.org/list/cs.LG/2026-11",
         "https://arxiv.org/list/cs.LG/2026-12",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202612140058+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending",
         "https://export.arxiv.org/api/query?search_query=cat%3Acs.LG+AND+submittedDate%3A%5B202611261600+TO+202612170105%5D+AND+%28all%3A%22world+model%22+OR+all%3A%22world+models%22+OR+all%3A%22world-action%22+OR+all%3A%22world+action%22+OR+all%3A%22world+simulator%22+OR+all%3A%22camera-conditioned%22+OR+all%3A%22camera+control%22+OR+all%3A%22novel+view%22+OR+all%3A%22geospatial+simulation%22+OR+all%3A%22real-to-sim%22+OR+all%3A%22digital+twin%22+OR+all%3A%22shared+state%22+OR+all%3A%22persistent+memory%22+OR+all%3A%22cross-agent+consistency%22+OR+all%3A%22multi-agent+video+generation%22+OR+all%3A%223D+memory%22+OR+all%3A%22cross-view+identity%22+OR+all%3A%22monocular+scene+memory%22+OR+all%3A%22embodied+spatial+reasoning%22+OR+all%3A%22scene+reconstruction%22+OR+all%3A%22street-to-aerial%22+OR+all%3A%22city-scale%22%29&start=0&max_results=180&sortBy=submittedDate&sortOrder=descending"
       ],
       "note": {
-        "en": "Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts LG 17/148. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
-        "zh": "北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 LG 17/148。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
+        "en": "Local scan. cs.LG Dec 16 new/cross/revised 119/129/141. Independent title and abstract queries on world models, controllable views, geometry, simulation and spatial memory, with no robotics prefilter. Beijing Dec 15–17 through 08:56 returned 10 and Nov 27–Dec 17 returned 141. Each fit on one page and was screened in full, including outdoor and aerial work. SWM2 appeared in the rolling pass. GitHub scan. Dec 14 08:58 and Nov 27 midnight through Dec 17 09:05 Beijing. Daily/rolling counts LG 17/148. Dec 16 listings and first Nov/Dec archive pages. World models, geometry, shared memory and surveys sampled. HTTP 500/503/429 on CV rolling and 500 on RO, smaller pages retried.",
+        "zh": "本地检索。cs.LG 12 月 16 日新稿、交叉、修订公告 119/129/141。独立检索标题和摘要中的世界模型、可控视角、几何、仿真和空间记忆，不预设机器人关键词。北京时间 12 月 15 日至 17 日 08:56 得 10 条，11 月 27 日起回查 141 条。各一页，已完整筛查，涵盖室外及空中视角。回查命中 SWM2。 GitHub 检索。北京时间 12 月 14 日 08:58 与 11 月 27 日零时起，至 12 月 17 日 09:05。重叠与回查 LG 17/148。检查 16 日新稿、交叉和修订，以及两月首页。抽查世界模型、几何、共享记忆和综述。CV 回查遇到 500、503 和 429，RO 返回 500，缩小分页后重试。"
+      }
+    },
+    {
+      "id": "github",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://github.com/google-deepmind/mujoco/releases/tag/4.2.0",
+        "https://github.com/google-deepmind/mujoco",
+        "https://github.com/google-deepmind/mujoco/releases",
+        "https://github.com/huggingface/lerobot/releases",
+        "https://github.com/isaac-sim/IsaacLab/releases",
+        "https://github.com/HorizonRobotics/HWM",
+        "https://github.com/yanglei18/RoboTouch",
+        "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+        "https://github.com/CognitiveAISystems/CapabilityBench",
+        "https://github.com/leilegelei1/nav-rua"
+      ],
+      "note": {
+        "en": "Local scan. Checked three release lists and selected project repositories. MuJoCo 4.2.0 was tagged at 19:45 UTC Dec 16, Dec 17 in Beijing. Code accompanying a paper shares its entry. GitHub scan. LeRobot and Nav-RUA sampled. CapabilityBench repository unavailable.",
+        "zh": "本地检索。检查三个发行列表与部分项目仓库。MuJoCo 4.2.0 发布于世界时 12 月 16 日 19:45，北京时间为 17 日。论文与配套代码合并。 GitHub 检索。抽查 LeRobot 及 Nav-RUA。CapabilityBench 仓库访问失败。"
+      }
+    },
+    {
+      "id": "huggingface",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://huggingface.co/papers/date/2026-12-16",
+        "https://huggingface.co/papers/date/2026-12-17"
+      ],
+      "note": {
+        "en": "Local scan. Checked Dec 16 Daily Papers, including RehearseBot. Dataset releases were not comprehensively indexed. GitHub scan. Daily papers sample.",
+        "zh": "本地检索。检查 12 月 16 日论文页，包括 RehearseBot。未穷举数据集发布。 GitHub 检索。抽查每日论文。"
+      }
+    },
+    {
+      "id": "project-pages",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://poke-it-bot.github.io/",
+        "https://spc-rl.github.io/",
+        "https://jiaming.im/CROSS/",
+        "https://cnlintum.github.io/RoboWorld4D/",
+        "https://horizonrobotics.github.io/HWM"
+      ],
+      "note": {
+        "en": "Reviewed five official project pages, including the authorship block on PokeBot. The location-cue paper lists no affiliation in its v1 title block.",
+        "zh": "核对五个官方项目页，包括 PokeBot 作者单位。位置提示论文 v1 署名页未注明机构。"
+      }
+    },
+    {
+      "id": "lab-blogs",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://news.engin.umich.edu/2026/12/robotics-after-a-decade-of-action-looking-ahead-to-interaction/",
+        "https://www.physicalintelligence.company/blog",
+        "https://huggingface.co/blog/allenai/robotrack",
+        "https://horizonrobotics.github.io/HWM",
+        "https://www.worldlabs.ai/blog",
+        "https://cnlintum.github.io/RoboWorld4D/",
+        "https://envdex.github.io",
+        "https://xinyunsunshine.github.io/INVAR/",
+        "https://pairlab.github.io/know-where-to-go",
+        "https://yanglei18.github.io/RoboTouch-Project/",
+        "https://phase-policy.github.io/",
+        "https://poke-it-bot.github.io/",
+        "https://envdex.github.io/static/videos/envdex-placement.mp4",
+        "https://xinyunsunshine.github.io/INVAR/assets/story/title-tiles/grasp-spray.mp4",
+        "https://pairlab.github.io/know-where-to-go/assets/videos/probe-seen-overhead-4x-outcome.mp4",
+        "https://yanglei18.github.io/RoboTouch-Project/assets/film/tactile-matrix.mp4",
+        "https://phase-policy.github.io/assets/videos/overview.mp4",
+        "https://poke-it-bot.github.io/files/media/teaser/teaser.mp4"
+      ],
+      "note": {
+        "en": "Local scan. Michigan Engineering was accessible through the web reader. Physical Intelligence throttled a request. The RoboTrack article predated the window. Horizon’s technical write-up is linked with its paper. GitHub scan. World Labs and author pages sampled. Video range requests checked.",
+        "zh": "本地检索。通过网页阅读器查阅密歇根大学工程学院文章。Physical Intelligence 请求受限。RoboTrack 博文早于窗口。地平线技术介绍与对应论文合并。 GitHub 检索。抽查 World Labs 和作者项目页，验证演示视频分段读取。"
+      }
+    },
+    {
+      "id": "proceedings",
+      "status": "partial",
+      "window_start": "2026-11-27",
+      "urls": [
+        "https://proceedings.mlr.press/",
+        "https://www.corl.org/2026/program/accepted-papers"
+      ],
+      "note": {
+        "en": "Local scan. Reviewed the PMLR index. The CoRL accepted-paper page was inaccessible, leaving a gap in proceedings coverage. GitHub scan. PMLR index only.",
+        "zh": "本地检索。核对 PMLR 索引，CoRL 录用论文页面无法读取，会议覆盖不全。 GitHub 检索。仅查 PMLR 索引。"
       }
     },
     {
@@ -90,67 +184,35 @@
       }
     },
     {
-      "id": "github",
+      "id": "lab-watch",
       "status": "partial",
-      "window_start": "2026-11-27",
       "urls": [
-        "https://github.com/huggingface/lerobot/releases",
-        "https://github.com/CognitiveAISystems/CapabilityBench",
-        "https://github.com/leilegelei1/nav-rua"
+        "https://news.mit.edu/topic/robotics",
+        "https://robotics.stanford.edu/",
+        "https://bair.berkeley.edu/blog/",
+        "https://www.ri.cmu.edu/news/",
+        "https://lcsr.jhu.edu/",
+        "https://www.washington.edu/news/tag/robotics/",
+        "https://robotics.umich.edu/news/",
+        "https://rsl.ethz.ch/",
+        "https://www.epfl.ch/labs/lasa/",
+        "https://ori.ox.ac.uk/",
+        "https://air.tsinghua.edu.cn/",
+        "https://www.ist.pku.edu.cn/",
+        "https://www.shlab.org.cn/",
+        "https://www.comp.nus.edu.sg/news/",
+        "https://www.kaist.ac.kr/en/",
+        "https://deepmind.google/blog/",
+        "https://research.nvidia.com/labs/gear/",
+        "https://www.amazon.science/research-areas/robotics",
+        "https://www.pi.website/blog",
+        "https://www.figure.ai/news",
+        "https://www.tesla.com/AI",
+        "https://worldlabs.ai/blog"
       ],
       "note": {
-        "en": "LeRobot and Nav-RUA sampled. CapabilityBench repository unavailable.",
-        "zh": "抽查 LeRobot 及 Nav-RUA。CapabilityBench 仓库访问失败。"
-      }
-    },
-    {
-      "id": "huggingface",
-      "status": "partial",
-      "window_start": "2026-11-27",
-      "urls": [
-        "https://huggingface.co/papers/date/2026-12-17"
-      ],
-      "note": {
-        "en": "Daily papers sample.",
-        "zh": "抽查每日论文。"
-      }
-    },
-    {
-      "id": "proceedings",
-      "status": "partial",
-      "window_start": "2026-11-27",
-      "urls": [
-        "https://proceedings.mlr.press/"
-      ],
-      "note": {
-        "en": "PMLR index only.",
-        "zh": "仅查 PMLR 索引。"
-      }
-    },
-    {
-      "id": "lab-blogs",
-      "status": "partial",
-      "window_start": "2026-11-27",
-      "urls": [
-        "https://www.worldlabs.ai/blog",
-        "https://cnlintum.github.io/RoboWorld4D/",
-        "https://envdex.github.io",
-        "https://xinyunsunshine.github.io/INVAR/",
-        "https://pairlab.github.io/know-where-to-go",
-        "https://yanglei18.github.io/RoboTouch-Project/",
-        "https://phase-policy.github.io/",
-        "https://horizonrobotics.github.io/HWM",
-        "https://poke-it-bot.github.io/",
-        "https://envdex.github.io/static/videos/envdex-placement.mp4",
-        "https://xinyunsunshine.github.io/INVAR/assets/story/title-tiles/grasp-spray.mp4",
-        "https://pairlab.github.io/know-where-to-go/assets/videos/probe-seen-overhead-4x-outcome.mp4",
-        "https://yanglei18.github.io/RoboTouch-Project/assets/film/tactile-matrix.mp4",
-        "https://phase-policy.github.io/assets/videos/overview.mp4",
-        "https://poke-it-bot.github.io/files/media/teaser/teaser.mp4"
-      ],
-      "note": {
-        "en": "World Labs and author pages sampled. Video range requests checked.",
-        "zh": "抽查 World Labs 和作者项目页，验证演示视频分段读取。"
+        "en": "17 of 22 official pages returned links for review. PKU and DeepMind returned no matching links. JHU and Tesla returned 403, Physical Intelligence 429. This run ranks the two existing shortlists only.",
+        "zh": "22 个官网入口中有 17 个返回待查链接。北大和 DeepMind 未解析到匹配链接，约翰斯·霍普金斯与特斯拉返回 403，Physical Intelligence 返回 429。本次排名限定在两份已有清单内。"
       }
     }
   ],
@@ -2201,11 +2263,27 @@
         "embodied-reasoning",
         "benchmarks"
       ],
-      "decision": "selected",
+      "decision": "lower_priority",
       "reason": {
-        "en": "The assembly comparison measures downstream errors but uses few episodes.",
-        "zh": "装配对照直接衡量交接后的累积偏差，试验轮数较少。"
-      }
+        "en": "Below the cutoff. Mean task failure fell from 0.240 to 0.008 in simulation, but each mean covers only five episodes.",
+        "zh": "未进入前 20。仿真平均任务失败程度从 0.240 降至 0.008，但各均值仅来自五轮测试。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Below the cutoff. Mean task failure fell from 0.240 to 0.008 in simulation, but each mean covers only five episodes.",
+          "zh": "未进入前 20。仿真平均任务失败程度从 0.240 降至 0.008，但各均值仅来自五轮测试。"
+        },
+        "total": 64
+      },
+      "origins": [
+        "github"
+      ],
+      "lab_matches": [
+        "kaist"
+      ]
     },
     {
       "id": "arxiv:2612.23203",
@@ -2229,11 +2307,12 @@
       "work_id": "arxiv:2612.23210",
       "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
       "published": "2026-12-15",
-      "primary_url": "https://arxiv.org/html/2612.23210v1",
+      "primary_url": "https://arxiv.org/abs/2612.23210v1",
       "channels": [
         "arxiv",
         "arxiv-world-models-cv",
-        "lab-blogs"
+        "lab-blogs",
+        "project-pages"
       ],
       "topics": [
         "world-models",
@@ -2242,9 +2321,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Matched real trials test whether prediction transfers to control.",
-        "zh": "配对真机实验直接检验运动预测对控制的帮助。"
-      }
+        "en": "Matched placements and demonstrations strengthen the comparison, but ten trials per task limit precision.",
+        "zh": "物体摆放和示范一致，便于比较，但每项仅十次试验。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched placements and demonstrations strengthen the comparison, but ten trials per task limit precision.",
+          "zh": "物体摆放和示范一致，便于比较，但每项仅十次试验。"
+        },
+        "total": 90
+      },
+      "origins": [
+        "local",
+        "github"
+      ],
+      "lab_matches": [
+        "oxford"
+      ]
     },
     {
       "id": "arxiv:2612.23722",
@@ -2263,9 +2359,23 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Physical trials isolate the benefit of feedback over replay.",
-        "zh": "真机重放对照量化了加入视觉反馈后的变化。"
-      }
+        "en": "Visual feedback beat replay in all five robot tasks, but the marker task still succeeded just 7 times in 20.",
+        "zh": "五项真机任务中视觉反馈均优于重放，但取记号笔仍只成功 7/20 次。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Visual feedback beat replay in all five robot tasks, but the marker task still succeeded just 7 times in 20.",
+          "zh": "五项真机任务中视觉反馈均优于重放，但取记号笔仍只成功 7/20 次。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "github"
+      ],
+      "lab_matches": []
     },
     {
       "id": "arxiv:2612.23804",
@@ -2317,9 +2427,25 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Target masking probes the spatial cues behind navigation guidance.",
-        "zh": "遮挡对照揭示了导航提示依靠哪些空间线索。"
-      }
+        "en": "Matched occlusions isolate the contribution of nearby furniture. Correct bearings alone do not establish successful retrieval.",
+        "zh": "成组遮挡实验分离出周围家具的作用，方向正确仍不足以证明能完成取物。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched occlusions isolate the contribution of nearby furniture. Correct bearings alone do not establish successful retrieval.",
+          "zh": "成组遮挡实验分离出周围家具的作用，方向正确仍不足以证明能完成取物。"
+        },
+        "total": 74
+      },
+      "origins": [
+        "github"
+      ],
+      "lab_matches": [
+        "eth"
+      ]
     },
     {
       "id": "arxiv:2612.24555",
@@ -2337,18 +2463,33 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "The large-team split makes the limits of scaling visible.",
-        "zh": "大编队分项揭示了扩大规模后的性能限制。"
-      }
+        "en": "Each controller ran 678 simulated trials. The blind test changed both the route and the size of the fleet.",
+        "zh": "每种控制器完成 678 次仿真试验，盲测同时改变路线与编队规模，难以分离影响。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Each controller ran 678 simulated trials. The blind test changed both the route and the size of the fleet.",
+          "zh": "每种控制器完成 678 次仿真试验，盲测同时改变路线与编队规模，难以分离影响。"
+        },
+        "total": 80
+      },
+      "origins": [
+        "github"
+      ],
+      "lab_matches": []
     },
     {
       "id": "arxiv:2612.24575",
       "work_id": "arxiv:2612.24575",
       "title": "RoboTouch: Benchmarking the Robustness of Visuo-Tactile Manipulation under Tactile Observation Failures",
       "published": "2026-12-15",
-      "primary_url": "https://arxiv.org/html/2612.24575v1",
+      "primary_url": "https://arxiv.org/abs/2612.24575v1",
       "channels": [
         "arxiv",
+        "github",
         "lab-blogs"
       ],
       "topics": [
@@ -2358,9 +2499,26 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Controlled perturbations reveal sensitivity to sensor faults.",
-        "zh": "受控干扰可检验不同策略对触觉故障的敏感程度。"
-      }
+        "en": "Shared seeds and controlled sensor faults allow direct comparisons. Faults are simulated.",
+        "zh": "共用初始种子和可控传感器故障便于直接比较，故障来自仿真注入。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Shared seeds and controlled sensor faults allow direct comparisons. Faults are simulated.",
+          "zh": "共用初始种子和可控传感器故障便于直接比较，故障来自仿真注入。"
+        },
+        "total": 90
+      },
+      "origins": [
+        "local",
+        "github"
+      ],
+      "lab_matches": [
+        "tsinghua"
+      ]
     },
     {
       "id": "arxiv:2612.24579",
@@ -2379,51 +2537,102 @@
       ],
       "decision": "selected",
       "reason": {
-        "en": "Matched comparisons separate memory gains across policy families.",
-        "zh": "同一基础策略的配对对照揭示了不同模型从记忆中获益的差异。"
-      }
+        "en": "Testing five policies on nine simulated tasks shows how much the starting policy matters. Gains ranged from 4 points for QwenOFT to 63.4 for TurboVLA.",
+        "zh": "五种策略在九项仿真任务上的对照揭示了起点的影响。QwenOFT 只提升 4 个百分点，TurboVLA 提升 63.4 个百分点。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Testing five policies on nine simulated tasks shows how much the starting policy matters. Gains ranged from 4 points for QwenOFT to 63.4 for TurboVLA.",
+          "zh": "五种策略在九项仿真任务上的对照揭示了起点的影响。QwenOFT 只提升 4 个百分点，TurboVLA 提升 63.4 个百分点。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "github"
+      ],
+      "lab_matches": []
     },
     {
       "id": "arxiv:2612.24933",
-      "work_id": "arxiv:2612.24933",
+      "work_id": "release:horizonrobotics:hwm-0-robotwin",
       "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
       "published": "2026-12-16",
-      "primary_url": "https://arxiv.org/html/2612.24933v1",
+      "primary_url": "https://arxiv.org/abs/2612.24933v1",
       "channels": [
         "arxiv",
-        "lab-blogs"
+        "github",
+        "lab-blogs",
+        "project-pages"
       ],
       "topics": [
         "world-models",
         "robot-models",
-        "benchmarks"
+        "datasets",
+        "manipulation"
       ],
       "decision": "selected",
       "reason": {
-        "en": "Category results expose tradeoffs hidden by aggregate scores.",
-        "zh": "分类结果揭示了总分掩盖的能力差异。"
-      }
+        "en": "The report adds category comparisons to the earlier release. Simulator scores cannot establish the same gains on hardware.",
+        "zh": "技术报告补充了分任务对照，仿真得分不能证明在真机上有同样的提升。"
+      },
+      "previous_issue": "2026-12-11",
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The report adds category comparisons to the earlier release. Simulator scores cannot establish the same gains on hardware.",
+          "zh": "技术报告补充了分任务对照，仿真得分不能证明在真机上有同样的提升。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "local",
+        "github"
+      ],
+      "lab_matches": []
     },
     {
       "id": "arxiv:2612.25144",
       "work_id": "arxiv:2612.25144",
       "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
       "published": "2026-12-16",
-      "primary_url": "https://arxiv.org/html/2612.25144v1",
+      "primary_url": "https://arxiv.org/abs/2612.25144v1",
       "channels": [
         "arxiv",
-        "lab-blogs"
+        "lab-blogs",
+        "project-pages"
       ],
       "topics": [
         "simulation",
         "sim-to-real",
-        "world-models"
+        "manipulation"
       ],
       "decision": "selected",
       "reason": {
-        "en": "Held-out pushes and robot strikes expose a transfer boundary.",
-        "zh": "保留推压与真机撞击两种测试展示了迁移的边界。"
-      }
+        "en": "The authors test held-out pushes, transfer and a robot replay where several alternatives do better. The transfer subsets are small.",
+        "zh": "作者检验了留出推动、真机迁移以及部分替代方法更好的回放场景。各项迁移试验规模较小。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The authors test held-out pushes, transfer and a robot replay where several alternatives do better. The transfer subsets are small.",
+          "zh": "作者检验了留出推动、真机迁移以及部分替代方法更好的回放场景。各项迁移试验规模较小。"
+        },
+        "total": 90
+      },
+      "origins": [
+        "local",
+        "github"
+      ],
+      "lab_matches": [
+        "jhu"
+      ]
     },
     {
       "id": "clue:van-gool",
@@ -2492,7 +2701,886 @@
         "en": "No original visual showing this checkpoint conversion was verified.",
         "zh": "尚未核实能展示本次权重转换的作者原图或演示。"
       }
+    },
+    {
+      "id": "arxiv:2612.24864",
+      "work_id": "arxiv:2612.24864",
+      "title": "Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24864v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Two robot platforms support the gain, though each task has only 20 trials per configuration.",
+        "zh": "两个平台均有提升，每种设置每项任务只有 20 次试验。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two robot platforms support the gain, though each task has only 20 trials per configuration.",
+          "zh": "两个平台均有提升，每种设置每项任务只有 20 次试验。"
+        },
+        "total": 94
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "nus"
+      ]
+    },
+    {
+      "id": "arxiv:2612.24268",
+      "work_id": "arxiv:2612.24268",
+      "title": "When to Observe Again: Adaptive Execution Horizons for World Action Models",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24268v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "world-models",
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The same policy runs under three timing rules. Physical comparisons cover only three tasks.",
+        "zh": "同一策略比较三种执行时序，真机仅覆盖三项任务。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The same policy runs under three timing rules. Physical comparisons cover only three tasks.",
+          "zh": "同一策略比较三种执行时序，真机仅覆盖三项任务。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "tsinghua"
+      ]
+    },
+    {
+      "id": "arxiv:2612.23926",
+      "work_id": "arxiv:2612.23926",
+      "title": "CROSS 2: Multi-Session Mapping with Change-Robust Relocalization",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23926v1",
+      "channels": [
+        "arxiv",
+        "project-pages"
+      ],
+      "topics": [
+        "navigation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Repeated localization trials cover lighting and layout changes, with different tolerances indoors and outdoors.",
+        "zh": "重复定位试验覆盖光照和布局变化，室内外使用不同误差门槛。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Repeated localization trials cover lighting and layout changes, with different tolerances indoors and outdoors.",
+          "zh": "重复定位试验覆盖光照和布局变化，室内外使用不同误差门槛。"
+        },
+        "total": 94
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "nus"
+      ]
+    },
+    {
+      "id": "arxiv:2612.23433",
+      "work_id": "arxiv:2612.23433",
+      "title": "Semi-Privileged Critics for Real-World RL",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23433v1",
+      "channels": [
+        "arxiv",
+        "project-pages"
+      ],
+      "topics": [
+        "reinforcement-learning",
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Paired starts and two performance measures help separate speed from reliability. Each physical comparison uses 20 rollouts.",
+        "zh": "配对初始状态和两项指标有助于区分速度与可靠性，每组真机比较仅覆盖 20 次运行。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired starts and two performance measures help separate speed from reliability. Each physical comparison uses 20 rollouts.",
+          "zh": "配对初始状态和两项指标有助于区分速度与可靠性，每组真机比较仅覆盖 20 次运行。"
+        },
+        "total": 90
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "amazon",
+        "berkeley",
+        "uw"
+      ]
+    },
+    {
+      "id": "arxiv:2612.24998",
+      "work_id": "arxiv:2612.24998",
+      "title": "Grounding Dexterous World Action Models in Physical Representations",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24998v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "world-models",
+        "manipulation",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The six-task breakdown reveals large variation behind the mean. Trials reuse the collection settings.",
+        "zh": "六项任务的明细揭示了均值背后的差异，试验沿用采集场景。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The six-task breakdown reveals large variation behind the mean. Trials reuse the collection settings.",
+          "zh": "六项任务的明细揭示了均值背后的差异，试验沿用采集场景。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "shlab"
+      ]
+    },
+    {
+      "id": "arxiv:2612.24500",
+      "work_id": "arxiv:2612.24500",
+      "title": "SynREACH: A Synthetic Dataset and Benchmark for Embodiment-Conditioned Motion-Inducing Contactability",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24500v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "datasets",
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Four robot bodies share a held-out test on 59 objects. This measures simulated generalization.",
+        "zh": "四种机器人在 59 件留出物体上测试，衡量的是仿真中的泛化能力。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Four robot bodies share a held-out test on 59 objects. This measures simulated generalization.",
+          "zh": "四种机器人在 59 件留出物体上测试，衡量的是仿真中的泛化能力。"
+        },
+        "total": 80
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "arxiv:2612.24422",
+      "work_id": "arxiv:2612.24422",
+      "title": "CoFa-Plan: Compact Factorized World Models for Generative Visual Planning",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24422v1",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "world-models",
+        "manipulation",
+        "simulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The systems share tasks and timing hardware but learn different state representations.",
+        "zh": "系统采用相同测试任务和计时硬件，学习的状态表示仍有差异。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The systems share tasks and timing hardware but learn different state representations.",
+          "zh": "系统采用相同测试任务和计时硬件，学习的状态表示仍有差异。"
+        },
+        "total": 80
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "arxiv:2612.24939",
+      "work_id": "arxiv:2612.24939",
+      "title": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24939v1",
+      "channels": [
+        "arxiv",
+        "huggingface"
+      ],
+      "topics": [
+        "simulation",
+        "embodied-reasoning",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Removing individual components clarifies what drives success. Five runs per task make small differences uncertain.",
+        "zh": "逐项消融帮助定位收益来源，每项五次运行限制了小差异的解释力。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Removing individual components clarifies what drives success. Five runs per task make small differences uncertain.",
+          "zh": "逐项消融帮助定位收益来源，每项五次运行限制了小差异的解释力。"
+        },
+        "total": 70
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "arxiv:2612.25122",
+      "work_id": "arxiv:2612.25122",
+      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.25122v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "embodied-reasoning"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "Below the cutoff. The independent exam exposes regressions, but with five seeds per task a single success moves the rate by 20 percentage points.",
+        "zh": "未进入前 20。独立测试能揭示退步，但每项只有五个种子，一次成败就改变 20 个百分点。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 3,
+        "relevance": 4,
+        "rationale": {
+          "en": "Below the cutoff. The independent exam exposes regressions, but with five seeds per task a single success moves the rate by 20 percentage points.",
+          "zh": "未进入前 20。独立测试能揭示退步，但每项只有五个种子，一次成败就改变 20 个百分点。"
+        },
+        "total": 64
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "nus",
+        "shlab"
+      ]
+    },
+    {
+      "id": "arxiv:2612.25045",
+      "work_id": "arxiv:2612.25045",
+      "title": "NavMoments: Benchmarking Open-World Navigation Reasoning in Vision-Language Models",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.25045v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "benchmarks",
+        "navigation",
+        "embodied-reasoning"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "The six-task breakdown reveals the cost of extra reasoning. Latencies are estimates.",
+        "zh": "六项任务展示更长推理的代价，时延来自估算。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The six-task breakdown reveals the cost of extra reasoning. Latencies are estimates.",
+          "zh": "六项任务展示更长推理的代价，时延来自估算。"
+        },
+        "total": 80
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "amazon"
+      ]
+    },
+    {
+      "id": "arxiv:2612.23708",
+      "work_id": "arxiv:2612.23708",
+      "title": "PRED: Proprioception-Aware Event-Stream Decomposition for Independently Moving Objects Segmentation and Forecasting on Humanoids",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23708v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "humanoids",
+        "locomotion",
+        "robot-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Physical tests include empty scenes and labeled moving objects. The result varies by object type.",
+        "zh": "真机测试包括空场景和标注运动物体，效果因物体类型而异。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Physical tests include empty scenes and labeled moving objects. The result varies by object type.",
+          "zh": "真机测试包括空场景和标注运动物体，效果因物体类型而异。"
+        },
+        "total": 80
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "arxiv:2612.23524",
+      "work_id": "arxiv:2612.23524",
+      "title": "A Few Minutes of Robot Motion Make Location Words Usable for a VLA",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23524v1",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation",
+        "benchmarks"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "A 400-episode swap isolates a location shortcut. The physical test is small and uses an initial target mark.",
+        "zh": "400 回合位置互换试验揭示位置捷径，真机样本少且需要初始目标标记。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A 400-episode swap isolates a location shortcut. The physical test is small and uses an initial target mark.",
+          "zh": "400 回合位置互换试验揭示位置捷径，真机样本少且需要初始目标标记。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "github:google-deepmind/mujoco:4.2.0",
+      "work_id": "github:google-deepmind/mujoco:4.2.0",
+      "title": "4.2.0",
+      "published": "2026-12-17",
+      "primary_url": "https://github.com/google-deepmind/mujoco/releases/tag/4.2.0",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "simulation",
+        "manipulation"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Named models make the changes testable, though the notes give limited run statistics.",
+        "zh": "列出具体模型便于复测，但发行说明中的重复试验统计有限。"
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Named models make the changes testable, though the notes give limited run statistics.",
+          "zh": "列出具体模型便于复测，但发行说明中的重复试验统计有限。"
+        },
+        "total": 74
+      },
+      "origins": [
+        "local"
+      ],
+      "lab_matches": [
+        "deepmind"
+      ]
+    },
+    {
+      "id": "arxiv:2612.05086",
+      "work_id": "arxiv:2612.05086",
+      "title": "Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05086",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "SWM2 appeared in both category scans. Published locally on Dec 11.",
+        "zh": "两类回查均命中 SWM2，本地 12 月 11 日已收录。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24587",
+      "work_id": "arxiv:2612.24587",
+      "title": "World Models for Visual Fusion: Persistent Scene Estimation under Sensor Degradation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24587",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "The tests assess image fusion without measured robot actions.",
+        "zh": "测试衡量图像融合，没有机器人动作评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24488",
+      "work_id": "arxiv:2612.24488",
+      "title": "Film World Model: Films as Observations of Executable Worlds",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24488",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Film generation without a measured embodied task.",
+        "zh": "电影生成未涉及实测具身任务。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24874",
+      "work_id": "arxiv:2612.24874",
+      "title": "Resolving Rotational Ambiguity in JEPA World Models with Anisotropic Predictors",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24874",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [
+        "world-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check the planning protocol for the LeWM extension.",
+        "zh": "待核查 LeWM 扩展的规划评测协议。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22905",
+      "work_id": "arxiv:2612.22905",
+      "title": "Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22905",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models",
+        "manipulation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Carry forward the check on matched few-shot demonstration budgets.",
+        "zh": "继续核查少样本对比所用示范数量。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23763",
+      "work_id": "arxiv:2612.23763",
+      "title": "Multimodal tactile dataset of 1,854 garments under motion-controlled robotic sliding",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23763",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "datasets"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "The textile study needs a verified robot manipulation use case.",
+        "zh": "需进一步核实纺织品研究的机器人操作场景。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23745",
+      "work_id": "arxiv:2612.23745",
+      "title": "TrustLoco: Robust Quadrupedal Parkour via Trust-Aware Vision-Proprioception Fusion",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23745",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "locomotion"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Confirm the depth-corruption table and physical trial denominators.",
+        "zh": "待确认深度扰动表及真机试验分母。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23728",
+      "work_id": "arxiv:2612.23728",
+      "title": "Physics Dogma: Fast and High-Fidelity Multiphysics Simulation for Robotic Applications",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23728",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [
+        "simulation"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "This issue prioritizes measured speedups in the tagged MuJoCo release.",
+        "zh": "仿真工具本期优先介绍 MuJoCo 正式版本的实测加速。"
+      }
+    },
+    {
+      "id": "arxiv:2612.25011",
+      "work_id": "arxiv:2612.25011",
+      "title": "BADAS-3-Edge: A Driving World Model That Runs on the Dashcam",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.25011",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models",
+        "navigation"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Verify how camera costs and trajectory errors were paired.",
+        "zh": "待核实设备成本与轨迹误差是否配对。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24836",
+      "work_id": "arxiv:2612.24836",
+      "title": "Mind the Cache: Agentic KV Memory Control for World Action Models",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24836",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [
+        "world-models",
+        "robot-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Compare memory budgets between baselines in the PDF before inclusion.",
+        "zh": "待根据 PDF 对比各基线的记忆预算。"
+      }
+    },
+    {
+      "id": "github:huggingface/lerobot:v0.7.1",
+      "work_id": "github:huggingface/lerobot:v0.7.1",
+      "title": "Release v0.7.1",
+      "published": "2026-12-10",
+      "primary_url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "insufficient_evidence",
+      "reason": {
+        "en": "No matched robot outcome established for the update.",
+        "zh": "未核实此次更新带来的机器人对照结果。"
+      }
+    },
+    {
+      "id": "github:HumanoidDojo/HumanoidDojo-Benchmark",
+      "work_id": "github:HumanoidDojo/HumanoidDojo-Benchmark",
+      "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark",
+      "published": null,
+      "primary_url": "https://github.com/HumanoidDojo/HumanoidDojo-Benchmark",
+      "channels": [
+        "github"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Dec 10 notes describe evaluation adapters. Confirm equivalent model settings.",
+        "zh": "12 月 10 日记录提到评测适配器，待核实模型设置是否可比。"
+      }
+    },
+    {
+      "id": "blog:umich:robotics-interaction",
+      "work_id": "blog:umich:robotics-interaction",
+      "title": "Robotics: after a decade of action, looking ahead to interaction",
+      "published": "2026-12-10",
+      "primary_url": "https://news.engin.umich.edu/2026/12/robotics-after-a-decade-of-action-looking-ahead-to-interaction/",
+      "channels": [
+        "lab-blogs"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "lower_priority",
+      "reason": {
+        "en": "A retrospective. Prioritized primary experiment reports.",
+        "zh": "回顾性文章，优先收录一手试验报告。"
+      }
+    },
+    {
+      "id": "blog:allenai:robotrack",
+      "work_id": "blog:allenai:robotrack",
+      "title": "RoboTrack: Point tracking for real-world robotic manipulation",
+      "published": "2026-11-23",
+      "primary_url": "https://huggingface.co/blog/allenai/robotrack",
+      "channels": [
+        "lab-blogs"
+      ],
+      "topics": [
+        "robot-models"
+      ],
+      "decision": "out_of_scope",
+      "reason": {
+        "en": "Article appeared before the window.",
+        "zh": "博文早于窗口。"
+      }
     }
   ],
-  "cutoff": "2026-12-17T09:05:16+08:00"
+  "note": {
+    "en": "17 local and 9 GitHub entries share four papers. We scored all 22 distinct entries and published the top 20. The cutoff applies to the GitHub scans. See coverage for local windows.",
+    "zh": "本地 17 项与 GitHub 9 项重合 4 篇。逐项复评去重后的 22 项，刊登前 20 项。截止时间对应 GitHub 检索，本地时段见各渠道记录。"
+  },
+  "cutoff": "2026-12-17T09:05:16+08:00",
+  "review": {
+    "shortlists": {
+      "local": [
+        "arxiv:2612.24864",
+        "arxiv:2612.25144",
+        "arxiv:2612.24268",
+        "arxiv:2612.23926",
+        "arxiv:2612.23433",
+        "arxiv:2612.24575",
+        "arxiv:2612.24998",
+        "arxiv:2612.23210",
+        "arxiv:2612.24933",
+        "arxiv:2612.24500",
+        "arxiv:2612.24422",
+        "arxiv:2612.24939",
+        "arxiv:2612.25122",
+        "arxiv:2612.25045",
+        "arxiv:2612.23708",
+        "arxiv:2612.23524",
+        "github:google-deepmind/mujoco:4.2.0"
+      ],
+      "github": [
+        "arxiv:2612.23210",
+        "arxiv:2612.24579",
+        "arxiv:2612.24575",
+        "arxiv:2612.23722",
+        "arxiv:2612.24933",
+        "arxiv:2612.24470",
+        "arxiv:2612.25144",
+        "arxiv:2612.24555",
+        "arxiv:2612.23083"
+      ]
+    },
+    "labs": {
+      "mit": {
+        "url": "https://news.mit.edu/topic/robotics",
+        "status": "retrieved",
+        "links_found": 14
+      },
+      "stanford": {
+        "url": "https://robotics.stanford.edu/",
+        "status": "retrieved",
+        "links_found": 15
+      },
+      "berkeley": {
+        "url": "https://bair.berkeley.edu/blog/",
+        "status": "retrieved",
+        "links_found": 3
+      },
+      "cmu": {
+        "url": "https://www.ri.cmu.edu/news/",
+        "status": "retrieved",
+        "links_found": 19
+      },
+      "jhu": {
+        "url": "https://lcsr.jhu.edu/",
+        "status": "unavailable",
+        "links_found": 0,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "uw": {
+        "url": "https://www.washington.edu/news/tag/robotics/",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "umich": {
+        "url": "https://robotics.umich.edu/news/",
+        "status": "retrieved",
+        "links_found": 61
+      },
+      "eth": {
+        "url": "https://rsl.ethz.ch/",
+        "status": "retrieved",
+        "links_found": 5
+      },
+      "epfl": {
+        "url": "https://www.epfl.ch/labs/lasa/",
+        "status": "retrieved",
+        "links_found": 9
+      },
+      "oxford": {
+        "url": "https://ori.ox.ac.uk/",
+        "status": "retrieved",
+        "links_found": 12
+      },
+      "tsinghua": {
+        "url": "https://air.tsinghua.edu.cn/",
+        "status": "retrieved",
+        "links_found": 13
+      },
+      "pku": {
+        "url": "https://www.ist.pku.edu.cn/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "shlab": {
+        "url": "https://www.shlab.org.cn/",
+        "status": "retrieved",
+        "links_found": 9
+      },
+      "nus": {
+        "url": "https://www.comp.nus.edu.sg/news/",
+        "status": "retrieved",
+        "links_found": 2
+      },
+      "kaist": {
+        "url": "https://www.kaist.ac.kr/en/",
+        "status": "retrieved",
+        "links_found": 1
+      },
+      "deepmind": {
+        "url": "https://deepmind.google/blog/",
+        "status": "partial",
+        "links_found": 0
+      },
+      "nvidia": {
+        "url": "https://research.nvidia.com/labs/gear/",
+        "status": "retrieved",
+        "links_found": 5
+      },
+      "amazon": {
+        "url": "https://www.amazon.science/research-areas/robotics",
+        "status": "retrieved",
+        "links_found": 13
+      },
+      "pi": {
+        "url": "https://www.pi.website/blog",
+        "status": "unavailable",
+        "links_found": 0,
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      "figure": {
+        "url": "https://www.figure.ai/news",
+        "status": "retrieved",
+        "links_found": 6
+      },
+      "tesla": {
+        "url": "https://www.tesla.com/AI",
+        "status": "unavailable",
+        "links_found": 0,
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "worldlabs": {
+        "url": "https://worldlabs.ai/blog",
+        "status": "retrieved",
+        "links_found": 12
+      }
+    }
+  }
 }

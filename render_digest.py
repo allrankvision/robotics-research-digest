@@ -11,11 +11,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
+from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, reconcile, validate_review
 from scripts.screen_world_models import validate_screening
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
-RATING_WEIGHTS = {"evidence": 10, "contribution": 6, "relevance": 4}
 
 
 def bilingual(value):
@@ -336,6 +336,10 @@ def main(expected_latest=None):
                 if not ledger.is_file():
                     raise ValueError(f"Missing screening/{path.name}. Run scripts/screen_world_models.py first")
                 validate_screening(record, json.loads(ledger.read_text(encoding="utf-8")))
+                if path.stem >= "2026-12-17":
+                    latest = path.stem == editions[0]["date"]
+                    previous = reconcile(path.stem, {"current": ROOT}) if latest else None
+                    validate_review(record, editions_by_date[path.stem], previous)
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)

@@ -10,5 +10,6 @@
   "sim-to-real": {"en": "Sim-to-real", "zh": "仿真到真机"},
   "simulation": {"en": "Simulation", "zh": "仿真"},
   "spatial-memory": {"en": "3D spatial memory", "zh": "三维空间记忆"},
-  "world-models": {"en": "World models", "zh": "世界模型"}
+  "world-models": {"en": "World models", "zh": "世界模型"},
+  "datasets": {"en": "Datasets", "zh": "数据集"}
 }
