@@ -12,6 +12,19 @@ WINDOWS = ("daily", "rolling")
 CHANNEL = {"CV": "arxiv-world-models-cv", "LG": "arxiv-world-models-lg"}
 BEIJING = timezone(timedelta(hours=8))
 
+# Add these alternatives to the existing world-model/geometry query in both windows.
+CONTROL_TERMS = (
+    "humanoid", "humanoids", "embodied agent", "robot agent", "robot-use agent",
+    "embodied framework", "agent harness", "agentic harness", "hierarchical control",
+    "whole-body", "whole body", "motor expert", "motor experts", "motor skills",
+    "world-model", "world action model", "world action models",
+)
+
+
+def control_query():
+    """Return the additional Atom alternatives for the category/date query."""
+    return " OR ".join(f'all:"{term}"' for term in CONTROL_TERMS)
+
 
 def signals(text):
     text = re.sub(r"[^a-z0-9]+", " ", text.casefold())
@@ -23,6 +36,23 @@ def signals(text):
     if (re.search(r"\b(multi ?(?:agent|person|user|player)|cross agent)", text)
             and re.search(r"world (?:action )?model|world simulator|world generation|video generation", text)):
         flags.append("multi")
+    if (re.search(r"\bhumanoids?\b", text)
+            and re.search(r"\b(autonom\w*|whole body|loco ?manipulation|task planning|general purpose)\b", text)):
+        flags.append("humanoid")
+    if (re.search(r"\b(embodied|robots?|robotic|humanoids?)\b", text)
+            and re.search(r"\b(harness(?:es)?|\w+harness|agent(?:ic|s)? (?:architectures?|frameworks?|systems?)|"
+                          r"(?:hierarchical|two level) (?:control|planning|framework)|skill orchestration|"
+                          r"event driven planning)\b", text)):
+        flags.append("harness")
+    if re.search(r"\b(whole body (?:control(?:lers?)?|motion|manipulation|skills?|polic\w*|tasks?)|motor experts?)\b", text):
+        flags.append("motor")
+    if (re.search(r"\bworld (?:action )?models?\b", text)
+            and re.search(r"\b(planning|planners?|control(?:lers?)?|model predictive|action selection|"
+                          r"action refinement|motion preview|policy rollouts?)\b", text)
+            and re.search(r"\b(robot\w*|humanoids?|embodied|manipulation|locomotion|navigation|"
+                          r"grasp\w*|motor experts?|autonomous driving|model predictive control|"
+                          r"motor control|action planning|policy control)\b", text)):
+        flags.append("world-control")
     return flags
 
 

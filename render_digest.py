@@ -8,7 +8,7 @@ import tempfile
 from datetime import date
 from html import unescape
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 
 from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, reconcile, validate_review
@@ -298,7 +298,7 @@ def archive_search_entries(directory):
     return entries
 
 
-def main(expected_latest=None):
+def main(expected_latest=None, *, linked_figures=False):
     topics = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))
     for label in topics.values():
         bilingual(label)
@@ -356,6 +356,13 @@ def main(expected_latest=None):
             -date.fromisoformat(item["published"]).toordinal(),
             item["id"],
         ))
+    if linked_figures:
+        # Keep validation identical to offline builds, then link the checked assets.
+        for collection in editions + guides:
+            for item in collection["items"]:
+                for visual in item.get("visuals", []):
+                    if visual["kind"] == "image":
+                        visual["image_data"] = "figures/" + quote(visual["asset"])
     template = (ROOT / "digest.html.template").read_text(encoding="utf-8")
     html = template
     archive = archive_search_entries(ROOT / "reports")
@@ -385,4 +392,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expect-latest", type=date.fromisoformat, metavar="YYYY-MM-DD",
                         help="require this edition to be the default before replacing the reader")
-    main(parser.parse_args().expect_latest)
+    parser.add_argument("--linked-figures", action="store_true",
+                        help="link bundled images in figures/ for a smaller Pages build")
+    args = parser.parse_args()
+    main(args.expect_latest, linked_figures=args.linked_figures)

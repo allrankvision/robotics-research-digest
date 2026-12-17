@@ -16,7 +16,11 @@ class DailyReviewTests(unittest.TestCase):
     def test_replay(self):
         validate_screening(self.record, self.ledger)
         validate_review(self.record, self.edition)
-        self.assertEqual(len(self.pool), 22)
+        self.assertEqual(len(self.pool), 23)
+        self.assertEqual(self.pool["arxiv:2612.16041"]["decision"], "selected")
+        self.assertEqual(self.pool["arxiv:2612.24939"]["decision"], "lower_priority")
+        apexio = [c for c in self.record["candidates"] if c["work_id"] == "arxiv:2612.13810"]
+        self.assertEqual([c["decision"] for c in apexio], ["already_covered"])
         self.assertEqual(len(self.edition["items"]), 20)
         self.assertEqual(sum(len(c["origins"]) == 2 for c in self.pool.values()), 4)
 

@@ -26,6 +26,6 @@ With Python 3.9 or later, run the following from the repository root.
 python3 render_digest.py
 ```
 
-The renderer validates `editions/`, `discovery/`, `guides/`, `topics.json`, and referenced assets in `figures/` before replacing the self-contained reader. To rebuild the historical HTML archive, run `python3 scripts/build_archive.py`.
+The renderer validates `editions/`, `discovery/`, `guides/`, `topics.json`, and referenced assets in `figures/` before replacing the self-contained reader. For a smaller GitHub Pages build, run `python3 render_digest.py --linked-figures` and keep the tracked `figures/` directory beside `index.html`. Run the default command to embed those assets for single-file use. To rebuild the historical HTML archive, run `python3 scripts/build_archive.py`.
 
 [WORKFLOW.md](WORKFLOW.md) covers source discovery, evidence checks, bilingual writing, figure reuse, deduplication, scoring, and same-day retries. The daily 09:00 Asia/Shanghai schedule is managed in Codex desktop. To recreate it, open a chat in a checkout and schedule the daily workflow described there.

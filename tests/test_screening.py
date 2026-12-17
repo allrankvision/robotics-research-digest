@@ -3,10 +3,37 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.screen_world_models import ROOT, read_feed, signals, validate_screening
+from scripts.screen_world_models import ROOT, control_query, read_feed, signals, validate_screening
 
 
 class ScreeningTests(unittest.TestCase):
+    def test_independent_control_signals(self):
+        for text, signal, term in [
+            ("General-purpose humanoid autonomy", "humanoid", "humanoid"),
+            ("An embodied agent harness for tool use", "harness", "agent harness"),
+            ("Whole‑body control with motor experts", "motor", "motor experts"),
+            ("World-model planning for robots", "world-control", "world-model"),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual(signals(text), [signal])
+                self.assertIn(f'all:"{term}"', control_query())
+        self.assertFalse(signals("A test harness for financial planning with world models"))
+
+    def test_bodyharness_replay_requires_decision(self):
+        text = ("BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy. "
+                "A two-level framework uses motor experts for whole-body tasks and "
+                "a world model for planning.")
+        key = "arxiv:2612.16041"
+        ledger = json.loads((ROOT / "screening/2026-12-17.json").read_text())
+        self.assertEqual(set(signals(text)), {"humanoid", "harness", "motor", "world-control"})
+        self.assertEqual(sorted(signals(text)), ledger["review"][key]["signals"])
+        self.assertIn(key, ledger["scans"]["RO-rolling"]["flagged"])
+        record = json.loads((ROOT / "discovery/2026-12-17.json").read_text())
+        validate_screening(record, ledger)
+        record["candidates"] = [c for c in record["candidates"] if c["work_id"] != key]
+        with self.assertRaisesRegex(ValueError, key):
+            validate_screening(record, ledger)
+
     def setUp(self):
         self.record, self.ledger = [
             json.loads((ROOT / name / "2026-12-13.json").read_text(encoding="utf-8"))

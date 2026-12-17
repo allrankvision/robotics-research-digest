@@ -2,8 +2,8 @@
   "date": "2026-12-17",
   "window_start": "2026-11-27",
   "intro": {
-    "en": "A robot can learn where an object was and fail when it moves. Today’s 19 papers and one simulator release examine what survives changes in contact, timing and surroundings. We reviewed 22 distinct works.",
-    "zh": "机器人可能记住了物体的位置，物体一挪就会失败。今天复评 22 项研究，选出 19 篇论文和 1 项仿真器更新，关注接触、时序和环境改变后还能保留哪些能力。"
+    "en": "A robot can learn where an object was and fail when it moves. Today’s 19 papers and one simulator release examine what survives changes in contact, timing and surroundings. We reviewed 23 distinct works.",
+    "zh": "机器人可能记住了物体的位置，物体一挪就会失败。今天复评 23 项研究，选出 19 篇论文和 1 项仿真器更新，关注接触、时序和环境改变后还能保留哪些能力。"
   },
   "briefing": [
     {
@@ -59,8 +59,8 @@
         "zh": "何时预测，何时重新观测"
       },
       "summary": {
-        "en": "WM-Horizon counted calls on a robot. CoFa-Plan timed the first planning call in simulation. These costs matter at different stages of a rollout.",
-        "zh": "WM-Horizon 统计真机调用次数，CoFa-Plan 计量仿真首次规划时延。两者对应执行中的不同开销。"
+        "en": "BodyHarness previews actions before execution. WM-Horizon counts calls on hardware, while CoFa-Plan times the first planning call in simulation.",
+        "zh": "BodyHarness 在执行前预演动作，WM-Horizon 统计真机调用次数，CoFa-Plan 计量仿真首次规划时延。"
       },
       "links": [
         {
@@ -90,6 +90,13 @@
             "en": "HWM-0",
             "zh": "HWM-0"
           }
+        },
+        {
+          "id": "arxiv:2612.16041",
+          "label": {
+            "en": "BodyHarness",
+            "zh": "BodyHarness"
+          }
         }
       ]
     },
@@ -115,13 +122,6 @@
           "label": {
             "en": "SPC",
             "zh": "SPC"
-          }
-        },
-        {
-          "id": "arxiv:2612.24939",
-          "label": {
-            "en": "RehearseBot",
-            "zh": "RehearseBot"
           }
         },
         {
@@ -3811,187 +3811,200 @@
       }
     },
     {
-      "id": "arxiv:2612.24939",
+      "id": "arxiv:2612.16041",
       "type": "paper",
-      "published": "2026-12-16",
+      "published": "2026-12-10",
+      "byline": "Zhen Yang et al. · arXiv v2",
       "title": {
-        "en": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation",
-        "zh": "RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation"
+        "en": "BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy",
+        "zh": "BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy"
       },
-      "byline": "Jixin Yan, Simon Sinong Zhan, Yiyan Peng et al. · arXiv v1",
+      "summary": {
+        "en": "A humanoid completed 34 of 40 physical trials using a visual planner and specialized motor policies.",
+        "zh": "视觉规划器调度专门的运动策略，人形机器人在 40 次真机试验中成功 34 次。"
+      },
+      "problem": {
+        "en": "Picking an object off the ground requires choosing a target, maintaining balance and timing a grasp. Can a pretrained visual planner reuse a small set of motor skills across tasks without retraining the entire system for each one?",
+        "zh": "从地面捡起物体时，机器人要先选对目标，再保持平衡并抓准时机。换成取物递送或双手捡球，能否让视觉规划器重新组合已有动作技能，减少每项任务都要重新训练的部分？"
+      },
+      "method": {
+        "en": "A vision-language model splits instructions into subgoals and calls motor experts that share a controller with task-specific adapters. A differentiable world model supplies training rollouts. For precise subtasks it also previews a proposed motion so the planner can adjust motor tokens before execution.",
+        "zh": "视觉语言模型把指令拆成子目标，调用共享控制器的运动专家。每种技能只需训练相应的适配模块，可微世界模型提供训练轨迹。遇到精细操作时，规划器还可以先查看模拟动作，再修改部分动作编码后执行。"
+      },
+      "outcome": {
+        "en": "The physical robot completed all ten handovers and eight of ten trials on each other task. In simulation, 96.7% refers to zero-shot bend-and-pick alone (29/30). The five SIMPLE tasks together yielded 149/150.",
+        "zh": "按第二版更正后的表 1，真机递物 10 次全成功，另外三项各成功 8 次，总计 34/40。仿真中的 96.7% 对应零样本弯腰拾取（29/30），五项 SIMPLE 任务合计为 149/150。"
+      },
+      "caveat": {
+        "en": "Starting poses and targets varied, but a single failure changes a task rate by ten percentage points. The reported 100 A800 GPU-hours cover motor experts. Estimating total cost requires accounting for the pretrained planner, and isolating preview gains requires paired physical trials with preview disabled.",
+        "zh": "试验改变了起始姿态和目标位置，但每项只做十次，一次失误就会改变十个百分点。论文报告的 100 个 A800 GPU 小时仅覆盖运动专家训练，估算总成本还要计入预训练规划器。要判断预演贡献了多少，还需在相同真机条件下关闭预演做对照。"
+      },
       "topics": [
-        "simulation",
-        "embodied-reasoning",
-        "manipulation"
+        "humanoids",
+        "manipulation",
+        "robot-models",
+        "world-models"
       ],
       "sources": [
         {
-          "url": "https://arxiv.org/html/2612.24939v1",
+          "url": "https://arxiv.org/html/2612.16041v2",
           "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
+            "en": "Paper v2 and affiliations",
+            "zh": "第二版论文与机构"
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.24939v1#S0.F1",
+          "url": "https://arxiv.org/html/2612.16041v2#S3.F2",
           "label": {
-            "en": "Original visual",
-            "zh": "原始图示"
+            "en": "Original figure",
+            "zh": "作者原图"
           }
         },
         {
-          "url": "https://arxiv.org/html/2612.24939v1#S4.T2",
+          "url": "https://arxiv.org/html/2612.16041v2#S4.T1",
           "label": {
-            "en": "Published results",
-            "zh": "原文结果"
+            "en": "Results",
+            "zh": "实验结果"
           }
         },
         {
-          "url": "https://arxiv.org/abs/2612.24939v1",
+          "url": "https://arxiv.org/abs/2612.16041",
           "label": {
-            "en": "Submission and version",
-            "zh": "投稿与版本"
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16041v2#S4.T2",
+          "label": {
+            "en": "Simulation results",
+            "zh": "仿真结果"
           }
         }
       ],
-      "affiliations": {
-        "source": 0,
-        "organizations": [
-          {
-            "en": "Northwestern University",
-            "zh": "美国西北大学"
-          }
-        ]
-      },
       "visuals": [
         {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16041v2/framework.png",
           "title": {
-            "en": "Figure 1 · Testing a program before acting",
-            "zh": "图 1 · 在执行前测试程序"
+            "en": "Figure 2 · BodyHarness",
+            "zh": "图 2 · BodyHarness"
           },
           "caption": {
-            "en": "The agent uses the rehearsal outcome to revise a proposed program.",
-            "zh": "智能体根据预演结果修改待执行程序。"
+            "en": "The planner selects a skill and previews precise motions in a learned world model.",
+            "zh": "规划器选择动作技能，需要精确操作时先用世界模型预演。"
           },
-          "source": 1,
-          "kind": "image",
-          "asset": "arxiv-2612-24939-v1-f1.png",
           "alt": {
-            "en": "The agent uses the rehearsal outcome to revise a proposed program.",
-            "zh": "智能体根据预演结果修改待执行程序。"
+            "en": "The planner selects a skill and previews precise motions in a learned world model.",
+            "zh": "规划器选择动作技能，需要精确操作时先用世界模型预演。"
           },
           "credit": {
-            "en": "Jixin Yan, Simon Sinong Zhan, Yiyan Peng et al. · arXiv v1 · Figure 1",
-            "zh": "Jixin Yan, Simon Sinong Zhan, Yiyan Peng et al. · arXiv v1 · 图 1"
-          },
-          "license": "https://creativecommons.org/licenses/by/4.0/"
+            "en": "Zhen Yang et al. · arXiv v2",
+            "zh": "Zhen Yang et al. · arXiv v2"
+          }
         },
         {
           "kind": "table",
           "source": 2,
           "title": {
-            "en": "Table 2 · Full-task success (%)",
-            "zh": "表 2 · 完整任务成功率（%）"
+            "en": "Reported results",
+            "zh": "原文评测结果"
           },
           "caption": {
-            "en": "Success columns only. Four tasks per benchmark and five trials per task for these methods.",
-            "zh": "仅节选成功率。每个基准四项任务，所列方法每项测试五次。"
+            "en": "Table I, v2 corrected December 12. Ten physical trials per task.",
+            "zh": "12 月 12 日修订版表 1，真机每项十次。"
           },
           "row_heading": {
-            "en": "Variant",
-            "zh": "方法"
+            "en": "Physical task",
+            "zh": "真机任务"
           },
           "columns": [
             {
-              "en": "RoboDojo",
-              "zh": "RoboDojo"
-            },
-            {
-              "en": "RoboLab",
-              "zh": "RoboLab"
-            },
-            {
-              "en": "Overall",
-              "zh": "总体"
+              "en": "Completed / attempted (success rate)",
+              "zh": "成功次数 / 尝试次数（成功率）"
             }
           ],
           "rows": [
             {
               "label": {
-                "en": "GPT-as-Policy",
-                "zh": "GPT-as-Policy"
+                "en": "Squat and pick",
+                "zh": "下蹲拾取"
               },
               "values": [
-                "55.0",
-                "25.0",
-                "40.0"
+                "8/10 (80%)"
               ]
             },
             {
               "label": {
-                "en": "RehearseBot",
-                "zh": "RehearseBot"
+                "en": "Fetch and deliver",
+                "zh": "取物递送"
               },
               "values": [
-                "90.0",
-                "60.0",
-                "75.0"
+                "8/10 (80%)"
               ]
             },
             {
               "label": {
-                "en": "No sandbox",
-                "zh": "无预演"
+                "en": "Handover",
+                "zh": "递物"
               },
               "values": [
-                "80.0",
-                "60.0",
-                "70.0"
+                "10/10 (100%)"
               ]
             },
             {
               "label": {
-                "en": "No formal specification",
-                "zh": "无形式化规范"
+                "en": "Bimanual ball pickup",
+                "zh": "双手捡球"
               },
               "values": [
-                "70.0",
-                "40.0",
-                "55.0"
+                "8/10 (80%)"
+              ]
+            },
+            {
+              "label": {
+                "en": "Overall",
+                "zh": "合计"
+              },
+              "values": [
+                "34/40 (85%)"
               ]
             }
           ]
         }
       ],
-      "summary": {
-        "en": "RehearseBot completed 75% of simulated long-horizon tasks. Removing rehearsal left 70%, while removing the formal task specification left 55%.",
-        "zh": "RehearseBot 在长程仿真任务中成功率为 75%。去掉预演后为 70%，去掉形式化任务规范后为 55%。"
-      },
-      "problem": {
-        "en": "A robot that tests every generated program by acting may need repeated resets before it finishes a task.",
-        "zh": "机器人如果靠实际执行来测试每段程序，可能要多次复位才能完成任务。"
-      },
-      "method": {
-        "en": "The agent rebuilds observed objects in a physics simulator. It rehearses programs and checks the outcomes against explicit task conditions before execution.",
-        "zh": "智能体在物理仿真器中重建观测到的物体，先预演程序并按明确任务条件检查结果，再执行动作。"
-      },
-      "outcome": {
-        "en": "Across 40 paired episodes, rehearsal cut executed attempts per completed subtask from 3.07 to 2.23. GPT-as-Policy completed 40% of long-horizon tasks.",
-        "zh": "在 40 个配对回合中，预演让每完成一个子任务所需的执行次数从 3.07 降至 2.23。GPT-as-Policy 的长程任务成功率为 40%。"
-      },
-      "caveat": {
-        "en": "The experiments use simulated environments. The success gap cannot establish a reduction in physical incidents.",
-        "zh": "实验采用仿真环境，不能依据成功率差异推算真机事故减少的幅度。"
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "The Chinese University of Hong Kong, Shenzhen",
+            "zh": "香港中文大学（深圳）"
+          },
+          {
+            "en": "DexForce Technology Co., Ltd.",
+            "zh": "跨维智能"
+          },
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "Harbin Institute of Technology, Shenzhen",
+            "zh": "哈尔滨工业大学（深圳）"
+          }
+        ],
+        "source": 0
       },
       "rating": {
-        "evidence": 3,
+        "evidence": 4,
         "contribution": 4,
-        "relevance": 4,
+        "relevance": 5,
         "rationale": {
-          "en": "Removing individual components clarifies what drives success. Five runs per task make small differences uncertain.",
-          "zh": "逐项消融帮助定位收益来源，每项五次运行限制了小差异的解释力。"
+          "en": "Physical task counts and simulation tests support skill reuse. Limited repeats constrain precision.",
+          "zh": "真机分项计数与仿真测试支持技能复用，重复次数限制了估计精度。"
         }
-      }
+      },
+      "backfill": "reader"
     }
   ]
 }

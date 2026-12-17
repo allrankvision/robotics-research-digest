@@ -16,6 +16,8 @@ Publish only on an explicit request for that issue. Recheck the remote head, rec
 
 ## Unified daily review
 
+For a smaller public build, use `python3 render_digest.py --expect-latest YYYY-MM-DD --linked-figures`. Verify each referenced asset is tracked in `figures/` and served by Pages. Keep the default embedded build for single-file offline use.
+
 Apply these steps before the final selection. Use the December 17, 2026 JSON files as the first complete example.
 
 1. Read the full cs.RO announcement list including new submissions, cross-lists and replacements. Record the three counts and review the titles and abstracts. Check a broad 21-day robotics window for manipulation, contact, sensing, RL, control, locomotion, navigation, hardware, simulators, datasets and benchmarks. Keep this pass independent of the five-category world-model checks below. Review reader requests, pending candidates and overflow from previous days.
@@ -77,6 +79,19 @@ Include work outside cs.RO when its evaluation measures a concrete capability us
 4. Before publishing a new issue, confirm that both coverage entries are present. During a same-day backfill, add the verified work and reconcile its candidate record using the coverage actually checked. SWM2 (`2612.05086`, primary cs.CV and cross-listed in cs.LG) is a check case for the category and keyword coverage.
 
 ## Screening reconciliation before selection
+
+### Mandatory robotics review from 2026-12-17
+
+For every new search, append the output of `python3 -c 'from scripts.screen_world_models import control_query; print(control_query())'` with OR **inside** the existing keyword group for all five categories and both windows. Keep the category and submission dates outside that group. Search the Chinese terms below separately on project and lab sites. For a same-day replay, distinguish rescoring saved feeds from actually expanding the search. Record the exact URLs and any unsearched alternatives.
+
+| Signal | Review focus | Chinese search terms |
+|---|---|---|
+| `humanoid` | Humanoid autonomy, whole-body tasks and loco-manipulation | 人形机器人自主操作、移动操作 |
+| `harness` | Embodied agent harnesses, hierarchical planning and skill orchestration | 具身智能体架构、分层控制、技能调度 |
+| `motor` | Whole-body control, motor experts and motion policies | 全身控制、运动专家、全身运动策略 |
+| `world-control` | World models used to plan, preview or correct robot actions | 世界模型辅助规划、动作预演、预测控制 |
+
+One matching signal requires a decision even when no twin or shared-state term occurs. Keep all matching signals per canonical ID. Check prior coverage and the latest version, particularly corrected tables and trial counts. Resolve missing evidence as `pending_verification` with a specific next check. Score verified eligible works with the same rubric and retain rejected decisions. No signal earns ranking points. Replay BodyHarness (`2612.16041v2`) as a four-signal regression case and Apexio (`2612.13810`, December 11) as a prior-coverage check.
 
 For every edition from 2026-12-13, use the full Atom responses for the daily overlap and the rolling 21 days in cs.CV, cs.LG, cs.RO, cs.AI and cs.GR. Include the world-model and geometry alternatives above plus digital twin, shared state, persistent memory, cross-agent consistency and multi-agent video generation in the title/abstract searches. Search Chinese equivalents separately. Keep the independent listing and release checks. Never require “robot” for shared-world research.
 

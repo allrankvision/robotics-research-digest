@@ -176,11 +176,13 @@
         "https://raw.githubusercontent.com/allrankvision/robotics-research-digest/main/WATCHLIST.md",
         "https://arxiv.org/abs/2612.06124",
         "https://arxiv.org/abs/2612.08809",
-        "https://arxiv.org/abs/2611.05155"
+        "https://arxiv.org/abs/2611.05155",
+        "https://arxiv.org/html/2612.16041v2",
+        "https://arxiv.org/html/2612.13810v1"
       ],
       "note": {
-        "en": "Van Gool still matches several works. No new nominations.",
-        "zh": "Van Gool 仍对应多篇，未见新提名。"
+        "en": "BodyHarness v2 added. Apexio already covered. Van Gool remains ambiguous.",
+        "zh": "补录 BodyHarness 第二版。Apexio 已收录，Van Gool 仍待确认。"
       }
     },
     {
@@ -2969,10 +2971,10 @@
         "embodied-reasoning",
         "manipulation"
       ],
-      "decision": "selected",
+      "decision": "lower_priority",
       "reason": {
-        "en": "Removing individual components clarifies what drives success. Five runs per task make small differences uncertain.",
-        "zh": "逐项消融帮助定位收益来源，每项五次运行限制了小差异的解释力。"
+        "en": "Ranked below the top 20 at 70 points. Five simulated runs per task leave small differences uncertain.",
+        "zh": "复评得 70 分，未进入前 20。每项仅五次仿真，难以判断小幅差异。"
       },
       "rating": {
         "evidence": 3,
@@ -3427,11 +3429,3120 @@
         "en": "Article appeared before the window.",
         "zh": "博文早于窗口。"
       }
+    },
+    {
+      "id": "arxiv:2612.16041",
+      "work_id": "arxiv:2612.16041",
+      "title": "BodyHarness: An Efficient Path Toward General-Purpose Humanoid Autonomy",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/html/2612.16041v2",
+      "channels": [
+        "arxiv",
+        "reader"
+      ],
+      "topics": [
+        "humanoids",
+        "manipulation",
+        "robot-models",
+        "world-models"
+      ],
+      "decision": "selected",
+      "reason": {
+        "en": "Physical task counts and simulation tests support skill reuse. Limited repeats constrain precision.",
+        "zh": "真机分项计数与仿真测试支持技能复用，重复次数限制了估计精度。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical task counts and simulation tests support skill reuse. Limited repeats constrain precision.",
+          "zh": "真机分项计数与仿真测试支持技能复用，重复次数限制了估计精度。"
+        },
+        "total": 84
+      },
+      "origins": [
+        "reader"
+      ],
+      "lab_matches": []
+    },
+    {
+      "id": "arxiv:2612.13810",
+      "work_id": "arxiv:2612.13810",
+      "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/html/2612.13810v1",
+      "channels": [
+        "reader"
+      ],
+      "topics": [
+        "robot-models",
+        "manipulation"
+      ],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Apexio was covered December 11. No new version found.",
+        "zh": "Apexio 已在 12 月 11 日收录，未发现新版本。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24999",
+      "work_id": "arxiv:2612.24999",
+      "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24999",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23371",
+      "work_id": "arxiv:2612.23371",
+      "title": "Rollout or Routine? A Frozen V-JEPA Predictor versus Workflow Priors for Surgical Step Anticipation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23371",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22772",
+      "work_id": "arxiv:2612.22772",
+      "title": "Direct Text-Driven Humanoid Control as Motion Diffusion",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22772",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22746",
+      "work_id": "arxiv:2612.22746",
+      "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22746",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22658",
+      "work_id": "arxiv:2612.22658",
+      "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22658",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22137",
+      "work_id": "arxiv:2612.22137",
+      "title": "GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22137",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.21654",
+      "work_id": "arxiv:2612.21654",
+      "title": "WAMU: Understanding How World Action Models Use Video Representations to Generalize",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21654",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19747",
+      "work_id": "arxiv:2612.19747",
+      "title": "ForensicWorld: A Residual World Model of Authentic Imaging for Generalizable Image Manipulation Localization",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19747",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.19314",
+      "work_id": "arxiv:2612.19314",
+      "title": "Robotic Reward-R1: RL-Based Reward Model Training for World-Model-Driven VLA Policy",
+      "published": "2026-12-12",
+      "primary_url": "https://arxiv.org/abs/2612.19314",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18449",
+      "work_id": "arxiv:2612.18449",
+      "title": "Fast Inference, Better Generalization: Region-Aware Supervision for World Action Models",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18449",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17132",
+      "work_id": "arxiv:2612.17132",
+      "title": "Real-Time VLAs with World Model Foresight",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17132",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered in 2026-12-12.",
+        "zh": "已收录于 2026-12-12。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16972",
+      "work_id": "arxiv:2612.16972",
+      "title": "Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16972",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16244",
+      "work_id": "arxiv:2612.16244",
+      "title": "Learning Latent Skills for Hierarchical World Models",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16244",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15277",
+      "work_id": "arxiv:2612.15277",
+      "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15277",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15208",
+      "work_id": "arxiv:2612.15208",
+      "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15208",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15199",
+      "work_id": "arxiv:2612.15199",
+      "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15199",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13611",
+      "work_id": "arxiv:2612.13611",
+      "title": "VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13611",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13258",
+      "work_id": "arxiv:2612.13258",
+      "title": "WorldAA: A Unified Framework for World Model Evaluation and Capability Analysis",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13258",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13170",
+      "work_id": "arxiv:2612.13170",
+      "title": "ActRefiner: Spatially Grounded Action Conditioning for Precise Action Following in World Models",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13170",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13168",
+      "work_id": "arxiv:2612.13168",
+      "title": "WorldRehearsal: A Training-Free Agent System for Control and Memory in Video World Models",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13168",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12541",
+      "work_id": "arxiv:2612.12541",
+      "title": "DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12541",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12429",
+      "work_id": "arxiv:2612.12429",
+      "title": "Contact as a Unified World-Model Interface for Humanoid Whole-Body Interaction",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12429",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11656",
+      "work_id": "arxiv:2612.11656",
+      "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11656",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11224",
+      "work_id": "arxiv:2612.11224",
+      "title": "Peekaboo: Visibility-Adaptive World-Action Models for Occlusion-Robust UAV Tracking",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11224",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11851",
+      "work_id": "arxiv:2612.11851",
+      "title": "WorldTruth: Benchmarking Failure Fidelity in Robotic World Models",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11851",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered in 2026-12-12.",
+        "zh": "已收录于 2026-12-12。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09138",
+      "work_id": "arxiv:2612.09138",
+      "title": "THING: Driving Frozen Vision-Based Robot Policies by Active Touch",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09138",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08790",
+      "work_id": "arxiv:2612.08790",
+      "title": "PhotoKoopman-ODE: Photometrically Calibrated Dual-Scale 3D Gaussian World Models for Causal Future Forecasting",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08790",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08782",
+      "work_id": "arxiv:2612.08782",
+      "title": "TASC: Trajectory-Aware Spatiotemporally Coherent Scene Evolution in Plan-Conditioned Driving World Models",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08782",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08607",
+      "work_id": "arxiv:2612.08607",
+      "title": "What-If Weights: Adapting a Frozen World Model to Physical Faults with a Few Dials",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08607",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08574",
+      "work_id": "arxiv:2612.08574",
+      "title": "Dynamic Airspace: A Benchmark for 4D Semantic Occupancy Generation for UAV",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08574",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08479",
+      "work_id": "arxiv:2612.08479",
+      "title": "World-P$^3$: Plan, Place, and Prompt for Entity-Consistent World Video Generation",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08479",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07941",
+      "work_id": "arxiv:2612.07941",
+      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.07941",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07837",
+      "work_id": "arxiv:2612.07837",
+      "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.07837",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07090",
+      "work_id": "arxiv:2612.07090",
+      "title": "MaD-WAM: Unified Masked Discrete World-Action Modeling",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07090",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07009",
+      "work_id": "arxiv:2612.07009",
+      "title": "Being Before Seeing: Persistent Video Worlds on Geometric Scaffolds",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07009",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06637",
+      "work_id": "arxiv:2612.06637",
+      "title": "Efficient Latent Planning with Pretrained Encoders",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06637",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06297",
+      "work_id": "arxiv:2612.06297",
+      "title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06297",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered in 2026-12-12.",
+        "zh": "已收录于 2026-12-12。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05971",
+      "work_id": "arxiv:2612.05971",
+      "title": "Next-WAM: Any-to-any World Action Model for Robotic Manipulation",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05971",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05803",
+      "work_id": "arxiv:2612.05803",
+      "title": "Cosmos as a Few-Shot Robot Learner",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05803",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05396",
+      "work_id": "arxiv:2612.05396",
+      "title": "WBench-Long: Benchmarking Interactive World Models from Minute to Hour",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05396",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05187",
+      "work_id": "arxiv:2612.05187",
+      "title": "Why Reconstruction Hurts Driving: Minimal Sufficient World-Action Models via Action-Sensitive Bisimulation Flow Matching",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05187",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05027",
+      "work_id": "arxiv:2612.05027",
+      "title": "PEACH: Grasping Fast, Accelerating Objects with a VLA and High-Speed Vision",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05027",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04135",
+      "work_id": "arxiv:2612.04135",
+      "title": "Behavioral Hijacking of World Models",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04135",
+      "channels": [
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04116",
+      "work_id": "arxiv:2612.04116",
+      "title": "JudgeJEPA: Outcome-Aware Latent World Modeling via Group-Relative Feedback",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04116",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03827",
+      "work_id": "arxiv:2612.03827",
+      "title": "Action from a Reference Image",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03827",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03768",
+      "work_id": "arxiv:2612.03768",
+      "title": "Action-aware visual steering for world-action models",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03768",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03212",
+      "work_id": "arxiv:2612.03212",
+      "title": "Not Where You Think: Which Steps Matter to Robot Policies",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03212",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03100",
+      "work_id": "arxiv:2612.03100",
+      "title": "WAVE-Nav: Weather-Aware Visual Forecasting for UAV Object Navigation",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03100",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02078",
+      "work_id": "arxiv:2612.02078",
+      "title": "SpeedWAM: Motion-Aware Adaptive Speed Control for Robot Manipulation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.02078",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01879",
+      "work_id": "arxiv:2612.01879",
+      "title": "Control Trajectory Learning for World Action Models via Hierarchical Action-Structured Predictive Alignment",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01879",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01672",
+      "work_id": "arxiv:2612.01672",
+      "title": "AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01672",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01651",
+      "work_id": "arxiv:2612.01651",
+      "title": "World Models on Segmentation Features enable Mask-Guided Planning",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01651",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01411",
+      "work_id": "arxiv:2612.01411",
+      "title": "DexUnity: Towards Unified Cross-Embodiment World Models for Dexterous Manipulation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01411",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01237",
+      "work_id": "arxiv:2612.01237",
+      "title": "ShiftWM-Bench: Planning with Frozen Latent World Models under Hidden Within-Episode Dynamics Shifts",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01237",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01211",
+      "work_id": "arxiv:2612.01211",
+      "title": "FaB-Fly: Foresight and Backtracking for Aerial Vision-and-Language Navigation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01211",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00716",
+      "work_id": "arxiv:2612.00716",
+      "title": "EvoGauss: A Multimodal Structured Gaussian Evolution World Model For Occupancy Forecasting and Planning",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00716",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41903",
+      "work_id": "arxiv:2611.41903",
+      "title": "LoopCA: Joint Embodied 4D World Modeling with Looped Computation and Aligned Camera-Action Control",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41903",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41827",
+      "work_id": "arxiv:2611.41827",
+      "title": "Reciprocal World Models: Mutual Refinement of Planning and Imagination",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41827",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41729",
+      "work_id": "arxiv:2611.41729",
+      "title": "Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41729",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41027",
+      "work_id": "arxiv:2611.41027",
+      "title": "Reading Uncertainty from Frozen World Models for Visual Planning",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41027",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40749",
+      "work_id": "arxiv:2611.40749",
+      "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40749",
+      "channels": [
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39342",
+      "work_id": "arxiv:2611.39342",
+      "title": "Recursive Self-Models for Efficient and Long-Horizon JEPA Planning",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39342",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38699",
+      "work_id": "arxiv:2611.38699",
+      "title": "DexWM-Bench: Evaluating Fine-Grained Control and Interaction Fidelity for Dexterous World Models",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38699",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38496",
+      "work_id": "arxiv:2611.38496",
+      "title": "BFA-WAM: Bridging Future Motion and Robot Action Generation",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38496",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38195",
+      "work_id": "arxiv:2611.38195",
+      "title": "Contingency Planning with Latent World Models under Irreversible Outcomes",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38195",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37854",
+      "work_id": "arxiv:2611.37854",
+      "title": "ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.37854",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36535",
+      "work_id": "arxiv:2611.36535",
+      "title": "Peeled Depth as a Unified Action Interface for Dexterous World Models",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36535",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36413",
+      "work_id": "arxiv:2611.36413",
+      "title": "POINT: Robust Humanoid Tennis on Real-World Courts with Single-View Perception",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36413",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-cv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22962",
+      "work_id": "arxiv:2612.22962",
+      "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.22962",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22529",
+      "work_id": "arxiv:2612.22529",
+      "title": "I-HWM: Identifiable Phase Space for Hamiltonian World Models",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22529",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.21440",
+      "work_id": "arxiv:2612.21440",
+      "title": "WorldEdit: Agents Edit the Weights, a Differentiable World Model Checks and Refines Them",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21440",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20875",
+      "work_id": "arxiv:2612.20875",
+      "title": "Fast World Models Without Losing Sight of Objects",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20875",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20272",
+      "work_id": "arxiv:2612.20272",
+      "title": "Hierarchical Reinforcement Learning with Temporally-extended Latent Action World Models",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20272",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17733",
+      "work_id": "arxiv:2612.17733",
+      "title": "BodyFutures: Predictive Interoception for Preserving Future Action Capacity Under Self-Induced Degradation",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17733",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16207",
+      "work_id": "arxiv:2612.16207",
+      "title": "Emelia: An Exploration-Mastery-Distillation Loop for Generalizable Humanoid Locomanipulation",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16207",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12040",
+      "work_id": "arxiv:2612.12040",
+      "title": "Kinodynamic Motion Diffusion via Temporal-Difference Learning",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12040",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11873",
+      "work_id": "arxiv:2612.11873",
+      "title": "A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11873",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08628",
+      "work_id": "arxiv:2612.08628",
+      "title": "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08628",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07358",
+      "work_id": "arxiv:2612.07358",
+      "title": "ExAbs-JEPA: Learning Execution-Aware Abstractions for Hierarchical World Models",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07358",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.07204",
+      "work_id": "arxiv:2612.07204",
+      "title": "CS-WAM: Conformal Safety-Shielded Latent World-Action Models for Real-Time Out-of-Distribution Autonomous Driving",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.07204",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03051",
+      "work_id": "arxiv:2612.03051",
+      "title": "CONMAN: Steering LLM Agent Actions via Contrastive World Model Manipulation",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03051",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02446",
+      "work_id": "arxiv:2612.02446",
+      "title": "WASD: Writing Agents Steer Dreams",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.02446",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00711",
+      "work_id": "arxiv:2612.00711",
+      "title": "ReKAP: Residual Koopman Adaptation of Pretrained World Models",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00711",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40448",
+      "work_id": "arxiv:2611.40448",
+      "title": "Myodyssey: A Muscle-Driven Motion Generalist Trained through a Differentiable Musculoskeletal World Model",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40448",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40248",
+      "work_id": "arxiv:2611.40248",
+      "title": "Holosoma-Tracker: Open, Reproducible, and Deployable Humanoid Whole-body Tracking",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40248",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39194",
+      "work_id": "arxiv:2611.39194",
+      "title": "ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39194",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39073",
+      "work_id": "arxiv:2611.39073",
+      "title": "Fast Plasticity Recalibrates a Frozen World Model",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39073",
+      "channels": [
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38921",
+      "work_id": "arxiv:2611.38921",
+      "title": "Closed-form Action Projection for Constrained World Model Planning in Robotics",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38921",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38427",
+      "work_id": "arxiv:2611.38427",
+      "title": "Temporally Abstract Bisimulation in Learned World Models",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38427",
+      "channels": [
+        "arxiv",
+        "arxiv-world-models-lg"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24777",
+      "work_id": "arxiv:2612.24777",
+      "title": "Predicting Semantic Latents for Robust and Efficient World-Action Models",
+      "published": "2026-12-16",
+      "primary_url": "https://arxiv.org/abs/2612.24777",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24688",
+      "work_id": "arxiv:2612.24688",
+      "title": "Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24688",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24638",
+      "work_id": "arxiv:2612.24638",
+      "title": "Learning Motion Priors for Robust Human-Like Path-Conditioned Humanoid Whole-Body Control",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24638",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.24271",
+      "work_id": "arxiv:2612.24271",
+      "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.24271",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23913",
+      "work_id": "arxiv:2612.23913",
+      "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23913",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23828",
+      "work_id": "arxiv:2612.23828",
+      "title": "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23828",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23596",
+      "work_id": "arxiv:2612.23596",
+      "title": "Super Visual Mimic: Learning Perceptive Humanoid Control in Hours",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23596",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23185",
+      "work_id": "arxiv:2612.23185",
+      "title": "Human, Meta-Human, Humanoid: One Small Step Toward Scaling Whole-Body Dexterous Humanoid Data from Third-Person Videos",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23185",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.22331",
+      "work_id": "arxiv:2612.22331",
+      "title": "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.22331",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.21930",
+      "work_id": "arxiv:2612.21930",
+      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "published": "2026-12-14",
+      "primary_url": "https://arxiv.org/abs/2612.21930",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered in 2026-12-15.",
+        "zh": "已收录于 2026-12-15。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20826",
+      "work_id": "arxiv:2612.20826",
+      "title": "DuplexWAM: Memory Deserves Its Own Expert in World Action Models",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20826",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20225",
+      "work_id": "arxiv:2612.20225",
+      "title": "Deletion Tuning for JEPA World Models: Subtractive Adaptation for Robot Control",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20225",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.20149",
+      "work_id": "arxiv:2612.20149",
+      "title": "Planning Far by Imagining Near: Long-Horizon Control with Short-Horizon World Models",
+      "published": "2026-12-13",
+      "primary_url": "https://arxiv.org/abs/2612.20149",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18668",
+      "work_id": "arxiv:2612.18668",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18668",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18505",
+      "work_id": "arxiv:2612.18505",
+      "title": "SHADOW: Steering Generalist Humanoid Control through Terrain and Contact Gradients",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18505",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.18243",
+      "work_id": "arxiv:2612.18243",
+      "title": "Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.18243",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17692",
+      "work_id": "arxiv:2612.17692",
+      "title": "Fast-MOSAIC: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17692",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17317",
+      "work_id": "arxiv:2612.17317",
+      "title": "CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17317",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17206",
+      "work_id": "arxiv:2612.17206",
+      "title": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17206",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.17172",
+      "work_id": "arxiv:2612.17172",
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "published": "2026-12-11",
+      "primary_url": "https://arxiv.org/abs/2612.17172",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16392",
+      "work_id": "arxiv:2612.16392",
+      "title": "TrackBack: Improving Humanoid Motion Executability via Closed-Loop Execution Feedback",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16392",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.16256",
+      "work_id": "arxiv:2612.16256",
+      "title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.16256",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15228",
+      "work_id": "arxiv:2612.15228",
+      "title": "RoboExam: A Shared-Task Benchmark for Robotic Components and Systems",
+      "published": "2026-12-10",
+      "primary_url": "https://arxiv.org/abs/2612.15228",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.15177",
+      "work_id": "arxiv:2612.15177",
+      "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.15177",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.14899",
+      "work_id": "arxiv:2612.14899",
+      "title": "MT-RWM: A Multi-Terrain Robotic World Model for Sample-Efficient Training of Quadrupedal Locomotion Policies",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14899",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.14844",
+      "work_id": "arxiv:2612.14844",
+      "title": "PAD-WAM: Predict As Needed in World Action Model",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14844",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.14830",
+      "work_id": "arxiv:2612.14830",
+      "title": "CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.14830",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13857",
+      "work_id": "arxiv:2612.13857",
+      "title": "EgoExoWM: Agent-Environment Factorization for World Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13857",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13438",
+      "work_id": "arxiv:2612.13438",
+      "title": "LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models",
+      "published": "2026-12-09",
+      "primary_url": "https://arxiv.org/abs/2612.13438",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13239",
+      "work_id": "arxiv:2612.13239",
+      "title": "PhysGuide: Steering Robotic Actions through Active Physical Perception",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13239",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13193",
+      "work_id": "arxiv:2612.13193",
+      "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13193",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13192",
+      "work_id": "arxiv:2612.13192",
+      "title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13192",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13120",
+      "work_id": "arxiv:2612.13120",
+      "title": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.13120",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12812",
+      "work_id": "arxiv:2612.12812",
+      "title": "Integrating Symbolic and World Model Planning via Learned Abstraction and Concretization",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12812",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.12622",
+      "work_id": "arxiv:2612.12622",
+      "title": "MimicPhys: Execution-Aware Video Motion Capture for Humanoids with a Differentiable World Model",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.12622",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11705",
+      "work_id": "arxiv:2612.11705",
+      "title": "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11705",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11498",
+      "work_id": "arxiv:2612.11498",
+      "title": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11498",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11864",
+      "work_id": "arxiv:2612.11864",
+      "title": "Unified SE(3) Whole-Body Trajectory Optimization and Command-Adjustable Agile Motion Imitation for Wheeled-Quadruped Robots",
+      "published": "2026-12-08",
+      "primary_url": "https://arxiv.org/abs/2612.11864",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.11015",
+      "work_id": "arxiv:2612.11015",
+      "title": "W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.11015",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10741",
+      "work_id": "arxiv:2612.10741",
+      "title": "WE-Dream: Generalizable Humanoid World-Action Models with Latent-Action Pretraining and Routed Attention",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10741",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10550",
+      "work_id": "arxiv:2612.10550",
+      "title": "Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10550",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10326",
+      "work_id": "arxiv:2612.10326",
+      "title": "From Editable Task Rules to Robot Videos: A Spatiotemporal Code World Model",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10326",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10255",
+      "work_id": "arxiv:2612.10255",
+      "title": "Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10255",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10080",
+      "work_id": "arxiv:2612.10080",
+      "title": "PhysicalHarm: Safety Testing of Foundation Models for Robotics",
+      "published": "2026-12-07",
+      "primary_url": "https://arxiv.org/abs/2612.10080",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09718",
+      "work_id": "arxiv:2612.09718",
+      "title": "DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09718",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "already_covered",
+      "reason": {
+        "en": "Already covered in 2026-12-11.",
+        "zh": "已收录于 2026-12-11。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09601",
+      "work_id": "arxiv:2612.09601",
+      "title": "Physics-Aware Retargeting and Minute-Scale Motion Tracking on a Real Robot",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09601",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09437",
+      "work_id": "arxiv:2612.09437",
+      "title": "Hear the Contact: Retargeting Human Hand Motion and Sound to a Dexterous Robot Hand with an Acoustic World Model",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09437",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09104",
+      "work_id": "arxiv:2612.09104",
+      "title": "JEV-WAM: In-Context Learning from Human Ego Demonstrations",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09104",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08946",
+      "work_id": "arxiv:2612.08946",
+      "title": "$Δ$-Plan: World-Model Planning Before the Next Frame via Differential Solution Tracking",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08946",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.08301",
+      "work_id": "arxiv:2612.08301",
+      "title": "Action-Efficient Planning with Memory-Augmented Latent World Models",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.08301",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.10944",
+      "work_id": "arxiv:2612.10944",
+      "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+      "published": "2026-12-05",
+      "primary_url": "https://arxiv.org/abs/2612.10944",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.13773",
+      "work_id": "arxiv:2612.13773",
+      "title": "Contact-Centric Intelligence for Physical AI: Action-Dependent Perception, Embodied Learning, and Predictive Robotic Manipulation",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.13773",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06860",
+      "work_id": "arxiv:2612.06860",
+      "title": "SpecMotion: Toward Open-Ended Robot Motion Control",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06860",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06836",
+      "work_id": "arxiv:2612.06836",
+      "title": "$Φ$-WAM: A Latent World Action Model Conditioned on Control-Relevant Transitions for Vision-Language Manipulation",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06836",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06735",
+      "work_id": "arxiv:2612.06735",
+      "title": "World Model Predictive Safety Filtering",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06735",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06431",
+      "work_id": "arxiv:2612.06431",
+      "title": "$Ψ_{0.1}$: A Steerable Humanoid VLA Model for Long-Horizon Loco-Manipulation",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06431",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06159",
+      "work_id": "arxiv:2612.06159",
+      "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06159",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.06076",
+      "work_id": "arxiv:2612.06076",
+      "title": "Exploration through Splicing",
+      "published": "2026-12-04",
+      "primary_url": "https://arxiv.org/abs/2612.06076",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05318",
+      "work_id": "arxiv:2612.05318",
+      "title": "Taming First-Order Gradients in Differentiable World Models for Agile Humanoid Control",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05318",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05268",
+      "work_id": "arxiv:2612.05268",
+      "title": "CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05268",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.05002",
+      "work_id": "arxiv:2612.05002",
+      "title": "Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.05002",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04358",
+      "work_id": "arxiv:2612.04358",
+      "title": "SomaWAM: Learning How the Body Meets the World",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04358",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04352",
+      "work_id": "arxiv:2612.04352",
+      "title": "Praxis-1: From Video Pretraining to Robot Control",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04352",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.04330",
+      "work_id": "arxiv:2612.04330",
+      "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "published": "2026-12-03",
+      "primary_url": "https://arxiv.org/abs/2612.04330",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.02072",
+      "work_id": "arxiv:2612.02072",
+      "title": "CliffStop: How many steps do WAMs need?",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.02072",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01901",
+      "work_id": "arxiv:2612.01901",
+      "title": "CueBridge-WAM: Learning to Follow Human Demonstrations from Robot-Derived Task Contexts",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01901",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01869",
+      "work_id": "arxiv:2612.01869",
+      "title": "Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01869",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01845",
+      "work_id": "arxiv:2612.01845",
+      "title": "Anticipating Physical Consequences: Skill-Conditioned World Tokens for Robotic Manipulation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01845",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.01123",
+      "work_id": "arxiv:2612.01123",
+      "title": "DexIC: Dexterous Humanoid Agile Object Interaction Control and Skill Composition via World Models",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.01123",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00978",
+      "work_id": "arxiv:2612.00978",
+      "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00978",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00695",
+      "work_id": "arxiv:2612.00695",
+      "title": "Same Goal, Wrong Plan-Goal-Image Attacks on World-Model Planning",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00695",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00657",
+      "work_id": "arxiv:2612.00657",
+      "title": "Reciprocal World-Action Pretraining for Action-Only Control Across Embodiments",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00657",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.00517",
+      "work_id": "arxiv:2612.00517",
+      "title": "AdjointMimic: Hybrid Physics-Neural Adjoints for Generalizable Musculoskeletal Motion Imitation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2612.00517",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41757",
+      "work_id": "arxiv:2611.41757",
+      "title": "WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41757",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41697",
+      "work_id": "arxiv:2611.41697",
+      "title": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41697",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41658",
+      "work_id": "arxiv:2611.41658",
+      "title": "RAPID: Architecture-Agnostic Post-Training for Real-World Humanoid Manipulation",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41658",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41643",
+      "work_id": "arxiv:2611.41643",
+      "title": "HoloMotion-2 Technical Report",
+      "published": "2026-12-01",
+      "primary_url": "https://arxiv.org/abs/2611.41643",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2611.41351",
+      "work_id": "arxiv:2611.41351",
+      "title": "Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.41351",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40739",
+      "work_id": "arxiv:2611.40739",
+      "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40739",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40617",
+      "work_id": "arxiv:2611.40617",
+      "title": "Gravis: Embodied-Native Pretraining for Generalizable World Action Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40617",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.40497",
+      "work_id": "arxiv:2611.40497",
+      "title": "Slow-Feature Goal Scoring for Planning and Steering Manipulation Policies with World Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.40497",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39990",
+      "work_id": "arxiv:2611.39990",
+      "title": "Planning as Likelihood Evaluation: A Score-Based Theory of Joint-Embedding World Models",
+      "published": "2026-11-30",
+      "primary_url": "https://arxiv.org/abs/2611.39990",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39651",
+      "work_id": "arxiv:2611.39651",
+      "title": "DFM-WAM: Discrete Flow Matching World-Action Models from Pretraining to Post-Training",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39651",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39268",
+      "work_id": "arxiv:2611.39268",
+      "title": "A Case of Mistaken Identity: Repairing Consequence Identity in World Action Models",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39268",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.39018",
+      "work_id": "arxiv:2611.39018",
+      "title": "From Robot Execution Traces to Monitoring Graphs: Combining VLMs and LLMs for Interpretable Skill Monitoring",
+      "published": "2026-11-29",
+      "primary_url": "https://arxiv.org/abs/2611.39018",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.38748",
+      "work_id": "arxiv:2611.38748",
+      "title": "Nothing to Disagree About: Ensemble Disagreement as an Uncertainty Estimate in Frozen-Feature World Models",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.38748",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37674",
+      "work_id": "arxiv:2611.37674",
+      "title": "M-WAM: Motion-Centric World Action Model",
+      "published": "2026-11-28",
+      "primary_url": "https://arxiv.org/abs/2611.37674",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37632",
+      "work_id": "arxiv:2611.37632",
+      "title": "LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37632",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37450",
+      "work_id": "arxiv:2611.37450",
+      "title": "CMC-WAM: Causal Mechanism Coupling for World Action Models",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37450",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37173",
+      "work_id": "arxiv:2611.37173",
+      "title": "Imagination Needs the Right History: World-Action Models versus VLAs for Long-Horizon Dexterous Bimanual Manipulation",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37173",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.37025",
+      "work_id": "arxiv:2611.37025",
+      "title": "Predicting Body-Part Engagement for Humanoid Loco-Manipulation",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.37025",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.23869",
+      "work_id": "arxiv:2612.23869",
+      "title": "A trainable world-model environment platform for embodied animal simulation",
+      "published": "2026-12-15",
+      "primary_url": "https://arxiv.org/abs/2612.23869",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.09558",
+      "work_id": "arxiv:2612.09558",
+      "title": "SpikeWAM: Spike-Based World Action Model",
+      "published": "2026-12-06",
+      "primary_url": "https://arxiv.org/abs/2612.09558",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check autonomous execution and human intervention.",
+        "zh": "待核对自主执行范围及人工干预条件。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03548",
+      "work_id": "arxiv:2612.03548",
+      "title": "From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03548",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2612.03472",
+      "work_id": "arxiv:2612.03472",
+      "title": "World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution",
+      "published": "2026-12-02",
+      "primary_url": "https://arxiv.org/abs/2612.03472",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36881",
+      "work_id": "arxiv:2611.36881",
+      "title": "WorldOcc: A Real-Time Occupancy Simulator Towards Closed-Loop Evaluation with Diverse and Learnable Traffic Behaviors",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36881",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check whether forecasts inform actions and verify the closed-loop baseline.",
+        "zh": "待核查预测是否参与动作决策及闭环基线。"
+      }
+    },
+    {
+      "id": "arxiv:2611.36517",
+      "work_id": "arxiv:2611.36517",
+      "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+      "published": "2026-11-27",
+      "primary_url": "https://arxiv.org/abs/2611.36517",
+      "channels": [
+        "arxiv"
+      ],
+      "topics": [],
+      "decision": "pending_verification",
+      "reason": {
+        "en": "Check how skills are dispatched and evaluated on embodied tasks.",
+        "zh": "待核查技能调度及具身任务评测。"
+      }
     }
   ],
   "note": {
-    "en": "17 local and 9 GitHub entries share four papers. We scored all 22 distinct entries and published the top 20. The cutoff applies to the GitHub scans. See coverage for local windows.",
-    "zh": "本地 17 项与 GitHub 9 项重合 4 篇。逐项复评去重后的 22 项，刊登前 20 项。截止时间对应 GitHub 检索，本地时段见各渠道记录。"
+    "en": "17 local and 9 GitHub entries overlapped on four works. One reader addition brought the pool to 23. Replayed the ten saved feeds with four new signals, without expanding the original queries or advancing the cutoff.",
+    "zh": "本地 17 项与 GitHub 9 项重合 4 项，读者补录后复评 23 项，刊登前 20 项。新规则重放当日十组已保存的检索结果，未扩展原查询或推进截止时间。"
   },
   "cutoff": "2026-12-17T09:05:16+08:00",
   "review": {
@@ -3465,6 +6576,9 @@
         "arxiv:2612.25144",
         "arxiv:2612.24555",
         "arxiv:2612.23083"
+      ],
+      "reader": [
+        "arxiv:2612.16041"
       ]
     },
     "labs": {

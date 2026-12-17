@@ -33,6 +33,9 @@ Dates below are original arXiv v1 submission dates in Beijing time. / 下表的�
 
 ## Daily edition backfills / 日报补录
 
+- [BodyHarness](https://arxiv.org/abs/2612.16041v2) · Submitted 2026-12-10, nominated 2026-12-17 · [December 17 backfill with corrected v2 trials](index.html?edition=2026-12-17#research-arxiv%3A2612.16041)
+- [HY-Embodied-Apexio-1.0](https://arxiv.org/abs/2612.13810) · Rechecked 2026-12-17 · [Already covered December 11](index.html?edition=2026-12-11#research-arxiv%3A2612.13810)
+
 - [Twin-in-the-Loop](https://arxiv.org/abs/2612.13701) · Submitted 2026-12-09 (Beijing time), nominated 2026-12-13 · [2026-12-13 edition](index.html?edition=2026-12-13#research-arxiv%3A2612.13701)
 - [RoboLINE](https://arxiv.org/abs/2612.06297) · Submitted 2026-12-04 (Beijing time), nominated 2026-12-11 · [2026-12-12 edition](index.html?edition=2026-12-12#research-arxiv%3A2612.06297)
 - [Seoul World Model 2](https://arxiv.org/abs/2612.05086) · Submitted 2026-12-03 · [2026-12-11 edition](index.html?edition=2026-12-11#research-arxiv%3A2612.05086)
