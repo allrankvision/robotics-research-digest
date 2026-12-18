@@ -612,7 +612,11 @@
     document.title = guide ? `${heading} | ${ui.title}` : `${ui.title} | ${collection.date}`;
     document.getElementById("heading").textContent = heading;
     document.getElementById("edition-label").textContent = ui.edition;
-    document.getElementById("intro").textContent = t(collection.intro);
+    const intro = document.getElementById("intro");
+    intro.textContent = t(collection.intro);
+    const supplement = guides.find(entry => entry.supplement_to && entry.supplement_to === collection.date);
+    if (supplement) intro.append(" ", link({url: `?guide=${supplement.id}`}, t(supplement.title)));
+    if (guide?.supplement_to) intro.append(" ", link({url: `?edition=${guide.supplement_to}`}, guide.supplement_to));
     document.getElementById("window").hidden = Boolean(guide);
     document.getElementById("window").textContent = guide ? "" : `${ui.coverage} · ${collection.window_start} – ${collection.date}`;
     document.getElementById("archive-link").textContent = lang === "zh" ? "历史报告" : "Earlier reports";
@@ -691,7 +695,13 @@
   const requested = new URLSearchParams(location.search);
   const requestedEdition = requested.get("edition");
   if (editions.some(edition => edition.date === requestedEdition)) select.value = requestedEdition;
-  const requestedGuide = requested.get("guide");
+  // A card linked before same-day reconciliation may now be in the supplement.
+  const moved = location.hash && guides.find(guide => guide.supplement_to === select.value &&
+    guide.items.some(item => {
+      const id = "research-" + item.id;
+      return location.hash === "#" + id || location.hash === "#" + encodeURIComponent(id);
+    }));
+  const requestedGuide = requested.get("guide") || moved?.id;
   if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
   select.addEventListener("change", () => {
     activeTopic = "";

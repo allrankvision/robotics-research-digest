@@ -1,4 +1,7 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.daily_review import ROOT, canonical, read, reconcile, title_key, validate_review
 from scripts.screen_world_models import validate_screening
@@ -46,6 +49,19 @@ class DailyReviewTests(unittest.TestCase):
         self.pool["arxiv:2612.23083"]["work_id"] = "arxiv:2612.24864v1"
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             validate_review(self.record, self.edition)
+
+    def test_supplement_counts_only_on_later_days(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "editions").mkdir()
+            (root / "guides").mkdir()
+            item = {"id": "arxiv:2612.14377", "title": {"en": "A sample supplement paper"}}
+            guide = {"items": [item], "supplement_to": "2026-12-18"}
+            (root / "guides/supplement.json").write_text(json.dumps(guide))
+            for day in ("2026-12-18", "2026-12-19"):
+                (root / f"editions/{day}.json").write_text(json.dumps({"items": [item]}))
+                prior = reconcile(day, {"current": root})[item["id"]]["previous"]
+                self.assertEqual(prior, None if day == "2026-12-18" else "supplement")
 
     def test_unacknowledged_repeat(self):
         previous = reconcile(self.day, {"current": ROOT})

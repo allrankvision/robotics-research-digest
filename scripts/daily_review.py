@@ -36,7 +36,11 @@ def reconcile(day, roots):
                 continue
             log = root / "discovery" / path.name
             work = {c["id"]: c["work_id"] for c in read(log)["candidates"]} if daily and log.exists() else {}
-            for item in read(path)["items"]:
+            collection = read(path)
+            # A companion guide belongs to the same review as its daily issue.
+            if not daily and collection.get("supplement_to", "") >= day:
+                continue
+            for item in collection["items"]:
                 key = canonical(work.get(item["id"], item["id"]))
                 title = title_key(item["title"])
                 if daily and path.stem == day:

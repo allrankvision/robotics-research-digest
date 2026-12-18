@@ -38,14 +38,16 @@ Apply these steps before the final selection. Use the December 17, 2026 JSON fil
 
 ## Reading guidance for each research card
 
-Use the December 12 MIRACLE and RoboLiveMem cards as examples. Keep the summary scannable and make each field useful on its own. Aim for two to four connected sentences per field in both languages, with equivalent facts. Let the available evidence determine length. Avoid padding or repeating the table.
+Use TrustIntervene (`arxiv:2612.26920`) and LIBERO-Belt (`arxiv:2612.25945`) in `editions/2026-12-18.json` alongside the December 12 MIRACLE and RoboLiveMem cards as examples. Keep the summary scannable. Give each of the four explanations two to four connected sentences in each language, with equivalent facts. Apply the same depth to the last card as the first, including on 20-item days.
 
 - **Problem** — Describe a concrete failure or unresolved tradeoff, why it matters for robotics, and the question the study tests.
 - **Method** — Explain how the key mechanism works and how the evaluation isolates the question. Identify what changes between conditions and what is held constant.
 - **Outcome** — Link the main comparison to its test setting, units, denominator and subset. Check arithmetic, distinguish percentage points from relative changes, and interpret the result in plain language. Keep separate experiments distinct even when their numbers match.
 - **Caveat** — Identify a specific uncertainty or failure mode, the conclusion it limits and what additional measurement would resolve it. Distinguish editorial implications from reported findings.
 
-Check each added claim against the linked primary source. Keep simulation, hardware, model metrics and policy outcomes separate. Review both languages at desktop and phone widths.
+Before finishing, read each card in each language with the summary, figure, table and rating hidden. Check that a reader can explain the failure, how the comparison works, the magnitude of the result and what remains uncertain. For example, TrustIntervene distinguishes the share of training steps performed by a human from the number of human actions per episode. LIBERO-Belt compares the pause with a run of the same sequence length. Check each added claim against the linked primary source. Keep simulation, hardware, model metrics and policy outcomes separate.
+
+Review every `Review card text` message from the renderer. It flags brief or repeated fields and results without digits in the latest issue. These are prompts to check the evidence. Fix omissions in the edition JSON and render again. Keep concise wording when the source supports no further detail. Avoid padding, splitting sentences to silence a warning or repeating the table. Review both languages at desktop and phone widths.
 
 ## Reader nominations and backfills
 
@@ -54,6 +56,8 @@ At the start of every run, read the public [watchlist](WATCHLIST.md), the worksp
 Keep the daily search cutoff separate from each work's original publication date and its date of inclusion. Add verified misses to the next issue with `backfill: "reader"` or `backfill: "discovery"` on the item. Keep the same evidence, relevance and original-media checks. The renderer accepts older publication dates with these labels and always rejects future dates. Record selected daily backfills in the issue's discovery file. A standalone reader supplement can reference items already in a dated report. Publishing a supplement does not advance the daily search cutoff or count as a second discovery.
 
 Run a separate cs.CV search for robot-use interfaces, free-space and object grounding, metric 3D tracking, video geometry, 4D reconstruction and forecasting, geometry compression and streaming perception. Check original evaluation tasks for the robotics connection. Search these topics without requiring a robotics cross-list or a benchmark keyword.
+
+When two same-day editions have more than 20 distinct finished cards, preserve additional reviewed cards in a reading guide with `supplement_to` set to the issue date. Keep their ranking decisions in discovery. The reader links the guide to the issue and preserves earlier card links. Count those works as prior coverage on subsequent days.
 
 ## Figure previews
 

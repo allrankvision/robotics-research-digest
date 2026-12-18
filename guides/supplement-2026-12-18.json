@@ -1,0 +1,1396 @@
+{
+  "supplement_to": "2026-12-18",
+  "title": {
+    "en": "More robotics research · December 18, 2026",
+    "zh": "补充阅读 · 2026 年 12 月 18 日"
+  },
+  "intro": {
+    "en": "Eight additional selections cover robot supervision, simulation speed, sensing and household tasks. Publication dates refer to the original works.",
+    "zh": "本期另收录八项研究与软件更新，涵盖机器人监督、仿真速度、触觉和家务操作。卡片保留原始发表日期。"
+  },
+  "items": [
+    {
+      "id": "arxiv:2612.26742",
+      "type": "paper",
+      "published": "2026-12-16",
+      "byline": "Xingping Chen et al. · arXiv v1",
+      "title": {
+        "en": "Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation",
+        "zh": "Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation"
+      },
+      "summary": {
+        "en": "Astra sets a time limit for each subgoal and revises its supervision rules after failures.",
+        "zh": "Astra 给每个子目标分配执行步数，再根据失败经历调整监督规则。"
+      },
+      "problem": {
+        "en": "When a hand hovers over an object it may be waiting or stuck. How often should a planner check a low-level policy that cannot see the entire history?",
+        "zh": "手悬在物体上方时，可能正在等候，也可能已经卡住。底层策略看不到完整历史，上层规划器应多久检查一次，才能既少打断正常动作，又及时发现停滞？"
+      },
+      "method": {
+        "en": "GPT-6 Astra assigns subgoals to GroundSG and sets step budgets and state monitors. It can intervene early and revise its records after each episode while keeping the action model fixed.",
+        "zh": "GPT-6 Astra 根据历史给 GroundSG 分派子目标，设定步数上限和状态监测条件。异常时提前介入，每轮后修改经验记录，保持底层动作模型权重不变。"
+      },
+      "outcome": {
+        "en": "Across 800 simulated episodes on 16 tasks, the system reached 97.1%, five points above direct Astra control. Table 2 reports that 54.93% of control steps ran as automatic continuations without another review.",
+        "zh": "16 项仿真任务共 800 轮，分层系统成功率为 97.1%，比 Astra 直接控制高 5 个百分点。表 2 显示，54.93% 的控制步由底层策略自动继续，无需再次复查。"
+      },
+      "caveat": {
+        "en": "Experience carries across episodes. Fresh-start performance and wall-clock latency on a robot would clarify the value of supervision on an unfamiliar task.",
+        "zh": "经验可以跨轮次累积。要估计初次遇到任务时的收益，需要单列清空经验后的首轮成绩，并在真机测量每次复查造成的等待时间。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "manipulation",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26742v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26742v1#S5.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26742v1#S5.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.26742",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.26742v1/figures/cases/PickXtimes-ep0-f689-front.png",
+          "title": {
+            "en": "Figure 4 · RoboMME",
+            "zh": "图 4 · RoboMME"
+          },
+          "caption": {
+            "en": "Figure 4 detail, the hand hovers during the first PickXtimes episode, prompting review.",
+            "zh": "图 4 局部，首次 PickXtimes 试验中的悬停促使系统复查动作。"
+          },
+          "alt": {
+            "en": "Figure 4 detail, the hand hovers during the first PickXtimes episode, prompting review.",
+            "zh": "图 4 局部，首次 PickXtimes 试验中的悬停促使系统复查动作。"
+          },
+          "credit": {
+            "en": "Xingping Chen et al. · arXiv v1",
+            "zh": "Xingping Chen et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1, simulated RoboMME. Rows report whole-episode success.",
+            "zh": "表 1，RoboMME 仿真，以整轮任务成功为准。"
+          },
+          "row_heading": {
+            "en": "Control scheme",
+            "zh": "控制方式"
+          },
+          "columns": [
+            {
+              "en": "Episode success",
+              "zh": "整轮成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Direct Astra",
+                "zh": "Astra 直接控制"
+              },
+              "values": [
+                "92.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Astra supervising GroundSG",
+                "zh": "Astra 监督 GroundSG"
+              },
+              "values": [
+                "97.1%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Sun Yat-sen University",
+            "zh": "中山大学"
+          },
+          {
+            "en": "TengenX",
+            "zh": "TengenX"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The report distinguishes task completion from the frequency of supervision.",
+          "zh": "报告分别统计任务完成情况和监督频率。"
+        },
+        "total": 84
+      }
+    },
+    {
+      "id": "arxiv:2612.23728",
+      "type": "paper",
+      "published": "2026-12-15",
+      "title": {
+        "en": "Physics Dogma: Fast and High-Fidelity Multiphysics Simulation for Robotic Applications",
+        "zh": "Physics Dogma: Fast and High-Fidelity Multiphysics Simulation for Robotic Applications"
+      },
+      "byline": "Jinu Jeong, Mingyo Seo",
+      "topics": [
+        "simulation",
+        "benchmarks",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.23728v1",
+          "label": {
+            "en": "Paper and affiliations · v1",
+            "zh": "论文及作者机构 · v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23728v1#S4.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.23728v1#S4.T4",
+          "label": {
+            "en": "Published results",
+            "zh": "原始结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.23728v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿与版本"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.23728v1",
+          "label": {
+            "en": "Author page",
+            "zh": "论文署名页"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [],
+        "source": 4
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "title": {
+            "en": "Figure 4 · Checking simulated motion against measurements",
+            "zh": "图 4 · 将仿真运动与实测数据对照"
+          },
+          "caption": {
+            "en": "Red curves show simulation. Open blue circles mark measurements from physical experiments.",
+            "zh": "红色曲线表示仿真，蓝色空心圆表示实测数据。"
+          },
+          "alt": {
+            "en": "Red curves show simulation. Open blue circles mark measurements from physical experiments.",
+            "zh": "红色曲线表示仿真，蓝色空心圆表示实测数据。"
+          },
+          "credit": {
+            "en": "Jinu Jeong, Mingyo Seo · arXiv v1 · Figure 4",
+            "zh": "Jinu Jeong, Mingyo Seo · arXiv v1 · 图 4"
+          },
+          "preview_url": "https://arxiv.org/html/2612.23728v1/fig_validation_mixed_neworg_keyed.png"
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table IV · Physics speed",
+            "zh": "表 IV · 物理仿真速度"
+          },
+          "caption": {
+            "en": "Selected tasks on one workstation, excluding rendering. RTF of 1 is real time. Dashes mean the paper gives no value.",
+            "zh": "节选单台工作站结果，不含渲染。实时倍率为 1 表示与现实等速，横线表示未报告。"
+          },
+          "row_heading": {
+            "en": "Task",
+            "zh": "任务"
+          },
+          "columns": [
+            {
+              "en": "Mean RTF",
+              "zh": "平均实时倍率"
+            },
+            {
+              "en": "Minimum phase RTF",
+              "zh": "最低阶段倍率"
+            },
+            {
+              "en": "Late steps",
+              "zh": "超时步占比"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Purifier filling",
+                "zh": "净水器注水"
+              },
+              "values": [
+                "1.13",
+                "0.91",
+                "35%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fin Ray grasp",
+                "zh": "柔性指抓取"
+              },
+              "values": [
+                "2.33",
+                "—",
+                "—"
+              ]
+            },
+            {
+              "label": {
+                "en": "Drone handover",
+                "zh": "无人机交接"
+              },
+              "values": [
+                "1.70",
+                "0.95",
+                "2.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Cloth folding",
+                "zh": "叠布"
+              },
+              "values": [
+                "0.0141",
+                "—",
+                "—"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Physics Dogma ran faster than real time on average for 14 of 16 task types. Cloth folding reached only 0.0141× real time.",
+        "zh": "Physics Dogma 的 16 类任务中有 14 类平均快于实时，叠布却只有实时速度的 0.0141 倍。"
+      },
+      "problem": {
+        "en": "A flexible gripper and the object it holds deform together, and their contact forces change the next motion. Modeling that coupling in detail can make a controller wait. Can the simulator finish the critical contact step on time even when the whole task runs faster than real time?",
+        "zh": "柔性夹爪抓物时，夹爪和物体一起变形，接触力又会改变下一步的运动。把这些过程都算细，仿真可能赶不上控制器。除了看整段任务算得多快，还要问碰撞发生的那一步能否按时给出结果。"
+      },
+      "method": {
+        "en": "Physics Dogma fits material parameters to measurements and reduces computation with reduced-order models, GPU parallelism and contact-triggered solves. Timing on a Ryzen 7 9700X and RTX 5070 Ti included physics, control and load exchange. For selected tasks the authors also logged the slowest phase and missed step deadlines.",
+        "zh": "Physics Dogma 用实测数据拟合材料参数，通过降阶模型、GPU 并行和接触触发求解减少计算。作者在配有 Ryzen 7 9700X 和 RTX 5070 Ti 的工作站上计时，覆盖物理求解、控制和载荷交换。除全程平均实时倍率，还在部分任务上记录最慢阶段和超时步数。"
+      },
+      "outcome": {
+        "en": "Fourteen of 16 task types ran faster than real time on average. Purifier filling averaged 1.13 times real time, yet the slowest phase reached just 0.91 and 35% of steps missed their deadlines. Cloth folding ran at 0.0141 times real time, about 71 seconds of computation per simulated second.",
+        "zh": "16 类任务中有 14 类平均快于实时，但净水器注水即使全程达到实时的 1.13 倍，最慢阶段也只有 0.91 倍，35% 的仿真步超时。叠布全程只有实时的 0.0141 倍，模拟一秒约需 71 秒。不同任务可用的控制频率差别很大。"
+      },
+      "caveat": {
+        "en": "The timings exclude setup, rendering and logging, and some tasks have no deadline statistics. Testing a fixed-rate vision controller would require adding rendering and inference, then checking slow steps and the length of consecutive overruns.",
+        "zh": "计时排除了初始化、渲染和日志，表中也有任务没有报告超时比例。要把视觉策略接入固定周期的控制回路，还需加上出图和推理时间，检查最慢的一批步骤及连续超时的长度。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Per-phase timing shows where the mean overstates readiness for closed-loop use.",
+          "zh": "分阶段计时揭示平均速度在哪些情况下会高估闭环可用性。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.14377",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Zetian Song et al. · arXiv v2",
+      "title": {
+        "en": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+        "zh": "MobileRUA: An Agent Framework for Household Mobile Manipulation"
+      },
+      "summary": {
+        "en": "MobileRUA marks what each arm can reach before deciding where to stand.",
+        "zh": "MobileRUA 在决定站位前，先标出两只手臂各自能触及的区域。"
+      },
+      "problem": {
+        "en": "A robot may see a mug on a shelf but be unable to reach it from its current stance. Can one agent choose where to stand and which arm to use without a separate program for each household task?",
+        "zh": "机器人看得见架子上的杯子，却可能站得太远而够不到。面对不同家务，同一智能体能否自己选好站位和手臂，省去逐项编写程序的工作？"
+      },
+      "method": {
+        "en": "The agent overlays reachability masks on the head camera and builds a map as it moves. It can request a complete skill or adjust a single motion. The authors test this combination on 100 simulated household tasks.",
+        "zh": "系统在头部相机画面上叠加左右臂可达区域，边走边建图。上层模型既能调用完整技能，也能调整单个动作。作者用 100 项仿真家务检验这套组合。"
+      },
+      "outcome": {
+        "en": "MobileRUA completed tasks at a rate of 42%, compared with 26% for RoboHarness V2. Mean progress on a zero-to-one scale rose from 0.4572 to 0.5485, indicating that some episodes still ended with incomplete goals.",
+        "zh": "MobileRUA 成功率为 42%，比 RoboHarness V2 高 16 个百分点。满分为 1 的平均任务进度从 0.4572 升到 0.5485，部分试次完成了中间步骤却没达到最终目标。"
+      },
+      "caveat": {
+        "en": "The baseline comes from public trajectories. Matched trials with the same underlying model, task starts and query budget would better isolate the value of reachability cues.",
+        "zh": "基线来自公开轨迹。要判断可达区域提示本身带来多少改进，还需固定底层模型、任务起点和调用预算，再比较有无提示的结果。"
+      },
+      "topics": [
+        "navigation",
+        "embodied-reasoning",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.14377v2",
+          "label": {
+            "en": "Paper v2 and affiliations",
+            "zh": "第二版与署名机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14377v2#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.14377v2#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.14377",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://kaname-madoka18.github.io/mobilerua-page/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.14377v2/framework.png",
+          "title": {
+            "en": "Figure 1 · MobileRUA",
+            "zh": "图 1 · MobileRUA"
+          },
+          "caption": {
+            "en": "Spatial prompts relate the current view to robot state and available actions.",
+            "zh": "空间提示把当前画面与机器人状态和可执行动作对应起来。"
+          },
+          "alt": {
+            "en": "Spatial prompts relate the current view to robot state and available actions.",
+            "zh": "空间提示把当前画面与机器人状态和可执行动作对应起来。"
+          },
+          "credit": {
+            "en": "Zetian Song et al. · arXiv v2",
+            "zh": "Zetian Song et al. · arXiv v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2, BEHAVIOR-1K simulation, 100 tasks. Complete success shown separately from progress.",
+            "zh": "表 2，BEHAVIOR-1K 仿真 100 项任务，表中只列完整成功率。"
+          },
+          "row_heading": {
+            "en": "Agent",
+            "zh": "智能体"
+          },
+          "columns": [
+            {
+              "en": "Task success",
+              "zh": "任务成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "RoboHarness V2",
+                "zh": "RoboHarness V2"
+              },
+              "values": [
+                "26.00%"
+              ]
+            },
+            {
+              "label": {
+                "en": "MobileRUA",
+                "zh": "MobileRUA"
+              },
+              "values": [
+                "42.00%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "HKUST (GZ)",
+            "zh": "香港科技大学（广州）"
+          },
+          {
+            "en": "Chinese Academy of Sciences",
+            "zh": "中国科学院"
+          },
+          {
+            "en": "Sun Yat-sen University",
+            "zh": "中山大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The generalist comparison covers many tasks but uses an external baseline.",
+          "zh": "通用智能体评测覆盖多种家务，对照使用外部轨迹。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.26967",
+      "type": "paper",
+      "published": "2026-12-17",
+      "title": {
+        "en": "Efficient Graph-based Tactile Processing with Canonical Marker Coding",
+        "zh": "Efficient Graph-based Tactile Processing with Canonical Marker Coding"
+      },
+      "byline": "Kaichen Shi et al.",
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26967v1",
+          "label": {
+            "en": "Paper and affiliations · v1",
+            "zh": "论文及作者机构 · v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26967v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26967v1#S4.T5",
+          "label": {
+            "en": "Published results",
+            "zh": "原始结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.26967v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿与版本"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Bristol Robotics Laboratory, University of Bristol",
+            "zh": "布里斯托大学布里斯托机器人实验室"
+          },
+          {
+            "en": "Xi’an Jiaotong-Liverpool University",
+            "zh": "西交利物浦大学"
+          }
+        ],
+        "source": 0
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "title": {
+            "en": "Figure 2 · Mapping tactile markers to a graph",
+            "zh": "图 2 · 把触觉标记点映射为图"
+          },
+          "caption": {
+            "en": "The indexing scheme orders markers in rings across three sensor layouts.",
+            "zh": "编码方法按环排列标记点，图中给出三种传感器布局。"
+          },
+          "alt": {
+            "en": "The indexing scheme orders markers in rings across three sensor layouts.",
+            "zh": "编码方法按环排列标记点，图中给出三种传感器布局。"
+          },
+          "credit": {
+            "en": "Kaichen Shi et al. · arXiv v1 · Figure 2",
+            "zh": "Kaichen Shi et al. · arXiv v1 · 图 2"
+          },
+          "preview_url": "https://arxiv.org/html/2612.26967v1/figures/marker_sorting.png"
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table V · ABB–Edge pose errors",
+            "zh": "表 V · ABB–Edge 位姿误差"
+          },
+          "caption": {
+            "en": "Selected rows. Position and rotation are mean absolute errors with standard deviations. Last column is training time.",
+            "zh": "节选。位置和转角为平均绝对误差及标准差，末列为训练耗时。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "x (mm)",
+              "zh": "x（毫米）"
+            },
+            {
+              "en": "Rz (°)",
+              "zh": "Rz (°)"
+            },
+            {
+              "en": "s/epoch",
+              "zh": "秒/轮"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "TacGNN",
+                "zh": "TacGNN"
+              },
+              "values": [
+                "0.195 ± 0.008",
+                "1.578 ± 0.067",
+                "5.180"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tac-VGNN (opt.)",
+                "zh": "Tac-VGNN (opt.)"
+              },
+              "values": [
+                "0.225 ± 0.004",
+                "1.804 ± 0.050",
+                "4.090"
+              ]
+            },
+            {
+              "label": {
+                "en": "FCN",
+                "zh": "FCN"
+              },
+              "values": [
+                "0.208 ± 0.008",
+                "1.725 ± 0.140",
+                "0.392"
+              ]
+            },
+            {
+              "label": {
+                "en": "CNN",
+                "zh": "CNN"
+              },
+              "values": [
+                "0.224 ± 0.006",
+                "1.600 ± 0.038",
+                "16.879"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "TacGNN estimated edge position with 0.195 mm mean absolute error. The faster-to-train FCN reached 0.208 mm.",
+        "zh": "TacGNN 的边缘位置平均绝对误差为 0.195 毫米，训练更快的 FCN 为 0.208 毫米。"
+      },
+      "problem": {
+        "en": "Optical tactile sensors infer contact from the displacement of internal markers. Under large deformation, a tracking error can assign a marker the wrong neighbors in subsequent frames. Can the sensor recover identities from one image and reuse the same graph to estimate contact pose?",
+        "zh": "光学触觉传感器靠内部标记点的位移判断接触位置。弹性表面大幅变形时，逐帧跟踪一旦认错点，邻接关系也可能跟着错。能否只看当前帧就恢复每个点的身份，用同一张图估计接触位姿？"
+      },
+      "method": {
+        "en": "The encoder assigns each marker a ring and an order within that ring from a single frame. Edges are computed once from the undeformed array, and TacGNN estimates pose from current coordinates and relative positions of neighbors. The authors evaluated four datasets. The table focuses on edge contact in ABB–Edge.",
+        "zh": "作者利用标记点原本的环状布局，在单帧中按环和环内次序编号。标记点之间的连线只需根据未变形的布局计算一次，TacGNN 再从当前坐标和相邻点的相对位置估计位姿。作者在四个数据集上测试，卡片表格单列 ABB–Edge 的边缘接触结果。"
+      },
+      "outcome": {
+        "en": "On ABB–Edge, TacGNN reduced mean absolute lateral error from 0.225 to 0.195 mm and yaw error from 1.804° to 1.578° relative to optimized Tac-VGNN. Training took 5.180 seconds per epoch versus 4.090. A fully connected network took just 0.392 seconds per epoch with 0.208 mm position error.",
+        "zh": "在 ABB–Edge 上，相较优化版 Tac-VGNN，TacGNN 的横向位置平均绝对误差从 0.225 降至 0.195 毫米，绕 z 轴的角度误差从 1.804° 降至 1.578°。代价是每轮训练从 4.090 秒增至 5.180 秒。全连接网络每轮只用 0.392 秒，位置误差为 0.208 毫米。"
+      },
+      "caveat": {
+        "en": "Training time does not predict online throughput. The separate CPU pipeline test reached 260 frames per second for TacGNN on this dataset, but localized pinching can overlap rings and break the coding. Closed-loop grasps would show how often that happens and whether it causes drops.",
+        "zh": "每轮训练耗时不能用来推算在线速度。作者另测得 TacGNN 在该数据集上的完整 CPU 流程每秒处理 260 帧，但局部挤压造成相邻环重叠时仍可能编号失败。还要在闭环抓取中测量这类错误发生的频率及其对掉落率的影响。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The sensor comparison is quantitative but stops at pose estimation.",
+          "zh": "传感器对比有量化结果，证据范围限于位姿估计。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.26331",
+      "type": "paper",
+      "published": "2026-12-16",
+      "byline": "Guangyu Chen et al. · arXiv v1",
+      "title": {
+        "en": "StreamReason: Observer-Centric Streaming Reasoning over Persistent Spatial Memory",
+        "zh": "StreamReason: Observer-Centric Streaming Reasoning over Persistent Spatial Memory"
+      },
+      "summary": {
+        "en": "Combining repeated views in a spatial map improves recall under a fixed storage budget.",
+        "zh": "在相同存储预算下，按空间位置合并重复观测改善了历史信息的利用。"
+      },
+      "problem": {
+        "en": "A recent video window may forget a doorway after the observer turns away. How much can a fixed amount of memory retain if repeated sightings share one spatial entry?",
+        "zh": "观察者转身后，最近几帧里可能已经看不到经过的门。存储容量固定时，把同一位置的重复观测合并，能否保留更多有用信息？"
+      },
+      "method": {
+        "en": "StreamReason uses geometry to associate observations, records revisit times and reads the map from the current viewpoint. The authors compare three ways to retain history under the same 3,000-token cap.",
+        "zh": "StreamReason 用三维几何对齐跨帧观测，保留重访时间，再按当前视角读取地图。作者在相同的 3000 个词元上限下比较最近帧、均匀抽样和空间融合三种历史保留方式。"
+      },
+      "outcome": {
+        "en": "Fusion exceeded uniform sampling by 6.2 points on Stream3D-Bench and 4.1 on VSI-Bench. For real-time perception alone, the recent window scored 78.3 against 73.7 for fusion.",
+        "zh": "融合方法在两个基准的平均分分别比均匀抽样高 6.2 和 4.1 分。但单看实时感知，最近帧窗口得 78.3 分，超过融合方法的 73.7 分。"
+      },
+      "caveat": {
+        "en": "These scores measure answers to spatial questions. To assess navigation, a robot would need to act on recalled locations while pose errors accumulate.",
+        "zh": "两组分数衡量空间问答表现。要判断它能否改善导航，还需让机器人在定位误差累积时依据记忆行动，统计到达率和绕行距离。"
+      },
+      "topics": [
+        "spatial-memory",
+        "embodied-reasoning",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.26331v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26331v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.26331v1#S4.T5",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.26331",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.26331v1/main.png",
+          "title": {
+            "en": "Figure 1 · StreamReason",
+            "zh": "图 1 · StreamReason"
+          },
+          "caption": {
+            "en": "Incoming frames update a persistent map that can be read from the observer’s current position.",
+            "zh": "新画面持续更新地图，系统从观察者当前的位置读取历史信息。"
+          },
+          "alt": {
+            "en": "Incoming frames update a persistent map that can be read from the observer’s current position.",
+            "zh": "新画面持续更新地图，系统从观察者当前的位置读取历史信息。"
+          },
+          "credit": {
+            "en": "Guangyu Chen et al. · arXiv v1",
+            "zh": "Guangyu Chen et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 5, equal memory cap. Each benchmark uses its own scoring rules.",
+            "zh": "表 5，三种方法的存储上限相同。两个基准各自计分，宜在同一基准内比较。"
+          },
+          "row_heading": {
+            "en": "History retained",
+            "zh": "历史保留方式"
+          },
+          "columns": [
+            {
+              "en": "Mean score · Stream3D-Bench / VSI-Bench",
+              "zh": "平均分 · Stream3D-Bench / VSI-Bench"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Recent window",
+                "zh": "最近帧窗口"
+              },
+              "values": [
+                "66.4 / 45.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Uniform sampling",
+                "zh": "均匀抽样"
+              },
+              "values": [
+                "69.4 / 55.7"
+              ]
+            },
+            {
+              "label": {
+                "en": "Spatial fusion",
+                "zh": "空间融合"
+              },
+              "values": [
+                "75.6 / 59.8"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology (Guangzhou)",
+            "zh": "香港科技大学（广州）"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The equal-budget comparison reveals a tradeoff in current perception.",
+          "zh": "相同容量的对照揭示了历史记忆和即时感知之间的取舍。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "github:genesis-embodied-ai/genesis-world:v1.6.0",
+      "type": "github",
+      "published": "2026-12-15",
+      "title": {
+        "en": "v1.6.0",
+        "zh": "v1.6.0"
+      },
+      "byline": "Genesis World · @duburcqa",
+      "topics": [
+        "simulation",
+        "manipulation"
+      ],
+      "affiliations": {
+        "organizations": [],
+        "source": 0
+      },
+      "sources": [
+        {
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/releases/tag/v1.6.0",
+          "label": {
+            "en": "Release and author",
+            "zh": "发布记录及署名"
+          }
+        },
+        {
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/pull/4080",
+          "label": {
+            "en": "PR #4080 · Benchmark table",
+            "zh": "合并请求 #4080 · 实测表"
+          }
+        },
+        {
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world",
+          "label": {
+            "en": "Genesis World",
+            "zh": "Genesis World 项目"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "title": {
+            "en": "Genesis World · Project poster",
+            "zh": "Genesis World · 项目海报"
+          },
+          "source": 2,
+          "caption": {
+            "en": "The project’s original poster shows its simulation environment. The measurements below come from the collision patch.",
+            "zh": "项目原始海报展示仿真环境。下方数据来自碰撞检测补丁的实测。"
+          },
+          "alt": {
+            "en": "The project’s original poster shows its simulation environment. The measurements below come from the collision patch.",
+            "zh": "项目原始海报展示仿真环境。下方数据来自碰撞检测补丁的实测。"
+          },
+          "preview_url": "https://raw.githubusercontent.com/Genesis-Embodied-AI/genesis-world/readme-assets/videos/HeroShot_Final.png",
+          "credit": {
+            "en": "Genesis World · README",
+            "zh": "Genesis World · README"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 1,
+          "title": {
+            "en": "PR #4080 · Throughput after warm-up",
+            "zh": "合并请求 #4080 · 预热后吞吐量"
+          },
+          "caption": {
+            "en": "Selected rows from the author’s paired test on RTX PRO 6000 Blackwell Server Edition in CUDA field mode. B is batch size.",
+            "zh": "节选作者在 RTX PRO 6000 Blackwell 服务器版上使用 CUDA field 模式的配对测试。B 为批量大小。"
+          },
+          "row_heading": {
+            "en": "Scene",
+            "zh": "场景"
+          },
+          "columns": [
+            {
+              "en": "main FPS",
+              "zh": "主分支 FPS"
+            },
+            {
+              "en": "PR FPS",
+              "zh": "改动后 FPS"
+            },
+            {
+              "en": "Change",
+              "zh": "变化"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "dex_hand · GJK · B=4096",
+                "zh": "dex_hand · GJK · B=4096"
+              },
+              "values": [
+                "27,344",
+                "32,757",
+                "+19.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "dex_hand · MPR · B=4096",
+                "zh": "dex_hand · MPR · B=4096"
+              },
+              "values": [
+                "45,982",
+                "47,820",
+                "+4.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "g1_fall · B=4096",
+                "zh": "g1_fall · B=4096"
+              },
+              "values": [
+                "2,918,140",
+                "2,899,969",
+                "−0.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "table_bussing · B=50",
+                "zh": "table_bussing · B=50"
+              },
+              "values": [
+                "865",
+                "794",
+                "−8.2%"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Genesis World accelerated a dexterous hand scene by 19.8% with GJK collision detection. A table-clearing scene slowed by 8.2%.",
+        "zh": "Genesis World 的 GJK 碰撞检测优化使灵巧手场景提速 19.8%，桌面清理场景却慢了 8.2%。"
+      },
+      "problem": {
+        "en": "Simulating thousands of dexterous hands requires temporary geometry for each collision worker. Small buffers can add up to substantial GPU memory traffic. Which workloads gain throughput when workers store less state and avoid repeated geometry searches?",
+        "zh": "同时仿真数千只灵巧手时，每个碰撞检测单元都要保存中间几何数据。单份数据虽小，并发后却会占用大量显存和带宽。压缩数据、减少重复的几何查询，能让哪些场景跑得更快？"
+      },
+      "method": {
+        "en": "The Genesis World patch packs face indices into integers, reorganizes GPU scratch storage and combines repeated scans for support points. The authors compared steady-state frame rates for the main branch and patch after warm-up on one RTX PRO 6000 Blackwell Server Edition in CUDA field mode.",
+        "zh": "Genesis World 的改动把多个面索引打包到整数中，重排 GPU 临时数据，并合并寻找支撑点时的重复扫描。作者在同一张 RTX PRO 6000 Blackwell 服务器版上，以 CUDA field 模式预热后，逐场景对比主分支与补丁的稳定帧率。"
+      },
+      "outcome": {
+        "en": "GJK state per worker shrank from 27.9 KB to 13.8 KB. With GJK enabled across 4,096 dexterous-hand environments, throughput rose 19.8% from 27,344 to 32,757 frames per second. Table clearing at batch size 50 slowed by 8.2%, from 865 to 794 frames per second.",
+        "zh": "每个工作单元的 GJK 状态从 27.9 KB 缩至 13.8 KB。并行 4,096 个灵巧手环境并开启 GJK 时，吞吐从每秒 27,344 帧升至 32,757 帧，提升 19.8%。批量为 50 的清桌场景却从每秒 865 帧降至 794 帧，下降 8.2%。"
+      },
+      "caveat": {
+        "en": "The comparison covers pull request 4080 and cannot estimate the effect of upgrading the entire release. Contact patterns and batch size both change between scenes, leaving the cause of the slowdown open. A batch sweep within one scene should also check collision outputs and policy behavior.",
+        "zh": "这组数据只比较合并请求 4080 的改动，无法代表整个版本升级的效果。两个场景的接触模式和批量都不同，单凭结果还分不清哪项导致清桌变慢。应在同一场景逐档改变批量，同时复核碰撞输出和策略表现。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The patch documents both gains and slowdowns for several robotics workloads.",
+          "zh": "补丁在多个机器人仿真负载上同时披露了加速与退步。"
+        }
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.27229",
+      "type": "paper",
+      "published": "2026-12-17",
+      "title": {
+        "en": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+        "zh": "Cardea: Learning How Much Robot Policies Should Rely on Imagination"
+      },
+      "byline": "Xiuyu Yang et al.",
+      "topics": [
+        "robot-models",
+        "world-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27229v1",
+          "label": {
+            "en": "Paper and affiliations · v1",
+            "zh": "论文及作者机构 · v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27229v1#S2.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27229v1#S5.T8",
+          "label": {
+            "en": "Published results",
+            "zh": "原始结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27229v1",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿与版本"
+          }
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Massachusetts Amherst",
+            "zh": "马萨诸塞大学阿默斯特分校"
+          }
+        ],
+        "source": 0
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "title": {
+            "en": "Figure 3 · How much to trust the imagined future",
+            "zh": "图 3 · 该多大程度相信预测的未来"
+          },
+          "caption": {
+            "en": "A learned gate adjusts how strongly action tokens attend to predicted video tokens.",
+            "zh": "学习得到的门控调节动作对预测视频的关注强度。"
+          },
+          "alt": {
+            "en": "A learned gate adjusts how strongly action tokens attend to predicted video tokens.",
+            "zh": "学习得到的门控调节动作对预测视频的关注强度。"
+          },
+          "credit": {
+            "en": "Xiuyu Yang et al. · arXiv v1 · Figure 3",
+            "zh": "Xiuyu Yang et al. · arXiv v1 · 图 3"
+          },
+          "preview_url": "https://arxiv.org/html/2612.27229v1/pipeline_slide28.png"
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 8 · Transfer to hardware",
+            "zh": "表 8 · 迁移到真机"
+          },
+          "caption": {
+            "en": "Successes and attempts. Fixed gates remove or fully admit the future context.",
+            "zh": "报告成功次数和尝试次数。固定门控分别屏蔽或完全放行未来信息。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "环境"
+          },
+          "columns": [
+            {
+              "en": "Fast-WAM",
+              "zh": "Fast-WAM"
+            },
+            {
+              "en": "γ = 0",
+              "zh": "γ = 0"
+            },
+            {
+              "en": "γ = 1",
+              "zh": "γ = 1"
+            },
+            {
+              "en": "Cardea",
+              "zh": "Cardea"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Simulation",
+                "zh": "仿真"
+              },
+              "values": [
+                "41/100",
+                "40/100",
+                "45/100",
+                "52/100"
+              ]
+            },
+            {
+              "label": {
+                "en": "Physical",
+                "zh": "真机"
+              },
+              "values": [
+                "5/20",
+                "5/20",
+                "6/20",
+                "9/20"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Cardea completed 9 of 20 physical attempts, compared with 6 of 20 when predictions were always visible.",
+        "zh": "Cardea 在真机上成功 9/20 次，始终使用预测的对照组为 6/20。"
+      },
+      "problem": {
+        "en": "Imagined future frames can help coordinate two arms during packing, but a wrong forecast can steer a hand away from the adapter. Should the robot rely equally on those frames throughout a task? Can it adjust their influence as the scene changes?",
+        "zh": "机器人把适配器装入包装时，预测后续画面可以帮助安排双臂动作，预测错了也可能把手引向错误位置。一个任务中不同阶段对预测的依赖程度是否应该一样？策略能否根据眼前状态自行调整？"
+      },
+      "method": {
+        "en": "Cardea freezes the video–action model and learns a small gating policy from task success. Before each action chunk, the gate scales attention to future frames while leaving their content unchanged. After training in a reconstructed packing scene, the authors compared blocked, full and state-dependent attention in the same model.",
+        "zh": "Cardea 冻结视频动作模型，用任务成败训练一个小型门控策略。它在每段动作前调节动作对未来画面的注意力，保持预测画面本身不变。作者在重建的装盒场景中训练，再用同一模型比较完全屏蔽、全部放行和按状态调节三种设置。"
+      },
+      "outcome": {
+        "en": "On simulated adapter packing, blocked, full and adaptive attention succeeded 40, 45 and 52 times respectively in 100 trials each. On the RealMan dual-arm robot, the counts were 5, 6 and 9 in 20 trials each. Adaptive attention led in both settings but still left 11 physical attempts unfinished.",
+        "zh": "适配器装盒仿真中，每种设置各试 100 次，屏蔽预测、全部放行和 Cardea 分别成功 40、45 和 52 次。换到 RealMan 双臂真机，每组 20 次分别成功 5、6 和 9 次。按状态调节在两边都领先，但在真机上仍有 11 次没完成。"
+      },
+      "caveat": {
+        "en": "The physical test covers a single task and just three extra successes over full attention. That leaves uncertainty about how reliably the gate handles bad predictions. Repeating trials with varied starts and occlusions while logging gate weights when forecasts diverge would test that behavior.",
+        "zh": "真机只测了一项任务，和始终放行预测相比只多成功 3 次。这个样本还难以判断门控能否稳定应对错误预测。可在不同初始摆位和遮挡下重复试验，同时记录预测偏离现场时门控权重如何变化。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 3,
+        "relevance": 5,
+        "rationale": {
+          "en": "The two controls clarify the mechanism, though the hardware sample is small.",
+          "zh": "两组对照便于解释机制，但真机样本较少。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.25417",
+      "type": "paper",
+      "published": "2026-12-16",
+      "byline": "Jieao Shi et al. · arXiv v1",
+      "title": {
+        "en": "SkillGEM: Agentic Skill Discovery through Action-Effect Mining - A Case Study on Real-World Robot Garment Manipulation",
+        "zh": "SkillGEM: Agentic Skill Discovery through Action-Effect Mining - A Case Study on Real-World Robot Garment Manipulation"
+      },
+      "summary": {
+        "en": "A garment robot learns reusable moves from the gap between intended and observed effects.",
+        "zh": "衣物整理机器人从动作意图和实际效果的差异中发现可复用的动作。"
+      },
+      "problem": {
+        "en": "A tug intended to straighten one sleeve can move the entire garment. Can the robot recognize when that side effect might be useful on a later attempt?",
+        "zh": "机器人原本只想拉直袖子，结果把整件衣服都带动了。能否把这类意外效果提炼成技能，在之后确实需要整体移位时调用？"
+      },
+      "method": {
+        "en": "SkillGEM compares stated intentions with observed changes and examines failures to build a skill library. Four variants each ran five unfolding episodes on the garment used for discovery.",
+        "zh": "SkillGEM 对比预期动作和实际变化，并结合失败经历整理技能库。四种版本都在最初用于发现技能的衣物上各做五次展开试验，分别检验意外效果和失败分析的作用。"
+      },
+      "outcome": {
+        "en": "The full system succeeded four times compared with one without discovery. Mean steps fell from 12 to 5.2. All four stored skills were used at least once.",
+        "zh": "完整系统成功四次，关闭技能发现后只成功一次。平均动作数从 12 步降到 5.2 步，整理出的四项技能都至少被调用了一次。"
+      },
+      "caveat": {
+        "en": "Each outcome changes the rate by 20 points. The table measures reuse on the source garment, so transfer to other fabrics requires the separate held-out evaluation.",
+        "zh": "每次结果都会让成功率改变 20 个百分点。表中衣物也用于发现技能，判断不同面料上的迁移能力还需单独查看未见衣物评测。"
+      },
+      "topics": [
+        "manipulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.25417v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "首版论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25417v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25417v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.25417",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://whiteeurya.github.io/SkillGEM/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.25417v1/teaser_cutout.png",
+          "title": {
+            "en": "Figure 1 · SkillGEM",
+            "zh": "图 1 · SkillGEM"
+          },
+          "caption": {
+            "en": "An unexpected effect of pulling a sleeve becomes a candidate skill.",
+            "zh": "拉动袖口产生意料外的效果，系统据此提取候选技能。"
+          },
+          "alt": {
+            "en": "An unexpected effect of pulling a sleeve becomes a candidate skill.",
+            "zh": "拉动袖口产生意料外的效果，系统据此提取候选技能。"
+          },
+          "credit": {
+            "en": "Jieao Shi et al. · arXiv v1",
+            "zh": "Jieao Shi et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1, source garment G0. Successful episodes out of five.",
+            "zh": "表 1，初始衣物 G0，每种条件下成功展开的次数与总次数。"
+          },
+          "row_heading": {
+            "en": "Discovery setting",
+            "zh": "技能发现条件"
+          },
+          "columns": [
+            {
+              "en": "Unfolding success",
+              "zh": "展开成功次数 / 总次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Disabled",
+                "zh": "关闭技能发现"
+              },
+              "values": [
+                "1/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Without action-effect mining",
+                "zh": "去掉动作效果挖掘"
+              },
+              "values": [
+                "1/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Without failure analysis",
+                "zh": "去掉失败分析"
+              },
+              "values": [
+                "2/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Full SkillGEM",
+                "zh": "完整系统"
+              },
+              "values": [
+                "4/5"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "RoboScience",
+            "zh": "RoboScience"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The physical ablation is informative but has few trials.",
+          "zh": "真机消融区分两类学习信号，试次有限。"
+        },
+        "total": 74
+      }
+    }
+  ]
+}

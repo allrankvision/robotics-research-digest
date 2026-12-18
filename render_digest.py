@@ -16,11 +16,29 @@ from scripts.screen_world_models import validate_screening
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
+CARD_FIELDS = ("problem", "method", "outcome", "caveat")
 
 
 def bilingual(value):
     if not all(isinstance(value[key], str) and value[key].strip() for key in ("en", "zh")):
         raise ValueError("Expected nonempty English and Chinese text")
+
+
+def card_review_notes(item):
+    """Flag likely omissions for editorial review without rejecting concise evidence."""
+    for lang, short in (("zh", 40), ("en", 100)):
+        seen = {item["summary"][lang].strip(): "summary"}
+        for key in CARD_FIELDS:
+            value = item[key][lang].strip()
+            # A decimal point inside a measurement or model name is not a sentence end.
+            endings = re.findall(r"[。！？]+|[.!?]+(?=\s|$)", value)
+            if value in seen:
+                yield f"{key}.{lang} repeats {seen[value]}"
+            elif len(endings) < 2 or len(value) < short:
+                yield f"{key}.{lang} looks brief"
+            if key == "outcome" and not any(c.isdigit() for c in value):
+                yield f"{key}.{lang} has no numeric result"
+            seen[value] = key
 
 
 def https_url(value):
@@ -159,7 +177,7 @@ def validate_collection(collection, topics, window=None):
             raise ValueError("Expected a reader or discovery backfill")
         if window is not None and (published > window[1] or (published < window[0] and backfill is None)):
             raise ValueError("Publication is outside the edition window")
-        for key in ("title", "summary", "problem", "method", "outcome", "caveat"):
+        for key in ("title", "summary", *CARD_FIELDS):
             bilingual(item[key])
         validate_topics(item.get("topics", []), topics)
         for detail in item.get("method_details", []):
@@ -327,6 +345,8 @@ def main(expected_latest=None, *, linked_figures=False):
     editions_by_date = {edition["date"]: edition for edition in editions}
     recorded_dates = set()
     candidates = []
+    supplements = {(g["supplement_to"], item["id"]) for g in guides
+                   if "supplement_to" in g for item in g["items"]}
     for path in sorted((ROOT / "discovery").glob("*.json")):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
@@ -346,6 +366,7 @@ def main(expected_latest=None, *, linked_figures=False):
         candidates.extend(
             {**candidate, "issue": record["date"]}
             for candidate in record["candidates"] if candidate["decision"] != "selected"
+            and (record["date"], candidate["id"]) not in supplements
         )
     for edition in editions:
         if edition["date"] not in recorded_dates and ("briefing" in edition or edition["date"] >= "2026-12-13"):
@@ -386,6 +407,11 @@ def main(expected_latest=None, *, linked_figures=False):
         finally:
             Path(file.name).unlink(missing_ok=True)
     print(f"Rendered {len(editions)} edition(s). Latest: {editions[0]['date']}")
+    for collection in [editions[0]] + [g for g in guides if g.get("supplement_to") == editions[0]["date"]]:
+        for item in collection["items"]:
+            notes = list(card_review_notes(item))
+            if notes:
+                print(f"Review card text {item['id']}: {', '.join(notes)}")
 
 
 if __name__ == "__main__":
