@@ -14,6 +14,21 @@ Run at 09:00 Asia/Shanghai. Scheduled runs generate local files only. Fetch [all
 
 Publish only on an explicit request for that issue. Recheck the remote head, reconcile same-day changes, and build from the public checkout with no private cache. Preserve earlier editions and guides in each checkout. Verify the GitHub commit and the served Pages reader independently. Report the links and any remaining gaps.
 
+## Recheck unresolved candidates before ranking
+
+From December 18, keep the review queue independent of the search window. Run both commands after collecting the full feeds and before writing decisions. If the second archive is unavailable, omit both peer options and record the gap.
+
+```sh
+python3 scripts/screen_world_models.py YYYY-MM-DD /path/to/feeds --peer /path/to/reference
+python3 scripts/review_pending.py YYYY-MM-DD --peer /path/to/reference
+```
+
+- The screening ledger freezes the required work IDs across archives and same-day retries. The second command merges discovery records by canonical ID and returns leads without prior decisions. Include the keys in `review.pending_ids` and add all new pending rows. Keep all matching channels. A previous appearance is a reason to inspect the latest source again. Never skip a new hit just because its ID exists.
+- Use `control_query()` in each search window. The `robot-rsi` signal covers embodied recursive self-improvement and harness training. Recheck even when the same paper matched another signal earlier. Check claims about tool edits, weight updates, training versus held-out layouts, absolute trial counts, regressions and real hardware separately. Signals grant no points.
+- Write one decision per work, a bilingual reason and a `verification` object with `checked_on` equal to the issue date, an HTTPS `source`, specific `evidence` and a `level` of `abstract`, `full_text`, `archive`, `release` or `unresolved`. Use a versioned arXiv link for arXiv IDs. Mark evidence that still needs work as `pending_verification` and specify the next check in `verification.blocker`. Keep an ambiguous nomination open. A new issue automatically retrieves unresolved decisions, including those older than 21 days.
+- Verify the primary results and original media for finalists. Add them to a named shortlist and apply the same rubric and date tie-breaks. Keep completed overflow in the dated supplement. Rendering fails for missing, duplicate, undated, stale or mismatched reviews. Historical decisions stay in the source files. The reader hides superseded pending results.
+- Replay the [December 18 review](reviews/2026-12-18.md) and run `python3 -m unittest discover -s tests` before publishing.
+
 ## Unified daily review
 
 For a smaller public build, use `python3 render_digest.py --expect-latest YYYY-MM-DD --linked-figures`. Verify each referenced asset is tracked in `figures/` and served by Pages. Keep the default embedded build for single-file offline use.
@@ -100,7 +115,7 @@ One matching signal requires a decision even when no twin or shared-state term o
 For every edition from 2026-12-13, use the full Atom responses for the daily overlap and the rolling 21 days in cs.CV, cs.LG, cs.RO, cs.AI and cs.GR. Include the world-model and geometry alternatives above plus digital twin, shared state, persistent memory, cross-agent consistency and multi-agent video generation in the title/abstract searches. Search Chinese equivalents separately. Keep the independent listing and release checks. Never require “robot” for shared-world research.
 
 1. Save each category/window's complete paginated query in a fresh temporary folder as `CV-daily-000.xml`, `CV-rolling-000.xml`, `CV-rolling-001.xml`, etc. Use CV, LG, RO, AI and GR with daily and rolling. Save the zero-result feed too. Keep the query URLs in discovery. Retry incomplete pages with smaller page sizes. If a required scan remains unavailable, report the gap and retain the last successful reader.
-2. Run `python3 scripts/screen_world_models.py YYYY-MM-DD /path/to/feeds`. Save the resulting `screening/YYYY-MM-DD.json` alongside discovery. Review titles and full abstracts before shortening them for display. The automated flags are a minimum review set. Continue normal editorial screening beyond these flags.
+2. Run `python3 scripts/screen_world_models.py YYYY-MM-DD /path/to/feeds --peer /path/to/reference` when the peer is available, omitting the peer option otherwise. Save the resulting `screening/YYYY-MM-DD.json` alongside discovery. Review titles and full abstracts before shortening them for display. The automated flags are a minimum review set. Continue normal editorial screening beyond these flags.
 3. Give every flagged canonical work a discovery decision and bilingual rationale. Include every matching channel (CV and LG use their separate world-model channels, others use arxiv). Preserve reader attribution too. Never silently drop a hit for lack of time, an unverified figure or the 20-card cap. Mark unresolved items pending_verification and prioritize them on the next run, checking prior pending IDs even after the window shifts. Check past editions, guides and reports before selecting. Reconcile by work_id on retries.
 4. Run the renderer. It rejects missing scan files, incomplete counts, missing review decisions and lost channels before replacing the reader. Keep 2612.13701 as the regression case for a shared world with no robot keyword. Run `python3 -m unittest discover -s tests` after changes to screening.
 

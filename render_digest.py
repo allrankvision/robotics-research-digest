@@ -11,8 +11,9 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 
-from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, reconcile, validate_review
+from scripts.daily_review import WEIGHTS as RATING_WEIGHTS, canonical, reconcile, validate_review
 from scripts.screen_world_models import validate_screening
+from scripts.review_pending import validate_pending
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "index.html"
@@ -355,7 +356,10 @@ def main(expected_latest=None, *, linked_figures=False):
                 ledger = ROOT / "screening" / path.name
                 if not ledger.is_file():
                     raise ValueError(f"Missing screening/{path.name}. Run scripts/screen_world_models.py first")
-                validate_screening(record, json.loads(ledger.read_text(encoding="utf-8")))
+                screening = json.loads(ledger.read_text(encoding="utf-8"))
+                validate_screening(record, screening)
+                if path.stem >= "2026-12-18":
+                    validate_pending(record, screening, [ROOT])
                 if path.stem >= "2026-12-17":
                     latest = path.stem == editions[0]["date"]
                     previous = reconcile(path.stem, {"current": ROOT}) if latest else None
@@ -363,6 +367,10 @@ def main(expected_latest=None, *, linked_figures=False):
         except (ValueError, KeyError, TypeError) as error:
             raise SystemExit(f"discovery/{path.name}: {error}") from error
         recorded_dates.add(path.stem)
+        # Keep historical logs intact, but retire stale pending results from search.
+        reviewed = set(record.get("review", {}).get("pending_ids", []))
+        candidates = [c for c in candidates if c["decision"] != "pending_verification"
+                      or canonical(c["work_id"]) not in reviewed]
         candidates.extend(
             {**candidate, "issue": record["date"]}
             for candidate in record["candidates"] if candidate["decision"] != "selected"

@@ -6,6 +6,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+if __package__:
+    from .review_pending import pending_queue, required_signals
+else:
+    from review_pending import pending_queue, required_signals
+
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("CV", "LG", "RO", "AI", "GR")
 WINDOWS = ("daily", "rolling")
@@ -17,6 +22,8 @@ CONTROL_TERMS = (
     "humanoid", "humanoids", "embodied agent", "robot agent", "robot-use agent",
     "embodied framework", "agent harness", "agentic harness", "hierarchical control",
     "whole-body", "whole body", "motor expert", "motor experts", "motor skills",
+    "robot-use agents", "robot self-improvement", "recursive self-improvement",
+    "self-improving robot", "robotic harness",
     "world-model", "world action model", "world action models",
 )
 
@@ -53,6 +60,9 @@ def signals(text):
                           r"grasp\w*|motor experts?|autonomous driving|model predictive control|"
                           r"motor control|action planning|policy control)\b", text)):
         flags.append("world-control")
+    if (re.search(r"\b(robot\w*|humanoids?|embodied)\b", text)
+            and re.search(r"\b(rsi|self improv(?:e|es|ing|ement)|harness (?:pre training|consolidation))\b", text)):
+        flags.append("robot-rsi")
     return flags
 
 
@@ -138,9 +148,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("day", type=lambda s: datetime.strptime(s, "%Y-%m-%d").date().isoformat())
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--peer", type=Path, help="Also freeze unresolved leads from a reference checkout")
     args = parser.parse_args()
     ledger = collect(args.folder, args.day)
     target = ROOT / "screening" / (args.day + ".json")
+    if args.day >= "2026-12-18":
+        roots = [ROOT] + ([args.peer] if args.peer else [])
+        required = set(pending_queue(args.day, roots)) | required_signals(ledger)
+        if target.exists():
+            required.update(json.loads(target.read_text(encoding="utf-8")).get("pending_ids", []))
+        ledger["pending_ids"] = sorted(required)
     target.parent.mkdir(exist_ok=True)
     target.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(ledger['review'])} papers require explicit decisions in {args.day}")

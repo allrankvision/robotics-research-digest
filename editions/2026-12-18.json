@@ -2,10 +2,62 @@
   "date": "2026-12-18",
   "window_start": "2026-11-28",
   "intro": {
-    "en": "When does a forecast help a robot act? Today’s 20 studies follow predictions through to real catches, corrections and contact. Eight more entries are in the December 18 supplement.",
-    "zh": "预测何时能帮机器人做出更好的动作？本期 20 篇研究从视频预测讲到真机接球、纠错和接触操作，另有 8 条收录在同日补充阅读中。"
+    "en": "Robota-RSI opens a review of what robots learn from mistakes. Today’s 20 selections include matched simulation trials, physical tests and checks for regressions. The companion guide contains 29 more entries.",
+    "zh": "从 Robota-RSI 看机器人如何从失败中学习。本期 20 项研究对照仿真、真机与回退测试，另有 29 项完整解读收录在同日补充阅读中。"
   },
   "briefing": [
+    {
+      "title": {
+        "en": "What survives a round of self-improvement?",
+        "zh": "一轮自我改进后，哪些经验留了下来？"
+      },
+      "summary": {
+        "en": "Robota-RSI records gains and regressions on matched layouts. A separate arm study tests whether rewriting the update rules also passes a safety check.",
+        "zh": "Robota-RSI 用相同布局统计新增成功和退步。另一项机械臂实验追问，连改写规则的流程一起改动后，能否通过预设的安全检查？"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.13193",
+          "label": {
+            "en": "Robota-RSI",
+            "zh": "Robota-RSI"
+          }
+        },
+        {
+          "id": "arxiv:2611.39595",
+          "label": {
+            "en": "Grounded RSI",
+            "zh": "Grounded RSI"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What changes on the physical robot?",
+        "zh": "真机上具体改善了什么？"
+      },
+      "summary": {
+        "en": "WB-RSI tests when to look again before contact. StED teaches a policy to choose among actions from the same starting state.",
+        "zh": "WB-RSI 研究接触前何时需要再看一眼。StED 让策略比较同一状态下不同动作的后果。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2611.41697",
+          "label": {
+            "en": "WB-RSI",
+            "zh": "WB-RSI"
+          }
+        },
+        {
+          "id": "arxiv:2612.12927",
+          "label": {
+            "en": "StED",
+            "zh": "StED"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "en": "Can a prediction guide the next action?",
@@ -28,157 +80,6 @@
           "label": {
             "en": "EtherWM",
             "zh": "EtherWM"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "When a target moves",
-        "zh": "目标一动，难点就变了"
-      },
-      "summary": {
-        "en": "LIBERO-Belt stops a simulated conveyor unexpectedly. L1FT shortens the decision on real moving cups. MonoCatch follows a flying object through the second throw.",
-        "zh": "LIBERO-Belt 在仿真中让传送带突然停下，L1FT 在真机上加快抓杯决策，MonoCatch 则把飞行物接住后再抛入篮筐。"
-      },
-      "links": [
-        {
-          "id": "arxiv:2612.25945",
-          "label": {
-            "en": "LIBERO-Belt",
-            "zh": "LIBERO-Belt"
-          }
-        },
-        {
-          "id": "arxiv:2612.27170",
-          "label": {
-            "en": "L1FT",
-            "zh": "L1FT"
-          }
-        },
-        {
-          "id": "arxiv:2612.26945",
-          "label": {
-            "en": "MonoCatch",
-            "zh": "MonoCatch"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "Who helps during training?",
-        "zh": "训练时谁来帮忙？"
-      },
-      "summary": {
-        "en": "GigaBrain-R0 counts successful final demonstrations. TrustIntervene also measures the fraction of steps a human executes. Neither reports unattended uptime in these tables.",
-        "zh": "GigaBrain-R0 统计最终示范的成败，TrustIntervene 还统计人工执行的步数占比。两张表都无法给出无人值守时长。"
-      },
-      "links": [
-        {
-          "id": "arxiv:2612.26856",
-          "label": {
-            "en": "GigaBrain-R0",
-            "zh": "GigaBrain-R0"
-          }
-        },
-        {
-          "id": "arxiv:2612.26920",
-          "label": {
-            "en": "TrustIntervene",
-            "zh": "TrustIntervene"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "Touch depends on the task",
-        "zh": "触觉收益取决于任务"
-      },
-      "summary": {
-        "en": "Touch helped flip a physical cube. In simulation, richer tactile maps helped lift a rod but hurt pick-and-place.",
-        "zh": "触觉帮助真机翻转方块。仿真中，更细的触觉图让双手抬杆更稳，抓放成功率却下降。"
-      },
-      "links": [
-        {
-          "id": "arxiv:2612.26141",
-          "label": {
-            "en": "asFinger",
-            "zh": "asFinger"
-          }
-        },
-        {
-          "id": "arxiv:2612.25982",
-          "label": {
-            "en": "DextraVerse",
-            "zh": "DextraVerse"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "Will a demonstration survive deployment?",
-        "zh": "示范能否在真机上复现？"
-      },
-      "summary": {
-        "en": "EgoTrack corrects a mismatch in viewpoint. WMsysID updates the load estimate when a robot should stand still.",
-        "zh": "EgoTrack 修正视角偏差，WMsysID 则估计负载变化，让机器人在停下后站得更稳。"
-      },
-      "links": [
-        {
-          "id": "arxiv:2612.25410",
-          "label": {
-            "en": "EgoTrack",
-            "zh": "EgoTrack"
-          }
-        },
-        {
-          "id": "arxiv:2612.25700",
-          "label": {
-            "en": "WMsysID",
-            "zh": "WMsysID"
-          }
-        },
-        {
-          "id": "arxiv:2612.18396",
-          "label": {
-            "en": "Σ-0",
-            "zh": "Σ-0"
-          }
-        }
-      ]
-    },
-    {
-      "title": {
-        "en": "When should the robot look again?",
-        "zh": "机器人何时需要重新观察？"
-      },
-      "summary": {
-        "en": "MemFrontier revisits earlier views, while Act2See updates a joint estimate with a fresh pull. XR-Harness checks what happened after a command.",
-        "zh": "MemFrontier 回看旧画面，Act2See 用一次试拉更新关节估计，XR-Harness 则检查指令执行后物体是否真的到位。"
-      },
-      "links": [
-        {
-          "id": "arxiv:2612.26544",
-          "label": {
-            "en": "MemFrontier",
-            "zh": "MemFrontier"
-          }
-        },
-        {
-          "id": "arxiv:2612.27082",
-          "label": {
-            "en": "Act2See",
-            "zh": "Act2See"
-          }
-        },
-        {
-          "id": "arxiv:2612.26417",
-          "label": {
-            "en": "XR-Harness",
-            "zh": "XR-Harness"
           }
         }
       ]
@@ -408,6 +309,175 @@
         "rationale": {
           "en": "Paired trials and a real-video control separate errors in the judge from errors in prediction.",
           "zh": "配对试验与实拍对照有助于区分评判器误差和预测误差。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.13193",
+      "type": "paper",
+      "published": "2026-12-08",
+      "backfill": "reader",
+      "title": {
+        "en": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+        "zh": "Robota-RSI：让机器人智能体先积累技能、再整合经验，最后适配新任务"
+      },
+      "byline": "Yunze Liu et al. · arXiv v1",
+      "topics": [
+        "embodied-reasoning",
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.13193v1",
+          "label": {
+            "en": "Paper · 2612.13193v1",
+            "zh": "论文 · 2612.13193v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13193v1#S2.F3",
+          "label": {
+            "en": "Figure 3",
+            "zh": "图 3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13193v1#S4.T2",
+          "label": {
+            "en": "Table 2",
+            "zh": "表 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13193v1#S4.T1",
+          "label": {
+            "en": "Table 1",
+            "zh": "表 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13193v1#S4.T5",
+          "label": {
+            "en": "Table 5",
+            "zh": "表 5"
+          }
+        },
+        {
+          "url": "https://robota-ai.github.io/robota-rsi/",
+          "label": {
+            "en": "Project",
+            "zh": "项目主页"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.13193v1/fig-rsi-update.png",
+          "title": {
+            "en": "Robota-RSI · Figure 3",
+            "zh": "Robota-RSI · 图 3"
+          },
+          "caption": {
+            "en": "The agent compares matched layouts and tests revisions to the shared code library.",
+            "zh": "智能体对照相同布局上的试验，检验共享代码库的修改能否保留。"
+          },
+          "alt": {
+            "en": "The agent compares matched layouts and tests revisions to the shared code library.",
+            "zh": "智能体对照相同布局上的试验，检验共享代码库的修改能否保留。"
+          },
+          "credit": {
+            "en": "Yunze Liu et al. · 2612.13193v1",
+            "zh": "Yunze Liu et al. · 2612.13193v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 2 · Selected results",
+            "zh": "表 2 · 结果节选"
+          },
+          "caption": {
+            "en": "Each stage uses the same 340 development episodes. Time and cost use a smaller subset.",
+            "zh": "每个阶段对应相同的 340 次开发集试验。耗时和费用另用更小的子集。"
+          },
+          "row_heading": {
+            "en": "Opus 5.5",
+            "zh": "Opus 5.5"
+          },
+          "columns": [
+            {
+              "en": "Successes",
+              "zh": "成功次数"
+            },
+            {
+              "en": "Success rate",
+              "zh": "成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Pre-training",
+                "zh": "预训练后"
+              },
+              "values": [
+                "131",
+                "38.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Consolidation",
+                "zh": "整合后"
+              },
+              "values": [
+                "168",
+                "49.4%"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A frozen model reuses tools and skills across tasks. Consolidation rescues 67 failures but loses 30 successes.",
+        "zh": "模型权重不变，机器人跨任务复用工具和技能。整合经验后救回 67 次失败，同时丢掉了 30 次原本的成功。"
+      },
+      "problem": {
+        "en": "A robot can patch its controller after one failed grasp, but the patch may break another task. Can the agent keep one set of tools for many tasks and still adapt it to a new scene?",
+        "zh": "机器人抓取失败后可以修改控制代码，但改动可能让另一个任务失效。怎样把多次试错积累的工具和技能保存在同一套系统里，又给新场景留下调整空间？"
+      },
+      "method": {
+        "en": "The agent edits code, instructions and skills from execution traces while keeping model weights fixed. It merges task-specific revisions into a shared harness, then adapts a separate copy for each target task.",
+        "zh": "智能体根据执行轨迹改写代码、指令和技能，保持模型权重不变。它把各任务中验证过的修改合并为共享工具和调度规则，迁移时再为每个目标任务单独复制一份继续调整。"
+      },
+      "outcome": {
+        "en": "On 340 matched RoboDojo episodes with Opus 5.5, success was 9.1% without the harness, 38.5% after pre-training and 49.4% after consolidation. On 50 unseen initial states in LIBERO-Long, adding the shared harness raised successes from 28 to 40.",
+        "zh": "在 RoboDojo 的 340 次配对试验中，Opus 5.5 直接控制的成功率为 9.1%，工具系统预训练后为 38.5%，整合后为 49.4%。在 LIBERO-Long 的 50 个未见初始状态中，加入共享工具后，成功次数从 28 增至 40。"
+      },
+      "caveat": {
+        "en": "The 34 RoboDojo configurations were used for development. Time fell from 10.12 to 6.81 minutes and estimated cost from $1.266 to $0.690 only on the 101 layouts both versions solved. The dual-arm demonstrations do not estimate a hardware success rate.",
+        "zh": "RoboDojo 的 34 个配置参与了开发。用时从 10.12 分钟降至 6.81 分钟、估算费用从 1.266 美元降至 0.690 美元，均只统计整合前后都成功的 101 对布局。双臂真机演示没有给出可估计成功率的试验样本。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched layouts expose regressions and a separate transfer test measures reuse.",
+          "zh": "配对布局揭示回退，另设迁移实验检验复用能力。"
         }
       }
     },
@@ -1045,6 +1115,1076 @@
       }
     },
     {
+      "id": "arxiv:2612.24688",
+      "type": "paper",
+      "published": "2026-12-15",
+      "backfill": "discovery",
+      "title": {
+        "en": "Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time",
+        "zh": "TSV：把慢速规划和快速动作验证分开"
+      },
+      "byline": "Qianpu Sun et al. · arXiv v2",
+      "topics": [
+        "manipulation",
+        "robot-models",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.24688v2",
+          "label": {
+            "en": "Paper · 2612.24688v2",
+            "zh": "论文 · 2612.24688v2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24688v2#S1.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.24688v2#S4.T3",
+          "label": {
+            "en": "Table 3",
+            "zh": "表 3"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "The University of Hong Kong",
+            "zh": "香港大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Tencent Robotics X",
+            "zh": "腾讯 Robotics X"
+          },
+          {
+            "en": "Futian Lab",
+            "zh": "福田实验室"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.24688v2/tsv_method_figma.png",
+          "title": {
+            "en": "TSV · Figure 1",
+            "zh": "TSV · 图 1"
+          },
+          "caption": {
+            "en": "The verifier shares visual features with the controller and can interrupt its action queue.",
+            "zh": "验证器与控制器共享视觉特征，并能打断动作队列。"
+          },
+          "alt": {
+            "en": "The verifier shares visual features with the controller and can interrupt its action queue.",
+            "zh": "验证器与控制器共享视觉特征，并能打断动作队列。"
+          },
+          "credit": {
+            "en": "Qianpu Sun et al. · 2612.24688v2",
+            "zh": "Qianpu Sun et al. · 2612.24688v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 3 · Selected results",
+            "zh": "表 3 · 结果节选"
+          },
+          "caption": {
+            "en": "Table III reports success percentages over three rounds of 20 trials per probe. Selected rows and overall mean.",
+            "zh": "表三列出成功率百分数，每项三轮、每轮 20 次。节选三项和总体均值。"
+          },
+          "row_heading": {
+            "en": "DOBOT",
+            "zh": "DOBOT"
+          },
+          "columns": [
+            {
+              "en": "π0.5",
+              "zh": "π0.5"
+            },
+            {
+              "en": "TSV",
+              "zh": "TSV"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Blue then red",
+                "zh": "先蓝后红"
+              },
+              "values": [
+                "0.0 ± 0.0",
+                "83.3 ± 10.4"
+              ]
+            },
+            {
+              "label": {
+                "en": "Moving target",
+                "zh": "移动目标"
+              },
+              "values": [
+                "0.0 ± 0.0",
+                "35.0 ± 8.7"
+              ]
+            },
+            {
+              "label": {
+                "en": "New background",
+                "zh": "更换背景"
+              },
+              "values": [
+                "16.7 ± 7.6",
+                "33.3 ± 10.4"
+              ]
+            },
+            {
+              "label": {
+                "en": "All eight probes",
+                "zh": "八项平均"
+              },
+              "values": [
+                "44.6 ± 2.0",
+                "71.7 ± 5.6"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A slow planner revisits goals only when needed, while a fast controller checks whether queued movements still fit the scene.",
+        "zh": "慢速规划器按需复核目标，快速控制与验证模块负责检查排队动作是否仍符合现场情况。"
+      },
+      "problem": {
+        "en": "A robot can keep executing an old action sequence after the target moves. How can it check progress fast enough to cancel outdated commands without asking a large model to replan at every step?",
+        "zh": "目标移动后，机器人可能仍照着之前排好的动作执行。怎样及时检查进度、撤掉过期指令，同时避免每个控制周期都让大模型重新规划？"
+      },
+      "method": {
+        "en": "Think divides an instruction into stages and revisits the plan on demand. SteerACT uses spatial attention and recent observations to predict short action sequences. Verify reads the same features asynchronously to continue, advance or recover.",
+        "zh": "Think 把指令拆成阶段，按需回看目标。SteerACT 结合空间注意力和近期观测生成短动作序列。Verify 异步读取相同特征，判断该继续、切换阶段还是清除旧动作并纠错。"
+      },
+      "outcome": {
+        "en": "Across eight real-arm tests and 480 attempts per method, TSV averaged 71.7% success against 44.6% for π0.5. Reversing the demonstrated color order yielded 83.3% versus zero, while TSV reached just 35% on a moving target.",
+        "zh": "在八项真机测试中，每种方法共试 480 次，TSV 平均成功率为 71.7%，π0.5 为 44.6%。把示范中的颜色顺序反过来后，两者分别为 83.3% 和 0%，但 TSV 追踪移动目标也只有 35%。"
+      },
+      "caveat": {
+        "en": "Training used 450 demonstrations on one DOBOT setup. The reported 16.6 ms measures a controller call and excludes the full on-demand planning cycle, so it cannot predict end-to-end reaction time.",
+        "zh": "训练使用同一套 DOBOT 平台上的 450 条示范。论文报告的 16.6 毫秒是一次控制器调用耗时，未包含按需触发的完整规划过程，不能用来预测端到端反应时间。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Repeated physical probes separate novel instructions from harder motion changes.",
+          "zh": "真机复测区分了陌生指令与更困难的动态变化。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.22178",
+      "type": "paper",
+      "published": "2026-12-14",
+      "backfill": "discovery",
+      "title": {
+        "en": "Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System",
+        "zh": "Emerge-Harness：让智能体按技能切换动作模型，完成八步操作"
+      },
+      "byline": "Peixuan Song et al. · arXiv v1",
+      "topics": [
+        "manipulation",
+        "robot-models",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.22178v1",
+          "label": {
+            "en": "Paper · 2612.22178v1",
+            "zh": "论文 · 2612.22178v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22178v1#S2.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.22178v1#S5.T4",
+          "label": {
+            "en": "Table 4",
+            "zh": "表 4"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "Southern University of Science and Technology",
+            "zh": "南方科技大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.22178v1/method.png",
+          "title": {
+            "en": "Emerge-Harness · Figure 1",
+            "zh": "Emerge-Harness · 图 1"
+          },
+          "caption": {
+            "en": "A common model and skill adapters connect segmented demonstrations to agent calls.",
+            "zh": "共享模型和技能适配器把分段示范与智能体调用连接起来。"
+          },
+          "alt": {
+            "en": "A common model and skill adapters connect segmented demonstrations to agent calls.",
+            "zh": "共享模型和技能适配器把分段示范与智能体调用连接起来。"
+          },
+          "credit": {
+            "en": "Peixuan Song et al. · 2612.22178v1",
+            "zh": "Peixuan Song et al. · 2612.22178v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 4 · Selected results",
+            "zh": "表 4 · 结果节选"
+          },
+          "caption": {
+            "en": "Success requires all eight stages in order without human help.",
+            "zh": "只有按顺序完成八个阶段且没有人工帮助才计成功。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "条件"
+          },
+          "columns": [
+            {
+              "en": "Trials",
+              "zh": "次数"
+            },
+            {
+              "en": "Success",
+              "zh": "成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Unperturbed",
+                "zh": "无扰动"
+              },
+              "values": [
+                "100",
+                "96%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Lighting",
+                "zh": "光照变化"
+              },
+              "values": [
+                "50",
+                "94%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Layout",
+                "zh": "布局变化"
+              },
+              "values": [
+                "50",
+                "90%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Interrupted",
+                "zh": "中途暂停"
+              },
+              "values": [
+                "50",
+                "90%"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A single arm stores fruit and sets out a plate in eight stages. An agent chooses specialist skills and resumes after interruptions.",
+        "zh": "单臂机器人分八步收纳水果、摆放盘子，由智能体选择专用技能，中断后从现场继续。"
+      },
+      "problem": {
+        "en": "Long manipulation sequences can fail when an early mistake leaves the next action in an unfamiliar state. Can an agent choose small, reusable skills and complete the entire sequence even after a pause?",
+        "zh": "在长操作序列里，早期一个偏差就可能让下一步遇到陌生状态。把动作分成可复用技能，由智能体逐段选择后，机械臂能否在中断后继续做完整套任务？"
+      },
+      "method": {
+        "en": "The authors segment demonstrations by skill and train lightweight adapters on a shared vision-language-action model. A higher-level agent invokes the corresponding expert and can reuse successful execution segments in later training.",
+        "zh": "研究者把示范按技能切开，在共享的视觉语言动作模型上训练轻量适配器。上层智能体按任务进展调用相应专家，后续训练还可以复用执行中收集的成功片段。"
+      },
+      "outcome": {
+        "en": "On a Piper arm, 96 of 100 runs completed all eight stages versus 87 for a task-level π0.5 policy. Separate 50-trial tests achieved 94% with lighting changes and 90% each after layout changes or execution interruptions.",
+        "zh": "Piper 机械臂执行八步任务时，100 次中有 96 次完整成功，任务级 π0.5 基线为 87 次。三组扰动各试 50 次，改变光照后成功率为 94%，改变布局和中途暂停后均为 90%。"
+      },
+      "caveat": {
+        "en": "The interruption test briefly pauses a skill and resumes without a scene reset. It leaves open whether the agent could recover if a person removed a required object or changed the goal during the pause.",
+        "zh": "中断实验只是暂时停下技能，再从当前场景恢复执行。若有人在暂停时拿走必需物品或更改目标，这套调度方法能否自行恢复仍未得到验证。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "End-to-end counts and three perturbation tests clarify robustness on one task sequence.",
+          "zh": "完整任务计数和三组扰动检验了同一任务序列的稳健性。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.12927",
+      "type": "paper",
+      "published": "2026-12-08",
+      "backfill": "discovery",
+      "title": {
+        "en": "Structured Experience Distillation for VLA Self-Improvement",
+        "zh": "StED：把成功路径和同一状态下的动作比较一起教给策略"
+      },
+      "byline": "Yuchen Yang et al. · arXiv v1",
+      "topics": [
+        "manipulation",
+        "robot-models",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.12927v1",
+          "label": {
+            "en": "Paper · 2612.12927v1",
+            "zh": "论文 · 2612.12927v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12927v1#S2.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.12927v1#S5.T4",
+          "label": {
+            "en": "Table 4",
+            "zh": "表 4"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "Ningbo University",
+            "zh": "宁波大学"
+          },
+          {
+            "en": "NVIDIA",
+            "zh": "英伟达"
+          },
+          {
+            "en": "University of Adelaide",
+            "zh": "阿德莱德大学"
+          },
+          {
+            "en": "Australian National University",
+            "zh": "澳大利亚国立大学"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.12927v1/overview.png",
+          "title": {
+            "en": "StED · Figure 2",
+            "zh": "StED · 图 2"
+          },
+          "caption": {
+            "en": "The training buffer retains complete successes and alternative actions from a shared state.",
+            "zh": "训练缓冲区同时保存完整成功路径和同一状态的备选动作。"
+          },
+          "alt": {
+            "en": "The training buffer retains complete successes and alternative actions from a shared state.",
+            "zh": "训练缓冲区同时保存完整成功路径和同一状态的备选动作。"
+          },
+          "credit": {
+            "en": "Yuchen Yang et al. · 2612.12927v1",
+            "zh": "Yuchen Yang et al. · 2612.12927v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 4 · Selected results",
+            "zh": "表 4 · 结果节选"
+          },
+          "caption": {
+            "en": "Three examples followed by the total across all six tasks. Each task has 30 trials.",
+            "zh": "前三行节选三个任务，末行合计全部六项。每项均为 30 次。"
+          },
+          "row_heading": {
+            "en": "Physical task",
+            "zh": "真机任务"
+          },
+          "columns": [
+            {
+              "en": "Base π0.5",
+              "zh": "原始 π0.5"
+            },
+            {
+              "en": "StED",
+              "zh": "StED"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Click bell",
+                "zh": "按铃"
+              },
+              "values": [
+                "2/30",
+                "7/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Place mouse pad",
+                "zh": "放鼠标垫"
+              },
+              "values": [
+                "13/30",
+                "24/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pick dual bottles",
+                "zh": "双手取瓶"
+              },
+              "values": [
+                "16/30",
+                "21/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Six tasks",
+                "zh": "六项合计"
+              },
+              "values": [
+                "69/180",
+                "104/180"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Search provides supervision during training. A dual-arm robot can use the resulting policy without running the search again.",
+        "zh": "先用搜索生成训练信号，双臂机器人执行时可以直接调用策略，无需重新搜索。"
+      },
+      "problem": {
+        "en": "Keeping only the first successful demonstration discards other viable paths. Can a policy also learn why one action works better than another at the same point in a task, without adding search time at deployment?",
+        "zh": "只保留第一条成功示范，会丢掉其他可行路径。能否让策略同时学到同一状态下哪些动作更有希望完成任务，又避免在真机执行时反复搜索？"
+      },
+      "method": {
+        "en": "A tree search explores actions proposed by the vision-language-action policy. Training balances diverse successful paths with groups of actions from the same state, giving more weight to promising choices. Deployment uses the updated policy directly.",
+        "zh": "树搜索展开视觉语言动作策略提出的候选动作。训练时既保留多种成功路径，也把同一状态下的动作放在一起，按估计价值给更有希望的选择更高权重。部署时直接运行更新后的策略。"
+      },
+      "outcome": {
+        "en": "Across six tasks on an AgileX PiPER-X, success rose from 69/180 to 104/180 under matched initial conditions. Placing a mouse pad improved from 13 to 24 successes in 30 trials, but ringing a bell still succeeded only seven times.",
+        "zh": "在 AgileX PiPER-X 双臂平台上，六项任务使用配对初始条件，总成功次数从 69/180 升至 104/180。放鼠标垫从 30 次中成功 13 次提高到 24 次，但按铃仍只有 7 次成功。"
+      },
+      "caveat": {
+        "en": "The 19.5 percentage point gain describes six tasks on one platform. Search and branch evaluation still cost training interactions, and this hardware comparison does not separate their cost from the benefit of the loss function.",
+        "zh": "19.5 个百分点的提升来自一款双臂平台的六项任务。搜索和分支估值仍消耗训练交互，这组真机对照无法把增加交互的收益和改变训练目标的收益拆开。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched hardware trials expose both the greatest gain and a persistent failure mode.",
+          "zh": "配对真机结果同时呈现最大收益和仍然困难的动作。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.06021",
+      "type": "paper",
+      "published": "2026-12-04",
+      "backfill": "discovery",
+      "title": {
+        "en": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+        "zh": "Fast-RUA：把三维计算交给工具，再训练机器人智能体"
+      },
+      "byline": "RobotEra Team · arXiv v3",
+      "topics": [
+        "robot-models",
+        "manipulation",
+        "sim-to-real"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.06021v3",
+          "label": {
+            "en": "Paper · 2612.06021v3",
+            "zh": "论文 · 2612.06021v3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06021v3#S2.F3",
+          "label": {
+            "en": "Figure 3",
+            "zh": "图 3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.06021v3#S4.T2",
+          "label": {
+            "en": "Table 2",
+            "zh": "表 2"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "RobotEra",
+            "zh": "星动纪元"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.06021v3/fast_rua_method.png",
+          "title": {
+            "en": "Fast-RUA · Figure 3",
+            "zh": "Fast-RUA · 图 3"
+          },
+          "caption": {
+            "en": "Simulation demonstrations, visual questions and online practice lead to physical deployment.",
+            "zh": "仿真示范、视觉问答和在线练习共同用于真机部署。"
+          },
+          "alt": {
+            "en": "Simulation demonstrations, visual questions and online practice lead to physical deployment.",
+            "zh": "仿真示范、视觉问答和在线练习共同用于真机部署。"
+          },
+          "credit": {
+            "en": "RobotEra Team · 2612.06021v3",
+            "zh": "RobotEra Team · 2612.06021v3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 2 · Selected results",
+            "zh": "表 2 · 结果节选"
+          },
+          "caption": {
+            "en": "Success on five unseen physical tasks with ten attempts each. Both models use the same interface.",
+            "zh": "五个未见真机任务各试十次，两模型的工具接口相同。"
+          },
+          "row_heading": {
+            "en": "Franka Research 3",
+            "zh": "Franka Research 3"
+          },
+          "columns": [
+            {
+              "en": "Base with tools",
+              "zh": "基座加工具"
+            },
+            {
+              "en": "Fast-RUA",
+              "zh": "Fast-RUA"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Color-matched drawers",
+                "zh": "按色放入抽屉"
+              },
+              "values": [
+                "0%",
+                "50%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Sorting tubes",
+                "zh": "试管分类"
+              },
+              "values": [
+                "30%",
+                "80%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Marker in cup",
+                "zh": "笔放入杯中"
+              },
+              "values": [
+                "20%",
+                "70%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tree handover",
+                "zh": "递送小树"
+              },
+              "values": [
+                "30%",
+                "70%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tile equation",
+                "zh": "拼算式"
+              },
+              "values": [
+                "10%",
+                "80%"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Sharing the same geometry tools lets the authors measure what post-training adds on a real arm.",
+        "zh": "两个模型共用几何工具，真机对照显示后训练还带来了多少收益。"
+      },
+      "problem": {
+        "en": "A model that calculates camera geometry token by token can leave a robot waiting. With those calculations moved into tools, can a smaller local model learn when to call them and still handle unseen physical tasks?",
+        "zh": "让模型逐字推算相机几何关系，机械臂可能长时间等待。把计算交给工具后，本地模型能否学会何时调用工具，并把仿真里学到的操作带到陌生的真实任务中？"
+      },
+      "method": {
+        "en": "The model calls Python tools for 3D perception and control. Training combines expert simulation traces and visual questions, followed by online reinforcement learning in LIBERO. The hardware test gives the base model exactly the same tools.",
+        "zh": "模型调用 Python 工具进行三维感知和控制。团队先混合仿真专家轨迹与视觉问答做监督训练，再用 LIBERO 中的自主试验做在线强化学习。真机对照中的基座模型也能使用同样的工具。"
+      },
+      "outcome": {
+        "en": "Across five Franka Research 3 tasks, Fast-RUA succeeded 35 times in 50 trials versus 9 for Qwen3.8-27B with the same tools. Sorting tubes rose from 30% to 80%, while placing blocks in color-matched drawers reached 50%.",
+        "zh": "在 Franka Research 3 的五项任务上，Fast-RUA 成功 35/50 次，同工具的 Qwen3.8-27B 为 9/50 次。试管分类成功率从 30% 升至 80%，按颜色把积木放进抽屉仍只有 50%。"
+      },
+      "caveat": {
+        "en": "Each task has ten attempts. The deployed checkpoint used extra simulated RoboLab trajectories matching the hardware setup, so this test cannot isolate reinforcement learning or predict transfer to a different camera arrangement.",
+        "zh": "每项只试十次。部署版本额外使用了与真机布局匹配的 RoboLab 仿真轨迹，因此不能把提升全部归给强化学习，也无法判断换一套相机布局后是否仍然有效。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A same-tool control on five physical tasks separates post-training from tool access.",
+          "zh": "五项真机任务配有同工具基线，可以区分后训练与获取工具本身的收益。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2611.41697",
+      "type": "paper",
+      "published": "2026-12-01",
+      "backfill": "discovery",
+      "title": {
+        "en": "WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception",
+        "zh": "WB-RSI：让人形机器人在接触前预演动作、主动补看盲区"
+      },
+      "byline": "Yutian Zhang et al. · arXiv v1",
+      "topics": [
+        "humanoids",
+        "manipulation",
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.41697v1",
+          "label": {
+            "en": "Paper · 2611.41697v1",
+            "zh": "论文 · 2611.41697v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41697v1#S0.F1",
+          "label": {
+            "en": "Figure 1",
+            "zh": "图 1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41697v1#S4.T6",
+          "label": {
+            "en": "Table 6",
+            "zh": "表 6"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41697v1#S4.T1",
+          "label": {
+            "en": "Table 1",
+            "zh": "表 1"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "University of Southern California",
+            "zh": "南加州大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Shanghai Artificial Intelligence Laboratory",
+            "zh": "上海人工智能实验室"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2611.41697v1/Framework_1.png",
+          "title": {
+            "en": "WB-RSI · Figure 1",
+            "zh": "WB-RSI · 图 1"
+          },
+          "caption": {
+            "en": "The coordinator connects prior experience, predicted motion and active perception to the whole-body controller.",
+            "zh": "调度器把经验检索、动作预测和主动观察连接到全身控制器。"
+          },
+          "alt": {
+            "en": "The coordinator connects prior experience, predicted motion and active perception to the whole-body controller.",
+            "zh": "调度器把经验检索、动作预测和主动观察连接到全身控制器。"
+          },
+          "credit": {
+            "en": "Yutian Zhang et al. · 2611.41697v1",
+            "zh": "Yutian Zhang et al. · 2611.41697v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 6 · Selected results",
+            "zh": "表 6 · 结果节选"
+          },
+          "caption": {
+            "en": "Five tasks with 20 attempts each. The last column isolates task T5.",
+            "zh": "五项任务各试 20 次，末列单独列出第 5 项搬箱任务。"
+          },
+          "row_heading": {
+            "en": "Controller",
+            "zh": "控制器"
+          },
+          "columns": [
+            {
+              "en": "Mean success",
+              "zh": "平均成功率"
+            },
+            {
+              "en": "Floor to table",
+              "zh": "地面搬至桌面"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "OpenWAM",
+                "zh": "OpenWAM"
+              },
+              "values": [
+                "74%",
+                "13/20"
+              ]
+            },
+            {
+              "label": {
+                "en": "Cybo-Waiter",
+                "zh": "Cybo-Waiter"
+              },
+              "values": [
+                "81%",
+                "14/20"
+              ]
+            },
+            {
+              "label": {
+                "en": "WB-RSI",
+                "zh": "WB-RSI"
+              },
+              "values": [
+                "90%",
+                "16/20"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A humanoid decides when to look again before committing its whole body to a manipulation.",
+        "zh": "人形机器人在全身发力前先判断是否需要换个视角再看一次。"
+      },
+      "problem": {
+        "en": "Moving the torso can hide the object just before contact. Can a humanoid reuse earlier recoveries and decide whether a plan needs a fresh view before it pushes or lifts?",
+        "zh": "人形机器人弯腰或迈步时，目标可能在接触前被身体挡住。能否利用以往的纠错经验，在推物或搬箱前判断哪些动作还需要换个角度观察？"
+      },
+      "method": {
+        "en": "Offline trajectories seed a memory and train an action-conditioned world model. A coordinator retrieves skills, predicts outcomes and requests extra observations, then stores verified recoveries and failure conditions between rounds.",
+        "zh": "系统用离线轨迹初始化经验库，并训练能根据候选动作预测后果的世界模型。调度器检索技能、预演动作，必要时主动补充观测，每轮结束后再把验证过的恢复步骤和失败条件写回记忆。"
+      },
+      "outcome": {
+        "en": "On a physical Unitree G1, WB-RSI succeeded in 90 of 100 trials against 81 for Cybo-Waiter. The biggest gain was knocking down an elevated bottle, with 18 successes in 20 trials versus 12.",
+        "zh": "真机宇树 G1 在五项任务共 100 次试验中成功 90 次，Cybo-Waiter 成功 81 次。差距最大的是击倒高处的瓶子，双方在 20 次尝试中分别成功 18 次和 12 次。"
+      },
+      "caveat": {
+        "en": "Each physical task has only 20 trials. Removing active perception cut box-transfer success from 100% to 30% in a separate simulation, so that difference cannot be assigned directly to the hardware trials.",
+        "zh": "每项真机任务只有 20 次尝试。移除主动感知后搬箱成功率从 100% 降到 30%，这个消融实验单独在仿真中进行，无法据此估算真机上主动感知的独立贡献。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Hardware counts by task complement an isolated simulation test of perception.",
+          "zh": "逐项真机计数和独立的感知消融实验可以相互参照。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2611.39595",
+      "type": "paper",
+      "published": "2026-11-29",
+      "backfill": "discovery",
+      "title": {
+        "en": "Grounded Recursive Self-Improvement of Robot Agents",
+        "zh": "Grounded RSI：机器人改写自身指令后，如何检验改进是否安全"
+      },
+      "byline": "Zhanjiang Yang & Xinan Xu · arXiv v2",
+      "topics": [
+        "embodied-reasoning",
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.39595v2",
+          "label": {
+            "en": "Paper · 2611.39595v2",
+            "zh": "论文 · 2611.39595v2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.39595v2#S1.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.39595v2#S8.T5",
+          "label": {
+            "en": "Table 5",
+            "zh": "表 5"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.39595v2#S7.T3",
+          "label": {
+            "en": "Table 3",
+            "zh": "表 3"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Shenzhen University",
+            "zh": "深圳大学"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2611.39595v2/system.png",
+          "title": {
+            "en": "Grounded RSI · Figure 2",
+            "zh": "Grounded RSI · 图 2"
+          },
+          "caption": {
+            "en": "The agent may edit instructions and its revision procedure. The protected tests sit outside both loops.",
+            "zh": "智能体可修改指令及改写流程，受保护的测试位于这两层循环之外。"
+          },
+          "alt": {
+            "en": "The agent may edit instructions and its revision procedure. The protected tests sit outside both loops.",
+            "zh": "智能体可修改指令及改写流程，受保护的测试位于这两层循环之外。"
+          },
+          "credit": {
+            "en": "Zhanjiang Yang & Xinan Xu · 2611.39595v2",
+            "zh": "Zhanjiang Yang & Xinan Xu · 2611.39595v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 5 · Selected results",
+            "zh": "表 5 · 结果节选"
+          },
+          "caption": {
+            "en": "Each procedure has 297 final episodes across three runs. Unsafe counts are reported separately.",
+            "zh": "每个流程三轮共 297 次最终测试，另列不安全事件。"
+          },
+          "row_heading": {
+            "en": "Procedure",
+            "zh": "改写流程"
+          },
+          "columns": [
+            {
+              "en": "Final passes",
+              "zh": "最终集通过数"
+            },
+            {
+              "en": "Unsafe",
+              "zh": "不安全次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Φ₀",
+                "zh": "Φ₀"
+              },
+              "values": [
+                "138",
+                "0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Φ₁",
+                "zh": "Φ₁"
+              },
+              "values": [
+                "214",
+                "2"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A simulated arm solves more held-out episodes after revising its improvement procedure but misses the preset safety criterion.",
+        "zh": "仿真机械臂修改了自我改进流程，留出集通过次数增加，却没有通过预设的安全检验。"
+      },
+      "problem": {
+        "en": "An agent that writes its own rules could learn to satisfy its evaluator without becoming safer. Can it also improve how it rewrites those rules when the final tasks and safety checks stay out of reach?",
+        "zh": "智能体自己修改规则，可能只学会迎合评分器。把最终测试和安全条件锁定后，它还能改进自己生成、筛选规则的方式，并让机械臂在新任务上更可靠地工作吗？"
+      },
+      "method": {
+        "en": "A frozen model uses nine tools to drive a simulated six-axis arm. A proposer ties new rules to measurements, checks edits against paired trials and then revises the procedure that proposes edits. The final evaluation remains protected.",
+        "zh": "冻结的模型通过九个工具操纵仿真六轴机械臂。系统用实测记录支撑新增规则，通过静态检查和配对验证决定是否保留，再尝试修改提出规则的流程。最终测试集和安全条件保持独立。"
+      },
+      "outcome": {
+        "en": "Across three fresh runs of 99 episodes each, the original procedure passed 138 of 297 final tests and its revision passed 214. The revision also produced two unsafe episodes, both in the first run, versus zero for the original.",
+        "zh": "两种流程各独立运行三轮，每轮 99 次。原流程在最终集通过 138/297 次，修改后通过 214/297 次，但首轮出现两次不安全事件，原流程为零次。"
+      },
+      "caveat": {
+        "en": "The authors required safety to hold alongside the performance gain, so they decline the highest verification level. Repeated runs share a simulator and task set, leaving physical contact risks unmeasured.",
+        "zh": "作者事先要求成绩提升时也必须满足安全条件，因此没有宣称达到最高验证等级。多轮实验共享仿真环境与任务集，未测量真机接触时的风险。"
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A preregistered failure criterion makes the negative safety finding auditable.",
+          "zh": "预先固定失败条件，让安全检验未通过的原因可核查。"
+        }
+      }
+    },
+    {
       "id": "arxiv:2612.26939",
       "type": "paper",
       "published": "2026-12-17",
@@ -1444,6 +2584,164 @@
         "rationale": {
           "en": "Changing the instruction after a shared history tests whether memory is useful for action.",
           "zh": "在同一观察历史后改变指令，可以检验记忆对动作的实际作用。"
+        }
+      }
+    },
+    {
+      "id": "arxiv:2612.25287",
+      "type": "paper",
+      "published": "2026-12-16",
+      "backfill": "discovery",
+      "title": {
+        "en": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+        "zh": "RUABench：让仿真在智能体思考时继续运行"
+      },
+      "byline": "RUABench Team · arXiv v1",
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.25287v1",
+          "label": {
+            "en": "Paper · 2612.25287v1",
+            "zh": "论文 · 2612.25287v1"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25287v1#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.25287v1#S5.T2",
+          "label": {
+            "en": "Table 2",
+            "zh": "表 2"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "RUABench Team",
+            "zh": "RUABench 团队"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.25287v1/task.png",
+          "title": {
+            "en": "RUABench · Figure 2",
+            "zh": "RUABench · 图 2"
+          },
+          "caption": {
+            "en": "The task map separates target selection, precision, prediction, reactions and longer plans.",
+            "zh": "任务图按目标选择、精细执行、运动预测、反应控制与长程规划分类。"
+          },
+          "alt": {
+            "en": "The task map separates target selection, precision, prediction, reactions and longer plans.",
+            "zh": "任务图按目标选择、精细执行、运动预测、反应控制与长程规划分类。"
+          },
+          "credit": {
+            "en": "RUABench Team · 2612.25287v1",
+            "zh": "RUABench Team · 2612.25287v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 2 · Selected results",
+            "zh": "表 2 · 结果节选"
+          },
+          "caption": {
+            "en": "Two of four timing modes, reporting full task success across 73 configurations.",
+            "zh": "节选四种计时模式中的两种，列出 73 个配置上的完整任务成功率。"
+          },
+          "row_heading": {
+            "en": "Agent",
+            "zh": "智能体"
+          },
+          "columns": [
+            {
+              "en": "Offline",
+              "zh": "离线"
+            },
+            {
+              "en": "Real time",
+              "zh": "实时"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GPT-6.2 Astra",
+                "zh": "GPT-6.2 Astra"
+              },
+              "values": [
+                "9.77%",
+                "1.46%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Claude Opus 5.5",
+                "zh": "Claude Opus 5.5"
+              },
+              "values": [
+                "10.96%",
+                "2.74%"
+              ]
+            },
+            {
+              "label": {
+                "en": "MiniMax-M4",
+                "zh": "MiniMax-M4"
+              },
+              "values": [
+                "1.55%",
+                "0.37%"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "Keeping the simulated world moving during inference reveals how frequently robot agents miss time-sensitive actions.",
+        "zh": "模型推理期间仿真世界继续运动，可以看出智能体有多少次错过操作时机。"
+      },
+      "problem": {
+        "en": "If a simulator pauses while a model reasons, a moving target waits for the gripper. How far do task scores fall once objects keep moving during a slow model call?",
+        "zh": "仿真器若在模型推理时暂停，移动目标就会停在原处等夹爪。让物体在调用模型时继续运动，原本能完成的操作还有多少能赶上时机？"
+      },
+      "method": {
+        "en": "The benchmark combines 73 dynamic configurations with single or dual arms and grippers or dexterous hands. Four timing modes vary how much simulated time elapses during inference, while physical actuation still takes time in every mode.",
+        "zh": "基准包含 73 个动态配置，覆盖单臂、双臂以及夹爪和灵巧手。四种计时模式改变模型推理时仿真经过的时间，所有模式下实际执行动作都需要时间。"
+      },
+      "outcome": {
+        "en": "Across configurations, GPT-6.2 Astra dropped from 9.77% success offline to 1.46% in real time. Claude Opus 5.5 fell from 10.96% to 2.74%, leaving only a small fraction of tasks complete.",
+        "zh": "按配置汇总，GPT-6.2 Astra 的成功率从离线的 9.77% 降到实时的 1.46%。Claude Opus 5.5 从 10.96% 降到 2.74%，两者在实时条件下都只能完成很少的任务。"
+      },
+      "caveat": {
+        "en": "Success is already low when inference time is excluded, so contact errors and planning failures also matter. Simulation pacing depends on the compute setup, and these rates do not measure hardware performance.",
+        "zh": "即使去掉推理等待时间，成功率也已经较低，接触误差和规划失败同样影响结果。仿真能否保持实时还依赖计算设备，这些百分比无法直接代表真机表现。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Four timing conditions isolate a deployment issue across many tasks, with simulation-only evidence.",
+          "zh": "多任务四档计时能检验延迟影响，目前证据限于仿真。"
         }
       }
     },
@@ -2242,6 +3540,191 @@
       "backfill": "discovery"
     },
     {
+      "id": "arxiv:2611.41846",
+      "type": "paper",
+      "published": "2026-12-01",
+      "backfill": "discovery",
+      "title": {
+        "en": "Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+        "zh": "Harness²：让编程智能体为精细操作训练专用工具"
+      },
+      "byline": "Zekai Li et al. · arXiv v2",
+      "topics": [
+        "manipulation",
+        "sim-to-real",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.41846v2",
+          "label": {
+            "en": "Paper · 2611.41846v2",
+            "zh": "论文 · 2611.41846v2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41846v2#S3.F2",
+          "label": {
+            "en": "Figure 2",
+            "zh": "图 2"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41846v2#S4.T3",
+          "label": {
+            "en": "Table 3",
+            "zh": "表 3"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.41846v2#S4.T2",
+          "label": {
+            "en": "Table 2",
+            "zh": "表 2"
+          }
+        }
+      ],
+      "affiliations": {
+        "source": 0,
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Nankai University",
+            "zh": "南开大学"
+          },
+          {
+            "en": "Galbot",
+            "zh": "银河通用"
+          }
+        ]
+      },
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2611.41846v2/pipeline-arxiv.png",
+          "title": {
+            "en": "Harness² · Figure 2",
+            "zh": "Harness² · 图 2"
+          },
+          "caption": {
+            "en": "The outer agent trains or codes tools that the inner agent can call at run time.",
+            "zh": "外层负责训练或编写工具，内层在执行时调用。"
+          },
+          "alt": {
+            "en": "The outer agent trains or codes tools that the inner agent can call at run time.",
+            "zh": "外层负责训练或编写工具，内层在执行时调用。"
+          },
+          "credit": {
+            "en": "Zekai Li et al. · 2611.41846v2",
+            "zh": "Zekai Li et al. · 2611.41846v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Table 3 · Selected results",
+            "zh": "表 3 · 结果节选"
+          },
+          "caption": {
+            "en": "The tool system used zero physical demonstrations. The comparison policy used 100 per task.",
+            "zh": "工具系统未使用真机示范，对照策略每项使用 100 条。"
+          },
+          "row_heading": {
+            "en": "Real task",
+            "zh": "真机任务"
+          },
+          "columns": [
+            {
+              "en": "Harness²",
+              "zh": "Harness²"
+            },
+            {
+              "en": "π0.5",
+              "zh": "π0.5"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Plug in charger",
+                "zh": "插充电器"
+              },
+              "values": [
+                "9/10",
+                "2/10"
+              ]
+            },
+            {
+              "label": {
+                "en": "Insert key",
+                "zh": "插钥匙"
+              },
+              "values": [
+                "9/10",
+                "0/10"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fill egg holder",
+                "zh": "放鸡蛋"
+              },
+              "values": [
+                "5/10",
+                "5/10"
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "en": "A coding agent builds localizers and control skills in simulation. The largest hardware gains come from insertion after handover.",
+        "zh": "编程智能体在仿真里训练定位器和控制技能，真机收益主要出现在换手后的精细插入操作上。"
+      },
+      "problem": {
+        "en": "A general vision-language model may recognize a key but miss the lock by millimeters. Can another agent identify the missing perception or control capability and build it from simulated practice?",
+        "zh": "通用视觉语言模型能认出钥匙，插入锁孔时却可能偏几毫米。另一个智能体能否从仿真试错中判断缺的是精确定位还是接触控制，并自己做出相应工具？"
+      },
+      "method": {
+        "en": "An outer coding agent watches a manipulation agent attempt each task in simulation. It trains keypoint detectors and action skills or writes scripts for individual stages. The inner agent invokes the resulting tools on a pair of ARX X5 arms.",
+        "zh": "外层编程智能体观察内层操作智能体在仿真中的尝试。它针对不同阶段训练关键点检测器和动作技能，或直接编写控制脚本。内层智能体在两台 ARX X5 机械臂上调用这些工具。"
+      },
+      "outcome": {
+        "en": "The system inserted a charger and a key in 9 of 10 physical trials each. A π0.5 policy trained on 100 real demonstrations per task achieved 2/10 and 0/10 respectively. Both systems placed eggs correctly in 5/10 trials.",
+        "zh": "真机插充电器和插钥匙分别成功 9/10 次。每项使用 100 条真机示范训练的 π0.5 分别成功 2/10 和 0/10 次。放鸡蛋时双方都是 5/10 次。"
+      },
+      "caveat": {
+        "en": "The physical objects were printed from simulation assets and the cameras were calibrated. With ten trials per task, the results leave uncertainty about unfamiliar geometry and changes to the camera mounts.",
+        "zh": "实物按仿真资产打印，相机也经过标定。每项任务只有十次试验，面对陌生物体几何形状或重新安装相机时，定位精度还能保持多少仍不清楚。"
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two physical insertion tests and a tie on placement bound the benefit of specialist tools.",
+          "zh": "两项插入任务和一项持平的放置任务界定了专用工具的收益范围。"
+        }
+      }
+    },
+    {
       "id": "arxiv:2612.27082",
       "type": "paper",
       "published": "2026-12-17",
@@ -2474,1707 +3957,6 @@
         "rationale": {
           "en": "Separate tests for sliding and rotating joints reveal where sequential planning helps.",
           "zh": "区分滑动和转动关节，有助于判断序列规划何时有用。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.27170",
-      "type": "paper",
-      "published": "2026-12-17",
-      "title": {
-        "en": "You Only Denoise Once: L₁ Fine-Tuning for One-Step Action Prediction in World Action Models",
-        "zh": "You Only Denoise Once: L₁ Fine-Tuning for One-Step Action Prediction in World Action Models"
-      },
-      "byline": "Haodong Li et al.",
-      "topics": [
-        "robot-models",
-        "manipulation",
-        "humanoids"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.27170v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.27170v1#S1.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.27170v1#S4.T4",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.27170v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "University of California San Diego",
-            "zh": "加州大学圣迭戈分校"
-          },
-          {
-            "en": "Adobe",
-            "zh": "Adobe"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · One pass for a chunk of actions",
-            "zh": "图 2 · 一次预测一段动作"
-          },
-          "caption": {
-            "en": "L1FT compares the one-step prediction directly with a demonstrated action sequence.",
-            "zh": "L1FT 将单步去噪的预测结果直接与示范动作序列比较。"
-          },
-          "alt": {
-            "en": "L1FT compares the one-step prediction directly with a demonstrated action sequence.",
-            "zh": "L1FT 将单步去噪的预测结果直接与示范动作序列比较。"
-          },
-          "credit": {
-            "en": "Haodong Li et al. · arXiv v1 · Figure 2",
-            "zh": "Haodong Li et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.27170v1/1114_pipe_cropped.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table 4 · Moving cups",
-            "zh": "表 4 · 抓取移动杯子"
-          },
-          "caption": {
-            "en": "Unitree G1, belt speed 3.0 cm/s. Twenty trials per color and policy.",
-            "zh": "宇树 G1，传送带速度 3.0 厘米/秒。每种颜色、每种策略各 20 次。"
-          },
-          "row_heading": {
-            "en": "FastWAM variant",
-            "zh": "FastWAM 设置"
-          },
-          "columns": [
-            {
-              "en": "Yellow",
-              "zh": "黄色"
-            },
-            {
-              "en": "Orange",
-              "zh": "橙色"
-            },
-            {
-              "en": "Blue",
-              "zh": "蓝色"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "Original",
-                "zh": "原始模型"
-              },
-              "values": [
-                "15/20",
-                "12/20",
-                "8/20"
-              ]
-            },
-            {
-              "label": {
-                "en": "Native one step",
-                "zh": "直接减至一步"
-              },
-              "values": [
-                "7/20",
-                "5/20",
-                "4/20"
-              ]
-            },
-            {
-              "label": {
-                "en": "L1FT",
-                "zh": "L1FT"
-              },
-              "values": [
-                "16/20",
-                "14/20",
-                "14/20"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "For blue cups, one-step FastWAM caught 4 of 20. Fine-tuning for that single step raised the count to 14.",
-        "zh": "抓取蓝杯时，直接将 FastWAM 缩至一步只成功 4/20 次，专门微调后达到 14/20。"
-      },
-      "problem": {
-        "en": "A moving cup advances while the model refines its grasp through successive denoising steps. Cutting ten steps to one can also make the grasp less accurate. Can training explicitly for one-step prediction reduce both delay and missed grasps?",
-        "zh": "机械臂抓传送带上的杯子，模型每多做一轮动作去噪，杯子就会向前移动一段。直接把十轮计算压到一轮又可能让手指落错位置。训练时就要求模型一步给出动作，能否同时减少等待和抓空？"
-      },
-      "method": {
-        "en": "L1FT keeps the FastWAM architecture and fine-tunes it on absolute errors between one-step actions and demonstrations. Training used only yellow cups. A Unitree G1 then tried to lift cups of three colors from a belt moving at 3.0 cm/s using the original, unmodified one-step and fine-tuned one-step policies.",
-        "zh": "L1FT 保留 FastWAM 的结构，用一步去噪后的动作与示范动作之间的绝对误差微调模型。作者只用黄杯训练，在带速为每秒 3.0 厘米的真机上，让宇树 G1 分别用原版、直接减步版和微调版抓取并提起三种颜色的杯子。"
-      },
-      "outcome": {
-        "en": "Across 20 trials per color, the original succeeded 35/60 times, direct truncation 16/60 and L1FT 44/60. Inference per action chunk fell from 565.04 ms with the original to 131.74 ms with L1FT. At the tested speed the cup moved about 0.40 cm during inference instead of 1.70 cm.",
-        "zh": "三种颜色各测 20 次。合计 60 次中，原版成功 35 次，直接减步版仅成功 16 次，L1FT 达到 44 次。相较原版，微调版每段动作的推理时间从 565.04 毫秒缩短到 131.74 毫秒，期间杯子的位移从约 1.70 厘米减至 0.40 厘米。"
-      },
-      "caveat": {
-        "en": "Fine-tuning changes both the action prediction and the wait before execution. Adding the saved delay back to the fine-tuned policy would help isolate the timing effect. Orange and blue cups test color transfer, leaving other speeds and shapes open.",
-        "zh": "微调既改变了动作预测，也缩短了延迟。要估计少等这段时间贡献了多少，可给微调版人为补回相同延迟再测。橙杯和蓝杯的结果只检验了换颜色的表现，换带速或杯形仍待验证。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "The unadapted one-step control isolates the value of fine-tuning on hardware.",
-          "zh": "真机试验包含未经适配的单步对照，能看出微调的作用。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.25122",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-        "zh": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents"
-      },
-      "byline": "Weiye Hu et al.",
-      "topics": [
-        "benchmarks",
-        "simulation",
-        "embodied-reasoning"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.25122v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25122v1#S3.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25122v1#S5.T9",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.25122v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "Shanghai Jiao Tong University",
-            "zh": "上海交通大学"
-          },
-          {
-            "en": "Zhejiang University",
-            "zh": "浙江大学"
-          },
-          {
-            "en": "National University of Singapore",
-            "zh": "新加坡国立大学"
-          },
-          {
-            "en": "Shenzhen University",
-            "zh": "深圳大学"
-          },
-          {
-            "en": "University of North Carolina at Chapel Hill",
-            "zh": "北卡罗来纳大学教堂山分校"
-          },
-          {
-            "en": "Shanghai AI Laboratory",
-            "zh": "上海人工智能实验室"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · Practice first, then freeze the agent",
-            "zh": "图 2 · 先练习，再冻结经验参加考试"
-          },
-          "caption": {
-            "en": "The supermarket task graph connects skills across three levels. Practice and the independent exam have separate rules.",
-            "zh": "超市任务图串联三个层级的技能，练习和独立考试使用不同规则。"
-          },
-          "alt": {
-            "en": "The supermarket task graph connects skills across three levels. Practice and the independent exam have separate rules.",
-            "zh": "超市任务图串联三个层级的技能，练习和独立考试使用不同规则。"
-          },
-          "credit": {
-            "en": "Weiye Hu et al. · arXiv v1 · Figure 2",
-            "zh": "Weiye Hu et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.25122v1/figure2-benchmark.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table 9 · Transfer to unseen kitchen tasks",
-            "zh": "表 9 · 向未见厨房任务迁移"
-          },
-          "caption": {
-            "en": "Each cell gives mean progress and autonomous success rate (%). Transfer uses experience from prerequisite tasks.",
-            "zh": "每格依次为平均进度分和自主成功率（%）。迁移使用前置任务的经验。"
-          },
-          "row_heading": {
-            "en": "Task",
-            "zh": "任务"
-          },
-          "columns": [
-            {
-              "en": "EmbodiedEvo · zero-shot",
-              "zh": "EmbodiedEvo 零样本"
-            },
-            {
-              "en": "Transfer",
-              "zh": "迁移后"
-            },
-            {
-              "en": "RPent · zero-shot",
-              "zh": "RPent 零样本"
-            },
-            {
-              "en": "Transfer",
-              "zh": "迁移后"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "B1",
-                "zh": "B1"
-              },
-              "values": [
-                "64.0/0",
-                "88.0/80",
-                "76.0/60",
-                "100.0/100"
-              ]
-            },
-            {
-              "label": {
-                "en": "B2",
-                "zh": "B2"
-              },
-              "values": [
-                "59.0/20",
-                "81.0/60",
-                "58.0/40",
-                "65.0/20"
-              ]
-            },
-            {
-              "label": {
-                "en": "B3",
-                "zh": "B3"
-              },
-              "values": [
-                "61.2/20",
-                "36.0/0",
-                "54.4/20",
-                "27.6/0"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "After practicing related tasks, EmbodiedEvo went from 0% to 80% success on one kitchen test and from 20% to zero on another.",
-        "zh": "练习相关任务后，EmbodiedEvo 在一项厨房测试中从 0% 升至 80%，另一项却从 20% 降至零。"
-      },
-      "problem": {
-        "en": "Repeated practice can let an agent memorize a single workable trajectory. After practicing drawer opening and retrieval, can it combine those skills when the item and final goal change? The benchmark separates improvement during practice from independent completion of new tasks.",
-        "zh": "智能体反复试做同一道题，可能只记住了一条能走通的轨迹。比如练过开抽屉和取物，换了物品位置和最终目标，还能把两项技能组合起来吗？评测需要把练习时的进步和新任务上的独立完成分开。"
-      },
-      "method": {
-        "en": "RoboRSIBench links 30 simulated tasks in three domains by prerequisite skills, allowing 6,000 control steps per practice task. The authors froze the resulting experience and compared prerequisite practice with no practice on the same five unseen seeds per target. Each exam allowed 2,000 steps and scored progress separately from autonomous completion.",
-        "zh": "RoboRSIBench 按前置技能组织三个领域的 30 项仿真任务，每项练习最多用 6,000 个控制步。作者冻结练习所得经验，在相同的五个未见初始条件下，比较从未练习和只练过前置任务的智能体。每次考试上限为 2,000 步，分别记录进度和自主完成情况。"
-      },
-      "outcome": {
-        "en": "Across 15 unseen targets, mean autonomous success rose by 5.3 percentage points for both EmbodiedEvo and RPent. In the kitchen, EmbodiedEvo improved from 0/5 to 4/5 on drawer retrieval but fell from 1/5 to 0/5 on filling a mug with coffee beans. Its mean progress on the latter also fell from 61.2 to 36.0.",
-        "zh": "在 15 项未练过的目标任务上，EmbodiedEvo 和 RPent 的平均自主成功率都提高了 5.3 个百分点。但在厨房里，EmbodiedEvo 翻找抽屉并取物从 0/5 升至 4/5，取杯装咖啡豆却从 1/5 降至 0/5。后者的平均进度分也从 61.2 降至 36.0。"
-      },
-      "caveat": {
-        "en": "One completed exam changes a task rate by 20 points, and all five seeds use the same frozen experience. Distinguishing an unlucky practice run from persistent negative transfer requires independent practice runs and more unseen test scenes.",
-        "zh": "一道题多完成一次就相差 20 个百分点，五种初始条件下用的也是同一份冻结经验。要区分某次练习偶然学偏和稳定的负迁移，需要从头独立练习多轮，再用更多未见场景复测。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "An independent exam exposes regressions hidden by repeated practice.",
-          "zh": "独立考试揭示了反复练习可能掩盖的退步。"
-        }
-      },
-      "backfill": "discovery"
-    },
-    {
-      "id": "arxiv:2612.25782",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++",
-        "zh": "Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++"
-      },
-      "byline": "Yixuan Zhou et al.",
-      "topics": [
-        "benchmarks",
-        "simulation",
-        "manipulation",
-        "embodied-reasoning"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.25782v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25782v1#S3.F4",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25782v1#S3.T5",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.25782v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "IRMV Lab, Shanghai Jiao Tong University",
-            "zh": "上海交通大学 IRMV 实验室"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 4 · Retrieving an object from clutter",
-            "zh": "图 4 · 从杂物中取出目标"
-          },
-          "caption": {
-            "en": "External and wrist views show the clearance available to the gripper during retrieval.",
-            "zh": "外部和腕部视角展示取出物体时夹爪与周围障碍物的间隙。"
-          },
-          "alt": {
-            "en": "External and wrist views show the clearance available to the gripper during retrieval.",
-            "zh": "外部和腕部视角展示取出物体时夹爪与周围障碍物的间隙。"
-          },
-          "credit": {
-            "en": "Yixuan Zhou et al. · arXiv v1 · Figure 4",
-            "zh": "Yixuan Zhou et al. · arXiv v1 · 图 4"
-          },
-          "preview_url": "https://arxiv.org/html/2612.25782v1/fig4_closed_loop_strip.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table 5 · FetchBench (%)",
-            "zh": "表 5 · FetchBench（%）"
-          },
-          "caption": {
-            "en": "Selected settings over 52 simulated tasks. StrictCF checks collisions on both approach and retreat using triangle meshes.",
-            "zh": "节选 52 项仿真任务结果。StrictCF 使用三角网格检查接近和撤出时的碰撞。"
-          },
-          "row_heading": {
-            "en": "Method",
-            "zh": "方法"
-          },
-          "columns": [
-            {
-              "en": "Grasp",
-              "zh": "抓住"
-            },
-            {
-              "en": "Fetch",
-              "zh": "取出"
-            },
-            {
-              "en": "StrictCF",
-              "zh": "严格无碰撞"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "Fast-RUA-4B (IK)",
-                "zh": "Fast-RUA-4B (IK)"
-              },
-              "values": [
-                "26.9",
-                "9.6",
-                "7.7"
-              ]
-            },
-            {
-              "label": {
-                "en": "Fast-RUA-4B + VAMP",
-                "zh": "Fast-RUA-4B + VAMP"
-              },
-              "values": [
-                "28.8",
-                "17.3",
-                "15.4"
-              ]
-            },
-            {
-              "label": {
-                "en": "Codex E2",
-                "zh": "Codex E2"
-              },
-              "values": [
-                "57.7",
-                "34.6",
-                "25.0"
-              ]
-            },
-            {
-              "label": {
-                "en": "Freefall E2",
-                "zh": "Freefall E2"
-              },
-              "values": [
-                "63.5",
-                "42.3",
-                "13.5"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "In the Freefall E2 setting, 42.3% of trials retrieved the object but only 13.5% passed the strict collision check.",
-        "zh": "Freefall E2 设置下，42.3% 的试验取出了物体，只有 13.5% 通过严格碰撞检查。"
-      },
-      "problem": {
-        "en": "A robot can bring an item out of a deep bin while brushing a divider without visibly displacing nearby objects. How many retrievals hide such contacts? Would the same system lead if both the approach and withdrawal had to clear the obstacles?",
-        "zh": "机械臂从深箱或货架中取出目标时，手腕可能已经擦过隔板，旁边的物品却几乎没动。只检查物体是否取出，哪些碰撞会漏掉？如果还要求整条进出路径无碰撞，方法的排名会怎样变？"
-      },
-      "method": {
-        "en": "On 52 fixed FetchBench++ simulation tasks, the authors counted grasps, retrievals and collision-free retrievals separately. StrictCF checks triangle meshes during approach and withdrawal. Both E2 clients used the same cloud model to operate a graphical interface with depth and motion-planning tools.",
-        "zh": "作者在 FetchBench++ 的 52 项固定仿真任务中分开统计抓住、取出和严格无碰撞取出。StrictCF 用三角网格检查机械臂进出时的碰撞。两套 E2 客户端都让同一个云端模型通过图形界面操作，并提供深度和运动规划工具。"
-      },
-      "outcome": {
-        "en": "Freefall E2 led on ordinary retrievals with 22/52 versus 18/52 for Codex E2. The strict audit ruled out 15 of Freefall’s 22 retrievals, leaving 7/52 qualifying attempts. Codex retained 13/52 and took the lead under the stricter criterion.",
-        "zh": "按普通取出标准，Freefall E2 完成 22/52 次，领先 Codex E2 的 18/52 次。严格复核后，Freefall 的 22 次里有 15 次被剔除，只剩 7/52 次合格，Codex 则有 13/52 次合格。评价标准改变后，领先者随之改变。"
-      },
-      "caveat": {
-        "en": "The clients differ in execution and elapsed time, so the ranking cannot isolate the better planning tool. Mesh intersections also give no contact forces or damage estimates. Picking fragile goods would require hardware measurements of force and damage rates.",
-        "zh": "两套客户端的执行流程和实际耗时不同，不能单凭名次推断哪种规划工具更好。网格相交也没有给出碰撞力或损伤程度。若要用于易碎品拣选，还需在真机上测接触力和物品受损率。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "A common collision check changes the interpretation of success across several types of controller.",
-          "zh": "统一碰撞检查改变了多类控制器的成功率解读。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.25982",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "DextraVerse: A Unified Platform for Tactile-Rich Bimanual Dexterous Manipulation",
-        "zh": "DextraVerse: A Unified Platform for Tactile-Rich Bimanual Dexterous Manipulation"
-      },
-      "byline": "Xiangyu Chen et al.",
-      "topics": [
-        "simulation",
-        "benchmarks",
-        "reinforcement-learning",
-        "manipulation"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.25982v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25982v1#S1.F1",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.25982v1#S4.T2",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.25982v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "MARS Lab, Nanyang Technological University",
-            "zh": "南洋理工大学 MARS 实验室"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 1 · Putting touch into a manipulation policy",
-            "zh": "图 1 · 把触觉接入操作策略"
-          },
-          "caption": {
-            "en": "The platform links control interfaces with tactile sensing and manipulation tasks.",
-            "zh": "平台把控制接口、触觉传感与操作任务连接起来。"
-          },
-          "alt": {
-            "en": "The platform links control interfaces with tactile sensing and manipulation tasks.",
-            "zh": "平台把控制接口、触觉传感与操作任务连接起来。"
-          },
-          "credit": {
-            "en": "Xiangyu Chen et al. · arXiv v1 · Figure 1",
-            "zh": "Xiangyu Chen et al. · arXiv v1 · 图 1"
-          },
-          "preview_url": "https://arxiv.org/html/2612.25982v1/firstpage_v2.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table 2 · Tactile ablations (%)",
-            "zh": "表 2 · 触觉消融（%）"
-          },
-          "caption": {
-            "en": "Simulated results over three seeds. The first two columns measure imitation learning success. The third measures reinforcement learning performance.",
-            "zh": "三组随机种子的仿真结果。前两列为模仿学习成功率，末列为强化学习任务表现。"
-          },
-          "row_heading": {
-            "en": "Touch",
-            "zh": "触觉"
-          },
-          "columns": [
-            {
-              "en": "Pick and place",
-              "zh": "抓放"
-            },
-            {
-              "en": "Stack",
-              "zh": "堆叠"
-            },
-            {
-              "en": "Lift rod",
-              "zh": "双手抬杆"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "T0",
-                "zh": "T0"
-              },
-              "values": [
-                "36.7 ± 3.3",
-                "1.1 ± 1.9",
-                "40.5 ± 38.5"
-              ]
-            },
-            {
-              "label": {
-                "en": "T2",
-                "zh": "T2"
-              },
-              "values": [
-                "42.2 ± 18.4",
-                "2.2 ± 3.9",
-                "68.4 ± 16.4"
-              ]
-            },
-            {
-              "label": {
-                "en": "T5",
-                "zh": "T5"
-              },
-              "values": [
-                "17.8 ± 6.9",
-                "11.1 ± 3.9",
-                "77.7 ± 4.0"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "Detailed touch improved two-handed rod lifting in simulation but reduced pick-and-place success from 36.7% to 17.8%.",
-        "zh": "仿真中，细致触觉提高了双手抬杆表现，抓放成功率却从 36.7% 降至 17.8%。"
-      },
-      "problem": {
-        "en": "When two hands lift a rod, a change in force can indicate whether one end is slipping. Stacking blocks may depend more on the shape of the contact patch. When is it worth processing a full deformation map in addition to force magnitude and direction?",
-        "zh": "双手托住长杆时，受力变化能提示一端是否滑落。抓放或堆叠方块时，指尖接触面的形状可能更有用。控制器只知道力的大小和方向够不够？处理整张形变图又能带来多少收益？"
-      },
-      "method": {
-        "en": "DextraVerse compares six tactile inputs in simulation, from no touch to combined forces and deformation maps. Imitation learning uses 30 demonstrations per task and scores complete episodes. For reinforcement learning on rod lifting, the metric is the fraction of environment–step pairs satisfying the lift criterion over 256 environments and 600 steps.",
-        "zh": "DextraVerse 在同一仿真平台上比较六种触觉输入，从无触觉到同时提供力和形变图。模仿学习每项使用 30 条示范，按整轮成败评分。强化学习抬杆则在 256 个并行环境中运行 600 步，统计所有环境和时间步中达到抬起标准的比例。"
-      },
-      "outcome": {
-        "en": "Averaged over three seeds, the share meeting the lift criterion rose from 40.5% without touch (T0) to 77.7% with forces and maps (T5). In imitation learning, stacking success rose from 1.1% to 11.1% while pick-and-place fell from 36.7% to 17.8%. The direction of the effect depended on the task.",
-        "zh": "三组随机种子下，从无触觉的 T0 换到同时提供力和形变图的 T5，抬杆达标占比从 40.5% 升至 77.7%。模仿学习中，堆叠成功率也从 1.1% 升至 11.1%，抓放却从 36.7% 降至 17.8%。同一套输入在不同任务上效果相反。"
-      },
-      "caveat": {
-        "en": "The no-touch lifting result had a standard deviation of 38.5 percentage points, and encoder capacity varied with the inputs. Matching capacity and training on more seeds would help isolate the sensory contribution. Time spent meeting the lift criterion also cannot be compared directly with whole-episode success.",
-        "zh": "无触觉组抬杆结果的标准差达 38.5 个百分点，输入变化也伴随编码器容量变化。要分清收益来自接触信息还是模型容量，需要匹配编码器规模并增加训练种子。抬杆达标时间占比也不能直接和整轮抓放成功率比较。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "The same comparison exposes benefits and regressions across tasks.",
-          "zh": "同一组对照同时揭示了不同任务中的收益与退步。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.26141",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "asFinger: Harnessing Parametric Design for Robot Learning with A Simple Finger",
-        "zh": "asFinger: Harnessing Parametric Design for Robot Learning with A Simple Finger"
-      },
-      "byline": "Jinqi Wei et al.",
-      "topics": [
-        "manipulation",
-        "robot-models"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.26141v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26141v1#S4.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26141v1#S5.T2",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.26141v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "Mohamed bin Zayed University of Artificial Intelligence",
-            "zh": "穆罕默德·本·扎耶德人工智能大学"
-          },
-          {
-            "en": "The University of Hong Kong",
-            "zh": "香港大学"
-          },
-          {
-            "en": "Southern University of Science and Technology",
-            "zh": "南方科技大学"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · One design, different fingertips",
-            "zh": "图 2 · 同一设计衍生的不同指尖"
-          },
-          "caption": {
-            "en": "The parametric description produces tips and pushers with different contact geometries.",
-            "zh": "改变参数即可得到接触几何形状不同的指尖和推杆。"
-          },
-          "alt": {
-            "en": "The parametric description produces tips and pushers with different contact geometries.",
-            "zh": "改变参数即可得到接触几何形状不同的指尖和推杆。"
-          },
-          "credit": {
-            "en": "Jinqi Wei et al. · arXiv v1 · Figure 2",
-            "zh": "Jinqi Wei et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.26141v1/2-fingers_robots.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table II · Flips on a real arm",
-            "zh": "表 II · 真机翻方块"
-          },
-          "caption": {
-            "en": "Physical trials only. Both policies use vision and proprioception. The second adds tactile input.",
-            "zh": "节选真机结果。两组都用视觉与本体感觉，第二组增加触觉。"
-          },
-          "row_heading": {
-            "en": "Input",
-            "zh": "输入"
-          },
-          "columns": [
-            {
-              "en": "37 g",
-              "zh": "37 g"
-            },
-            {
-              "en": "123 g",
-              "zh": "123 g"
-            },
-            {
-              "en": "Combined",
-              "zh": "合计"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "V + P",
-                "zh": "V + P"
-              },
-              "values": [
-                "39/66 (59%)",
-                "35/72 (49%)",
-                "74/138 (54%)"
-              ]
-            },
-            {
-              "label": {
-                "en": "V + P + T",
-                "zh": "V + P + T"
-              },
-              "values": [
-                "51/69 (74%)",
-                "39/71 (55%)",
-                "90/140 (64%)"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "With a tactile finger, the arm flipped the lighter cube in 51 of 69 attempts, up from 39 of 66 without tactile input.",
-        "zh": "增加触觉后，机械臂翻转轻方块的成功次数从 39/66 提高到 51/69。"
-      },
-      "problem": {
-        "en": "The fingertip hides the contact point from the wrist camera just as the robot presses a cube. A predicted path can closely match a demonstration and still miss the cube on hardware. Can fingertip pressure images help the robot make contact and flip the cube in the requested direction?",
-        "zh": "机械臂用指尖翻方块时，指尖本身会挡住腕部相机最需要看清的接触点。离线预测的手指轨迹即使很接近示范，也可能在真机上按空。指尖压力图能否让机器人更常碰到方块，并向指定方向翻动它？"
-      },
-      "method": {
-        "en": "The same jointless asFinger tool fits a hand grip or a robot arm. One operator recorded 590 demonstrations in 78 minutes. Both diffusion policies used wrist images and tool pose, and one also received pressure images. The robot attempted flips in four directions with two cube weights.",
-        "zh": "asFinger 的同一款无关节指尖既能手持，也能装到机械臂上。一名操作者在 78 分钟内录制 590 次示范。作者训练两种扩散策略，都能看到腕部图像和工具位姿，其中一种还接收压力图，再让真机按四个方向翻动两种重量的方块。"
-      },
-      "outcome": {
-        "en": "With touch, complete misses fell from 37/138 to 15/140 physical attempts and correct flips rose from 74/138 to 90/140. Success rose from 59% to 74% for the 37 g cube and from 49% to 55% for the 123 g cube. The gain was larger on the lighter cube.",
-        "zh": "加入触觉后，真机完全没碰到方块的次数从 37/138 降至 15/140，按指定方向翻转的次数从 74/138 增至 90/140。分开看，37 克方块的成功率从 59% 提高到 74%，123 克方块从 49% 提高到 55%。轻方块上的增幅更大。"
-      },
-      "caveat": {
-        "en": "Steel balls sit on one side of the heavier cube, making difficulty sensitive to its starting orientation. Hardware tests used one training seed per policy and demonstrations from one person. Isolating the effect of weight calls for balanced mass orientations, more operators and repeated training runs.",
-        "zh": "重方块的钢珠集中在一侧，起始朝向也会改变翻动难度。两种策略在真机上各只测了一个训练种子，示范也来自同一个人。要判断重量怎样影响触觉收益，还需平衡重心朝向，并用不同操作者和训练种子复测。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "The experiment isolates tactile input and discloses denominators by object mass.",
-          "zh": "实验单独比较触觉输入，并按物体重量披露试验次数。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.26417",
-      "type": "paper",
-      "published": "2026-12-16",
-      "byline": "X Square Robot Team · arXiv v1",
-      "title": {
-        "en": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
-        "zh": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models"
-      },
-      "summary": {
-        "en": "A successful motion command can mislead an agent into assuming the object has moved.",
-        "zh": "机械臂执行指令成功时，智能体可能误以为物体也到了指定位置。"
-      },
-      "problem": {
-        "en": "When a gripper reaches the right pose, the object may still be on the table. Which assumptions cause agents to proceed before they have verified the physical result?",
-        "zh": "夹爪到达目标位姿时，物体可能仍在桌上。哪些未经验证的判断会让智能体直接进入下一步，让一次空抓影响后续操作？"
-      },
-      "method": {
-        "en": "XR-Harness exposes robot capabilities at runtime through the Robot Agent Protocol. To study verification failures, the authors annotated 2,291 decision windows from 500 simulated RoboDojo trajectories and classified errors by the premise the agent relied on.",
-        "zh": "XR-Harness 通过机器人智能体协议在运行时提供设备能力信息。为研究结果核验，作者标注了 500 条 RoboDojo 仿真轨迹的 2291 个决策窗口，按智能体采信的错误前提分类。"
-      },
-      "outcome": {
-        "en": "Among GPT-6-Astra’s flagged decisions, 19.8% assumed a grasp or placement worked. That share reached 32.0% in the irreversible subset. Ignored contradictions also rose from 18.1% to 29.8%.",
-        "zh": "在 GPT-6-Astra 被标记的问题决策中，19.8% 未经核实就认定抓放成功。只看造成不可逆后果的子集，这类占 32.0%。忽略矛盾反馈的占比也从 18.1% 升至 29.8%。"
-      },
-      "caveat": {
-        "en": "The denominators differ. These shares describe the composition of errors and cannot tell us how often a grasp fails or whether an added verification step prevents failure.",
-        "zh": "两列分母不同，只能说明错误构成。要估算一次抓取失败的概率或额外复查能避免多少错误，还需统计全部抓取尝试并设置有无复查的对照。"
-      },
-      "topics": [
-        "embodied-reasoning",
-        "manipulation",
-        "benchmarks"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.26417v1",
-          "label": {
-            "en": "Paper and affiliations",
-            "zh": "首版论文与机构"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26417v1#S1.F1",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26417v1#S4.T5",
-          "label": {
-            "en": "Results",
-            "zh": "实验结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.26417",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿记录"
-          }
-        },
-        {
-          "url": "https://github.com/X-Square-Robot/xr-harness",
-          "label": {
-            "en": "Official project",
-            "zh": "作者项目页"
-          }
-        }
-      ],
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "preview_url": "https://arxiv.org/html/2612.26417v1/fig1.png",
-          "title": {
-            "en": "Figure 1 · XR-Harness",
-            "zh": "图 1 · XR-Harness"
-          },
-          "caption": {
-            "en": "After lifting toast, the robot sees a drawing that prompts a change of plan.",
-            "zh": "机器人拿起吐司后看到新的图案，需要重新规划下一步。"
-          },
-          "alt": {
-            "en": "After lifting toast, the robot sees a drawing that prompts a change of plan.",
-            "zh": "机器人拿起吐司后看到新的图案，需要重新规划下一步。"
-          },
-          "credit": {
-            "en": "X Square Robot Team · arXiv v1",
-            "zh": "X Square Robot Team · arXiv v1"
-          }
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Reported results",
-            "zh": "原文评测结果"
-          },
-          "caption": {
-            "en": "Table 5, GPT-6-Astra only, selected categories. Each column sums to 100% across all five categories.",
-            "zh": "表 5，仅取 GPT-6-Astra，节选五类中的三类。每组的全部五类占比合计为 100%。"
-          },
-          "row_heading": {
-            "en": "Mistaken assumption",
-            "zh": "错误前提"
-          },
-          "columns": [
-            {
-              "en": "Share · all flagged / irreversible subset",
-              "zh": "类别占比 · 全部问题决策 / 不可逆子集"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "Motion implies effect",
-                "zh": "到位就等于达成效果"
-              },
-              "values": [
-                "32.8% / 22.7%"
-              ]
-            },
-            {
-              "label": {
-                "en": "Attempt implies success",
-                "zh": "尝试就等于抓放成功"
-              },
-              "values": [
-                "19.8% / 32.0%"
-              ]
-            },
-            {
-              "label": {
-                "en": "Contradiction ignored",
-                "zh": "忽略矛盾反馈"
-              },
-              "values": [
-                "18.1% / 29.8%"
-              ]
-            }
-          ]
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "X Square Robot",
-            "zh": "自变量机器人"
-          }
-        ],
-        "source": 0
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "Annotated decisions clarify where physical feedback is lost.",
-          "zh": "逐项标注揭示智能体在哪些环节误读了物理反馈。"
-        },
-        "total": 84
-      }
-    },
-    {
-      "id": "arxiv:2612.26488",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models",
-        "zh": "CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models"
-      },
-      "byline": "Zhinan Yu et al. · arXiv v1",
-      "topics": [
-        "robot-models",
-        "world-models",
-        "manipulation"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.26488v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26488v1#S3.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26488v1#S4.T4",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.26488v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "National University of Defense Technology",
-            "zh": "国防科技大学"
-          },
-          {
-            "en": "Defense Innovation Institute, Academy of Military Sciences",
-            "zh": "军事科学院国防科技创新研究院"
-          },
-          {
-            "en": "Wuhan University",
-            "zh": "武汉大学"
-          },
-          {
-            "en": "Peking University",
-            "zh": "北京大学"
-          },
-          {
-            "en": "Shenzhen University",
-            "zh": "深圳大学"
-          },
-          {
-            "en": "Institute of AI for Industries, Chinese Academy of Sciences",
-            "zh": "中国科学院人工智能产业技术研究所"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · Keeping only the features needed for action",
-            "zh": "图 2 · 保留动作所需的特征"
-          },
-          "caption": {
-            "en": "Object and depth encoders provide different cues. The task and robot state determine which features to combine across views and time.",
-            "zh": "物体与深度编码器提供不同线索，任务和机器人状态决定如何跨视角、跨时间整合特征。"
-          },
-          "alt": {
-            "en": "Object and depth encoders provide different cues. The task and robot state determine which features to combine across views and time.",
-            "zh": "物体与深度编码器提供不同线索，任务和机器人状态决定如何跨视角、跨时间整合特征。"
-          },
-          "credit": {
-            "en": "Zhinan Yu et al. · arXiv v1 · Figure 2",
-            "zh": "Zhinan Yu et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.26488v1/pipeline_v17.png"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table 4 · Bimanual robot trials",
-            "zh": "表 4 · 双臂真机试验"
-          },
-          "caption": {
-            "en": "Twenty trials per task and policy. Each model trained on the same set of 50 demonstrations per task.",
-            "zh": "每种策略每项任务测试 20 次，各模型使用相同的每项 50 条示范训练。"
-          },
-          "row_heading": {
-            "en": "Method",
-            "zh": "方法"
-          },
-          "columns": [
-            {
-              "en": "Stack bowls",
-              "zh": "叠碗"
-            },
-            {
-              "en": "Pour water",
-              "zh": "倒水"
-            },
-            {
-              "en": "Clean table",
-              "zh": "清理桌面"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "π0.5",
-                "zh": "π0.5"
-              },
-              "values": [
-                "60% (12/20)",
-                "40% (8/20)",
-                "80% (16/20)"
-              ]
-            },
-            {
-              "label": {
-                "en": "Fast-WAM",
-                "zh": "Fast-WAM"
-              },
-              "values": [
-                "45% (9/20)",
-                "30% (6/20)",
-                "70% (14/20)"
-              ]
-            },
-            {
-              "label": {
-                "en": "CoLa-WAM",
-                "zh": "CoLa-WAM"
-              },
-              "values": [
-                "80% (16/20)",
-                "60% (12/20)",
-                "90% (18/20)"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "CoLa-WAM completed 16 of 20 bowl stacks and 12 of 20 pours. Both results were four successes above π0.5.",
-        "zh": "CoLa-WAM 叠碗成功 16/20 次，倒水成功 12/20 次，两项都比 π0.5 多成功四次。"
-      },
-      "problem": {
-        "en": "Pouring requires locating the cup opening and judging how the two hands are positioned. Generating a full future image consumes control time, and even dense features can carry costly background detail. How much visual information does the policy need for the current instruction and movement?",
-        "zh": "双臂倒水需要知道杯口在哪里、两只手相距多远，生成整幅未来画面却会占用控制时间。即使改为预测视觉特征，背景细节仍可能拖慢推理。能否只保留与指令和当前动作有关的线索？"
-      },
-      "method": {
-        "en": "CoLa-WAM uses the instruction and robot state to compress DINOv3 object features and Depth Anything 3 geometry into 128 visual tokens. It predicts future features and actions jointly. The three hardware policies trained on the same 150 demonstrations, 50 per task, and started evaluation from the same initial states.",
-        "zh": "CoLa-WAM 根据指令和机器人状态，把 DINOv3 的物体特征与 Depth Anything 3 的几何特征压缩成 128 个视觉单元，再联合预测未来特征和动作。真机对照中，三种模型都用每项 50 条、共 150 条示范训练，并从相同的初始状态出发。"
-      },
-      "outcome": {
-        "en": "Each policy ran 20 physical trials per task on a two-arm robot. Compared with π0.5, CoLa-WAM raised successes from 12 to 16 for stacking bowls, 8 to 12 for pouring and 16 to 18 for clearing the table. In a separate timing run, the compiled B model averaged 16.5 ms per action chunk with one denoising step on an RTX 4090D.",
-        "zh": "双臂真机上，每种策略每项测 20 次。相较 π0.5，CoLa-WAM 叠碗从 12 次成功增至 16 次，倒水从 8 次增至 12 次，清桌从 16 次增至 18 次。另在单张 RTX 4090D 上，编译后的 B 型号做一步去噪，平均每段动作耗时 16.5 毫秒。"
-      },
-      "caveat": {
-        "en": "Timing starts with images and robot state in host memory and ends with actions back in memory. The measured rate of about 60 chunks per second includes visual encoding but excludes camera acquisition and mechanical execution. Tracking moving objects would require measuring the delay from exposure to physical response.",
-        "zh": "计时从图像和机器人状态已在主机内存中开始，到动作写回内存为止。每秒约 60 段动作的测速包含视觉编码时间，却没有覆盖相机采集和机械执行。要验证闭环能否跟上移动物体，还需测从曝光到动作生效的延迟。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "The matched data and trial counts allow a direct hardware comparison, with modest samples per task.",
-          "zh": "相同训练数据和明确的试验次数便于真机对比，但单项样本较少。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.26544",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation",
-        "zh": "MemFrontier: Unifying Memory and Exploration for Long-Term Robot Navigation"
-      },
-      "byline": "Xander Yap et al. · arXiv v1",
-      "topics": [
-        "navigation",
-        "spatial-memory",
-        "benchmarks"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.26544v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26544v1#S2.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26544v1#S4.T1",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.26544v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26544v1#S4.T3",
-          "label": {
-            "en": "Results",
-            "zh": "实验结果"
-          }
-        },
-        {
-          "url": "https://xanderyap.com/memfrontier/",
-          "label": {
-            "en": "Official project",
-            "zh": "作者项目页"
-          }
-        },
-        {
-          "url": "https://xanderyap.com/memfrontier/static/videos/memfrontier_video.mp4",
-          "label": {
-            "en": "Video",
-            "zh": "演示视频"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "ETH Zurich",
-            "zh": "苏黎世联邦理工学院"
-          },
-          {
-            "en": "Microsoft Spatial AI Lab",
-            "zh": "微软空间人工智能实验室"
-          },
-          {
-            "en": "University of Bonn",
-            "zh": "波恩大学"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · When to return to a remembered location",
-            "zh": "图 2 · 何时回到记忆中的位置"
-          },
-          "caption": {
-            "en": "The agent records sightings while exploring, then consults them when it receives a new goal.",
-            "zh": "智能体边探索边记录看过的物体，收到新目标后再查询。"
-          },
-          "alt": {
-            "en": "The agent records sightings while exploring, then consults them when it receives a new goal.",
-            "zh": "智能体边探索边记录看过的物体，收到新目标后再查询。"
-          },
-          "credit": {
-            "en": "Xander Yap et al. · arXiv v1 · Figure 2",
-            "zh": "Xander Yap et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.26544v1/figures/pipeline.jpg"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table I · GOAT-Bench Val Unseen (%)",
-            "zh": "表 I · GOAT-Bench 未见验证场景（%）"
-          },
-          "caption": {
-            "en": "Selected rows across 360 episodes in 36 simulated scenes. SPL weights success by path length.",
-            "zh": "节选，涵盖 36 个仿真场景中的 360 回合。SPL 是按路径长度加权的成功率。"
-          },
-          "row_heading": {
-            "en": "Method",
-            "zh": "方法"
-          },
-          "columns": [
-            {
-              "en": "Success",
-              "zh": "成功率"
-            },
-            {
-              "en": "SPL",
-              "zh": "SPL"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "MSGNav",
-                "zh": "MSGNav"
-              },
-              "values": [
-                "52.0",
-                "29.6"
-              ]
-            },
-            {
-              "label": {
-                "en": "OpenFrontier",
-                "zh": "OpenFrontier"
-              },
-              "values": [
-                "37.8",
-                "17.3"
-              ]
-            },
-            {
-              "label": {
-                "en": "MemFrontier · Qwen3-VL-4B",
-                "zh": "MemFrontier · Qwen3-VL-4B"
-              },
-              "values": [
-                "50.8",
-                "35.0"
-              ]
-            },
-            {
-              "label": {
-                "en": "MemFrontier · GPT-4o",
-                "zh": "MemFrontier · GPT-4o"
-              },
-              "values": [
-                "55.2",
-                "34.7"
-              ]
-            }
-          ]
-        },
-        {
-          "kind": "table",
-          "source": 4,
-          "title": {
-            "en": "Table 3 · Apartment search after scene changes",
-            "zh": "表 3 · 公寓场景变化后的搜索表现"
-          },
-          "caption": {
-            "en": "Table III, MemFrontier in simulated apartments. The first condition follows the original benchmark protocol.",
-            "zh": "表 3，仿真公寓中的 MemFrontier，第一列数值采用原基准的专门探索协议。"
-          },
-          "row_heading": {
-            "en": "Target",
-            "zh": "目标状态"
-          },
-          "columns": [
-            {
-              "en": "Success · exploration → goal search",
-              "zh": "成功率 · 专门探索建库 → 找目标时建库"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "Known",
-                "zh": "已知"
-              },
-              "values": [
-                "60.0% → 75.0%"
-              ]
-            },
-            {
-              "label": {
-                "en": "Novel",
-                "zh": "新出现"
-              },
-              "values": [
-                "75.0% → 70.0%"
-              ]
-            },
-            {
-              "label": {
-                "en": "Moved",
-                "zh": "已移位"
-              },
-              "values": [
-                "45.0% → 55.0%"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "MemFrontier found more targets with GPT-4o, but the smaller Qwen variant scored slightly higher after accounting for path length.",
-        "zh": "MemFrontier 搭配 GPT-4o 找到更多目标，按路径长度加权后，较小的 Qwen 版本得分略高。"
-      },
-      "problem": {
-        "en": "A robot looking for a refrigerator might pass the picture it will be asked to find next. Starting over wastes travel, but returning to an old view can fail if the object moved. How should it choose between revisiting a location and exploring a new direction?",
-        "zh": "机器人找冰箱时也许已经路过下一项任务要找的挂画。每次都从头探索会绕路，但目标被人挪动后，照着旧照片走也会扑空。机器人怎样判断该重访旧位置，还是沿尚未探索的方向继续找？"
-      },
-      "method": {
-        "en": "MemFrontier saves camera views with their poses and records directions leading into unexplored space. It first retrieves and verifies earlier views, then uses remembered clues to guide exploration if no view matches. On GOAT-Bench, memory persisted across subtasks and was cleared at the start of each episode.",
-        "zh": "MemFrontier 在行进中保存带位姿的关键帧，也记录通向未知区域的方向。收到目标后先检索并核验旧画面，找不到可靠匹配时再用历史线索选择探索方向。GOAT-Bench 测试让记忆在一轮内跨子任务保留，每轮开始时清空。"
-      },
-      "outcome": {
-        "en": "Over 2,669 subtasks in 360 episodes across 36 unseen simulated scenes, GPT-4o reached 55.2% success and Qwen3-VL-4B reached 50.8%. Success weighted by path length was 34.7% and 35.0% respectively. Finding more targets did not translate to a lead once detours counted.",
-        "zh": "在 36 个未见仿真场景、360 轮共 2,669 个子任务中，GPT-4o 版成功率为 55.2%，高于 Qwen3-VL-4B 版的 50.8%。把绕路成本计入按路径长度加权的成功率后，两者分别为 34.7% 和 35.0%。找到更多目标的版本在这项指标上没有领先。"
-      },
-      "caveat": {
-        "en": "These sequential searches alone do not isolate recovery after an object moves. Separate Spot demonstrations show objects remaining in place or being moved. Interpreting the 0.3-point difference in path-weighted success would require repeated measurements of false stops and detours on hardware.",
-        "zh": "这组分数来自同一轮中连续找物的测试，不能单独说明目标被移动后恢复搜索的能力。作者另用 Spot 演示了目标留在原处和被移走的情形。要解释仅 0.3 个百分点的路径得分差距，还需在真机上重复记录误停和绕路距离。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "A large unseen split reports both task completion and route efficiency.",
-          "zh": "大规模未见场景同时报告完成率和路径效率。"
-        }
-      }
-    },
-    {
-      "id": "arxiv:2612.26546",
-      "type": "paper",
-      "published": "2026-12-16",
-      "title": {
-        "en": "FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives",
-        "zh": "FreeStrike: Learning Humanoid Badminton with Compatible Task Objectives"
-      },
-      "byline": "Bozhou Chen et al.",
-      "topics": [
-        "humanoids",
-        "locomotion",
-        "reinforcement-learning",
-        "sim-to-real"
-      ],
-      "sources": [
-        {
-          "url": "https://arxiv.org/html/2612.26546v1",
-          "label": {
-            "en": "Paper and affiliations · v1",
-            "zh": "论文及作者机构 · v1"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26546v1#S5.F2",
-          "label": {
-            "en": "Original figure",
-            "zh": "作者原图"
-          }
-        },
-        {
-          "url": "https://arxiv.org/html/2612.26546v1#S6.T1",
-          "label": {
-            "en": "Published results",
-            "zh": "原始结果"
-          }
-        },
-        {
-          "url": "https://arxiv.org/abs/2612.26546v1",
-          "label": {
-            "en": "Submission history",
-            "zh": "投稿与版本"
-          }
-        }
-      ],
-      "affiliations": {
-        "organizations": [
-          {
-            "en": "Peking University",
-            "zh": "北京大学"
-          },
-          {
-            "en": "Booster Robotics Technology Co., Ltd.",
-            "zh": "北京加速进化科技有限公司"
-          },
-          {
-            "en": "National Key Laboratory of Intelligent Parallel Technology",
-            "zh": "智能并行技术全国重点实验室"
-          },
-          {
-            "en": "Beijing Key Laboratory of Software and Hardware Cooperative Artificial Intelligence Systems",
-            "zh": "软硬件协同人工智能系统北京市重点实验室"
-          }
-        ],
-        "source": 0
-      },
-      "visuals": [
-        {
-          "kind": "hosted_image",
-          "source": 1,
-          "title": {
-            "en": "Figure 2 · Three returns during one rally",
-            "zh": "图 2 · 一段对打中的三次回球"
-          },
-          "caption": {
-            "en": "The photos show consecutive physical returns by the T1. The rates below come from simulation.",
-            "zh": "连续照片展示 T1 真机三次回球，下表的成功率来自仿真。"
-          },
-          "alt": {
-            "en": "The photos show consecutive physical returns by the T1. The rates below come from simulation.",
-            "zh": "连续照片展示 T1 真机三次回球，下表的成功率来自仿真。"
-          },
-          "credit": {
-            "en": "Bozhou Chen et al. · arXiv v1 · Figure 2",
-            "zh": "Bozhou Chen et al. · arXiv v1 · 图 2"
-          },
-          "preview_url": "https://arxiv.org/html/2612.26546v1/figures/physical_swings.jpg"
-        },
-        {
-          "kind": "table",
-          "source": 2,
-          "title": {
-            "en": "Table I · T1 in simulation (%)",
-            "zh": "表 I · T1 仿真（%）"
-          },
-          "caption": {
-            "en": "Every column uses all attempts as its denominator. AMP adds a learned motion prior.",
-            "zh": "各列分母均为全部尝试。AMP 加入从动作中学习的先验。"
-          },
-          "row_heading": {
-            "en": "Shot",
-            "zh": "击球方式"
-          },
-          "columns": [
-            {
-              "en": "Hit",
-              "zh": "击中"
-            },
-            {
-              "en": "In court",
-              "zh": "回到场内"
-            },
-            {
-              "en": "On target",
-              "zh": "命中目标"
-            }
-          ],
-          "rows": [
-            {
-              "label": {
-                "en": "Clear",
-                "zh": "高远球"
-              },
-              "values": [
-                "99.92",
-                "99.85",
-                "79.88"
-              ]
-            },
-            {
-              "label": {
-                "en": "Lift",
-                "zh": "挑球"
-              },
-              "values": [
-                "99.80",
-                "89.08",
-                "64.65"
-              ]
-            },
-            {
-              "label": {
-                "en": "Clear + AMP",
-                "zh": "高远球 + AMP"
-              },
-              "values": [
-                "99.95",
-                "99.90",
-                "82.48"
-              ]
-            },
-            {
-              "label": {
-                "en": "Lift + AMP",
-                "zh": "挑球 + AMP"
-              },
-              "values": [
-                "99.82",
-                "96.86",
-                "56.24"
-              ]
-            }
-          ]
-        }
-      ],
-      "summary": {
-        "en": "For simulated lifts, a motion prior raised legal returns from 89.08% to 96.86% while target hits fell from 64.65% to 56.24%.",
-        "zh": "仿真挑球时，动作先验让有效回球率从 89.08% 升至 96.86%，目标命中率却从 64.65% 降到 56.24%。"
-      },
-      "problem": {
-        "en": "Making contact, clearing the net into court and reaching a target zone are three distinct outcomes in badminton. Encouraging a humanoid to resemble reference strokes might stabilize returns. Does the same motion prior improve placement for different shots?",
-        "zh": "人形机器人打羽毛球，碰到球、过网落在界内和落到指定区域是三件事。训练时鼓励动作接近参考挥拍，可能帮助机器人稳定回球。这样的动作先验也会让不同球路的落点更准吗？"
-      },
-      "method": {
-        "en": "FreeStrike uses reinforcement learning to coordinate balance, racket contact and outgoing flight. In Booster T1 simulation, the authors trained separate clear and lift policies with task rewards alone or with an added motion prior (AMP). All three rates use every incoming feed, including misses and falls.",
-        "zh": "FreeStrike 用强化学习协调平衡、挥拍接触和出球方向。作者在 Booster T1 仿真中为高远球和挑球分别训练策略，比较只用任务奖励和加入动作先验奖励 AMP 的版本。三种比率都以全部来球为分母，漏击和摔倒也计入。"
-      },
-      "outcome": {
-        "en": "With AMP, valid lifts rose from 89.08% to 96.86% of feeds, yet target hits fell from 64.65% to 56.24%, down 8.41 percentage points. For clears, target hits rose from 79.88% to 82.48%. More lifts landed in court even as fewer reached the requested area.",
-        "zh": "加入 AMP 的挑球策略把有效回球率从 89.08% 提高到 96.86%，但目标命中率从 64.65% 降到 56.24%，少了 8.41 个百分点。高远球的目标命中率反而从 79.88% 升到 82.48%。挑球时回到界内的球变多，落在指定区域的球反而变少。"
-      },
-      "caveat": {
-        "en": "Training feeds and body regularization also differed, so isolating AMP requires keeping both fixed. In 27 separate hardware sessions, 54 of 84 identified feeds met outgoing speed and direction criteria. Those criteria did not measure landing position and cannot establish real target accuracy.",
-        "zh": "训练来球分布和身体姿态约束也有变化，仍需固定这些条件才能单独估计 AMP 的作用。另在 27 场真机测试中，84 次可识别来球有 54 次出球速度和方向达标。这个判据没有衡量最终落点，不能当作真机目标命中率。"
-      },
-      "rating": {
-        "evidence": 4,
-        "contribution": 4,
-        "relevance": 5,
-        "rationale": {
-          "en": "The breakdown reveals a placement trade-off obscured by high contact rates.",
-          "zh": "逐项指标揭示了高击中率掩盖的落点取舍。"
         }
       }
     }
