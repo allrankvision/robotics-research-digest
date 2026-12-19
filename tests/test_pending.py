@@ -106,7 +106,19 @@ class PendingReviewTests(unittest.TestCase):
         self.assertEqual(robota["decision"], "selected")
         self.assertIn("robot-rsi", ledger["review"][WORK]["signals"])
         self.assertEqual(robota["verification"]["source"], URL)
-        self.assertNotIn(WORK, pending_queue("2026-12-19", [ROOT]))
+        # Replay the queue before the next scan freezes its own mandatory IDs.
+        for path in (ROOT / "discovery").glob("????-??-??.json"):
+            if path.stem <= DAY:
+                (self.local / "discovery" / path.name).write_bytes(path.read_bytes())
+        self.assertNotIn(WORK, pending_queue("2026-12-19", [self.local]))
+        next_day = ROOT / "discovery" / "2026-12-19.json"
+        if next_day.exists():
+            self.assertIn(WORK, pending_queue("2026-12-19", [ROOT]))
+            recheck = next(c for c in read(next_day)["candidates"] if c["work_id"] == WORK)
+            self.assertEqual(recheck["decision"], "already_covered")
+            self.assertEqual(recheck["verification"]["checked_on"], "2026-12-19")
+            (self.local / "discovery" / next_day.name).write_bytes(next_day.read_bytes())
+            self.assertNotIn(WORK, pending_queue("2026-12-20", [self.local]))
         robota.pop("verification")
         with self.assertRaisesRegex(ValueError, WORK):
             validate_pending(record, ledger, [ROOT])
