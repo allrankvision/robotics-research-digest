@@ -1127,7 +1127,8 @@
       "topics": [
         "manipulation",
         "robot-models",
-        "embodied-reasoning"
+        "embodied-reasoning",
+        "real-time-control"
       ],
       "sources": [
         {
@@ -2600,7 +2601,8 @@
       "topics": [
         "benchmarks",
         "simulation",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "sources": [
         {
@@ -3128,7 +3130,8 @@
       "topics": [
         "simulation",
         "benchmarks",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "sources": [
         {

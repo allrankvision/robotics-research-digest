@@ -51,7 +51,7 @@ def pending_queue(day, roots):
 
 
 def required_signals(ledger):
-    return {key for key, row in ledger["review"].items() if "robot-rsi" in row["signals"]}
+    return {key for key, row in ledger["review"].items() if {"robot-rsi", "real-time-control"}.intersection(row["signals"])}
 
 
 def validate_pending(record, ledger, roots):

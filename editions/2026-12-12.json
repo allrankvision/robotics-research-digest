@@ -1323,7 +1323,8 @@
       "topics": [
         "robot-models",
         "world-models",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "affiliations": {
         "organizations": [

@@ -21,7 +21,8 @@
       "topics": [
         "robot-models",
         "manipulation",
-        "humanoids"
+        "humanoids",
+        "real-time-control"
       ],
       "sources": [
         {
@@ -1082,7 +1083,8 @@
       "topics": [
         "robot-models",
         "world-models",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "sources": [
         {

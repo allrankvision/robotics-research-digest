@@ -3151,7 +3151,8 @@
       ],
       "topics": [
         "navigation",
-        "simulation"
+        "simulation",
+        "real-time-control"
       ],
       "decision": "lower_priority",
       "reason": {
@@ -5818,7 +5819,9 @@
         "arxiv",
         "recheck"
       ],
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "lower_priority",
       "reason": {
         "en": "The runtime result depends on the executor, hardware and timing protocol. We prioritize matched hardware trials and explicit timing controls.",
@@ -8190,7 +8193,9 @@
         "arxiv",
         "arxiv-world-models-cv"
       ],
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "already_covered",
       "reason": {
         "en": "Covered in 2026-12-12.",
@@ -10359,7 +10364,8 @@
       "topics": [
         "manipulation",
         "robot-models",
-        "embodied-reasoning"
+        "embodied-reasoning",
+        "real-time-control"
       ],
       "decision": "selected",
       "reason": {
@@ -10641,7 +10647,8 @@
       "topics": [
         "benchmarks",
         "simulation",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "decision": "selected",
       "reason": {
@@ -10835,7 +10842,8 @@
       "topics": [
         "simulation",
         "benchmarks",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "decision": "selected",
       "reason": {
@@ -11155,7 +11163,8 @@
       "topics": [
         "robot-models",
         "world-models",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "decision": "lower_priority",
       "reason": {
@@ -13335,7 +13344,8 @@
       "topics": [
         "robot-models",
         "manipulation",
-        "humanoids"
+        "humanoids",
+        "real-time-control"
       ],
       "decision": "lower_priority",
       "reason": {

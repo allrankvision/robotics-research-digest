@@ -2,6 +2,7 @@
   "benchmarks": {"en": "Benchmarks", "zh": "基准评测"},
   "embodied-reasoning": {"en": "Embodied reasoning", "zh": "具身推理"},
   "humanoids": {"en": "Humanoid robots", "zh": "人形机器人"},
+  "real-time-control": {"en": "Real-Time Robotics & Control Systems", "zh": "实时机器人与控制系统"},
   "locomotion": {"en": "Locomotion", "zh": "运动控制"},
   "manipulation": {"en": "Manipulation", "zh": "操作"},
   "navigation": {"en": "Navigation", "zh": "机器人导航"},

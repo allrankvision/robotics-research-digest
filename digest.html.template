@@ -191,6 +191,8 @@
       readerBackfill: "Reader backfill", discoveryBackfill: "Archive backfill",
       coverage: "Search window", items: "Research items",
       briefing: "Today’s briefing", keywords: "Keywords", allTopics: "All topics",
+      acrossEditions: "Across editions", topicIntro: "Published research from the daily editions and reading guides. Open a title for the full entry and original sources.",
+      topicResults: n => n === 1 ? "1 published entry" : n + " published entries",
       dailyEditions: "Daily editions", readingGuides: "Reading guides", readingOrder: "Reading order", methodDetails: "RL setup",
       showing: (shown, total) => `Showing ${shown} of ${total} entries`,
       paper: "Paper", github: "GitHub project", blog: "Blog post",
@@ -217,6 +219,8 @@
       readerBackfill: "读者补录", discoveryBackfill: "检索补录",
       coverage: "检索窗口", items: "研究条目",
       briefing: "今日导读", keywords: "关键词", allTopics: "全部主题",
+      acrossEditions: "跨期主题", topicIntro: "汇集各期日报和专题阅读中的正式条目。点击标题可查看原期解读和论文出处。",
+      topicResults: n => "已发布 " + n + " 条",
       dailyEditions: "每日简报", readingGuides: "专题阅读", readingOrder: "阅读顺序", methodDetails: "强化学习设置",
       showing: (shown, total) => `显示 ${shown} 条，共 ${total} 条`,
       paper: "论文", github: "GitHub 项目", blog: "博客文章",
@@ -574,6 +578,10 @@
     return row;
   }
 
+  function selectedTopic() {
+    return select.selectedOptions[0]?.dataset.topic || "";
+  }
+
   function renderSearch() {
     const ui = labels[lang];
     document.getElementById("archive-search-label").textContent = ui.searchLabel;
@@ -581,14 +589,29 @@
     clearSearch.textContent = ui.clearSearch;
     clearSearch.hidden = !searchInput.value;
     const query = normalizeSearch(searchInput.value);
-    searchResults.hidden = !query;
-    browseContent.hidden = Boolean(query);
+    const topic = selectedTopic();
+    searchResults.hidden = !query && !topic;
+    browseContent.hidden = !searchResults.hidden;
     const list = document.getElementById("search-matches");
     list.replaceChildren();
-    if (!query) return;
+    if (!query && !topic) return;
 
     const terms = query.split(" ");
     const matches = record => terms.every(term => record.text.includes(term));
+    if (topic) {
+      // Retain the original edition or reading guide, once per work.
+      const byId = new Map();
+      for (const record of publishedIndex) {
+        const {item} = record;
+        if (item?.topics?.includes(topic) && matches(record) && !byId.has(item.id)) {
+          byId.set(item.id, record);
+        }
+      }
+      const rows = [...byId.values()].map(record => publishedResult(record, ui));
+      document.getElementById("search-status").textContent = ui.topicResults(rows.length);
+      list.append(rows.length ? matchGroup(ui.publishedMatches, rows) : element("p", ui.noMatches));
+      return;
+    }
     const published = publishedIndex.filter(matches);
     const unselected = candidateIndex.filter(matches);
     document.getElementById("search-status").textContent = ui.searchCount(published.length, unselected.length);
@@ -622,6 +645,8 @@
     document.getElementById("archive-link").textContent = lang === "zh" ? "历史报告" : "Earlier reports";
     dailyOptions.label = ui.dailyEditions;
     guideOptions.label = ui.readingGuides;
+    topicOptions.label = ui.acrossEditions;
+    for (const option of topicOptions.children) option.textContent = t(topics[option.dataset.topic]);
     for (const [index, entry] of guides.entries()) guideOptions.children[index].textContent = t(entry.title);
     language.setAttribute("aria-label", ui.language);
     items.setAttribute("aria-label", ui.items);
@@ -629,6 +654,16 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     }
     items.replaceChildren();
+    const topic = selectedTopic();
+    if (topic) {
+      const name = t(topics[topic]);
+      document.title = name + " | " + ui.title;
+      document.getElementById("heading").textContent = name;
+      intro.textContent = ui.topicIntro;
+      document.getElementById("window").hidden = true;
+      renderSearch();
+      return;
+    }
     if (!collection.items.length) items.append(element("p", ui.empty));
     for (const [index, item] of collection.items.entries()) {
       const article = element("article");
@@ -692,6 +727,15 @@
     guideOptions.append(option);
   }
   if (guides.length) select.append(guideOptions);
+  const topicOptions = element("optgroup");
+  for (const tag of Object.keys(topics)) {
+    if (!publishedIndex.some(record => record.item?.topics?.includes(tag))) continue;
+    const option = element("option");
+    option.value = "topic-" + tag;
+    option.dataset.topic = tag;
+    topicOptions.append(option);
+  }
+  if (topicOptions.children.length) select.append(topicOptions);
   const requested = new URLSearchParams(location.search);
   const requestedEdition = requested.get("edition");
   if (editions.some(edition => edition.date === requestedEdition)) select.value = requestedEdition;
@@ -703,7 +747,18 @@
     }));
   const requestedGuide = requested.get("guide") || moved?.id;
   if (guides.some(guide => guide.id === requestedGuide)) select.value = `guide-${requestedGuide}`;
+  const requestedTopic = requested.get("topic");
+  if ([...topicOptions.children].some(option => option.dataset.topic === requestedTopic)) {
+    select.value = "topic-" + requestedTopic;
+  }
   select.addEventListener("change", () => {
+    const topic = selectedTopic();
+    const selected = topic ? {topic} : select.value.startsWith("guide-")
+      ? {guide: select.value.slice(6)} : {edition: select.value};
+    // Keep the single-file reader usable even when file: history is disabled.
+    if (location.protocol === "https:" || location.protocol === "http:") {
+      history.replaceState(null, "", "?" + new URLSearchParams(selected));
+    }
     activeTopic = "";
     searchInput.value = "";
     render();

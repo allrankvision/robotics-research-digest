@@ -7,14 +7,16 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 if __package__:
+    from .realtime import SYSTEM_CATEGORIES, TERMS, TOPIC, realtime_signal
     from .review_pending import pending_queue, required_signals
 else:
+    from realtime import SYSTEM_CATEGORIES, TERMS, TOPIC, realtime_signal
     from review_pending import pending_queue, required_signals
 
 ROOT = Path(__file__).resolve().parents[1]
 CATEGORIES = ("CV", "LG", "RO", "AI", "GR")
 WINDOWS = ("daily", "rolling")
-CHANNEL = {"CV": "arxiv-world-models-cv", "LG": "arxiv-world-models-lg"}
+CHANNEL = {"systems": "arxiv-real-time-control", "CV": "arxiv-world-models-cv", "LG": "arxiv-world-models-lg"}
 BEIJING = timezone(timedelta(hours=8))
 
 # Add these alternatives to the existing world-model/geometry query in both windows.
@@ -30,7 +32,7 @@ CONTROL_TERMS = (
 
 def control_query():
     """Return the additional Atom alternatives for the category/date query."""
-    return " OR ".join(f'all:"{term}"' for term in CONTROL_TERMS)
+    return " OR ".join(f'all:"{term}"' for term in dict.fromkeys(CONTROL_TERMS + TERMS))
 
 
 def signals(text):
@@ -51,7 +53,7 @@ def signals(text):
                           r"(?:hierarchical|two level) (?:control|planning|framework)|skill orchestration|"
                           r"event driven planning)\b", text)):
         flags.append("harness")
-    if re.search(r"\b(whole body (?:control(?:lers?)?|motion|manipulation|skills?|polic\w*|tasks?)|motor experts?)\b", text):
+    if re.search(r"\b(whole body (?:robot )?(?:control(?:lers?)?|motion|manipulation|skills?|polic\w*|tasks?)|motor experts?)\b", text):
         flags.append("motor")
     if (re.search(r"\bworld (?:action )?models?\b", text)
             and re.search(r"\b(planning|planners?|control(?:lers?)?|model predictive|action selection|"
@@ -63,6 +65,8 @@ def signals(text):
     if (re.search(r"\b(robot\w*|humanoids?|embodied)\b", text)
             and re.search(r"\b(rsi|self improv(?:e|es|ing|ement)|harness (?:pre training|consolidation))\b", text)):
         flags.append("robot-rsi")
+    if realtime_signal(text):
+        flags.append(TOPIC)
     return flags
 
 
@@ -72,7 +76,8 @@ def read_feed(paths, category):
     for path in paths:
         feed = ET.parse(path)
         query = feed.findtext("{*}title", "")
-        if f"cat:cs.{category}" not in query:
+        expected = SYSTEM_CATEGORIES if category == "systems" else ("cs." + category,)
+        if not all("cat:" + value in query for value in expected):
             raise ValueError(f"{path}: wrong category for {category}")
         count = int(feed.findtext("{*}totalResults", "-1"))
         start = int(feed.findtext("{*}startIndex", "-1"))
@@ -97,7 +102,10 @@ def read_feed(paths, category):
 
 def collect(folder, day):
     scans, review = {}, {}
-    for cat in CATEGORIES:
+    # Historical runs have ten regular feeds. A systems supplement is a pair
+    # of additional, fully paginated feeds, never a replacement for the ten.
+    categories = CATEGORIES + (("systems",) if any(folder.glob("systems-*.xml")) else ())
+    for cat in categories:
         for window in WINDOWS:
             name = cat + "-" + window
             paths = sorted(folder.glob(name + "-*.xml"))
@@ -118,7 +126,12 @@ def validate_screening(record, ledger):
         raise ValueError("Wrong screening date")
     sources = {}
     flagged = set()
-    for cat in CATEGORIES:
+    categories = CATEGORIES
+    if any(name.startswith("systems-") for name in ledger["scans"]):
+        categories += ("systems",)
+        if not all("systems-" + window in ledger["scans"] for window in WINDOWS):
+            raise ValueError("Incomplete real-time systems scan pair")
+    for cat in categories:
         for window in WINDOWS:
             scan = ledger["scans"][cat + "-" + window]
             if len(set(scan["ids"])) != scan["total"] or len(scan["ids"]) != scan["total"]:

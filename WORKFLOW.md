@@ -97,6 +97,14 @@ Include work outside cs.RO when its evaluation measures a concrete capability us
 3. Log the two passes separately using `arxiv-world-models-cv` and `arxiv-world-models-lg`. Record both date windows, actual queries or listing URLs, results or pages inspected, and access gaps, including zero-result scans. Mark incomplete or failed checks `partial` or `unavailable` and try the alternate category listing or search endpoint. Deduplicate by canonical arXiv ID and retain both source channels for candidates seen in both.
 4. Before publishing a new issue, confirm that both coverage entries are present. During a same-day backfill, add the verified work and reconcile its candidate record using the coverage actually checked. SWM2 (`2612.05086`, primary cs.CV and cross-listed in cs.LG) is a check case for the category and keyword coverage.
 
+## Real-Time Robotics & Control Systems · 实时机器人与控制系统
+
+Include this topic in each daily search and rolling review. The stable ID is `real-time-control`. Track RTSS, RTAS, ECRTS and EMSOFT programs alongside ICRA, IROS and RSS, plus original papers and implementations from robot control teams. Look for timing evidence in application papers and robotics use cases in systems papers. Search Chinese lab and project pages for 数据新鲜度、信息年龄、传感器到执行器延迟、调度抖动、实时通信、丢包、嵌入式控制、故障退出.
+
+- The standard five-category search includes the new terms through `control_query()`. Also run `python3 scripts/realtime.py` for the systems search across cs.SY, eess.SY, cs.OS and cs.DC. Add the same submission bounds for the daily overlap and the rolling window. Save complete paginated Atom results as `systems-daily-000.xml`, `systems-rolling-000.xml` and subsequent numbered pages in the feed folder. Both windows are checked together. Log attempted queries, counts and gaps in `arxiv-real-time-control`. If one feed is inaccessible, keep the incomplete scan outside the full feed folder, review available leads manually and record partial coverage. Never infer a zero count from a failed query.
+- Review flagged titles and abstracts with the pending queue. Keep a single decision per canonical work and retain every source channel. Apply the existing date, ranking and evidence requirements. Keep older foundational work as reading leads. Do not treat a mention of “real time” or a generic wireless throughput improvement as evidence of a robotics result.
+- Use the bilingual tag on cards about timing or control reliability. Specify what starts and ends the clock, the actual hardware, load, sample count and typical versus worst observed delay where available. Distinguish control frequency, information age and actuation time. Separate overwritten updates, transmission failure, retransmission and failure to adopt a command. For simulation record whether time advances during inference. State missing evidence explicitly. Keep each original rating, ranking and decision when adding tags to earlier entries.
+
 ## Screening reconciliation before selection
 
 ### Mandatory robotics review from 2026-12-17
@@ -107,6 +115,7 @@ For every new search, append the output of `python3 -c 'from scripts.screen_worl
 |---|---|---|
 | `humanoid` | Humanoid autonomy, whole-body tasks and loco-manipulation | 人形机器人自主操作、移动操作 |
 | `harness` | Embodied agent harnesses, hierarchical planning and skill orchestration | 具身智能体架构、分层控制、技能调度 |
+| `real-time-control` | Data age, sensor-to-actuator timing, real-time scheduling, networked and fault-tolerant control | 信息年龄、端到端时延、实时调度、网络控制、容错控制 |
 | `motor` | Whole-body control, motor experts and motion policies | 全身控制、运动专家、全身运动策略 |
 | `world-control` | World models used to plan, preview or correct robot actions | 世界模型辅助规划、动作预演、预测控制 |
 

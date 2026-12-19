@@ -614,7 +614,8 @@
       "topics": [
         "robot-models",
         "world-models",
-        "manipulation"
+        "manipulation",
+        "real-time-control"
       ],
       "decision": "selected",
       "reason": {

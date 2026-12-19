@@ -2108,7 +2108,9 @@
       "title": "Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications",
       "published": "2026-12-01",
       "primary_url": "https://arxiv.org/abs/2612.01788v1",
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "lower_priority",
       "reason": {
         "en": "The analysis trades drone base-station lifetime against coordination latency. We prioritized manipulation latency.",
@@ -4885,7 +4887,9 @@
       "title": "Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies",
       "published": "2026-12-07",
       "primary_url": "https://arxiv.org/abs/2612.10255v1",
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "lower_priority",
       "reason": {
         "en": "The runtime result depends on the executor, hardware and timing protocol. We prioritize matched hardware trials and explicit timing controls.",
@@ -7213,7 +7217,9 @@
       "title": "Real-Time VLAs with World Model Foresight",
       "published": "2026-12-11",
       "primary_url": "https://arxiv.org/abs/2612.17132v2",
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "already_covered",
       "reason": {
         "en": "Recorded in 2026-12-12. No verified new task result.",
@@ -9197,7 +9203,9 @@
       "title": "Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time",
       "published": "2026-12-15",
       "primary_url": "https://arxiv.org/abs/2612.24688v2",
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "already_covered",
       "reason": {
         "en": "Recorded in 2026-12-18. No verified new task result.",
@@ -9577,7 +9585,9 @@
       "title": "CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models",
       "published": "2026-12-16",
       "primary_url": "https://arxiv.org/abs/2612.26488v1",
-      "topics": [],
+      "topics": [
+        "real-time-control"
+      ],
       "decision": "already_covered",
       "reason": {
         "en": "Recorded in supplement-2026-12-18. No verified new task result.",

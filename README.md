@@ -10,6 +10,12 @@ Download or clone the repository and open `index.html` in a browser. Choose an e
 
 The [dated report archive](reports/index.html) preserves the original reports and their editorial scores out of 10. Both readers link to each other.
 
+## Real-Time Robotics & Control Systems · 实时机器人与控制系统
+
+[Browse this topic across editions](https://allrankvision.github.io/robotics-research-digest/?topic=real-time-control) or choose it in the reader’s **Across editions** menu. Track sensor-to-actuator timing, feedback freshness, control scheduling, communication and fault handling. Links open the original cards in their issue or guide.
+
+在“跨期主题”下选择“实时机器人与控制系统”，查看从传感器采样到动作生效的延迟、数据新鲜度、控制调度、通信和故障处理。每篇保留原有的期次或专题出处。
+
 ## Suggest a missed paper
 
 Send its title, alias or primary link in the digest chat. The [reader watchlist](WATCHLIST.md) tracks nominations of any age, including author clues and works awaiting an issue. The December 11 reader backfill guide collects eight verified nominations with original figures. Select it under reading guides in `index.html`, or open `index.html?guide=reader-backfills-2026-12-11` when serving the reader over HTTP.
