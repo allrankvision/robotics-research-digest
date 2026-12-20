@@ -1,0 +1,1990 @@
+{
+  "date": "2026-12-20",
+  "window_start": "2026-11-30",
+  "intro": {
+    "en": "This weekend review revisits eleven studies from earlier announcements. It separates the time to produce a plan, the interval between plans and the time a person spends waiting for a robot.",
+    "zh": "周末回查补录十一项研究，保留首次投稿日期。读表时可以分别看三个时间：模型多久给出动作、连续两段动作相隔多久，以及协作的人实际等了多久。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "When does a command arrive too late?",
+        "zh": "指令什么时候算晚了？"
+      },
+      "summary": {
+        "en": "Follow a camera frame across a shared network, then inspect the time spent in a flight controller.",
+        "zh": "先看一帧图像在共享网络中经历的等待，再看飞行控制器内部的计算时间。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.03963",
+          "label": {
+            "en": "Fleet scheduling",
+            "zh": "Fleet scheduling"
+          }
+        },
+        {
+          "id": "arxiv:2612.03242",
+          "label": {
+            "en": "T2S-MPC",
+            "zh": "T2S-MPC"
+          }
+        },
+        {
+          "id": "arxiv:2611.40946",
+          "label": {
+            "en": "RA-RT",
+            "zh": "RA-RT"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What does a millisecond measure?",
+        "zh": "毫秒数测的是哪一段？"
+      },
+      "summary": {
+        "en": "Compare frame response, output spacing and a speculative shortcut.",
+        "zh": "比较画面到动作的响应时间、相邻输出的间隔，以及提前预测省下的等待时间。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.29342",
+          "label": {
+            "en": "SwiftWAM",
+            "zh": "SwiftWAM"
+          }
+        },
+        {
+          "id": "arxiv:2612.28082",
+          "label": {
+            "en": "VLA-DPS",
+            "zh": "VLA-DPS"
+          }
+        },
+        {
+          "id": "arxiv:2612.29141",
+          "label": {
+            "en": "Spec-WAM",
+            "zh": "Spec-WAM"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "When waiting changes a task",
+        "zh": "等待怎样影响任务"
+      },
+      "summary": {
+        "en": "Follow an embedded board, a stale record and a person working beside a robot.",
+        "zh": "从嵌入式推理到过时记录，再到厨房中等待机器人的人，比较延迟的实际代价。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.13613",
+          "label": {
+            "en": "VLA-HIL",
+            "zh": "VLA-HIL"
+          }
+        },
+        {
+          "id": "arxiv:2612.16356",
+          "label": {
+            "en": "Unified-RUA",
+            "zh": "Unified-RUA"
+          }
+        },
+        {
+          "id": "arxiv:2612.27404",
+          "label": {
+            "en": "COOK-E",
+            "zh": "COOK-E"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Seeing and touching",
+        "zh": "遮挡与触觉"
+      },
+      "summary": {
+        "en": "Compare adding a viewpoint with using fingertip feedback.",
+        "zh": "比较利用额外视角和指尖反馈弥补观测不足的两种方法。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.29441",
+          "label": {
+            "en": "MEO-WM",
+            "zh": "MEO-WM"
+          }
+        },
+        {
+          "id": "arxiv:2612.29333",
+          "label": {
+            "en": "WISP",
+            "zh": "WISP"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.13613",
+      "type": "paper",
+      "published": "2026-12-09",
+      "byline": "Chen Wu et al. · arXiv v2",
+      "title": {
+        "en": "VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms",
+        "zh": "VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms"
+      },
+      "summary": {
+        "en": "VLA-HIL measures how an embedded computer changes the outcome of a simulated push.",
+        "zh": "VLA-HIL 测量换用嵌入式计算设备后，仿真推物任务的成功率如何变化。"
+      },
+      "problem": {
+        "en": "A slower computer can produce a correct action too late for a moving scene. Does moving the same policy from a desktop GPU to an embedded board affect pushing as much as grasping?",
+        "zh": "计算设备慢一点，动作即使算对了，也可能错过合适时机。把同一策略从桌面显卡移到嵌入式板卡上，推物和抓取的成功率会受到同样大的影响吗？"
+      },
+      "method": {
+        "en": "SmolVLA ran on an RTX 5090 or Jetson Orin NX against the same simulator. Each task and device had 100 episodes over five seeds. The clock measures onboard computation from a supplied observation to a generated action chunk.",
+        "zh": "作者让 RTX 5090 和 Jetson Orin NX 分别运行 SmolVLA，连接同一仿真器。每种设备、每项任务用五个随机种子做 100 回合。推理计时从设备获得观测到生成一段动作，不含机械执行。"
+      },
+      "outcome": {
+        "en": "For pushing, mean inference rose from 172.66 to 844.84 ms and success fell from 45% to 10%. Grasp success fell from 67% to 47%, a smaller drop of 20 percentage points.",
+        "zh": "推物时，平均推理耗时从 172.66 毫秒升至 844.84 毫秒，成功率由 45% 降至 10%。抓取成功率从 67% 降至 47%，降幅为 20 个百分点，小于推物的 35 个百分点。"
+      },
+      "caveat": {
+        "en": "The framework can pause physics during inference or let it continue. Table I does not isolate that choice or give a worst-case deadline. The compute devices are real, while contact is simulated.",
+        "zh": "框架既支持推理期间暂停物理仿真，也支持让场景继续运行。表一没有把这项选择单独做对照，也没有给出最坏时延。计算设备是真实的，物体接触仍在仿真中发生。"
+      },
+      "topics": [
+        "real-time-control",
+        "benchmarks",
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.13613v2",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13613v2#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.13613v2#S5.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.13613",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/DufreWu/VLA_HIL",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.13613v2/VLA_HIL_intro.png",
+          "title": {
+            "en": "Figure 1 · VLA-HIL",
+            "zh": "图 1 · VLA-HIL"
+          },
+          "caption": {
+            "en": "The simulator sends observations to a physical inference device and executes the resulting actions.",
+            "zh": "仿真器把观测发给真实计算设备，再执行设备返回的动作。"
+          },
+          "alt": {
+            "en": "The simulator sends observations to a physical inference device and executes the resulting actions.",
+            "zh": "仿真器把观测发给真实计算设备，再执行设备返回的动作。"
+          },
+          "credit": {
+            "en": "Chen Wu et al. · arXiv v2",
+            "zh": "Chen Wu et al. · arXiv v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table I, v2. Mean inference per action chunk and simulated success.",
+            "zh": "第二版表一，单个动作块的平均推理耗时和仿真成功率。"
+          },
+          "row_heading": {
+            "en": "Task and device",
+            "zh": "任务与设备"
+          },
+          "columns": [
+            {
+              "en": "Mean inference · success",
+              "zh": "平均推理耗时 · 成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Pushing · RTX 5090",
+                "zh": "推物 · RTX 5090"
+              },
+              "values": [
+                "172.66 ms · 45.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Pushing · Orin NX",
+                "zh": "推物 · Orin NX"
+              },
+              "values": [
+                "844.84 ms · 10.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Grasping · RTX 5090",
+                "zh": "抓取 · RTX 5090"
+              },
+              "values": [
+                "177.03 ms · 67.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Grasping · Orin NX",
+                "zh": "抓取 · Orin NX"
+              },
+              "values": [
+                "858.34 ms · 47.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Turku",
+            "zh": "图尔库大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Hardware comparison connects compute time to two task outcomes.",
+          "zh": "同一策略在两种设备上对照，可把推理速度和任务表现放在一起读。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29342",
+      "type": "paper",
+      "published": "2026-12-18",
+      "byline": "Hao Chen et al. · arXiv v1",
+      "title": {
+        "en": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+        "zh": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation"
+      },
+      "summary": {
+        "en": "SwiftWAM updates the near-term plan as new camera frames arrive.",
+        "zh": "SwiftWAM 随相机新画面滚动更新近期动作。"
+      },
+      "problem": {
+        "en": "Executing a long sequence is cheap per action, but delays corrections when an object moves. Can a robot refresh its next move quickly while retaining a longer plan?",
+        "zh": "一次生成一长串动作能降低单步计算成本，但物体移动时，执行旧动作会拖慢纠偏。能否保留较远的行动计划，同时让下一步及时跟上相机的新画面？"
+      },
+      "method": {
+        "en": "A rolling model refines dense near-term and sparse distant predictions together. The inverse dynamics module reads only the near future. On a COBOT MAGIC robot the authors measured client request time from frame to action on one idle RTX 4090 at batch size one.",
+        "zh": "模型每轮同时修正密集的近期预测和稀疏的远期预测，只把近期计划交给逆动力学模块。团队在 COBOT MAGIC 上用单张无其他负载的 RTX 4090、批量一，测量客户端从发送画面到取得动作的时间。"
+      },
+      "outcome": {
+        "en": "The two-step configuration reported a median of 13.3 ms at 15 Hz. The one-step TensorRT configuration reached 7.5 ms at 30 Hz, but GPU work per executed step increased from 17.0 to 24.0 ms.",
+        "zh": "两步配置以 15 Hz 运行，请求耗时中位数为 13.3 毫秒。单步 TensorRT 配置达到 30 Hz，中位数缩短至 7.5 毫秒，但每个执行步分摊的 GPU 计算量却由 17.0 增至 24.0 毫秒。"
+      },
+      "caveat": {
+        "en": "The execution backend and number of steps change together. Table 5 supplies neither a request count nor a tail bound, and joint actuation occurs after the measured response.",
+        "zh": "两组同时改变了推理后端和每次执行步数，不能把提速全部归给其中一项。表五没有给出请求数或最坏时延，收到动作之后还有关节执行环节。"
+      },
+      "topics": [
+        "real-time-control",
+        "world-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29342v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29342v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29342v1#S5.T5",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29342",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://dagroup-pku.github.io/SwiftWAM/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://dagroup-pku.github.io/SwiftWAM/assets/video/conveyor-loop.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29342v1/teaser_swiftwam.png",
+          "title": {
+            "en": "Figure 1 · SwiftWAM",
+            "zh": "图 1 · SwiftWAM"
+          },
+          "caption": {
+            "en": "SwiftWAM predicts nearby actions more densely than distant ones.",
+            "zh": "SwiftWAM 对近期动作做密集预测，对远期动作做稀疏预测。"
+          },
+          "alt": {
+            "en": "SwiftWAM predicts nearby actions more densely than distant ones.",
+            "zh": "SwiftWAM 对近期动作做密集预测，对远期动作做稀疏预测。"
+          },
+          "credit": {
+            "en": "Hao Chen et al. · arXiv v1",
+            "zh": "Hao Chen et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 5. Physical robot, 0.63B model. Frequency and median frame-to-action time.",
+            "zh": "表五，真机 0.63B 模型。控制频率与画面到动作响应的中位耗时。"
+          },
+          "row_heading": {
+            "en": "Deployment",
+            "zh": "部署配置"
+          },
+          "columns": [
+            {
+              "en": "Frequency · median",
+              "zh": "频率 · 中位耗时"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Compiled FP8, two steps",
+                "zh": "编译 FP8，两步"
+              },
+              "values": [
+                "15 Hz · 13.3 ms"
+              ]
+            },
+            {
+              "label": {
+                "en": "TensorRT FP8, one step",
+                "zh": "TensorRT FP8，单步"
+              },
+              "values": [
+                "30 Hz · 7.5 ms"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper reports separate timing measures for response and GPU work.",
+          "zh": "论文把客户端响应和每步计算量分开报告，便于判断提速来自哪里。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29141",
+      "type": "paper",
+      "published": "2026-12-18",
+      "byline": "Siyuan Yang et al. · arXiv v1",
+      "title": {
+        "en": "Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference",
+        "zh": "Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference"
+      },
+      "summary": {
+        "en": "Spec-WAM tests whether a robot can use the time spent moving to prepare its next response.",
+        "zh": "Spec-WAM 利用执行当前动作的时间，预先计算下一次响应。"
+      },
+      "problem": {
+        "en": "A prediction made before the camera sees a disturbance can be wrong. How much work can a controller do in advance if it must check the new observation before acting?",
+        "zh": "相机还没拍到突发变化时，提前生成的动作可能已经偏离目标。如果必须根据最新观测核验动作，控制器还能把多少计算提前做完？"
+      },
+      "method": {
+        "en": "Two copies of a pretrained model draft and verify future video and actions. Rejected drafts trigger recovery. On RoboTwin 2.0 the team matched seeds over 50 tasks, with 100 episodes per task, measuring mean feedback-to-action time on uncompiled H100 runs.",
+        "zh": "预训练模型的两个副本分别起草和核验未来画面与动作，不通过时重新计算。RoboTwin 2.0 测试覆盖 50 项任务，每项 100 回合，按场景和种子配对。主实验用双 H100 运行未编译模型，计时从反馈到动作输出。"
+      },
+      "outcome": {
+        "en": "Next Forcing cut mean response from 5,009.50 to 146.68 ms. Success averaged over clean and randomized scenes fell from 93.46% to 93.23%, so the speedup came with a small observed regression.",
+        "zh": "Next Forcing 的平均响应由 5,009.50 毫秒降至 146.68 毫秒。标准和随机场景的平均成功率由 93.46% 降至 93.23%，实测回落 0.23 个百分点。"
+      },
+      "caveat": {
+        "en": "The accelerated path also changes the solver and sampling schedule. Table 2 gives no worst-case recovery time or guarantee that simulation advances through every inference delay, so these means cannot set a hardware deadline.",
+        "zh": "加速方案同时改了求解器和采样安排，不能将全部收益归给提前起草。表二未给出拒绝后的最坏恢复耗时，也未说明仿真是否全程随推理时钟推进，因此不能直接据此设置真机截止时间。"
+      },
+      "topics": [
+        "real-time-control",
+        "world-models",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29141v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29141v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29141v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29141",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29141v1/figure2-pipeline-v10.png",
+          "title": {
+            "en": "Figure 2 · Spec-WAM",
+            "zh": "图 2 · Spec-WAM"
+          },
+          "caption": {
+            "en": "A second GPU drafts the next motion while the main model awaits fresh feedback.",
+            "zh": "第二张显卡提前生成下一段运动，主模型等新观测到来后再核验。"
+          },
+          "alt": {
+            "en": "A second GPU drafts the next motion while the main model awaits fresh feedback.",
+            "zh": "第二张显卡提前生成下一段运动，主模型等新观测到来后再核验。"
+          },
+          "credit": {
+            "en": "Siyuan Yang et al. · arXiv v1",
+            "zh": "Siyuan Yang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2. Next Forcing, mean feedback latency and average success.",
+            "zh": "表二，Next Forcing 从反馈到输出动作的平均耗时与成功率。"
+          },
+          "row_heading": {
+            "en": "Inference",
+            "zh": "推理方式"
+          },
+          "columns": [
+            {
+              "en": "Mean latency · success",
+              "zh": "平均耗时 · 成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Original",
+                "zh": "原始推理"
+              },
+              "values": [
+                "5,009.50 ms · 93.46%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Spec-WAM",
+                "zh": "Spec-WAM"
+              },
+              "values": [
+                "146.68 ms · 93.23%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Texas A&M University",
+            "zh": "得克萨斯农工大学"
+          },
+          {
+            "en": "Vanderbilt University",
+            "zh": "范德堡大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The same task seeds expose the trade-off between prediction time and accuracy.",
+          "zh": "按相同任务种子对照，便于观察缩短等待时间时的成功率变化。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.28082",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Whoi Ree Ha et al. · arXiv v1",
+      "title": {
+        "en": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
+        "zh": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference"
+      },
+      "summary": {
+        "en": "VLA-DPS shortens the interval between action chunks by reusing unchanged computations.",
+        "zh": "VLA-DPS 复用不变的计算，缩短相邻动作块的输出间隔。"
+      },
+      "problem": {
+        "en": "A diffusion policy revisits parts of the same computation on every denoising step. Which parts can be reused or overlapped without changing the numerical output of the policy?",
+        "zh": "扩散策略每次去噪都要重复一部分计算。哪些中间结果可以复用，哪些计算可以并行推进，同时仍保持原策略输出的数值不变？"
+      },
+      "method": {
+        "en": "The compiler tracks dependencies from annotated inputs and schedules independent subgraphs together. On a single RTX 4090 the authors averaged 100 observations at batch size one, measuring the steady-state gap between consecutive chunks.",
+        "zh": "系统从标注的输入追踪张量依赖，把互不依赖的子图安排到同一时段。作者用单张 RTX 4090、批量一，对 100 个观测取平均，计时对象是稳定运行后连续两段动作之间的输出间隔。"
+      },
+      "outcome": {
+        "en": "For GR00T-N1.6 the interval fell from 44.19 to 23.80 ms on LIBERO and from 68.95 to 38.58 ms on DROID. On LIBERO both stages still consumed over 20 ms each because their work overlapped.",
+        "zh": "以 GR00T-N1.6 为例，LIBERO 的输出间隔从 44.19 毫秒降到 23.80 毫秒，DROID 从 68.95 降到 38.58 毫秒。LIBERO 上两个阶段各自仍需 20 多毫秒，因为它们有一部分同时在算。"
+      },
+      "caveat": {
+        "en": "The interval describes throughput after the pipeline fills. The measurement provides neither the age of the observation when the robot acts nor the longest delay under competing workloads. It does not test closed-loop task success.",
+        "zh": "这个间隔描述流水线稳定后的吞吐能力。它没有给出执行时观测已过去多久，也没有测多任务争抢显卡时的最长等待。单凭该表还无法推断闭环操作能多成功几次。"
+      },
+      "topics": [
+        "real-time-control",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28082v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28082v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28082v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28082",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.28082v1/figures/vla-dps-overview-v2.png",
+          "title": {
+            "en": "Figure 1 · VLA-DPS",
+            "zh": "图 1 · VLA-DPS"
+          },
+          "caption": {
+            "en": "The schedule overlaps vision and action computations according to tensor dependencies.",
+            "zh": "根据张量依赖关系安排视觉和动作计算重叠执行。"
+          },
+          "alt": {
+            "en": "The schedule overlaps vision and action computations according to tensor dependencies.",
+            "zh": "根据张量依赖关系安排视觉和动作计算重叠执行。"
+          },
+          "credit": {
+            "en": "Whoi Ree Ha et al. · arXiv v1",
+            "zh": "Whoi Ree Ha et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table III. GR00T-N1.6, mean interval between outputs.",
+            "zh": "表三，GR00T-N1.6 相邻动作块的平均输出间隔。"
+          },
+          "row_heading": {
+            "en": "Dataset",
+            "zh": "数据集"
+          },
+          "columns": [
+            {
+              "en": "Eager → VLA-DPS",
+              "zh": "原始执行 → VLA-DPS"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "LIBERO",
+                "zh": "LIBERO"
+              },
+              "values": [
+                "44.19 → 23.80 ms"
+              ]
+            },
+            {
+              "label": {
+                "en": "DROID",
+                "zh": "DROID"
+              },
+              "values": [
+                "68.95 → 38.58 ms"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Korea Institute of Science and Technology",
+            "zh": "韩国科学技术研究院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Stage timings clarify why throughput can improve without faster individual stages.",
+          "zh": "分阶段计时说明了为什么单个阶段未必更快，总吞吐却能提高。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.16356",
+      "type": "paper",
+      "published": "2026-12-10",
+      "byline": "Dijia Zhan et al. · arXiv v2",
+      "title": {
+        "en": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+        "zh": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent"
+      },
+      "summary": {
+        "en": "Unified-RUA spends more time on a decision when the scene conflicts with the stored subgoal.",
+        "zh": "当画面与已记录的子目标冲突时，Unified-RUA 会花更多时间重新判断。"
+      },
+      "problem": {
+        "en": "A tracker may mark a subgoal complete even though the object is still on the table. Is it worth letting the model stop and reconsider when the stored state conflicts with its camera view?",
+        "zh": "物品还留在桌上，任务记录却已经显示拿取完成。遇到这种状态冲突时，允许模型停下来重新判断，能挽回多少错误，又会增加多少等待？"
+      },
+      "method": {
+        "en": "The first output token chooses between acting directly and reasoning. On one RTX PRO 6000 at batch size one, the authors timed 40,854 LIBERO chunks including reasoning and tool updates, and injected stale subgoal records in 40 anomaly episodes.",
+        "zh": "首个输出符号决定直接行动还是先推理。研究者在单张 RTX PRO 6000、批量一的配置下统计 40,854 个 LIBERO 动作块，计入推理和工具更新，并在另 40 个异常回合中注入过时的子目标记录。"
+      },
+      "outcome": {
+        "en": "Routing raised mean time per chunk from 94.2 to 204.2 ms and corrected 38 of 40 stale records versus zero. Standard LIBERO success rose only from 94.8% to 95.4%, so most of the measured benefit appears in the injected faults.",
+        "zh": "启用路由后，每段平均耗时从 94.2 毫秒增加到 204.2 毫秒，纠错从 0 次增至 40 次中的 38 次。常规 LIBERO 成功率只从 94.8% 升至 95.4%，主要差异出现在专门注入的故障中。"
+      },
+      "caveat": {
+        "en": "An incorrect task record differs from a late camera frame or a dropped command. Table 4 omits worst-case time and whether physics advances during each call. These faults cannot establish reliability under network loss.",
+        "zh": "测试注入的是错误任务记录，跟相机画面迟到或控制命令丢包不同。表四未给出最坏耗时，也没有说明每次推理时仿真是否继续推进。因此不能推断网络丢包下的可靠性。"
+      },
+      "topics": [
+        "real-time-control",
+        "embodied-reasoning",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.16356v2",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16356v2#S3.F4",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.16356v2#S4.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.16356",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://altman-conquer.github.io/unified-rua/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://altman-conquer.github.io/unified-rua/assets/media/cool.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.16356v2/fig2_spectral.png",
+          "title": {
+            "en": "Figure 4 · Unified-RUA",
+            "zh": "图 4 · Unified-RUA"
+          },
+          "caption": {
+            "en": "The same output interface supports continuous movement and reasoning.",
+            "zh": "同一个输出接口既能生成连续动作，也能启动推理。"
+          },
+          "alt": {
+            "en": "The same output interface supports continuous movement and reasoning.",
+            "zh": "同一个输出接口既能生成连续动作，也能启动推理。"
+          },
+          "credit": {
+            "en": "Dijia Zhan et al. · arXiv v2",
+            "zh": "Dijia Zhan et al. · arXiv v2"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4, v2. Mean time per chunk and corrections across 40 injected anomalies.",
+            "zh": "第二版表四，每个动作块平均耗时与 40 次异常中的纠错次数。"
+          },
+          "row_heading": {
+            "en": "Routing",
+            "zh": "推理路由"
+          },
+          "columns": [
+            {
+              "en": "Mean time · corrections",
+              "zh": "平均耗时 · 纠错次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Direct only",
+                "zh": "只生成动作"
+              },
+              "values": [
+                "94.2 ms · 0/40"
+              ]
+            },
+            {
+              "label": {
+                "en": "First-token routing",
+                "zh": "首符号路由"
+              },
+              "values": [
+                "204.2 ms · 38/40"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "South China University of Technology",
+            "zh": "华南理工大学"
+          },
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Wuhan University",
+            "zh": "武汉大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "A controlled fault test connects added deliberation time to recovery.",
+          "zh": "受控故障对照把额外思考时间和纠错效果联系起来。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.27404",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Jin Hyeon Kim et al. · arXiv v1",
+      "title": {
+        "en": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+        "zh": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks"
+      },
+      "summary": {
+        "en": "COOK-E records how much of a shared kitchen task the robot actually completes.",
+        "zh": "COOK-E 单独记录厨房协作中机器人实际完成了多少工作。"
+      },
+      "problem": {
+        "en": "A person can finish cooking by taking over a stalled robot's work. Can a high team completion rate coexist with little robot contribution and longer waits for the person?",
+        "zh": "机器人迟迟没有动作时，人可以接手把菜做完。团队完成率很高，是否仍有可能是机器人贡献很少，反而让人花了更多时间等它？"
+      },
+      "method": {
+        "en": "The physical setup used two YAM arms. The person kept working while the arms held position during model calls. The team took the median observation-to-reply time per episode, then averaged across three trials per task, five tasks and two communication settings.",
+        "zh": "真机实验使用两条 YAM 机械臂。模型计算时机械臂保持原位，人继续做事。研究者在每回合取发送观测到收到答复的中位时间，再汇总五项任务、两种沟通设置，每种组合做三次。"
+      },
+      "outcome": {
+        "en": "With GPT-6 Astra the team finished 80% of episodes, but the robot contribution was 5.1% and response time averaged 7.0 seconds. Human delayed time equaled 49.5% of the solo completion time, compared with 7.5% for teleoperation.",
+        "zh": "使用 GPT-6 Astra 时，团队完成率为 80%，机器人贡献却只有 5.1%，汇总响应时间为 7.0 秒。人的受阻、等待和补救耗时相当于单人完成时间的 49.5%，遥操作组为 7.5%。"
+      },
+      "caveat": {
+        "en": "Teleoperation changes the operator and the control loop together. Three trials per condition and no worst-case response bound leave uncertainty about timing variability. The table cannot isolate server load from model computation.",
+        "zh": "遥操作同时换了决策者和控制方式，不能只用响应速度解释差距。每种条件仅三次试验，表中没有最坏响应时间，也无法分开服务端负载和模型本身的计算开销。"
+      },
+      "topics": [
+        "real-time-control",
+        "benchmarks",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27404v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27404v1#S2.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27404v1#S4.T5",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27404",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://worv-ai.github.io/COOK-E/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.27404v1/tasks_y.png",
+          "title": {
+            "en": "Figure 1 · COOK-E",
+            "zh": "图 1 · COOK-E"
+          },
+          "caption": {
+            "en": "Five kitchen tasks require a person and robot to share the workspace.",
+            "zh": "五项厨房任务要求人与机器人共用操作空间。"
+          },
+          "alt": {
+            "en": "Five kitchen tasks require a person and robot to share the workspace.",
+            "zh": "五项厨房任务要求人与机器人共用操作空间。"
+          },
+          "credit": {
+            "en": "Jin Hyeon Kim et al. · arXiv v1",
+            "zh": "Jin Hyeon Kim et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 5. Physical kitchen, completion versus robot contribution.",
+            "zh": "表五，真实厨房中团队完成率与机器人贡献率，两项指标分母不同。"
+          },
+          "row_heading": {
+            "en": "Controller",
+            "zh": "控制方式"
+          },
+          "columns": [
+            {
+              "en": "Completion · contribution",
+              "zh": "完成率 · 机器人贡献"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Teleoperation",
+                "zh": "人工遥操作"
+              },
+              "values": [
+                "100% · 27.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "GPT-6 Astra",
+                "zh": "GPT-6 Astra"
+              },
+              "values": [
+                "80% · 5.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Gemini 4 Argon",
+                "zh": "Gemini 4 Argon"
+              },
+              "values": [
+                "70% · 0.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院"
+          },
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          },
+          {
+            "en": "MAUM.AI",
+            "zh": "MAUM.AI"
+          },
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "Seoul National University of Science and Technology",
+            "zh": "首尔科技大学"
+          },
+          {
+            "en": "University of Texas at Austin",
+            "zh": "得克萨斯大学奥斯汀分校"
+          },
+          {
+            "en": "Stanford University",
+            "zh": "斯坦福大学"
+          },
+          {
+            "en": "ETH Zurich",
+            "zh": "苏黎世联邦理工学院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical collaboration exposes costs hidden by task completion alone.",
+          "zh": "真机协作记录揭示单看完成率会忽略的人的负担。"
+        },
+        "total": 100
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29441",
+      "type": "paper",
+      "published": "2026-12-18",
+      "byline": "Yiwei Lyu et al. · arXiv v1",
+      "title": {
+        "en": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+        "zh": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning"
+      },
+      "summary": {
+        "en": "MEO-WM combines multiple camera views to plan grasps when an object is hidden from one camera.",
+        "zh": "当一个视角看不到目标时，MEO-WM 利用其他相机的画面规划抓取。"
+      },
+      "problem": {
+        "en": "An object hidden behind a distractor may be visible from the wrist. Can a planner exploit the extra views without multiplying the cost of evaluating each candidate action?",
+        "zh": "从侧面看被遮挡的物体，在腕部相机里可能清晰可见。规划器能否利用额外视角补足几何信息，同时避免每增加一台相机就重复一整套动作预测？"
+      },
+      "method": {
+        "en": "The model jointly predicts future features for several views given a candidate action. The authors compared it with a single-view baseline in three fixed simulation tasks with ten trials each and 200 randomized scenes. They timed 300 predictions batched in one A100 forward pass.",
+        "zh": "模型根据候选动作联合预测多个视角的未来特征。作者用三项固定仿真任务各十次和 200 个随机场景对照单视角基线，另在一张 A100 上把 300 个预测合为一次前向计算计时。"
+      },
+      "outcome": {
+        "en": "In randomized scenes success rose from 13% to 61.5%. The hidden banana task went from zero to ten successful grasps in ten trials. Appendix Table 4 reports a batch time of 246 ms against 410 ms for VJEPA-AC.",
+        "zh": "随机场景成功率从 13% 提高到 61.5%。抓取被遮挡香蕉的十次试验中，成功次数从零变成十。附录表四另报整批计算耗时为 246 毫秒，VJEPA-AC 为 410 毫秒。"
+      },
+      "caveat": {
+        "en": "This comparison changes the views and the predictor together. Batch time excludes the rest of planning and actuation, with no worst-case bound. The grasp table does not say whether physics advances during planning.",
+        "zh": "对照同时改变了相机视角和预测器，难以拆分两者的收益。整批前向耗时不含其余规划和执行，也没有最坏值。抓取表未交代规划时仿真是否继续运行。"
+      },
+      "topics": [
+        "real-time-control",
+        "world-models",
+        "manipulation",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29441v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29441v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29441v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29441",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29441v1#A4.T4",
+          "label": {
+            "en": "Batch timing",
+            "zh": "批量计时"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29441v1/introfig-final.png",
+          "title": {
+            "en": "Figure 1 · MEO-WM",
+            "zh": "图 1 · MEO-WM"
+          },
+          "caption": {
+            "en": "Several cameras provide complementary views of the grasp target.",
+            "zh": "多台相机从不同方向提供抓取目标的可见信息。"
+          },
+          "alt": {
+            "en": "Several cameras provide complementary views of the grasp target.",
+            "zh": "多台相机从不同方向提供抓取目标的可见信息。"
+          },
+          "credit": {
+            "en": "Yiwei Lyu et al. · arXiv v1",
+            "zh": "Yiwei Lyu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. Simulated grasp success, single view versus MEO-WM.",
+            "zh": "表一，仿真抓取成功率，单视角基线与 MEO-WM 对照。"
+          },
+          "row_heading": {
+            "en": "Setting",
+            "zh": "测试条件"
+          },
+          "columns": [
+            {
+              "en": "Single view → MEO-WM",
+              "zh": "单视角 → MEO-WM"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Hidden banana",
+                "zh": "被遮挡的香蕉"
+              },
+              "values": [
+                "0% → 100%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Randomized scenes",
+                "zh": "随机场景"
+              },
+              "values": [
+                "13% → 61.5%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Meta Reality Labs",
+            "zh": "Meta Reality Labs"
+          },
+          {
+            "en": "University of Michigan",
+            "zh": "密歇根大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Randomized scenes complement the small occlusion test.",
+          "zh": "随机场景补充了小样本的遮挡测试。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29333",
+      "type": "paper",
+      "published": "2026-12-18",
+      "byline": "Ziqian Wang et al. · arXiv v1",
+      "title": {
+        "en": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+        "zh": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming"
+      },
+      "summary": {
+        "en": "WISP lets a vision-language model rewrite the hand controller between attempts.",
+        "zh": "WISP 让视觉语言模型在两次尝试之间改写灵巧手控制器。"
+      },
+      "problem": {
+        "en": "A large model can suggest how to turn a tool, yet finger contact keeps changing during the motion. Can it write a small controller that responds to touch without consulting the large model at every step?",
+        "zh": "大模型能提出转动工具的办法，手指接触却在运动中不断变化。它能否写出一个直接响应触觉的小控制器，让灵巧手不必每一步都等待大模型回答？"
+      },
+      "method": {
+        "en": "The vision-language model writes the network structure and weights. During each attempt the network uses joint and tactile feedback. Between attempts the model inspects images and traces, then revises the weights. Each final policy was frozen for 30 separate hardware trials.",
+        "zh": "视觉语言模型直接写出网络结构和权重。尝试过程中由小网络读取关节与触觉反馈，回合结束后大模型再查看图像和传感轨迹，修改权重。六项任务的最终策略各自固定后，分别做 30 次独立真机测试。"
+      },
+      "outcome": {
+        "en": "The team developed each controller in two to thirteen attempts. Three tasks reached 30 successes in 30 tests, but aligning a screwdriver succeeded only 11 times, compared with 26 for turning it.",
+        "zh": "每项任务开发控制器用了 2 至 13 次尝试。三项任务在 30 次测试中全部成功，但对准螺丝刀只成功 11 次，转动螺丝刀则成功 26 次。工具相同，操作阶段的难度仍相差很大。"
+      },
+      "caveat": {
+        "en": "Alignment and turning have separate policies and tests. The two counts cannot be combined into a measured end-to-end success rate, and development attempts do not count as independent test trials.",
+        "zh": "对准与转动用了不同策略，也分别评测，无法从这两个数字推出连续完成整套操作的实测成功率。用于修改策略的开发尝试也不能计入独立测试的样本数。"
+      },
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29333v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29333v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29333v1#S5.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29333",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29333v1/pull_figure.png",
+          "title": {
+            "en": "Figure 1 · WISP",
+            "zh": "图 1 · WISP"
+          },
+          "caption": {
+            "en": "A small policy controls a physical hand in six tasks.",
+            "zh": "小型策略网络驱动真实灵巧手执行六项任务。"
+          },
+          "alt": {
+            "en": "A small policy controls a physical hand in six tasks.",
+            "zh": "小型策略网络驱动真实灵巧手执行六项任务。"
+          },
+          "credit": {
+            "en": "Ziqian Wang et al. · arXiv v1",
+            "zh": "Ziqian Wang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Successes in 30 hardware trials with each fixed policy.",
+            "zh": "表二，固定每项策略后各测试 30 次，列出其中四项。"
+          },
+          "row_heading": {
+            "en": "Task",
+            "zh": "任务"
+          },
+          "columns": [
+            {
+              "en": "Successes",
+              "zh": "成功次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Align screwdriver",
+                "zh": "对准螺丝刀"
+              },
+              "values": [
+                "11/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Turn screwdriver",
+                "zh": "转动螺丝刀"
+              },
+              "values": [
+                "26/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Remove bottle cap",
+                "zh": "取下瓶盖"
+              },
+              "values": [
+                "30/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Spin tube",
+                "zh": "旋转管子"
+              },
+              "values": [
+                "17/30"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Michigan",
+            "zh": "密歇根大学"
+          },
+          {
+            "en": "Samsung Research America",
+            "zh": "三星美国研究院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Independent evaluation distinguishes policy development from repeatability.",
+          "zh": "开发与测试分开计数，便于判断策略是否稳定复现。"
+        },
+        "total": 100
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.03963",
+      "type": "paper",
+      "published": "2026-12-02",
+      "byline": "Yichiet Aun et al. · arXiv v1",
+      "title": {
+        "en": "Feed the Hungriest Robot First, but Not All at Once: De-synchronising Uploads for Robot Fleets Sharing Wi-Fi and an Edge GPU",
+        "zh": "Feed the Hungriest Robot First, but Not All at Once: De-synchronising Uploads for Robot Fleets Sharing Wi-Fi and an Edge GPU"
+      },
+      "summary": {
+        "en": "Staggered camera uploads can keep robots supplied with newer actions even when they share a GPU.",
+        "zh": "多台机器人共用显卡时，错开发送相机画面的时间有助于让动作更及时地送达。"
+      },
+      "problem": {
+        "en": "Batch inference can make several robots finish their buffered actions together. If they upload at once, can a mostly idle wireless channel still leave robots waiting for the next command?",
+        "zh": "显卡把多台机器人的任务放在一起推理，也可能让它们同时用完缓存的动作。如果所有机器人这时一起上传观测，即使无线信道平时很空，是否仍会出现无动作可用的时刻？"
+      },
+      "method": {
+        "en": "An event simulator models Wi-Fi 6, TCP and action buffers using published L40S timings. The scheduler prioritizes robots with little time left and spaces uploads apart. Table 3 averages five seeds with 300 KB observations and measures capture to chunk arrival.",
+        "zh": "事件仿真器模拟 Wi-Fi 6、TCP 和动作缓存，推理耗时采用已发表的 L40S 数据。调度器优先照顾缓存即将耗尽的机器人，并错开上传。表三使用 300 KB 观测和五个种子，从采集画面计时到动作块抵达。"
+      },
+      "outcome": {
+        "en": "With eight GR00T robots, 90% of control steps used a chunk delivered within 133 ms, compared with zero for earliest-deadline-first. With twelve robots the new scheduler reached 57% and still left 10% of steps without an executable action.",
+        "zh": "八台 GR00T 机器人共享资源时，90% 的控制步执行了在 133 毫秒内送达的动作块中的动作，最早截止时间优先调度为 0%。增加到十二台后，新方法仍有 57% 达标，但 10% 的控制步没有可执行动作。"
+      },
+      "caveat": {
+        "en": "Arrival precedes physical execution, and an empty buffer need not mean a lost packet. The simulation advances during computation using modeled delays. It supplies no worst-case hardware guarantee or task completion measurement.",
+        "zh": "动作块到达后还可能排队，抵达耗时小于执行时的信息年龄。缓存耗尽也不能直接算作丢包。仿真按建模时延推进，未测真机最坏时延或最终任务成功率。"
+      },
+      "topics": [
+        "real-time-control",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.03963v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03963v1#S6.F8",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03963v1#S6.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.03963",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.03963v1/regime.png",
+          "title": {
+            "en": "Figure 8 · Fleet scheduling",
+            "zh": "图 8 · Fleet scheduling"
+          },
+          "caption": {
+            "en": "Each cell compares the share of steps with no buffered action against the strongest baseline for that setting.",
+            "zh": "每个格子比较该配置下新调度器与最佳基线缺少可执行动作的步数占比之差。"
+          },
+          "alt": {
+            "en": "Each cell compares the share of steps with no buffered action against the strongest baseline for that setting.",
+            "zh": "每个格子比较该配置下新调度器与最佳基线缺少可执行动作的步数占比之差。"
+          },
+          "credit": {
+            "en": "Yichiet Aun et al. · arXiv v1",
+            "zh": "Yichiet Aun et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3, TCP. Share of steps without an action and share using chunks delivered within 133 ms.",
+            "zh": "表三，TCP。无可执行动作的步数占比，以及使用采集后 133 毫秒内送达动作块的步数占比。"
+          },
+          "row_heading": {
+            "en": "GR00T fleet",
+            "zh": "GR00T 集群"
+          },
+          "columns": [
+            {
+              "en": "No action · timely",
+              "zh": "无动作 · 及时送达"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "8, earliest deadline",
+                "zh": "8 台，截止时间优先"
+              },
+              "values": [
+                "0.5% · 0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "8, staggered",
+                "zh": "8 台，错峰上传"
+              },
+              "values": [
+                "0.0% · 90%"
+              ]
+            },
+            {
+              "label": {
+                "en": "12, staggered",
+                "zh": "12 台，错峰上传"
+              },
+              "values": [
+                "10.0% · 57%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Universiti Tunku Abdul Rahman",
+            "zh": "拉曼大学"
+          },
+          {
+            "en": "Nanning Normal University",
+            "zh": "南宁师范大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two fleet sizes distinguish delivery delay from action starvation.",
+          "zh": "两种集群规模能区分动作到得晚和完全没有动作可用。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.03242",
+      "type": "paper",
+      "published": "2026-12-02",
+      "byline": "Zeyu Shen et al. · arXiv v3",
+      "title": {
+        "en": "T2S-MPC: Real-Time Online Adaptive Model Predictive Control for Continuously Changing Dynamics",
+        "zh": "T2S-MPC: Real-Time Online Adaptive Model Predictive Control for Continuously Changing Dynamics"
+      },
+      "summary": {
+        "en": "T2S-MPC measures whether adapting to wind fits into a quadrotor's control period.",
+        "zh": "T2S-MPC 检查适应风速变化所需的计算能否赶上四旋翼的控制周期。"
+      },
+      "problem": {
+        "en": "A more accurate wind model can still deliver its command after the next control cycle begins. Can a quadrotor improve tracking without missing the 20 ms computation deadline?",
+        "zh": "更准确的风场模型如果算得太久，控制指令可能到下一周期才出来。四旋翼能否一边适应风速变化，一边把每轮计算控制在 20 毫秒内？"
+      },
+      "method": {
+        "en": "The controller updates the output layer of a residual model more often than its internal features. In simulation the aircraft dynamics run at 500 Hz and control at 50 Hz. The team measured computation per control update over ten seeds per wind scenario.",
+        "zh": "控制器频繁调整残差模型的输出层，较慢地更新内部特征。四旋翼仿真以 500 Hz 推进动力学，控制器以 50 Hz 更新。每种风况使用十个种子，记录一次控制更新的计算耗时和超期次数。"
+      },
+      "outcome": {
+        "en": "When mean wind speed rose, position error fell from 7.79 cm for nominal MPC to 2.68 cm for T2S-MPC. The latter took 5.47 ms on average and at most 12.22 ms in these trials, with no missed deadline.",
+        "zh": "在平均风速上升场景中，标称模型预测控制的位置误差为 7.79 厘米，T2S-MPC 为 2.68 厘米。后者每轮计算平均耗时 5.47 毫秒，观测到的最大值为 12.22 毫秒，未出现超期。"
+      },
+      "caveat": {
+        "en": "The table times computation, excluding the separate simulated observation delay. It does not specify processor contention or establish a worst-case bound. Physical flight tests cannot turn these simulated timing figures into guaranteed actuation times.",
+        "zh": "表中统计的是控制计算，另行模拟的观测延迟不在其中。表格未列处理器竞争负载，也无法给出最坏情况保证。作者另做了真机飞行试验，但这里的仿真数据不能当作执行器响应时间。"
+      },
+      "topics": [
+        "real-time-control",
+        "locomotion",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.03242v3",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03242v3#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.03242v3#S5.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.03242",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/Zeyuu0920/real-time-T2S-MPC",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Zeyuu0920/real-time-T2S-MPC/main/media/t2s-mpc-demo.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.03242v3/Overview_figure_cropped.png",
+          "title": {
+            "en": "Figure 1 · T2S-MPC",
+            "zh": "图 1 · T2S-MPC"
+          },
+          "caption": {
+            "en": "The learning and control loops adapt a predictive model on different time scales.",
+            "zh": "学习和控制回路按不同节奏调整预测模型。"
+          },
+          "alt": {
+            "en": "The learning and control loops adapt a predictive model on different time scales.",
+            "zh": "学习和控制回路按不同节奏调整预测模型。"
+          },
+          "credit": {
+            "en": "Zeyu Shen et al. · arXiv v3",
+            "zh": "Zeyu Shen et al. · arXiv v3"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1, v3. Rising mean wind, simulated controller computation in milliseconds.",
+            "zh": "第三版表一，平均风速上升，仿真控制器计算耗时，单位为毫秒。"
+          },
+          "row_heading": {
+            "en": "Controller",
+            "zh": "控制器"
+          },
+          "columns": [
+            {
+              "en": "Mean · maximum · misses",
+              "zh": "均值 · 最大值 · 超期次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Nominal MPC",
+                "zh": "标称 MPC"
+              },
+              "values": [
+                "4.20 · 9.46 · 0"
+              ]
+            },
+            {
+              "label": {
+                "en": "SSI-MPC",
+                "zh": "SSI-MPC"
+              },
+              "values": [
+                "6.03 · 23.60 · 1"
+              ]
+            },
+            {
+              "label": {
+                "en": "T2S-MPC",
+                "zh": "T2S-MPC"
+              },
+              "values": [
+                "5.47 · 12.22 · 0"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Johns Hopkins University",
+            "zh": "约翰斯·霍普金斯大学"
+          },
+          {
+            "en": "Carnegie Mellon University",
+            "zh": "卡内基梅隆大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Mean and maximum times accompany task error and deadline counts.",
+          "zh": "同时报告均值、观测最大值、跟踪误差和超期次数。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2611.40946",
+      "type": "paper",
+      "published": "2026-11-30",
+      "byline": "Chi Zhang et al. · arXiv v1",
+      "title": {
+        "en": "RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling",
+        "zh": "RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling"
+      },
+      "summary": {
+        "en": "RA-RT finished more physical tasks without reducing the time to the first output token.",
+        "zh": "RA-RT 的首个输出符号没有更快到来，真机任务却完成得更多。"
+      },
+      "problem": {
+        "en": "A controller that waits for every movement to finish before planning may run out of time. Can the same local model complete more tasks by deciding which plans can safely start early?",
+        "zh": "如果控制器每次都要等动作结束才规划下一步，任务可能来不及完成。用同一个本地模型，让它选择哪些技能能提前准备，能否减少空等并提高完成率？"
+      },
+      "method": {
+        "en": "The agent can prepare a follow-up skill, wait for fresh observations or react to execution feedback. On one RTX PRO 5000 the authors compared serial and asynchronous Qwen3.5-9B across four physical setups and nine tasks, with 60 trials per mode.",
+        "zh": "智能体可以提前准备下一项技能、等待新观测，或根据执行反馈修改计划。研究者在同一张 RTX PRO 5000 上运行 Qwen3.5-9B，用四种真机配置、九项任务比较串行与异步调度，每种模式做 60 次。"
+      },
+      "outcome": {
+        "en": "Asynchronous execution succeeded 37 times against 25 for serial execution, a gain of 20 percentage points. The reported single-turn request-to-first-token time was 395 versus 393 ms, so the gain did not require a faster first reply.",
+        "zh": "异步模式成功 37 次，串行模式成功 25 次，成功率提高 20 个百分点。单轮请求发出到首个符号返回的耗时分别为 395 和 393 毫秒，差距只有两毫秒，说明完成率提升并不依赖首个回复更快。"
+      },
+      "caveat": {
+        "en": "First-token time excludes the rest of generation and physical execution. The table gives no worst-case bound. Pick-and-place had ten attempts per task, knobs and boxes five, and both local modes failed the dual-arm box task in all five attempts.",
+        "zh": "首个符号返回之后还要继续生成并执行动作，表中也未给出最坏耗时。取放任务各测十次，旋钮和折盒任务各测五次。双臂折盒这一项，两种本地模式五次都没成功。"
+      },
+      "topics": [
+        "real-time-control",
+        "manipulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.40946v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.40946v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2611.40946v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.40946",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://research.beingbeyond.com/ra-rt",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://research.beingbeyond.com/media/research/ra-rt/media/real-robot/project-film.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2611.40946v1/teaser_v16_avg80.png",
+          "title": {
+            "en": "Figure 1 · RA-RT",
+            "zh": "图 1 · RA-RT"
+          },
+          "caption": {
+            "en": "The planner chooses when to prepare a skill and when to wait for a new observation.",
+            "zh": "规划器选择何时提前准备技能，何时等待新观测。 "
+          },
+          "alt": {
+            "en": "The planner chooses when to prepare a skill and when to wait for a new observation.",
+            "zh": "规划器选择何时提前准备技能，何时等待新观测。 "
+          },
+          "credit": {
+            "en": "Chi Zhang et al. · arXiv v1",
+            "zh": "Chi Zhang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Local Qwen3.5-9B, first-token time and physical task completions.",
+            "zh": "表三，本地 Qwen3.5-9B 的首符号耗时与真机任务完成次数。"
+          },
+          "row_heading": {
+            "en": "Schedule",
+            "zh": "调度"
+          },
+          "columns": [
+            {
+              "en": "First token · successes",
+              "zh": "首符号耗时 · 成功次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Serial",
+                "zh": "串行"
+              },
+              "values": [
+                "393 ms · 25/60"
+              ]
+            },
+            {
+              "label": {
+                "en": "Asynchronous",
+                "zh": "异步"
+              },
+              "values": [
+                "395 ms · 37/60"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "BeingBeyond",
+            "zh": "BeingBeyond"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Same-model hardware trials separate scheduling gains from response speed.",
+          "zh": "同模型、同硬件的试验便于分辨调度收益与回复速度。"
+        },
+        "total": 100
+      },
+      "backfill": "discovery"
+    }
+  ]
+}
