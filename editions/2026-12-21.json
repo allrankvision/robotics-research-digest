@@ -1,0 +1,1461 @@
+{
+  "date": "2026-12-21",
+  "window_start": "2026-12-01",
+  "intro": {
+    "en": "Eight studies revisited. Start with the gap between simulated and physical trials, then compare what robots learn from targets, past views and human demonstrations.",
+    "zh": "本期回查补录八项研究。先看倒水和搬篮子的真机表现相差多少，再看子目标、历史画面和人类示范如何影响机器人的动作。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What transfers to hardware?",
+        "zh": "哪些能力能带到真机？"
+      },
+      "summary": {
+        "en": "Compare two tasks tied in simulation, then see how much a robot can learn in four operator hours.",
+        "zh": "先比较两个仿真同分的任务在真机上相差多少，再看四小时人工采集能教会机器人什么。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.27965",
+          "label": {
+            "en": "PeaceVLA",
+            "zh": "PeaceVLA"
+          }
+        },
+        {
+          "id": "arxiv:2612.29272",
+          "label": {
+            "en": "DexLoop",
+            "zh": "DexLoop"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Planning and execution",
+        "zh": "规划和执行各占多少？"
+      },
+      "summary": {
+        "en": "Change the executor, change the hand pose or give the learner a picture of the goal. Each comparison holds a different part fixed.",
+        "zh": "替换执行器、调整手姿、加入目标画面，留意每组实验固定了哪些条件。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.27334",
+          "label": {
+            "en": "ToyBlocks",
+            "zh": "ToyBlocks"
+          }
+        },
+        {
+          "id": "arxiv:2612.28251",
+          "label": {
+            "en": "Ego2Robot",
+            "zh": "Ego2Robot"
+          }
+        },
+        {
+          "id": "arxiv:2612.28160",
+          "label": {
+            "en": "GoWAM",
+            "zh": "GoWAM"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Remembering and anticipating",
+        "zh": "怎样利用过去和未来？"
+      },
+      "summary": {
+        "en": "Contrast navigation with past views or incomplete maps and piano playing with imagined motion.",
+        "zh": "对照导航时的历史画面与残缺地图，再看弹琴时如何预判后续动作。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.28129",
+          "label": {
+            "en": "LoopNav",
+            "zh": "LoopNav"
+          }
+        },
+        {
+          "id": "arxiv:2612.29172",
+          "label": {
+            "en": "Incomplete maps",
+            "zh": "Incomplete maps"
+          }
+        },
+        {
+          "id": "arxiv:2612.28310",
+          "label": {
+            "en": "PianoDream",
+            "zh": "PianoDream"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.28129",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Yuanfeng Hu et al. · arXiv v1",
+      "title": {
+        "en": "Stop Going Back and Forth: Closed-Loop Global Spatial Memory for Lifelong Object Navigation",
+        "zh": "Stop Going Back and Forth: Closed-Loop Global Spatial Memory for Lifelong Object Navigation"
+      },
+      "summary": {
+        "en": "LoopNav records where a robot just decided to go so it can avoid repeatedly reversing course.",
+        "zh": "LoopNav 记录机器人刚刚作出的路线选择，减少反复折返。"
+      },
+      "problem": {
+        "en": "A robot may keep alternating between a desk it remembers and an unexplored doorway. Does remembering its own recent decisions help even when it already has a map of visible objects?",
+        "zh": "机器人找东西时，可能一会儿走向记忆中的书桌，一会儿又转向没探索过的门口。即使已有物体地图，记住自己刚才为什么往回走，还能改善导航吗？"
+      },
+      "method": {
+        "en": "LoopNav checks observations for agreement in meaning, appearance and location. It places trusted observations and exploration frontiers on an overhead map. The planner also reads recent actions, which the authors removed in a 282-episode HM3D comparison.",
+        "zh": "LoopNav 先检查物体类别、外观与位置能否相互印证，再将可信观测和待探索区域标到俯视图上。规划器还会读取近期动作。团队在 HM3D 的 282 个评测回合中移除这项记忆，检查它的独立作用。"
+      },
+      "outcome": {
+        "en": "Success dropped from 83.0% to 60.2% without action history. The score that also accounts for route length fell from 45.7% to 29.1%, suggesting that the benefit extended to route efficiency.",
+        "zh": "去掉动作记忆后，成功率从 83.0% 降至 60.2%。同时考虑路线长度的成功指标 SPL 也从 45.7% 降至 29.1%，说明动作历史还影响了到达目标所走的路程。"
+      },
+      "caveat": {
+        "en": "The ablation is simulated. The full system completed 63 of 75 physical trials, but those trials do not repeat the same component comparison, so the 22.8-point difference cannot be assigned to physical deployment.",
+        "zh": "这组组件对照来自仿真。完整系统另在真机上完成了 75 次试验中的 63 次，但真机没有复现同一组删减实验，因此不能把 22.8 个百分点的差距直接套用到实际部署。"
+      },
+      "topics": [
+        "navigation",
+        "spatial-memory",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28129v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28129v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28129v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28129",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://starhu215.github.io/LoopNav_page/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://starhu215.github.io/LoopNav_page/media/oscillation.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.28129v1/Figure-LoopNav/Figure1-teaser.png",
+          "title": {
+            "en": "Figure 1 · LoopNav",
+            "zh": "图 1 · LoopNav"
+          },
+          "caption": {
+            "en": "The robot searches for successive objects while retaining its map.",
+            "zh": "机器人连续寻找不同物体，任务之间保留地图。"
+          },
+          "alt": {
+            "en": "The robot searches for successive objects while retaining its map.",
+            "zh": "机器人连续寻找不同物体，任务之间保留地图。"
+          },
+          "credit": {
+            "en": "Yuanfeng Hu et al. · arXiv v1",
+            "zh": "Yuanfeng Hu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. HM3D, 282 episodes. SPL weights success by route efficiency.",
+            "zh": "表三，HM3D 的 282 个评测回合。SPL 按路径效率给成功结果加权。"
+          },
+          "row_heading": {
+            "en": "Memory",
+            "zh": "记忆配置"
+          },
+          "columns": [
+            {
+              "en": "Success · SPL",
+              "zh": "成功率 · SPL"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Full",
+                "zh": "完整模型"
+              },
+              "values": [
+                "83.0% · 45.7%"
+              ]
+            },
+            {
+              "label": {
+                "en": "No recent actions",
+                "zh": "移除动作记忆"
+              },
+              "values": [
+                "60.2% · 29.1%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Central South University",
+            "zh": "中南大学"
+          }
+        ],
+        "source": 4
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The ablation isolates recent actions, while the physical trials only test the full system.",
+          "zh": "删减实验单独检验近期动作记忆，真机试验只验证了完整系统。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29172",
+      "type": "paper",
+      "published": "2026-10-09",
+      "byline": "Brian Fitzpatrick et al. · arXiv v1",
+      "title": {
+        "en": "When Maps Are Incomplete: Evaluating Vision-Language-Guided Navigation Against Nav2",
+        "zh": "When Maps Are Incomplete: Evaluating Vision-Language-Guided Navigation Against Nav2"
+      },
+      "summary": {
+        "en": "A visual planner helps when a wall is missing from the map, yet loses ground in an office.",
+        "zh": "地图漏画一堵墙时视觉规划器有帮助，换到办公室里优势却消失了。"
+      },
+      "problem": {
+        "en": "A robot may spot furniture in time to steer around it, while an unexpected wall can invalidate a whole route. When is it worth asking a vision-language model to plan again?",
+        "zh": "机器人看到临时摆放的家具，可能局部绕一下就能继续走。若地图漏了一整堵墙，原先的路线就可能走不通。哪些情况值得调用视觉语言模型重新规划？"
+      },
+      "method": {
+        "en": "Three planners shared Nav2 localization, cost maps and low-level execution in Isaac Sim. The authors compared Nav2 alone, a model supplying rolling waypoints and two models splitting global and local planning, with five runs per setting.",
+        "zh": "作者在 Isaac Sim 中让三组共用 Nav2 的定位、代价地图与底层执行。对照组由 Nav2 自行规划，另两组分别由单个模型滚动生成路点，或由两个模型分担全局与局部规划。每种设置运行五次。"
+      },
+      "outcome": {
+        "en": "The single global model finished all five maze runs against one for Nav2. In the office Nav2 finished five versus three, and neither finished a warehouse run. Only the two-model planner finished once there.",
+        "zh": "迷宫里单模型完成五次，Nav2 只完成一次。办公室里 Nav2 五次全成，单模型完成三次。在仓库里两者都没到达目标，只有双模型方案完成了一次。"
+      },
+      "caveat": {
+        "en": "Five runs make each success worth 20 percentage points. Path length excludes failed runs, so the distance for Nav2 in the maze describes a single successful route and says little about its typical behavior.",
+        "zh": "每组只有五次，成败一次就会改变 20 个百分点。路径长度只统计成功回合，因此迷宫里 Nav2 的距离只来自一条成功路线，难以说明典型表现。"
+      },
+      "topics": [
+        "navigation",
+        "benchmarks",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29172v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29172v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29172v1#S3.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29172",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/bfitz-research/incomplete-map-navigation-lvlm",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29172v1/figures/Setup.png",
+          "title": {
+            "en": "Figure 1 · Incomplete maps",
+            "zh": "图 1 · Incomplete maps"
+          },
+          "caption": {
+            "en": "The same simulated mobile manipulator navigates with incomplete maps.",
+            "zh": "同一台仿真移动操作机器人使用缺失信息的地图导航。"
+          },
+          "alt": {
+            "en": "The same simulated mobile manipulator navigates with incomplete maps.",
+            "zh": "同一台仿真移动操作机器人使用缺失信息的地图导航。"
+          },
+          "credit": {
+            "en": "Brian Fitzpatrick et al. · arXiv v1",
+            "zh": "Brian Fitzpatrick et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table I. Completed runs out of five in each simulated environment.",
+            "zh": "表一，每个仿真环境运行五次，表中为完成次数。"
+          },
+          "row_heading": {
+            "en": "Environment",
+            "zh": "环境"
+          },
+          "columns": [
+            {
+              "en": "Nav2 · single · dual",
+              "zh": "Nav2 · 单模型 · 双模型"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Office",
+                "zh": "办公室"
+              },
+              "values": [
+                "5/5 · 3/5 · 2/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Maze",
+                "zh": "迷宫"
+              },
+              "values": [
+                "1/5 · 5/5 · 2/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Warehouse",
+                "zh": "仓库"
+              },
+              "values": [
+                "0/5 · 0/5 · 1/5"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Mississippi State University",
+            "zh": "密西西比州立大学"
+          },
+          {
+            "en": "The University of Alabama",
+            "zh": "阿拉巴马大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Shared control software helps isolate planning, but each environment has few runs.",
+          "zh": "底层控制相同有助于比较规划器，每个场景的试次偏少。"
+        },
+        "total": 74
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.29272",
+      "type": "paper",
+      "published": "2026-12-18",
+      "byline": "DexLoop Team · arXiv v1",
+      "title": {
+        "en": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+        "zh": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training"
+      },
+      "summary": {
+        "en": "Four operator hours went further when the robots collected data during training.",
+        "zh": "同样投入四小时采集数据，边采集边训练的机器人在三项任务上都更常成功。"
+      },
+      "problem": {
+        "en": "An offline policy starts learning only once the operator finishes collecting demonstrations. If both workflows get four hours of operator time, does overlapping collection and training also improve autonomous execution?",
+        "zh": "离线训练要等操作者采完示范才能开始，机器人刚暴露的问题也难以及时反馈给采集者。把每项任务的人工采集时间都固定在四小时，边采边练能否同时缩短等待并提高自主成功率？"
+      },
+      "method": {
+        "en": "Robot clients send new experience to a separate training server and receive updated policies. The authors count overlapping hours once, then give each final policy 20 attempts with no human intervention.",
+        "zh": "机器人把新经验发给独立的训练服务器，并接收更新后的策略。作者统计从采集到训练结束的总时长，重叠时间只算一次，再让每个最终策略在无人干预下执行二十次。"
+      },
+      "outcome": {
+        "en": "For pen placement, successes rose from 4 to 16 out of 20 while elapsed time fell from 16.5 to 4 hours. The tray task reached 20 successes, but shoelaces still defeated the robot in 12 attempts.",
+        "zh": "放笔任务从二十次成功四次提高到十六次，总耗时从 16.5 小时缩到 4 小时。双手托盘二十次全部成功，解鞋带却仍失败十二次，三项任务的改善幅度差别很大。"
+      },
+      "caveat": {
+        "en": "Each workflow was trained once per task. A single trial moves the reported rate by five percentage points, and these repeats cannot measure variation between training runs.",
+        "zh": "每个流程在每项任务上只训练了一次，二十次测试衡量的是同一个最终策略。一次成败就改变五个百分点，换一批训练数据后能否保持这一优势还需复测。"
+      },
+      "topics": [
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29272v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29272v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.29272v1#S3.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.29272",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://dexmal.github.io/dexloop/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://dexmal.github.io/dexloop/assets/media/hero/wall.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.29272v1/assets/ark_arch_overview.png",
+          "title": {
+            "en": "Figure 2 · DexLoop",
+            "zh": "图 2 · DexLoop"
+          },
+          "caption": {
+            "en": "Robots collect experience while the server updates policies.",
+            "zh": "机器人采集经验时，服务器同步更新策略。"
+          },
+          "alt": {
+            "en": "Robots collect experience while the server updates policies.",
+            "zh": "机器人采集经验时，服务器同步更新策略。"
+          },
+          "credit": {
+            "en": "DexLoop Team · arXiv v1",
+            "zh": "DexLoop Team · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. Each task uses four operator hours per workflow.",
+            "zh": "表 4，每种流程在每项任务上均采集四小时。"
+          },
+          "row_heading": {
+            "en": "Task",
+            "zh": "真机任务"
+          },
+          "columns": [
+            {
+              "en": "Offline SFT → DexLoop success",
+              "zh": "离线微调 → DexLoop 成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Pen placement",
+                "zh": "把笔放入笔筒"
+              },
+              "values": [
+                "20% → 80%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Tray",
+                "zh": "双手托盘"
+              },
+              "values": [
+                "65% → 100%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Shoelaces",
+                "zh": "解鞋带"
+              },
+              "values": [
+                "15% → 40%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Dexmal",
+            "zh": "Dexmal"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched operator time and autonomous trials make the time savings interpretable. Training replication remains limited.",
+          "zh": "人工投入一致且有独立自主测试，节时效果可比较，训练重复性仍待验证。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.28310",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Shengyuan Wang et al. · arXiv v1",
+      "title": {
+        "en": "PianoDream: Sample-Efficient Dexterous Piano Playing through Differentiable World Models",
+        "zh": "PianoDream: Sample-Efficient Dexterous Piano Playing through Differentiable World Models"
+      },
+      "summary": {
+        "en": "A learned model helps a simulated pianist miss fewer notes early in training.",
+        "zh": "仿真机械手借助动力学模型提前安排指法，在训练早期就能少漏弹音符。"
+      },
+      "problem": {
+        "en": "Pressing the current key correctly can leave a finger too far from its next note. Can a hand learn to position idle fingers before the next reward without spending most of its training budget on trial and error?",
+        "zh": "按准眼前的琴键，可能让手指来不及赶到下一个位置。下一个音符的奖励尚未出现时，能否让仿真手学会提前移动空闲手指，减少反复试错？"
+      },
+      "method": {
+        "en": "PianoDream learns hand and key dynamics separately from the score. It differentiates rewards through short predicted sequences and compares individual piece training at fixed step counts on ETUDE-12.",
+        "zh": "模型把手指和琴键的运动规律与具体乐谱分开学习。训练时沿短段预测轨迹反向计算未来奖励对当前动作的影响，再在十二首曲子上逐曲训练，按相同步数比较表现。"
+      },
+      "outcome": {
+        "en": "At 64,000 steps PianoDream leads CrossQ by 0.411 in mean F1. By 768,000 steps the gap narrows to 0.061, with higher recall but lower precision for PianoDream.",
+        "zh": "训练 6.4 万步时，PianoDream 的平均 F1 比 CrossQ 高 0.411。到 76.8 万步时差距缩至 0.061，此时召回率更高，精确率却更低，说明少漏弹也伴随更多误弹。"
+      },
+      "caveat": {
+        "en": "The averages describe separate policies for simulated pieces. They cannot establish how quickly one physical hand learns a new score or how its contact sensors handle key resistance.",
+        "zh": "这些均值来自仿真中分别练习每首曲子的策略。真实琴键的阻力与传感噪声会影响触键时机，同一只真机手学习新曲子的速度仍需另测。"
+      },
+      "topics": [
+        "manipulation",
+        "reinforcement-learning",
+        "world-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28310v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28310v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28310v1#S5.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28310",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.28310v1/figures/teaser/hero_white.png",
+          "title": {
+            "en": "Figure 1 · PianoDream",
+            "zh": "图 1 · PianoDream"
+          },
+          "caption": {
+            "en": "Short imagined sequences let the hand anticipate future notes.",
+            "zh": "短时想象让手指提前为后续音符做准备。"
+          },
+          "alt": {
+            "en": "Short imagined sequences let the hand anticipate future notes.",
+            "zh": "短时想象让手指提前为后续音符做准备。"
+          },
+          "credit": {
+            "en": "Shengyuan Wang et al. · arXiv v1",
+            "zh": "Shengyuan Wang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1a. Mean frame F1 across 12 pieces, higher is better.",
+            "zh": "表 1a，十二首曲子的平均逐帧 F1，越高越好。"
+          },
+          "row_heading": {
+            "en": "Method",
+            "zh": "方法"
+          },
+          "columns": [
+            {
+              "en": "F1 at 64k → 768k steps",
+              "zh": "6.4 万步 → 76.8 万步的 F1"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "PianoDream",
+                "zh": "PianoDream"
+              },
+              "values": [
+                "0.522 → 0.785"
+              ]
+            },
+            {
+              "label": {
+                "en": "CrossQ",
+                "zh": "CrossQ"
+              },
+              "values": [
+                "0.111 → 0.724"
+              ]
+            },
+            {
+              "label": {
+                "en": "DroQ",
+                "zh": "DroQ"
+              },
+              "values": [
+                "0.122 → 0.561"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Manifold AI",
+            "zh": "Manifold AI"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Several learning curves expose a shrinking sample advantage. Physical transfer remains open.",
+          "zh": "多条学习曲线显示早期优势如何缩小，真机迁移仍待验证。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.28251",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Jianli Sun & Yonglin Tian · arXiv v1",
+      "title": {
+        "en": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra",
+        "zh": "Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra"
+      },
+      "summary": {
+        "en": "Changing the hand fit makes more human object trajectories feasible for two robot arms.",
+        "zh": "调整机械手与物体的接触位置，让两种机械臂都能跟随更多人类示范轨迹。"
+      },
+      "problem": {
+        "en": "A camera on a person's head moves with the wearer, and their joints differ from the robot's. Can the robot follow the object's path even if it cannot copy the human wrist directly?",
+        "zh": "头戴相机会随人移动，人的手腕和机器人的关节结构也不同。即使机械臂无法直接复制人的手腕姿态，能否保留物体原来的运动路径，让机器手换个姿势完成动作？"
+      },
+      "method": {
+        "en": "The authors replay 64 object paths on each of two arms fitted with an Allegro hand. They compare direct mapping with a fit using opposing fingers and reject motions that violate tracking, speed or collision limits.",
+        "zh": "作者为两种机械臂分别装上 Allegro 手，各自重放同一组六十四条物体路径。直接映射和按手指对握关系调整姿态两种方案，都必须同时满足跟踪误差、速度和碰撞限制。"
+      },
+      "outcome": {
+        "en": "The adjusted fit passes 45 of 128 checks, up from 13. It recovers 15 paths on the iiwa 14 where direct mapping passed none, yet 49 of its 64 paths still fail.",
+        "zh": "调整姿态后，合计通过的检查从 128 次中的 13 次增加到 45 次。直接映射在 iiwa 14 上全部失败，调整后能通过 15 条，但仍有 49 条轨迹不符合要求。"
+      },
+      "caveat": {
+        "en": "These checks test motion feasibility in simulation. A path can pass and still lose the object under real friction or small changes in contact force.",
+        "zh": "这里逐条检查仿真运动是否可行，同一路径在两种机械臂上各算一次。真实接触中摩擦和夹持力变化仍可能让物体滑落，通过检查的比例不能直接当作真机抓取成功率。"
+      },
+      "topics": [
+        "manipulation",
+        "datasets",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28251v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28251v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28251v1#S5.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28251",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://spencerjlsun.github.io/ego2robot-sim/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.28251v1/method.png",
+          "title": {
+            "en": "Figure 2 · Ego2Robot",
+            "zh": "图 2 · Ego2Robot"
+          },
+          "caption": {
+            "en": "Object motion anchors the replay of human demonstrations on different robot arms.",
+            "zh": "以物体运动为参照，把人的示范重放到不同机械臂上。"
+          },
+          "alt": {
+            "en": "Object motion anchors the replay of human demonstrations on different robot arms.",
+            "zh": "以物体运动为参照，把人的示范重放到不同机械臂上。"
+          },
+          "credit": {
+            "en": "Jianli Sun & Yonglin Tian · arXiv v1",
+            "zh": "Jianli Sun & Yonglin Tian · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. Each arm follows the same 64 paths.",
+            "zh": "表 4，两种机械臂使用同一组 64 条路径。"
+          },
+          "row_heading": {
+            "en": "Arm",
+            "zh": "机械臂"
+          },
+          "columns": [
+            {
+              "en": "Direct → opposition fit, passes",
+              "zh": "直接映射 → 对握拟合，通过数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Panda",
+                "zh": "Panda"
+              },
+              "values": [
+                "13/64 → 30/64"
+              ]
+            },
+            {
+              "label": {
+                "en": "iiwa 14",
+                "zh": "iiwa 14"
+              },
+              "values": [
+                "0/64 → 15/64"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "中国科学院自动化研究所"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two arms expose the effect of mounting geometry. The test stops at motion feasibility.",
+          "zh": "两种机械臂揭示安装几何的影响，指标限于运动可行性。"
+        },
+        "total": 74
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.28160",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Jindi Lv et al. · arXiv v1",
+      "title": {
+        "en": "GoWAM: World Action Models with Subgoal Imagination",
+        "zh": "GoWAM: World Action Models with Subgoal Imagination"
+      },
+      "summary": {
+        "en": "Predicting what a finished step looks like accounts for most of the gain on LIBERO-Plus.",
+        "zh": "在 LIBERO-Plus 上，主要提升来自让模型预测每一步完成时的画面。"
+      },
+      "problem": {
+        "en": "Many next frames look plausible whether a gripper is approaching a handle or moving past it. Can a picture of the completed subtask teach a better action without requiring a video rollout during deployment?",
+        "zh": "夹爪靠近把手和擦过把手，接下来几帧可能都很自然。训练时加入子任务完成时的图像，能否帮助机器人选对动作，同时省去执行时生成整段视频的开销？"
+      },
+      "method": {
+        "en": "The authors add subgoal images, structured history and then self-distillation in stages. In all four LIBERO-Plus comparisons the deployed model gets only the current observation and instruction.",
+        "zh": "研究者分阶段加入子目标画面、按子任务整理的历史信息，再把使用历史的模型学到的行为蒸馏给学生模型。四组策略在测试时都只看当前观测和任务指令，避免额外历史输入干扰比较。"
+      },
+      "outcome": {
+        "en": "Subgoals lift success from 66.34% to 78.08%. Adding history brings it down to 77.46% before distillation raises it to 78.72%, only 0.64 points above subgoals alone.",
+        "zh": "加入子目标后，总成功率从 66.34% 升至 78.08%。再加历史信息时回落到 77.46%，蒸馏后达到 78.72%，最终只比单用子目标高 0.64 个百分点。"
+      },
+      "caveat": {
+        "en": "The sequence tests each addition on top of earlier choices. Distillation without history and repeated runs would help separate interactions from noise in that small last gain.",
+        "zh": "逐步叠加组件只能说明它在已有配置上的作用。还需要增加无历史信息的蒸馏对照，并重复训练，才能判断最后这点收益来自组件配合还是随机波动。"
+      },
+      "topics": [
+        "world-models",
+        "manipulation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.28160v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28160v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.28160v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.28160",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://go-wam.github.io/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://go-wam.github.io/assets/hero-raw.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.28160v1/GoWAM_method_fixed.png",
+          "title": {
+            "en": "Figure 2 · GoWAM",
+            "zh": "图 2 · GoWAM"
+          },
+          "caption": {
+            "en": "The model learns from near-future views and images of finished subtasks.",
+            "zh": "训练时同时预测近期画面与子任务结束时的画面。"
+          },
+          "alt": {
+            "en": "The model learns from near-future views and images of finished subtasks.",
+            "zh": "训练时同时预测近期画面与子任务结束时的画面。"
+          },
+          "credit": {
+            "en": "Jindi Lv et al. · arXiv v1",
+            "zh": "Jindi Lv et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Overall simulated success, identical test inputs.",
+            "zh": "表 3，测试输入一致时的仿真总成功率。"
+          },
+          "row_heading": {
+            "en": "Training configuration",
+            "zh": "训练配置"
+          },
+          "columns": [
+            {
+              "en": "Success",
+              "zh": "成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Base",
+                "zh": "基础模型"
+              },
+              "values": [
+                "66.34%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Subgoals",
+                "zh": "加入子目标"
+              },
+              "values": [
+                "78.08%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Plus history",
+                "zh": "再加历史"
+              },
+              "values": [
+                "77.46%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Plus distillation",
+                "zh": "再加蒸馏"
+              },
+              "values": [
+                "78.72%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Sichuan University",
+            "zh": "四川大学"
+          },
+          {
+            "en": "GigaAI",
+            "zh": "GigaAI"
+          },
+          {
+            "en": "Zhejiang University",
+            "zh": "浙江大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A controlled input comparison separates most of the gain from later refinements. The small margin needs replication.",
+          "zh": "统一测试输入有助于定位主要收益，较小的差值仍需复验。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.27965",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Wenhao Li et al. · arXiv v1",
+      "title": {
+        "en": "Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation",
+        "zh": "Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation"
+      },
+      "summary": {
+        "en": "Pouring water succeeded 94 times in 100 simulated runs and failed in all 20 physical trials.",
+        "zh": "同一个倒水任务，仿真一百次成功九十四次，真机二十次全部失败。"
+      },
+      "problem": {
+        "en": "A dual-arm controller trained on mixed demonstrations can match actions on recorded examples. Does high simulated success also predict which tasks it will complete when both arms interact with real objects?",
+        "zh": "双臂策略用仿真和真机示范共同训练，在录制好的动作上可以做到较小的误差。真正与物体接触时，仿真中成功率最高的任务是否也最容易在真机完成？"
+      },
+      "method": {
+        "en": "The team aligns 600 real demonstrations to the simulation clock and limits abrupt action changes at execution. They test the final policy on 100 fixed seeds per task and compare with 20 physical trials per task in the competition final.",
+        "zh": "团队把 600 条真机示范对齐到仿真时间步，执行时对连续动作做平滑和限幅。最终策略在每项任务上使用一百个固定种子跑仿真，再对照赛事决赛中每项二十次的真机成绩。"
+      },
+      "outcome": {
+        "en": "Pouring and basket handling both reached 94% in simulation. In the final they succeeded in 0 and 9 of 20 trials, while table rearrangement reached 13 of 20 despite a lower simulated score.",
+        "zh": "倒水和搬篮子在仿真中都达到 94%，决赛真机却分别只成功零次和九次。整理桌面在仿真中只有 76%，真机反而成功十三次，任务的难度排序发生了变化。"
+      },
+      "caveat": {
+        "en": "The physical trials were run by the organizers under a separate protocol. Matching initial poses and logging contact events on both platforms would help identify why pouring failed.",
+        "zh": "真机由赛事方按决赛条件执行，与仿真种子没有逐次配对。要定位倒水失败的原因，需要在两个平台复现相同初始姿态并记录关键接触事件，单凭差值无法归因。"
+      },
+      "topics": [
+        "manipulation",
+        "sim-to-real",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27965v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27965v1#S2.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27965v1#S3.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27965",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.27965v1/fig_pipeline.png",
+          "title": {
+            "en": "Figure 1 · PeaceVLA",
+            "zh": "图 1 · PeaceVLA"
+          },
+          "caption": {
+            "en": "PeaceVLA broadens simulation conditions and aligns real demonstrations with simulated time steps.",
+            "zh": "PeaceVLA 扩展仿真条件，并把真机示范对齐到仿真时间步。"
+          },
+          "alt": {
+            "en": "PeaceVLA broadens simulation conditions and aligns real demonstrations with simulated time steps.",
+            "zh": "PeaceVLA 扩展仿真条件，并把真机示范对齐到仿真时间步。"
+          },
+          "credit": {
+            "en": "Wenhao Li et al. · arXiv v1",
+            "zh": "Wenhao Li et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2. Three of ten tasks, final model in both evaluations.",
+            "zh": "表 2，十项任务中节选三项，均为最终模型。"
+          },
+          "row_heading": {
+            "en": "Task",
+            "zh": "任务"
+          },
+          "columns": [
+            {
+              "en": "Simulation → robot success",
+              "zh": "仿真 → 真机成功率"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Water pouring",
+                "zh": "倒水"
+              },
+              "values": [
+                "94% → 0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Basket handling",
+                "zh": "搬篮子"
+              },
+              "values": [
+                "94% → 45%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Table rearrangement",
+                "zh": "整理桌面"
+              },
+              "values": [
+                "76% → 65%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Shandong University",
+            "zh": "山东大学"
+          },
+          {
+            "en": "Shenzhen Loop Area Institute",
+            "zh": "Shenzhen Loop Area Institute"
+          },
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "An external physical evaluation exposes reversals hidden by aggregate scores. Initial conditions remain unmatched.",
+          "zh": "独立真机决赛揭示总分掩盖的任务排序变化，初始条件仍未配对。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.27334",
+      "type": "paper",
+      "published": "2026-12-17",
+      "byline": "Naman Shah et al. · arXiv v1",
+      "title": {
+        "en": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+        "zh": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation"
+      },
+      "summary": {
+        "en": "Even an expert executor completes just over a quarter of hard tasks with unfamiliar blocks.",
+        "zh": "面对陌生积木，即使改用专家执行技能，困难任务也只完成四分之一左右。"
+      },
+      "problem": {
+        "en": "A robot can choose the wrong skill or fail while executing a sensible choice. On unfamiliar blocks, how much improvement is possible by changing the executor while holding the planner fixed?",
+        "zh": "机器人既可能一开始就选错技能，也可能选对了动作却没执行好。面对没见过的积木，如果保留同一个上层规划模型，只替换底层执行器，能挽回多少失败？"
+      },
+      "method": {
+        "en": "The team keeps Molmo2-4B in charge of choosing skills. Across three difficulty levels in simulation it compares the learned ManiFlow controller with a reference skill executor on previously unseen blocks.",
+        "zh": "团队固定由 Molmo2-4B 选择下一项技能，把底层的 ManiFlow 控制器替换为专家程序。评测在仿真中按三个难度分别统计，表中只取未见积木上的完整任务成功率。"
+      },
+      "outcome": {
+        "en": "On unseen easy tasks the switch raises success from 57% to 83%. On hard tasks the gain shrinks to 8.5 percentage points and the reference executor still completes only 26%.",
+        "zh": "未见积木的简单任务从 57% 提高到 83%，提升二十六个百分点。困难任务只增加 8.5 个百分点，换成专家执行器后仍仅有 26% 能完整完成。"
+      },
+      "caveat": {
+        "en": "The reference controller may encounter states outside its design. Attributing the remaining failures to the planner requires checking each skill choice and replaying it from the same state.",
+        "zh": "专家程序也可能遇到超出设计范围的积木姿态。要判断剩余失败有多少来自规划，需要逐步核查技能选择，并从相同状态重放动作，不能把所有失败都归给上层模型。"
+      },
+      "topics": [
+        "benchmarks",
+        "simulation",
+        "manipulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.27334v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27334v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.27334v1#S9.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.27334",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://allenai.github.io/ToyBlocks/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://allenai.github.io/ToyBlocks/media/hero.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.27334v1/TechReportMainFigure_4.png",
+          "title": {
+            "en": "Figure 1 · ToyBlocks",
+            "zh": "图 1 · ToyBlocks"
+          },
+          "caption": {
+            "en": "Block arrangements require both skill selection and precise contact.",
+            "zh": "积木摆放既考验技能选择，也考验接触精度。"
+          },
+          "alt": {
+            "en": "Block arrangements require both skill selection and precise contact.",
+            "zh": "积木摆放既考验技能选择，也考验接触精度。"
+          },
+          "credit": {
+            "en": "Naman Shah et al. · arXiv v1",
+            "zh": "Naman Shah et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. Complete success on unseen blocks, excluding partial credit.",
+            "zh": "表 4，未见积木的完整成功率，不含部分完成得分。"
+          },
+          "row_heading": {
+            "en": "Difficulty",
+            "zh": "难度"
+          },
+          "columns": [
+            {
+              "en": "ManiFlow → Oracle",
+              "zh": "学习控制器 → 专家程序"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Easy",
+                "zh": "简单"
+              },
+              "values": [
+                "57% → 83%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Medium",
+                "zh": "中等"
+              },
+              "values": [
+                "32.5% → 42.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Hard",
+                "zh": "困难"
+              },
+              "values": [
+                "17.5% → 26%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Allen Institute for AI",
+            "zh": "艾伦人工智能研究所"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Fixing the planner makes a useful comparison across difficulty levels. Attribution still needs replay.",
+          "zh": "固定规划器便于跨难度比较，失败归因仍需逐步回放。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    }
+  ]
+}
