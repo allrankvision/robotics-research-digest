@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XGO-Duck 的 10 毫秒 · 五种机器鸭与两条通信链路</title>
+<meta name="description" content="对照五种 Microduck 社区方案，从 UNO Q 上的 Linux、STM32 和 Bridge 追到 15 个 HD-1910 舵机。用可交互的时间预算图比较短包、分路与控制频率。">
+<link rel="canonical" href="https://allrankvision.github.io/robotics-research-digest/reports/xgo-duck/">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#102d42;--body:#203b4d;--sub:#496378;--blue:#205baf;--sea:#087568;--rust:#b54918;--rule:#cedce4;--ice:#f1f7fa;--wash:#f5faf8;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:#fff;color:var(--body);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:break-word}
+html{scroll-padding-top:20px}
+.wrap{max-width:1060px;margin:auto;padding:0 36px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:#a6bfdc}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid #c05b1d;outline-offset:4px}
+header{border-top:5px solid var(--ink);border-bottom:1px solid var(--rule)}
+header .wrap,footer .wrap,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header .wrap{min-height:62px;font-size:14px;line-height:1.45;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+header nav{display:flex;gap:20px}
+header nav a,aside a{text-decoration:none;color:var(--sub)}
+header nav a:hover,aside a:hover{color:var(--blue);text-decoration:underline}
+.intro{padding:46px 0 30px}
+.meta{color:var(--sea);font-size:14px;letter-spacing:.06em;font-weight:600}
+.meta time,.eyebrow{font:13px/1.6 var(--mono);letter-spacing:.06em}
+h1,h2,h3,b,strong{color:var(--ink)}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1{font-size:clamp(34px,5.6vw,62px);line-height:1.23;margin:13px 0 18px;letter-spacing:-.035em}
+.lead{max-width:830px;font-size:clamp(18px,2.35vw,22px);line-height:1.72}
+.proof{margin-top:15px;font-size:14px;color:var(--sub)}
+.shell{display:grid;grid-template-columns:165px minmax(0,1fr);gap:44px;border-top:1px solid var(--rule)}
+aside nav{position:sticky;top:22px;display:grid;gap:14px;padding-top:35px;line-height:1.5;font-size:14px}
+aside .eyebrow{color:var(--sea);font-weight:700}
+aside a span{font:12px var(--mono);margin-right:9px;color:var(--sea)}
+aside a[aria-current]{font-weight:650;color:var(--ink)}
+article{min-width:0}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+section:last-child{border:0}
+h2{font-size:clamp(24px,3.3vw,31px);line-height:1.4;letter-spacing:-.02em;margin-bottom:16px}
+h2 small{color:var(--sea);font:600 15px var(--mono);letter-spacing:.04em;margin-right:14px;vertical-align:.18em}
+h3{font-size:20px;margin:26px 0 7px;line-height:1.6}
+p+p,article li+li{margin-top:10px}
+article ol,article ul{padding-left:1.35em;margin:12px 0}
+li::marker{color:var(--sea);font-weight:600}
+code,.mono{font-family:var(--mono);font-size:.89em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+code{background:var(--ice);padding:.12em .23em;border-radius:3px}
+figure{margin:22px 0 18px}
+.board svg{display:block;width:100%;height:auto}
+figcaption,.source,.small{font-size:14px;color:var(--sub);line-height:1.7}
+figcaption,.source{margin-top:10px}
+table{border-collapse:collapse;width:100%;text-align:left;line-height:1.62;margin:18px 0 10px;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{vertical-align:top;border-bottom:1px solid var(--rule);padding:11px 12px}
+thead th{background:var(--ice);font-weight:600}
+tbody th{font-weight:600;color:var(--ink)}
+.compare th:first-child{width:23%}
+.compare th:nth-child(2){width:40%}
+.compare tr.focus{background:var(--wash)}
+.budget th:not(:first-child),.budget td:not(:first-child){text-align:right}
+.budget tfoot{font-weight:700;color:var(--ink)}
+.callout{margin:22px 0 0;padding:14px 18px;background:var(--wash);border-left:3px solid var(--sea)}
+.lab{margin:22px 0 14px;background:#f3f7fa;padding:20px 22px;border-radius:10px;border:1px solid var(--rule);font-size:15px}
+.lab h3{margin-top:0}
+.controls[hidden]{display:none}.controls{display:flex;flex-wrap:wrap;gap:13px 20px;margin:16px 0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:13px;font-weight:600;color:var(--sub);padding:0 0 4px}
+.choices{display:flex;flex-wrap:wrap;gap:4px}
+button{min-height:40px;color:var(--ink);background:white;border:1px solid #adbfcb;border-radius:5px;padding:7px 11px;font:inherit;line-height:1.3;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink);font-weight:600}
+button:hover{border-color:var(--blue)}
+.readout{display:flex;align-items:baseline;gap:5px 15px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:14px}
+.readout strong{font:650 28px/1.4 var(--mono);letter-spacing:-.05em}
+#bars{display:flex;height:27px;background:#dce6eb;border-radius:4px;overflow:hidden;margin:10px 0}
+#bars span{flex:none}
+.write{background:var(--blue)}.request{background:var(--rust)}.reply{background:var(--sea)}.left{background:#dce6eb}
+.steps{display:flex;gap:2px 15px;flex-wrap:wrap;font-size:13px}
+.steps i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.steps span{white-space:nowrap}
+.steps b{font-family:var(--mono);font-weight:500}
+#estimate{margin-top:10px;font-size:14px}
+#limit{color:var(--rust);font-size:14px;font-weight:600;margin-top:6px}
+footer{padding:24px 0 35px;border-top:1px solid var(--rule);font-size:14px;color:var(--sub)}
+@media(max-width:850px){
+ .wrap{padding:0 22px}.shell{display:block}aside nav{position:static;display:flex;gap:10px 18px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--rule)}aside .eyebrow{display:none}
+}
+@media(max-width:580px){
+ body{font-size:16px}.wrap{padding:0 17px}.intro{padding:28px 0 20px}.meta{gap:5px;font-size:12px}.meta time{font-size:12px}header nav{gap:12px}header .wrap{font-size:13px}header nav a:first-child{display:none}
+ section{padding:28px 0}.shell nav{font-size:13px;gap:10px 14px}aside a span{margin-right:4px}
+ h2 small{font-size:13px;margin-right:9px}h3{font-size:18px}.lab{padding:15px 12px}.lab button{min-height:44px}
+ .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%!important}.compare thead{display:none}
+ .compare tr{border-top:1px solid var(--rule);padding:12px 4px}.compare tr.focus{padding:12px}.compare td,.compare th{border:0;padding:3px 0}
+ .compare th{font-size:17px}.compare td:last-child::before{content:"给陆吾的建议 · ";color:var(--sea);font-weight:600}
+ .budget{font-size:14px}.budget td,.budget th{padding:9px 5px}.budget td:not(:first-child){white-space:nowrap}
+ .steps{display:grid;grid-template-columns:1fr 1fr;gap:4px}.callout{padding:12px 14px}.proof,figcaption,.source,.small{font-size:13px}
+}
+@media print{
+ @page{margin:16mm 14mm}body{font-size:10.5pt;line-height:1.6}.wrap{padding:0}.shell{display:block}header nav,aside,.controls{display:none}
+ .intro{padding:16px 0}section{padding:16px 0}.lead{font-size:12pt}h1{font-size:25pt}h2{font-size:17pt}h3{font-size:13pt}h2,h3{break-after:avoid}
+ figure,tr,.lab,.callout{break-inside:avoid}a{color:inherit;text-decoration:none}table,.source,figcaption,.lab{font-size:9pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../../index.html"><svg width="32" height="26" viewBox="0 0 32 26" aria-hidden="true"><path d="M1 15h7l4-12 6 20 4-13 3 5h6" fill="none" stroke="#087568" stroke-width="2.6" stroke-linejoin="round"/><circle cx="29" cy="15" r="2.6" fill="#205baf"/></svg>Robotics Research Digest</a>
+<nav aria-label="站点"><a href="../../index.html?topic=real-time-control">实时机器人与控制系统</a><a href="../index.html">报告归档</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="meta"><span>工程专题　/　双足机器人</span><time datetime="2026-12-21">2026.12.21</time></div>
+<h1>XGO-Duck 的 10 毫秒</h1>
+<p class="lead">陆吾机器鸭每隔 10 毫秒就要给 15 个舵机发目标、收反馈。原装舵机的串口已开到最高档。想让它更快响应，先看每轮传了多少字节、等了多久，再决定改软件还是改板。</p>
+<p class="proof">本文对照五种 Microduck 社区方案。软件基准为陆吾 0.3.10。耗时来自代码与协议推算，实机记录单独注明。未在同一台鸭子上做跨版本测试。</p>
+</div>
+<div class="shell">
+<aside><nav aria-label="文章目录"><div class="eyebrow">本文目录</div>
+<a href="#board"><span>01</span>两条通信链路</a>
+<a href="#compare"><span>02</span>五种方案</a>
+<a href="#bridge"><span>03</span>Bridge 提速</a>
+<a href="#bus"><span>04</span>舵机总线</a>
+<a href="#lab"><span>05</span>时间预算计算</a>
+<a href="#plan"><span>06</span>验证顺序</a>
+</nav></aside>
+<article>
+<section id="board">
+<h2><small>01</small>一条链路跑推理结果，一条链路管舵机</h2>
+<p>从鸭子迈出一步看，Linux 每 20 ms 给出一组关节目标。STM32 每 10 ms 向舵机发送当前目标，再收回位置、速度等状态。因此，连续两次舵机写入可能使用同一组推理结果。加快其中一段通信，并不会让模型自动算得更频繁。</p>
+<figure class="board">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 530" width="1040" height="530" role="img" aria-labelledby="title desc">
+  <title id="title">Arduino UNO Q 正面与背面</title>
+  <desc id="desc">同一块板。正面 USB-C 在左，中央是运行 Linux 的 SOC1 QRB2210，正上方为 DRAM1。翻到背面，左侧 EMMC1 下方是运行 Zephyr 的 MCU1 STM32U585。橙色虚线表示板内 UART 上的双向 Bridge 通信，不代表实际走线。</desc>
+  <defs>
+    <style>
+      .board svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #102d42; }
+      .board svg .side { font-size: 23px; font-weight: 700; fill: white; }
+      .board svg .chip { font-size: 29px; font-weight: 700; }
+      .board svg .os { font-size: 25px; font-weight: 600; }
+      .board svg .ref { font-size: 20px; font-weight: 700; text-anchor: middle; fill: white; }
+      .board svg .minor { font-size: 17px; font-weight: 600; text-anchor: middle; fill: white; }
+      .board svg .board { fill: #e4f0ef; stroke: #648b90; stroke-width: 2.5; stroke-linejoin: round; }
+      .board svg .pads { fill: #abc4c6; stroke: #99b8ba; stroke-width: 1; }
+      .board svg .dark { fill: #719497; }
+      .board svg .small { fill: #96b4b8; }
+      .board svg .frame { fill: #f6faf9; stroke: #89a9ad; stroke-width: 1.6; }
+      .board svg .guide { fill: none; stroke: #b8d2d1; stroke-width: 2.2; stroke-linejoin: round; }
+    </style>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="4.6" fill="#d8e6e6"/>
+      <circle cx="8" cy="8" r="2.6" fill="#3e626d"/>
+    </pattern>
+    <pattern id="matrix" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect x="2.5" y="4" width="9" height="6" rx="1.7" transform="rotate(-45 7 7)" fill="#fafdfc" stroke="#a9c2c0" stroke-width="1"/>
+    </pattern>
+    <pattern id="vias" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.7" fill="#95b6b8"/>
+    </pattern>
+    <pattern id="passives" width="12" height="13" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="6" height="10" rx="1" fill="#99b9bb"/>
+      <rect x="1" y="3.3" width="6" height="5.4" fill="#c0d6d5"/>
+    </pattern>
+    <pattern id="contacts" width="24" height="6" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="22" height="3.4" rx="1" fill="#88aaad"/>
+    </pattern>
+    <g id="slot8">
+      <rect width="128" height="16" rx="3" fill="#709096"/>
+      <rect width="128" height="16" rx="3" fill="url(#dots)"/>
+    </g>
+    <g id="slot10">
+      <rect width="160" height="16" rx="3" fill="#709096"/>
+      <rect width="160" height="16" rx="3" fill="url(#dots)"/>
+    </g>
+    <g id="slot6">
+      <rect width="96" height="16" rx="3" fill="#709096"/>
+      <rect width="96" height="16" rx="3" fill="url(#dots)"/>
+    </g>
+    <g id="mount">
+      <circle r="11.5" fill="#b4cecc" stroke="#97b5b6"/>
+      <circle r="8" fill="white" stroke="#73999e" stroke-width="1.5"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="24" height="252" rx="2" fill="#d5e5e4" stroke="#86a6a9" stroke-width="1.5"/>
+      <rect x="0" y="0" width="24" height="252" fill="url(#contacts)"/>
+      <rect x="5" y="3" width="14" height="246" rx="1" fill="#5e8389"/>
+      <rect x="8.5" y="6" width="7" height="240" rx="1" fill="#c9dada"/>
+    </g>
+    <g id="ic">
+      <rect width="34" height="34" rx="2" fill="#7fa1a5"/>
+      <circle cx="6" cy="6" r="2" fill="#e4f0ef"/>
+      <path d="M-4 3v28M38 3v28M3 -4h28M3 38h28" stroke="#96b7b9" stroke-width="4" stroke-dasharray="2 3"/>
+    </g>
+    <g id="leftBoard">
+      <path class="board" d="M5 0H410L421 11V76L437 92V308L420 325V332L408 344H5Q0 344 0 339V5Q0 0 5 0Z"/>
+      <use xlink:href="#mount" x="98" y="15"/>
+      <use xlink:href="#mount" x="89" y="329"/>
+      <use xlink:href="#mount" x="421" y="112"/>
+      <use xlink:href="#mount" x="421" y="294"/>
+    </g>
+  </defs>
+  <rect width="1040" height="530" fill="white"/>
+  <g transform="translate(37 21)">
+    <rect width="79" height="43" rx="7" fill="#205baf"/>
+    <text x="39.5" y="30" text-anchor="middle" class="side">正面</text>
+    <text x="101" y="31" class="chip">QRB2210</text>
+    <text x="433" y="30" text-anchor="end" class="os" style="fill:#205baf">Linux</text>
+  </g>
+  <g transform="translate(566 21)">
+    <rect width="79" height="43" rx="7" fill="#087568"/>
+    <text x="39.5" y="30" text-anchor="middle" class="side">背面</text>
+    <text x="101" y="31" class="chip">STM32U585</text>
+    <text x="433" y="30" text-anchor="end" class="os" style="fill:#087568">Zephyr</text>
+  </g>
+
+  <g transform="translate(37 85)">
+    <use xlink:href="#leftBoard"/>
+    <use xlink:href="#slot10" x="108" y="5"/>
+    <use xlink:href="#slot8" x="281" y="5"/>
+    <use xlink:href="#slot8" x="168" y="323"/>
+    <use xlink:href="#slot6" x="309" y="323"/>
+    <rect x="7" y="6" width="52" height="34" rx="3" class="frame"/>
+    <circle cx="33" cy="23" r="12" fill="#779a9e"/>
+    <rect x="5" y="48" width="68" height="17" fill="url(#passives)"/>
+    <rect x="-5" y="75" width="45" height="47" rx="5" class="frame"/>
+    <path d="M0 79V118M34 84V111" stroke="#7e9fa3" stroke-width="4" stroke-linecap="round"/>
+    <rect x="5" y="133" width="64" height="17" fill="url(#vias)"/>
+    <rect x="4" y="199" width="23" height="132" rx="3" fill="#75979b"/>
+    <rect x="9" y="204" width="13" height="120" fill="#bdd0d0"/>
+    <rect x="35" y="207" width="74" height="100" rx="4" class="frame"/>
+    <path class="guide" d="M44 217h54M44 223h54M44 292h54M44 298h54"/>
+    <rect x="53" y="237" width="38" height="44" rx="3" class="pads"/>
+    <path d="M57 85h16l16-16h64l14 14v50M55 100h22l15-15h42l20 20v31M118 196h29l23-23M116 206h40l20-20M131 283l41-41v-39M281 45v61l22 22v34l18 18h57" class="guide"/>
+    <use xlink:href="#ic" x="87" y="90"/>
+    <use xlink:href="#ic" x="147" y="235"/>
+    <use xlink:href="#ic" transform="translate(314 76) scale(1.34)"/>
+    <rect x="87" y="36" width="77" height="31" fill="url(#passives)"/>
+    <rect x="97" y="139" width="63" height="30" fill="url(#vias)"/>
+    <rect x="121" y="284" width="55" height="35" fill="url(#passives)"/>
+    <rect x="286" y="27" width="95" height="34" fill="url(#passives)"/>
+    <rect x="374" y="65" width="30" height="86" fill="url(#vias)"/>
+    <rect x="278" y="148" width="84" height="34" fill="url(#passives)"/>
+    <rect x="195" y="210" width="184" height="103" rx="4" fill="url(#matrix)"/>
+    <rect x="409" y="135" width="25" height="51" rx="3" class="frame"/>
+    <rect x="411" y="139" width="21" height="41" fill="url(#dots)"/>
+    <rect x="405" y="222" width="34" height="44" rx="4" class="frame"/>
+    <path d="M414 229v30" stroke="#96b0b2" stroke-width="4" stroke-dasharray="4 4"/>
+    <rect x="174" y="36" width="94" height="66" rx="3.5" fill="#486374"/>
+    <circle cx="183" cy="45" r="2.4" fill="white"/>
+    <text class="minor" x="221" y="75">DRAM1</text>
+    <rect x="176" y="109" width="90" height="90" rx="7" fill="white" stroke="#205baf" stroke-width="2.3"/>
+    <rect x="181" y="114" width="80" height="80" rx="4" fill="#205baf"/>
+    <circle cx="190" cy="123" r="2.4" fill="white"/>
+    <text x="221" y="161" class="ref">SOC1</text>
+  </g>
+
+  <g transform="translate(566 85)">
+    <use xlink:href="#leftBoard" transform="translate(437 0) scale(-1 1)"/>
+    <rect x="27" y="5" width="128" height="16" fill="url(#dots)"/>
+    <rect x="168" y="5" width="160" height="16" fill="url(#dots)"/>
+    <rect x="30" y="323" width="96" height="16" fill="url(#dots)"/>
+    <rect x="139" y="323" width="128" height="16" fill="url(#dots)"/>
+    <use xlink:href="#stack" x="47" y="44"/>
+    <use xlink:href="#stack" x="353" y="44"/>
+    <rect x="8" y="136" width="26" height="54" rx="3" fill="url(#dots)"/>
+    <rect x="16" y="209" width="17" height="63" fill="url(#vias)"/>
+    <rect x="400" y="74" width="36" height="49" rx="4" class="pads"/>
+    <path d="M407 79V117M414 79V117M421 79V117" stroke="#f3f8f7" stroke-width="3"/>
+    <rect x="385" y="185" width="32" height="109" fill="url(#vias)"/>
+    <rect x="93" y="59" width="70" height="50" fill="url(#vias)"/>
+    <rect x="211" y="116" width="39" height="59" fill="url(#passives)"/>
+    <rect x="85" y="237" width="29" height="64" fill="url(#passives)"/>
+    <rect x="269" y="254" width="63" height="38" fill="url(#passives)"/>
+    <rect x="198" y="51" width="129" height="35" rx="2" fill="url(#vias)"/>
+    <rect x="254" y="154" width="69" height="65" rx="3" class="frame"/>
+    <path class="guide" d="M260 164h57M260 172h57M260 180h57M260 188h57M260 196h57M260 204h57M79 136V114L98 95M204 104h42l17 17h66M193 186h36l18 18v25M193 198h26l16 16v16M194 222h17l13 13v67M194 230l14 14v42l22 22h94"/>
+    <use xlink:href="#ic" transform="translate(285 99) scale(.85)"/>
+    <use xlink:href="#ic" transform="translate(235 258) scale(.74)"/>
+    <rect x="99" y="131" width="81" height="88" rx="3.5" fill="#486374"/>
+    <circle cx="108" cy="140" r="2.4" fill="white"/>
+    <text x="139.5" y="181" class="minor">EMMC1</text>
+    <rect x="125" y="233" width="64" height="64" rx="6" fill="white" stroke="#087568" stroke-width="2.3"/>
+    <rect x="130" y="238" width="54" height="54" rx="3" fill="#087568"/>
+    <circle cx="136" cy="244" r="1.8" fill="white"/>
+    <text x="157" y="271" class="ref" style="font-size:16px">MCU1</text>
+  </g>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M258 289V465Q258 482 275 482H706Q723 482 723 465V387" stroke="white" stroke-width="10"/>
+    <path d="M258 292V465Q258 482 275 482H706Q723 482 723 465V390" stroke="#b54918" stroke-width="4" stroke-dasharray="9 8"/>
+  </g>
+  <path d="M258 284l-8 15h16ZM723 382l-8 15h16Z" fill="#b54918"/>
+  <rect x="346" y="457" width="289" height="49" rx="22" fill="#fff2ea"/>
+  <text x="490.5" y="490" text-anchor="middle" style="font-size:23px;font-weight:700;fill:#b54918">Bridge · 板内 UART</text>
+</svg>
+<figcaption>图 1　同一块 UNO Q 的正反面。蓝色 SOC1 运行 Linux，绿色 MCU1 运行 Zephyr。橙色虚线标出 Bridge 的逻辑连接。按 <a href="https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=6">Arduino 官方手册第 6 页</a>重绘，器件位置为示意。<a href="https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=13">硬件框图</a> · <a href="https://docs.arduino.cc/resources/schematics/ABX00162-schematics.pdf#page=19">完整原理图</a></figcaption>
+</figure>
+<p><strong>板内链路。</strong> 高通 QRB2210 在 Linux 上运行 ONNX 推理。Bridge 是两端的软件通信层，通过板载 UART 传递指令和反馈。Linux 使用 <code>/dev/ttyHS1</code>，STM32 使用 LPUART1。陆吾把协商上限设为 2 Mbaud。</p>
+<p><strong>舵机链路。</strong> STM32 通过另一组串口 <code>Serial1</code> 驱动半双工 TTL 总线，15 只飞特舵机共用。策略控制腿部 10 个和头颈 4 个关节，34 号鸭嘴独立控制，但仍参与总线读写。</p>
+<p class="source">核对依据　<a href="https://docs.arduino.cc/resources/datasheets/ABX00162-ABX00173-datasheet.pdf#page=17">Bridge 定义</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/docs/technical_reference.md#L11-L46">陆吾系统架构</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/rl_core.py#L27-L65">关节映射</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L675-L685">STM32 串口初始化</a></p>
+</section>
+<section id="compare">
+<h2><small>02</small>其他四种方案能给陆吾什么启发？</h2>
+<p>沿用《Hugging Face 开源了一只机器鸭，网友玩出了 5 种版本》的编号。第三种 XGO-Duck 有独立的<a href="https://github.com/LuwuDynamics/xgoduck_hardware">硬件</a>、<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/README_CN.md">运行时</a>与<a href="https://github.com/LuwuDynamics/xgoduck_rl">强化学习训练</a>工程。五项中还包含一个虚拟装配项目，不能用动作视频给它们排性能名次。</p>
+<table class="compare">
+<thead><tr><th scope="col">方案</th><th scope="col">已公开的做法</th><th scope="col">给陆吾的建议</th></tr></thead>
+<tbody>
+<tr><th scope="row">① <a href="https://heypcb.ai/microduck">HeyPCB</a></th><td>在浏览器里关联机械件、接线和舵机 ID。作者说明虚拟重建尚未实物验证。</td><td>在已有的 3D 关节图上高亮同一路的离线舵机和上游接头，帮助定位故障。</td></tr>
+<tr><th scope="row">② <a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/README.zh-CN.md#L114-L155">EasyDuck</a></th><td>泰山派 1M 上的 Rust 服务统一处理运动、网页和手柄指令。另有逐关节标定台。</td><td>保留批量标定，加上正方向、行程和基准位复核。换控制端时清除旧指令，等摇杆回中。</td></tr>
+<tr class="focus"><th scope="row">③ <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/controller.py#L191-L251">XGO-Duck</a></th><td>UNO Q 分担推理与硬件控制。启动时加载八个内置模型，覆盖行走、轮滑、起身、拾取、前滚翻、坐起和左右踢球。</td><td>保留分工和专用的动作完成判定。在现有系统上增加诊断和动作导入。</td></tr>
+<tr><th scope="row">④ <a href="https://github.com/AI-FanGe/Microduck-build-tutorial/blob/49678215d0b40529522772a40c06c216390449dd/README.md#L43-L56">AI-FanGe</a></th><td>树莓派 Zero 2 W、OpenRB-150 和 XL330。加载模型前对照关节名称，另有六项姿态传感器测试。</td><td>在标定页加入直立、四向倾斜和水平转动检查，用实测延迟调整仿真参数。</td></tr>
+<tr><th scope="row">⑤ <a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/README.md#L180-L186">fanhao375</a></th><td>瑞莎 ZERO 3W 搭配 HD-1910。Studio 管理动作包、按键和回退，另有网页训练工作台。</td><td>让新动作独立导入与卸载。只在停止策略、舵机卸力后切换，失败时核对旧配置是否恢复。</td></tr>
+</tbody></table>
+<p class="source">实现细节　<a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/runtime/robotd/src/control_owner.rs#L28-L89">控制权切换</a> · <a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/docs/zh-CN/calibration.md#L9-L31">标定台</a> · <a href="https://github.com/AI-FanGe/Microduck-build-tutorial/blob/49678215d0b40529522772a40c06c216390449dd/bno08x_calibrate_ui.py#L507-L522">六项姿态测试</a> · <a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/software/studio/studio/models.py#L1221-L1278">安装与撤回</a> · <a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/software/training-studio/README.md">训练工作台</a></p>
+<h3>为什么不必先移植前滚翻？</h3>
+<p>陆吾在 2026 年 12 月 8 日就<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/docs/CHANGELOG.md#L3-L11">更新了前滚翻模型</a>。其<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/controller.py#L2015-L2085">控制器</a>会跟踪机身翻转，结合角速度、髋膝踝位置和关节速度确认是否站稳。第五种更值得学的是<a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/software/studio/MODEL_IMPORT.md#L15-L55">把动作与主程序分开管理</a>。新动作可随附时长、幅度和收尾指令，内置恢复动作仍可保留专门的结束条件。</p>
+<h3>同为 61 个输入、14 个输出，为什么还要校验？</h3>
+<p>EasyDuck 的五个模型中，有四个沿用了陆吾旧版 <code>8cdbbd8</code> 的学习权重并做方向适配，指令坐下与起立则重新训练。以行走为例，两套运行时对应的舵机编号顺序不同。</p>
+<ul>
+<li><a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/rl_core.py#L46-L63">陆吾 0.3.10</a>　<code>10–14 → 30–33 → 20–24</code></li>
+<li><a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/models/manifest.json#L135-L202">EasyDuck</a>　<code>20–24 → 30–33 → 10–14</code></li>
+</ul>
+<p>编号不同不代表模型内部左右腿的含义相反。移植时要按关节名核对物理 ID、正方向和基准角，同时检查动作缩放、滤波、输入含义及控制频率。EasyDuck 已把部分<a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/docs/zh-CN/models.md#L47-L64">方向变换写入模型</a>，再翻转一次会出错。可以参考 <a href="https://github.com/AI-FanGe/Microduck-build-tutorial/blob/49678215d0b40529522772a40c06c216390449dd/microduck/src/moves/walk.py#L33-L54">FanGe 的逐关节校验</a>补强<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/policy.py#L43-L81">陆吾加载器</a>。</p>
+<p class="callout"><strong>一个落地失败的例子。</strong> 第五种的作者记录，跳跃策略在训练时没有腿部滤波，仿真加上主程序的 0.7 滤波后，落地就会前翻。倒立还需要人先把机器鸭倒过来。两项均有实拍，尚未全面验证。复用前也要分别核对代码和权重的许可。<a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/docs/motion-plaza/data/motions.js#L140-L180">动作记录</a> · <a href="https://github.com/fanhao375/microduck-replica/blob/42d3a4f2f57a7507940c31695ba39661f3386348/software/image/overlay/usr/share/doc/microduck/模型说明.txt#L5-L45">镜像权重说明</a></p>
+</section>
+<section id="bridge">
+<h2><small>03</small>Bridge 值得升到 4 Mbaud 吗？</h2>
+<p>先确认板子实际跑在哪一档。陆吾使用可靠传输协议，双方从 115200 baud 握手，最高协商到 2 Mbaud。<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/controller.py#L2480-L2490">状态接口的 bridge_baud</a> 固定写为 2000000，无法证明协商结果。要核实实际速率，可在 MCU 端低频上报 <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/libraries/Arduino_RouterBridge/src/seriallink_transport.h#L129-L142"><code>baudRate()</code></a>。</p>
+<table class="budget">
+<thead><tr><th scope="col">基础载荷</th><th scope="col">2 Mbaud</th><th scope="col">4 Mbaud 假设</th></tr></thead>
+<tbody>
+<tr><th scope="row">反馈 240 B</th><td>1.20 ms</td><td>0.60 ms</td></tr>
+<tr><th scope="row">指令 80 B</th><td>0.40 ms</td><td>0.20 ms</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">各一帧合计</th><td>1.60 ms</td><td>0.80 ms</td></tr></tfoot>
+</table>
+<p class="small">按 8N1 每字节占 10 位计算。两段合计仅供比较，未含协议封装、附加诊断、调度、推理或重传。实际反馈和指令分别以约 100 Hz 和 50 Hz 运行，并非每次发送都等待对方回复。</p>
+<p class="source"><a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/tools/router-2m.sh#L41">Linux 配置</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L978-L1004">MCU 配置</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/protocol.h#L126-L129">报文大小</a> · <a href="https://github.com/cmaglie/arduino-router/blob/45cccf1c9a22b305d629615e7497f17412e0a952/main.go#L252-L268">8N1 与统计接口</a></p>
+<p>若成功协商到 2 Mbaud，基础反馈约占上行带宽的 12%，指令约占下行的 2%。升到 4 Mbaud 只会让这两帧的纯传输时间合计缩短 0.80 ms。<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/libraries/Arduino_RouterBridge/src/seriallink/frame.cpp#L20-L35">协议列有更高档位</a>，但没有足够证据证明这只鸭子能在 4 Mbaud 下长期稳定运行。</p>
+<h3>一个比升速更有效的修复</h3>
+<p>陆吾记录过一次软件兼容问题。旧版 Router 拒绝重复注册，导致 Bridge 每 2.26 秒重连一次，反馈降至约 89 Hz。修复后，同板连续观察 306 秒，反馈约 99.8 Hz，重连和序号缺口均为零。另一次故障中，反馈仍有约 100 Hz，MCU 接受的指令序号却停止更新。</p>
+<p class="source">这是作者在旧版系统上的实机记录，不代表当前版本的行走稳定性。<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/docs/ai-validation.md#L12-L19">重连案例</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/docs/ai-validation.md#L96-L100">单向通信故障</a></p>
+<p><strong>改进顺序。</strong> 先查重传、重连和两端调度。如果波动来自<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/libraries/Arduino_RouterBridge/src/seriallink_transport.h#L234-L261">接收线程每轮的 1 ms 休眠</a>，可以试验接收事件唤醒。若数据量继续增加，再考虑板内 SPI3。<a href="https://github.com/arduino/ArduinoCore-zephyr/pull/383">Arduino 示例</a>设置了 20 MHz 时钟，仍需另做协议和时序验证。先并行复制只读反馈，测过误码、超时和数据新鲜度再决定是否迁移。控制指令始终只允许一个来源生效。</p>
+</section>
+<section id="bus">
+<h2><small>04</small>舵机总线每轮传了 331 字节</h2>
+<p><strong>原装舵机已经在最高档。</strong> 陆吾的<a href="https://wiki.xgorobot.com/kb/common-resources/res_zh_servo_hd1910">专用资料页</a>指向 HD-1910-C001。<a href="https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/HD-1910-C001_Datasheet_v2026.09.07.pdf#page=4">飞特规格书第 4 页</a>列出 38,400 bps 至 1 Mbps。<a href="https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/HLS_HD-1910_Memory_Table_v2026.12.02_zh.pdf#page=1">寄存器 0x06</a> 的值 0 就是 1 Mbps。单独把 STM32 提到 2 Mbps 会使两端速率失配。</p>
+<p>控制器已使用同步写和同步读。同步读只需要一个查询包，15 只舵机仍要在共享线上按顺序回答。以下按<strong>稳定使能、15 只均正常回包</strong>计算，排除切换扭矩、标定和额外重试。1 Mbps、8N1 下，每个字节需要 10 微秒。</p>
+<table class="budget">
+<thead><tr><th scope="col">阶段</th><th scope="col">字节组成</th><th scope="col">字节数</th><th scope="col">耗时</th></tr></thead>
+<tbody>
+<tr><th scope="row">同步写</th><td>8 + 15 × 7</td><td>113</td><td>1.13 ms</td></tr>
+<tr><th scope="row">同步读请求</th><td>8 + 15</td><td>23</td><td>0.23 ms</td></tr>
+<tr><th scope="row">15 个应答</th><td>15 × (6 + 7)</td><td>195</td><td>1.95 ms</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">合计</th><td></td><td>331</td><td>3.31 ms</td></tr></tfoot></table>
+<p class="source"><a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/duck_config.h#L5-L20">串口与反馈长度</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/scs_bus.h#L90-L149">同步写组包</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/scs_bus.h#L216-L235">同步读组包</a> · <a href="https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/SCS_Serial_Bus_Servo_Protocol_v2026.12.02_zh.pdf#page=5">飞特通信协议</a></p>
+<h3>少回一包，会发生什么？</h3>
+<p>当 MCU 发完同步读请求，才开始最多 6 ms 的整组等待。正常收齐就提前结束，<strong>1.95 ms 回包时间已包含在这个窗口内</strong>。若一只舵机迟迟没有有效回复，通信会占去约 1.13 + 0.23 + 6 = 7.36 ms，另有换向、解析和调度开销。把等待窗直接缩短也可能让原本能收齐的反馈被丢弃。<a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L795-L823">查看固件计时位置</a></p>
+<h3>最值得从 EasyDuck 借用的 0.60 ms</h3>
+<p>两种鸭子都用 1 Mbps。陆吾每只舵机写 6 字节，<a href="https://github.com/jlckfb/easyduck/blob/abe5a59bbfda8b7e6ebd19ecdb3f5a9a07fd83f7/runtime/duck-control/src/scs.rs#L267-L284">EasyDuck 的同步写</a>只发 2 字节目标位置。单独把这种写法代入陆吾的读写流程，可把整组写包从 113 B 缩为 53 B，每轮少传 60 B，即 0.60 ms。它相当于整个 10 ms 周期的 6%，并不能据此比较两机的实测速度。</p>
+<p class="callout"><strong>不能直接删掉四个零字节。</strong> 依照<a href="https://wiki.xgorobot.com/uploads/downloads/hardware/actuators/HLS_HD-1910_Memory_Table_v2026.12.02_zh.pdf#page=2">寄存器表第 2 页</a>，这四个字节对应目标电流与运行速度。每轮写零与保持旧值可能产生不同动作。先验证工作模式、初始化、上电及重连后的行为等效，再替换写包。首轮实验保留完整的 7 字节反馈，避免同时改变低压保护的输入。</p>
+</section>
+<section id="lab">
+<h2><small>05</small>换成两路或三路，能省多少？</h2>
+<p>假设每条总线都有独立 UART 和半双工收发电路，可以同时工作。整轮耗时取舵机最多的那一路。两路按 8 + 7 分配，三路按 5 + 5 + 5 分配。多加几个并接在同一信号线上的插座，吞吐量不会增加。</p>
+<div class="lab">
+<h3>舵机总线的单周期时间预算</h3>
+<div class="small">固定 15 只舵机、每路 1 Mbps、每只回读 7 字节。可切换下方选项，比较理论下限。</div>
+<div class="controls" id="controls" hidden>
+<fieldset data-key="lines"><legend>独立总线</legend><div class="choices">
+<button type="button" data-v="1" aria-pressed="true">单路</button>
+<button type="button" data-v="2" aria-pressed="false">两路</button>
+<button type="button" data-v="3" aria-pressed="false">三路</button>
+</div></fieldset>
+<fieldset data-key="write"><legend>每只写入</legend><div class="choices">
+<button type="button" data-v="6" aria-pressed="true">原版 6 B</button>
+<button type="button" data-v="2" aria-pressed="false">仅位置 2 B</button>
+</div></fieldset>
+<fieldset data-key="hz"><legend>MCU 循环频率</legend><div class="choices">
+<button type="button" data-v="100" aria-pressed="true">100 Hz</button>
+<button type="button" data-v="150" aria-pressed="false">150 Hz</button>
+<button type="button" data-v="200" aria-pressed="false">200 Hz</button>
+</div></fieldset>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="readout"><strong id="wire">3.31 ms</strong><span id="percent">占 10.00 ms 周期的 33.1%</span></div>
+<div id="bars" aria-hidden="true"><span class="write" style="width:11.3%"></span><span class="request" style="width:2.3%"></span><span class="reply" style="width:19.5%"></span></div>
+<div class="steps"><span><i class="write"></i>写入 <b id="write">1.13</b> ms</span><span><i class="request"></i>查询 <b id="request">0.23</b> ms</span><span><i class="reply"></i>回包 <b id="reply">1.95</b> ms</span><span><i class="left"></i>剩余 <b id="left">6.69</b> ms</span></div>
+<p id="estimate">单路 · 每只写 6 B · 100 Hz。最忙一路有 15 只，共 331 B。</p>
+<p id="limit"></p>
+</div>
+<noscript>图中为原版配置。开启浏览器 JavaScript 可比较其他组合。</noscript>
+</div>
+<p class="small">计算方法　最忙一路有 n 只舵机，每只写 d 字节。三段字节数分别为 8 + n × (1 + d)、8 + n 和 13 × n。剩余时间还要容纳总线换向、应答空隙、线程调度和其他工作，不能全部用于新任务。</p>
+<p>沿用陆吾原报文，两路理论下限为 <strong>1.84 ms</strong>，三路为 <strong>1.21 ms</strong>。三路再缩短写包可达 <strong>1.01 ms</strong>。这要求扩展板、可用 UART 引脚和并行调度都满足条件。单路原报文若漏回，约 7.36 ms 的耗时已超过 150 Hz 的 6.67 ms 周期。若提升到 200 Hz，周期仅 5 ms，甚至短于 6 ms 的回包等待窗。即使数据传得完，也要另外验证漏回时能否按期完成控制。</p>
+</section>
+<section id="plan">
+<h2><small>06</small>先做哪项改动？</h2>
+<p>如果目标是让现有机器走稳，建议保留 50 Hz 策略和 100 Hz MCU 循环。若目标是更敏捷的动作，先判断延迟发生在哪一段。以下是建议的验证顺序，尚未在 XGO-Duck 上做这组对照实验。</p>
+<ol>
+<li><strong>先做基线。</strong> 固定硬件、模型、标定和地面条件，分别记录静止、行走、同时启用语音和视频时的指标。检查关节方向、行程、IMU 轴向与零偏。若同一 ID 反复漏回，先排查该支路的接头和供电。</li>
+<li><strong>测指令何时真正被采纳。</strong> Linux 已把反馈帧的 MCU 时间戳带回运动指令。建议在 MCU 接受新运动指令时，用同一时钟记录从 MCU 完成该轮舵机反馈采集到采纳新目标的时间差，处理计时器回绕，单独统计超期和未采纳的命令。这个时间差不含此前的舵机回包和之后的机械响应。</li>
+<li><strong>一次只改一个变量。</strong> 对比原版与仅位置写入。看 P99、最坏值、超期次数和漏回率，验证重启、掉线与恢复后的电流、速度和保护行为。若只有平均耗时改善，走路没有更稳，优先保留更简单的方案。</li>
+<li><strong>按目标分开投入。</strong> 想多学动作，优先做模型校验、独立安装和失败回退。需要提高控制频率且已测到舵机总线受限，再试并行分路。只有板内通信成为瓶颈时才试 SPI3。提高策略频率还要重新验证训练步长、滤波和实际执行器响应。</li>
+</ol>
+<h3>实机上先读哪些数？</h3>
+<p>陆吾的 <code>/api/status</code> 可用于初筛。看 <code>receive_interval_ms.p99</code> 和 <code>sequence_gaps</code> 判断反馈波动。持续发送新指令时检查 <code>mcu_command_seq</code> 是否推进。结合 <code>mcu_overruns</code>、<code>missing_joint_ids</code> 和 <code>mcu_runtime.servo_wait_us</code> 区分控制超期与舵机漏回。</p>
+<p>固件约每 10 次状态上报才发送一次诊断。网页反复读取等待值会重复或遗漏样本。要比较最慢的 1% 周期，建议在 MCU 按每轮记录分布，或用逻辑分析仪测量总线。保留急停、低压与通信失效保护，先在仿真或有支撑的测试台验证新动作。</p>
+<p class="source"><a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/controller.py#L2480-L2495">状态字段</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/python/controller.py#L1659-L1663">指令回传时间戳</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L771-L787">指令采纳</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L849-L868">诊断采样</a> · <a href="https://github.com/LuwuDynamics/xgoduck_runtime_arduino/blob/6186a14d53d3c4631651c33c76942721df454c82/sketch/sketch.ino#L950-L960">诊断上报频率</a> · <a href="https://github.com/pollen-robotics/microduck/blob/main/docs/robot/simulation.md">原版 MuJoCo 仿真</a></p>
+</section>
+</article>
+</div>
+</main>
+<footer><div class="wrap"><span>机器人研究日报　/　工程专题</span><a href="#board">返回主板示意图 ↑</a></div></footer>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const controls = el('controls');
+  const settings = {lines:1,write:6,hz:100};
+  function draw(){
+    const {lines,write,hz}=settings;
+    const n=Math.ceil(15/lines);
+    const bytes=[8+n*(1+write),8+n,13*n];
+    const total=bytes.reduce((a,b)=>a+b,0);
+    const cycle=1000/hz,ms=total/100;
+    el('wire').textContent=ms.toFixed(2)+' ms';
+    el('percent').textContent='占 '+cycle.toFixed(2)+' ms 周期的 '+(100*ms/cycle).toFixed(1)+'%';
+    ['write','request','reply'].forEach((k,i)=>{
+      el(k).textContent=(bytes[i]/100).toFixed(2);
+      el('bars').children[i].style.width=(bytes[i]/cycle)+'%';
+    });
+    el('left').textContent=(cycle-ms).toFixed(2);
+    el('estimate').textContent=['','单路','两路','三路'][lines]+' · 每只写 '+write+' B · '+hz+' Hz。最忙一路有 '+n+' 只，共 '+total+' B。'+
+      (total===331?'':('较原版单路少用 '+((331-total)/100).toFixed(2)+' ms。'));
+    const fault=(bytes[0]+bytes[1])/100+6;
+    el('limit').textContent=fault>=cycle?'若有漏回，按原 6 ms 等待窗，这一路约需 '+fault.toFixed(2)+' ms，已超过目标周期。':'';
+  }
+  controls.hidden=false;
+  controls.addEventListener('click',event=>{
+    const target=event.target.closest('button');
+    if(!target)return;
+    const group=target.closest('fieldset');
+    settings[group.dataset.key]=Number(target.dataset.v);
+    for (const btn of group.querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===target));
+    draw();
+  });
+  draw();
+  const links=[...document.querySelectorAll('aside nav a')];
+  const sections=links.map(a=>document.querySelector(a.hash));
+  function selectSection(){
+    let active=0;
+    sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<125)active=i;});
+    links.forEach((a,i)=>{if(i===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  }
+  selectSection();
+  window.addEventListener('scroll',selectSection,{passive:true});
+})();
+</script>
+</body>
+</html>

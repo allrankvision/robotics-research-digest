@@ -114,6 +114,7 @@ PAGE = """<!doctype html>
     {language_control}
     <h1>{title}</h1>
     <p><a href="../index.html">{reader_link}</a></p>
+    <p><a href="xgo-duck/index.html">{duck_link}</a></p>
     <p class="order">{order}</p>
 {digests}
   </main>
@@ -171,6 +172,7 @@ def build_archive(directory):
         .replace("{language_control}", LANGUAGE_CONTROL)
         .replace("{title}", localized("Robotics Research Digest", "机器人研究日报"))
         .replace("{reader_link}", localized("Research reader and guides", "研究阅读器与专题指南"))
+        .replace("{duck_link}", localized("Engineering note in Chinese · Inside the XGO-Duck control loop", "工程专题 · XGO-Duck 的 10 毫秒"))
         .replace("{order}", localized("Newest first · All dates in Beijing time", "最新一期在前 · 日期和时间均以北京时间为准"))
         .replace("{digests}", digests)
     )

@@ -12,6 +12,8 @@ The [dated report archive](reports/index.html) preserves the original reports an
 
 ## Real-Time Robotics & Control Systems · 实时机器人与控制系统
 
+[XGO-Duck 的 10 毫秒 · Inside the XGO-Duck control loop (中文)](https://allrankvision.github.io/robotics-research-digest/reports/xgo-duck/) 对照五种机器鸭方案，拆解 UNO Q 的 Bridge 与 15 个舵机的通信时序，并提供可交互的总线耗时计算图。
+
 [Browse this topic across editions](https://allrankvision.github.io/robotics-research-digest/?topic=real-time-control) or choose it in the reader’s **Across editions** menu. Track sensor-to-actuator timing, feedback freshness, control scheduling, communication and fault handling. Links open the original cards in their issue or guide.
 
 在“跨期主题”下选择“实时机器人与控制系统”，查看从传感器采样到动作生效的延迟、数据新鲜度、控制调度、通信和故障处理。每篇保留原有的期次或专题出处。
