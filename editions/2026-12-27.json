@@ -1,0 +1,1326 @@
+{
+  "date": "2026-12-27",
+  "window_start": "2026-12-07",
+  "intro": {
+    "en": "Seven studies from the December 25 listings receive a closer look. Start with a heavy box that tipped only when the robot used force feedback, then compare what the other experiments actually measured.",
+    "zh": "本期从 12 月 25 日公告中补录七项研究。先看同一个重箱为什么加上力反馈才翻得动，再读手腕跟踪、触觉推理和双机器人搜索的对照实验。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Where to correct a movement",
+        "zh": "动作偏了，在哪一步纠正"
+      },
+      "summary": {
+        "en": "Compare force feedback during contact, whole-body tracking and corrections between trials.",
+        "zh": "对比接触中的力反馈、运动中的全身跟踪和两次试验之间的轨迹修改。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40440",
+          "label": {
+            "en": "FORTE",
+            "zh": "FORTE"
+          }
+        },
+        {
+          "id": "arxiv:2612.40660",
+          "label": {
+            "en": "SteerWBC",
+            "zh": "SteerWBC"
+          }
+        },
+        {
+          "id": "arxiv:2612.41132",
+          "label": {
+            "en": "COLD",
+            "zh": "COLD"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Training and testing in simulation",
+        "zh": "仿真怎样影响训练和评测"
+      },
+      "summary": {
+        "en": "Separate the effect of changing training scenes from the accuracy of predicted success.",
+        "zh": "一项改变训练场景，另一项检查模型能否准确估计策略成功率。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40948",
+          "label": {
+            "en": "SplatWorlds",
+            "zh": "SplatWorlds"
+          }
+        },
+        {
+          "id": "arxiv:2612.40834",
+          "label": {
+            "en": "WorldPACE",
+            "zh": "WorldPACE"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "What gets faster?",
+        "zh": "到底哪一步变快了"
+      },
+      "summary": {
+        "en": "Distinguish inference latency and search overlap from time to complete a physical task.",
+        "zh": "模型推理更快、搜索重叠更少，是否足以说明整项任务完成得更快？"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40345",
+          "label": {
+            "en": "Fast Touch",
+            "zh": "Fast Touch"
+          }
+        },
+        {
+          "id": "arxiv:2612.40565",
+          "label": {
+            "en": "MAC-Nav",
+            "zh": "MAC-Nav"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.40440",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Malek Aburub et al. · arXiv v1",
+      "title": {
+        "en": "Contact Force on Demand: A Factored Diffusion Policy with Closed-Loop Compliant Execution",
+        "zh": "Contact Force on Demand: A Factored Diffusion Policy with Closed-Loop Compliant Execution"
+      },
+      "summary": {
+        "en": "With a heavy box, commanding 25 N led to no successful flips in 15 attempts. Closing the loop on force yielded 15.",
+        "zh": "翻转重箱时，仅下达 25 牛的目标，十五次都没成功。加入力反馈调节后，十五次全部成功。"
+      },
+      "problem": {
+        "en": "Two identical-looking boxes may need different pressure to tip. Can the operator choose a new force after training and still rely on a policy learned from demonstrations?",
+        "zh": "外观一样的箱子，载重不同，翻转时需要的按压力也不同。能否在训练结束后直接指定新的目标力，同时保留原来从示范中学到的运动方式？"
+      },
+      "method": {
+        "en": "The policy keeps force in newtons separate from the motion command. On a UR3e the authors fixed the 25 N target and compared sending a target wrench alone with adding an execution layer that integrates measured force error.",
+        "zh": "策略把以牛为单位的力和运动指令分别表示。在 UR3e 上，研究者将目标固定在 25 牛，对比直接发送目标力与力矩，以及额外加入执行层、根据实测力偏差持续修正动作两种方式。"
+      },
+      "outcome": {
+        "en": "Mean pressing force rose from 22.5 to 24.7 N and successful flips from 0 to 15. With the execution layer alone, 14 of 15 attempts also succeeded, suggesting that feedback accounted for much of the gain.",
+        "zh": "平均按压力由 22.5 牛升到 24.7 牛，成功翻转从零次增加到十五次。单独启用执行层也有十五次中的十四次成功，说明反馈调节在这组试验中起了重要作用。"
+      },
+      "caveat": {
+        "en": "These fifteen trials cover one payload and target. The mean says little about short force spikes, which could matter more than sustained pressure when handling a brittle object.",
+        "zh": "这十五次只覆盖一种载重和目标力。平均值无法展示短暂的力峰值，而拿取易碎物品时，瞬时冲击可能比稳定阶段的压力更重要。"
+      },
+      "topics": [
+        "manipulation",
+        "real-time-control"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40440v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40440v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40440v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40440",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40440v1/figures/featured_v3.jpg",
+          "title": {
+            "en": "Figure 1 · FORTE",
+            "zh": "图 1 · FORTE"
+          },
+          "caption": {
+            "en": "FORTE adjusts the force applied during contact according to a target set at deployment.",
+            "zh": "FORTE 按部署时给定的目标调节接触力。"
+          },
+          "alt": {
+            "en": "FORTE adjusts the force applied during contact according to a target set at deployment.",
+            "zh": "FORTE 按部署时给定的目标调节接触力。"
+          },
+          "credit": {
+            "en": "Malek Aburub et al. · arXiv v1",
+            "zh": "Malek Aburub et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Heavy payload, FCT policy, 25 N target in both conditions.",
+            "zh": "表二，重载翻箱，固定 FCT 策略，两组目标均为 25 牛。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "测量项"
+          },
+          "columns": [
+            {
+              "en": "Target wrench → with feedback",
+              "zh": "仅目标力与力矩 → 加入反馈"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Successful flips",
+                "zh": "成功翻转"
+              },
+              "values": [
+                "0/15 → 15/15"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean pressing force (N)",
+                "zh": "平均按压力（牛）"
+              },
+              "values": [
+                "22.5 → 24.7"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "OMRON SINIC X Corporation",
+            "zh": "欧姆龙 SINIC X"
+          },
+          {
+            "en": "The University of Osaka",
+            "zh": "大阪大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The same robot and setpoint isolate the role of the feedback layer.",
+          "zh": "固定机器人和力目标，能看出执行层反馈的作用。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41132",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Xing Liu et al. · arXiv v1",
+      "title": {
+        "en": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+        "zh": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback"
+      },
+      "summary": {
+        "en": "A corrected trajectory inserted a furniture leg three times in a row, but a finger then dragged it during release.",
+        "zh": "轨迹修改后，家具腿连续三次插入成功，但松手撤离时手指又带动了它。"
+      },
+      "problem": {
+        "en": "A motion learned in simulation may miss a socket by millimeters. Can a robot reuse the trajectory by editing the failed segment between attempts, even when it cannot correct course during execution?",
+        "zh": "仿真中学会的动作到真机上可能只差几毫米，却始终对不准孔。机器人在执行中不能临时纠偏时，能否在两次尝试之间只修改出错的动作段，继续利用原轨迹？"
+      },
+      "method": {
+        "en": "After each replay an operator described the failure. A language model examined video, point clouds and joint records, then proposed edits such as closing the fingers earlier or moving the descent target. The next run replayed the edited commands open loop.",
+        "zh": "每次重放后，操作员简述哪里出了问题。语言模型结合视频、点云与关节记录，提出提前固定手指或移动下降目标等修改。下一轮直接开环重放改过的指令。"
+      },
+      "outcome": {
+        "en": "Insertion rose from 0/5 to 2/4 and then 3/3 after the team adjusted the approach and deepened the descent by 6 mm. The final version achieved about 458 degrees of rotation in the one completed run analyzed.",
+        "zh": "调整接近轨迹、将下降深度增加 6 毫米后，插入成绩从 0/5 经 2/4 提高到 3/3。后续还要修正撤手时的碰撞，最终版本在分析的一次完整运行中旋转了约 458 度。"
+      },
+      "caveat": {
+        "en": "Each version incorporated what the operator learned from earlier failures. Few trials and changing edits prevent an estimate of repeatable full assembly success on another piece of furniture.",
+        "zh": "每一版都使用了操作员从前几次失败中获得的信息。各版试验次数少，修改内容也在变，无法据此估算换一件家具后整套装配可以重复成功多少次。"
+      },
+      "topics": [
+        "manipulation",
+        "sim-to-real",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41132v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41132v1#S4.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41132v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41132",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://prevalenter.github.io/COLD/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://prevalenter.github.io/COLD/media/teaser.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41132v1/figures/r_setup.jpg",
+          "title": {
+            "en": "Figure 3 · COLD",
+            "zh": "图 3 · COLD"
+          },
+          "caption": {
+            "en": "A dexterous hand and an RGB-D camera form the physical test setup.",
+            "zh": "真机试验使用灵巧手和采集彩色与深度信息的相机。"
+          },
+          "alt": {
+            "en": "A dexterous hand and an RGB-D camera form the physical test setup.",
+            "zh": "真机试验使用灵巧手和采集彩色与深度信息的相机。"
+          },
+          "credit": {
+            "en": "Xing Liu et al. · arXiv v1",
+            "zh": "Xing Liu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table III. Insertion only, before release and twisting.",
+            "zh": "表三，仅统计插入步骤，不含撤手和旋拧。"
+          },
+          "row_heading": {
+            "en": "Trajectory version",
+            "zh": "轨迹版本"
+          },
+          "columns": [
+            {
+              "en": "Successful insertions / attempts",
+              "zh": "插入成功次数 / 尝试次数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "v2",
+                "zh": "v2"
+              },
+              "values": [
+                "0/5"
+              ]
+            },
+            {
+              "label": {
+                "en": "v3",
+                "zh": "v3"
+              },
+              "values": [
+                "2/4"
+              ]
+            },
+            {
+              "label": {
+                "en": "v4",
+                "zh": "v4"
+              },
+              "values": [
+                "3/3"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "Principia AI",
+            "zh": "Principia AI"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The recorded edits document failure recovery, with limited evidence for repeatability.",
+          "zh": "逐轮记录揭示失败如何被修正，完整任务的重复验证较少。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40660",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Jingze Zhang et al. · arXiv v1",
+      "title": {
+        "en": "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids",
+        "zh": "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids"
+      },
+      "summary": {
+        "en": "Smaller wrist errors accompanied higher overall task success, but the gain varied across four humanoid tasks.",
+        "zh": "手腕位置误差缩小后，人形机器人总体成功率提高，四项任务的变化却不一致。"
+      },
+      "problem": {
+        "en": "A demonstration may specify only the hands while a humanoid must also balance. How precisely can it place the wrists without constraining the rest of the body to copy one pose?",
+        "zh": "很多示范只指定双手怎么走，人形机器人还要自己维持平衡。能否让手腕准确到位，又给腰腿留出调整支撑姿态的自由？"
+      },
+      "method": {
+        "en": "A masked Transformer learns to follow selected points on the pelvis, head, wrists and ankles. It receives pose errors relative to the robot’s heading. The authors compared controllers by replaying the same 358 SIMPLE demonstrations.",
+        "zh": "研究者训练带掩码的 Transformer，按指令选取骨盆、头部、手腕和脚踝中的关键点，并输入相对机身朝向的姿态误差。各控制器重放同一批 358 条 SIMPLE 示范，分别检查跟踪误差与任务完成情况。"
+      },
+      "outcome": {
+        "en": "Against Anchor 1 the wrist position error fell by 20.49 mm and overall success rose by 13.1 percentage points. CarryBox improved by 58 points while PickBetweenTables lost six, despite better average precision.",
+        "zh": "相比 Anchor 1，手腕位置误差减少 20.49 毫米，总成功率提高 13.1 个百分点。搬箱提高 58 个百分点，两桌间取物却下降 6 个百分点，平均精度提升没有惠及全部任务。"
+      },
+      "caveat": {
+        "en": "Replay provides target trajectories to the controller. It does not test how a complete system would identify those targets from cameras or recover when a grasp shifts unexpectedly.",
+        "zh": "重放时控制器已经拿到目标轨迹。真实系统还要通过相机找到这些目标，并在抓取意外滑动时重新规划，这两步的可靠性无法从重放成绩推算。"
+      },
+      "topics": [
+        "humanoids",
+        "manipulation",
+        "locomotion"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40660v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40660v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40660v1#S4.T5",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40660",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://steerwbc.github.io/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://steerwbc.github.io/media/videos/demo-full.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40660v1",
+          "label": {
+            "en": "Author affiliations on page one",
+            "zh": "作者机构见首页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40660v1/method.png",
+          "title": {
+            "en": "Figure 2 · SteerWBC",
+            "zh": "图 2 · SteerWBC"
+          },
+          "caption": {
+            "en": "The active commands determine which body points the controller tracks closely.",
+            "zh": "控制器根据当前指令决定优先跟踪哪些身体关键点。"
+          },
+          "alt": {
+            "en": "The active commands determine which body points the controller tracks closely.",
+            "zh": "控制器根据当前指令决定优先跟踪哪些身体关键点。"
+          },
+          "credit": {
+            "en": "Jingze Zhang et al. · arXiv v1",
+            "zh": "Jingze Zhang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table V. SIMPLE replay on 358 demonstrations.",
+            "zh": "表五，358 条 SIMPLE 示范的重放结果。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Anchor 1 → SteerWBC",
+              "zh": "Anchor 1 → SteerWBC"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Wrist position error (mm)",
+                "zh": "手腕位置误差（毫米）"
+              },
+              "values": [
+                "30.65 → 10.16"
+              ]
+            },
+            {
+              "label": {
+                "en": "Overall success",
+                "zh": "总成功率"
+              },
+              "values": [
+                "75.7% → 88.8%"
+              ]
+            },
+            {
+              "label": {
+                "en": "CarryBox",
+                "zh": "搬箱成功率"
+              },
+              "values": [
+                "14.0% → 72.0%"
+              ]
+            },
+            {
+              "label": {
+                "en": "PickBetweenTables",
+                "zh": "两桌间取物成功率"
+              },
+              "values": [
+                "93.0% → 87.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "BIGAI",
+            "zh": "北京通用人工智能研究院"
+          },
+          {
+            "en": "Shandong University",
+            "zh": "山东大学"
+          },
+          {
+            "en": "Beijing Institute of Technology",
+            "zh": "北京理工大学"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          },
+          {
+            "en": "Beihang University",
+            "zh": "北京航空航天大学"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ],
+        "source": 6
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "A common replay set connects tracking precision with task completion.",
+          "zh": "统一重放数据，可同时比较跟踪精度和任务完成情况。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40948",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Wenzhi He and Yang Li · arXiv v1",
+      "title": {
+        "en": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
+        "zh": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation"
+      },
+      "summary": {
+        "en": "With 500 training environments per method, π0.5 gained 8.1 percentage points on average across four evaluation sources.",
+        "zh": "同样用 500 个环境训练，π0.5 在四类测试环境中的平均成功率提高了 8.1 个百分点。"
+      },
+      "problem": {
+        "en": "Recording the same grasp in a thousand rooms is expensive. Can a team reuse the motion and vary its visual surroundings enough to improve performance in scenes from a different source?",
+        "zh": "把同一次抓取放到上千个房间逐一采集，成本很高。能否保留物体和机器人的相互作用，只更换周围的视觉环境，就让策略适应另一来源的场景？"
+      },
+      "method": {
+        "en": "SplatWorlds separates static 3D Gaussian scenes from moving robots and objects. The authors reuse physically simulated interactions across scenes and compare with RoboSplat at matched environment counts, holding the policy family fixed.",
+        "zh": "SplatWorlds 将静态的三维高斯场景与运动中的机器人和物体分开，把同一批物理仿真交互复用到不同场景。研究者固定策略类型，在训练环境数量相同的条件下与 RoboSplat 对照。"
+      },
+      "outcome": {
+        "en": "At 500 environments, π0.5 rose from 72.4% to 80.5% and ACT from 19.7% to 55.3%. At 1,000 environments π0.5 reached 82.7%, just 2.2 points above its own 500-environment result.",
+        "zh": "训练环境为 500 个时，π0.5 从 72.4% 提高到 80.5%，ACT 从 19.7% 提高到 55.3%。把环境增至 1,000 个后，π0.5 达到 82.7%，只比自身 500 个环境时多 2.2 个百分点。"
+      },
+      "caveat": {
+        "en": "These numbers pool four visual sources including reconstructed scenes. Changes in friction or compliance require separate tests, since new backgrounds can leave the original contact dynamics unchanged.",
+        "zh": "这些数字汇总了包含重建场景在内的四种视觉来源。更换背景时接触动力学可以保持不变，若要判断策略能否适应摩擦或柔顺性变化，还需要专门测试。"
+      },
+      "topics": [
+        "simulation",
+        "world-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40948v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40948v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40948v1#S4.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40948",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://vpx-ecnu.github.io/SplatWorlds-web",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://vpx-ecnu.github.io/SplatWorlds-web/assets/paper/videos/real-handover.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40948v1",
+          "label": {
+            "en": "Author affiliations on page one",
+            "zh": "作者机构见首页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40948v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · SplatWorlds",
+            "zh": "图 1 · SplatWorlds"
+          },
+          "caption": {
+            "en": "The same physical interaction can be shown against many 3D environments.",
+            "zh": "同一次物理交互可以在多种三维环境中呈现。"
+          },
+          "alt": {
+            "en": "The same physical interaction can be shown against many 3D environments.",
+            "zh": "同一次物理交互可以在多种三维环境中呈现。"
+          },
+          "credit": {
+            "en": "Wenzhi He and Yang Li · arXiv v1",
+            "zh": "Wenzhi He and Yang Li · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. Mean success over four evaluation sources, matched by policy and environment count.",
+            "zh": "表 4，四类测试来源的平均成功率，按策略和训练环境数配对。"
+          },
+          "row_heading": {
+            "en": "Policy and training environments",
+            "zh": "策略与训练环境数"
+          },
+          "columns": [
+            {
+              "en": "RoboSplat → SplatWorlds",
+              "zh": "RoboSplat → SplatWorlds"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "ACT · 500",
+                "zh": "ACT · 500"
+              },
+              "values": [
+                "19.7% → 55.3%"
+              ]
+            },
+            {
+              "label": {
+                "en": "π0.5 · 500",
+                "zh": "π0.5 · 500"
+              },
+              "values": [
+                "72.4% → 80.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "π0.5 · 1,000",
+                "zh": "π0.5 · 1,000"
+              },
+              "values": [
+                "72.0% → 82.7%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "East China Normal University",
+            "zh": "华东师范大学"
+          }
+        ],
+        "source": 6
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Matched environment counts separate the data source from simple increases in scene count.",
+          "zh": "匹配环境数量后，能区分更换数据来源与单纯增加场景的效果。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40834",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Yuquan Xue et al. · arXiv v1",
+      "title": {
+        "en": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
+        "zh": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling"
+      },
+      "summary": {
+        "en": "A world model estimated 96% success for a policy that achieved 48% in simulation. Calibration reduced the estimate to 52%.",
+        "zh": "仿真成功率为 48% 的策略，原世界模型估到了 96%，校准后估计值降到 52%。"
+      },
+      "problem": {
+        "en": "If a simulated evaluator imagines successful grasps where the policy actually misses, a team may choose the wrong controller. Can post-training reduce this error for several kinds of policy?",
+        "zh": "若评测模型把抓空的动作想象成成功抓取，团队可能据此选错控制器。对世界模型继续训练，能否让不同类型策略的成功率估计都更接近实际仿真结果？"
+      },
+      "method": {
+        "en": "WorldPACE steers a frozen policy toward different interactions and trains the model on sequences that include its own predictions. The authors compare success estimates from the base and updated models against the same simulator reference for each policy.",
+        "zh": "WorldPACE 引导冻结参数的策略尝试不同交互，再用含有模型自身预测的序列继续训练。研究者逐个固定待评策略，将原模型和更新模型估计的成功率与相同的仿真参照值比较。"
+      },
+      "outcome": {
+        "en": "For π0.5 absolute error fell from 48 to 4 percentage points. For π0 it fell from 33 to 6, and for Diffusion Policy from 8 to 1. The last case started with an underestimate, so correction worked in both directions.",
+        "zh": "π0.5 的绝对误差从 48 个百分点降到 4 个。π0 从 33 降到 6 个，扩散策略从 8 降到 1 个。最后一项原先偏低，说明校准在这组实验中也能纠正低估。"
+      },
+      "caveat": {
+        "en": "The reference is a simulator and the table reports aggregate rates. Equal averages could still hide different failures on individual episodes, so deployment needs paired checks against hardware.",
+        "zh": "参照值由仿真器提供，表格也只比较汇总比例。即便平均值相同，逐次试验中预测失败的场景仍可能不同，部署前还需与真机逐回合核对。"
+      },
+      "topics": [
+        "world-models",
+        "benchmarks",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40834v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40834v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40834v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40834",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://xxreinsno.github.io/worldpace/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://xxreinsno.github.io/worldpace/demo.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40834v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · WorldPACE",
+            "zh": "图 1 · WorldPACE"
+          },
+          "caption": {
+            "en": "The model trains on varied interactions and on the consequences of its own predictions.",
+            "zh": "模型学习多种交互结果，也学习怎样处理自身预测带来的偏差。"
+          },
+          "alt": {
+            "en": "The model trains on varied interactions and on the consequences of its own predictions.",
+            "zh": "模型学习多种交互结果，也学习怎样处理自身预测带来的偏差。"
+          },
+          "credit": {
+            "en": "Yuquan Xue et al. · arXiv v1",
+            "zh": "Yuquan Xue et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Predicted success before and after calibration. Row labels give simulator success.",
+            "zh": "表 3，校准前后的预测成功率。行名括号内为仿真器测得的成功率。"
+          },
+          "row_heading": {
+            "en": "Policy (reference)",
+            "zh": "策略（参照值）"
+          },
+          "columns": [
+            {
+              "en": "Base → WorldPACE",
+              "zh": "原模型 → WorldPACE"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "π0 (18%)",
+                "zh": "π0 (18%)"
+              },
+              "values": [
+                "51% → 24%"
+              ]
+            },
+            {
+              "label": {
+                "en": "π0.5 (48%)",
+                "zh": "π0.5 (48%)"
+              },
+              "values": [
+                "96% → 52%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Diffusion Policy (13%)",
+                "zh": "扩散策略（13%）"
+              },
+              "values": [
+                "5% → 12%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "Harbin Engineering University",
+            "zh": "哈尔滨工程大学"
+          },
+          {
+            "en": "Noetix Robotics",
+            "zh": "松延动力"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The simulator reference reveals both overestimation and underestimation.",
+          "zh": "提供统一仿真参照，可分辨高估与低估。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40345",
+      "type": "paper",
+      "published": "2026-12-23",
+      "byline": "Max Haufe et al. · arXiv v1",
+      "title": {
+        "en": "Fast Touch Processing via Tactile Token Pruning",
+        "zh": "Fast Touch Processing via Tactile Token Pruning"
+      },
+      "summary": {
+        "en": "On a Jetson AGX Xavier, pruning tactile images sped up the largest model by 3.51 times on average.",
+        "zh": "在 Jetson AGX Xavier 上，筛除触觉图像中的冗余图块让最大模型的平均推理速度达到原来的 3.51 倍。"
+      },
+      "problem": {
+        "en": "Contact may occupy only a corner of an optical fingertip image. Can a robot skip computation on the rest without needing a manually tuned threshold for every new contact?",
+        "zh": "光学指尖图像可能只有一角发生接触。能否在每次触摸时自动识别需要处理的区域，省去其余计算，同时避免为每种接触手工设置阈值？"
+      },
+      "method": {
+        "en": "TTP subtracts a no-contact reference, then uses Otsu thresholding to select image patches before the first Transformer block. Tests used one sample at a time in FP32 on the same Jetson AGX Xavier for each model pair.",
+        "zh": "TTP 先减去无接触参考图，再用大津法自动确定阈值，在进入首个 Transformer 模块前筛选图块。每对模型都在同一台 Jetson AGX Xavier 上用单样本、单精度浮点推理计时。"
+      },
+      "outcome": {
+        "en": "Mean speedup increased from 2.12× on ViT-S to 3.51× on ViT-L. On the largest model, pose inference reached 4.44× but grasp inference reached 2.84×, showing that workload matters alongside parameter count.",
+        "zh": "平均加速比从 ViT-S 的 2.12 倍增至 ViT-L 的 3.51 倍。最大模型上，姿态推理达到 4.44 倍，抓取推理为 2.84 倍，说明同一规模下还要区分具体任务。"
+      },
+      "caveat": {
+        "en": "The ratio compares model inference times. A physical reaction also includes sensing, communication and actuation. The reported speedups cannot determine the time required for a slipping object to stop.",
+        "zh": "加速比比较的是模型推理耗时。真机反应还要经过采样、通信和执行器动作，不能据此换算出检测到物体滑动后多久可以把它稳住。"
+      },
+      "topics": [
+        "real-time-control",
+        "robot-models",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40345v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40345v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40345v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40345",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/lasr-lab/tactile-token-pruning",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40345v1/TTP-teaser-own.png",
+          "title": {
+            "en": "Figure 1 · Fast Touch",
+            "zh": "图 1 · Fast Touch"
+          },
+          "caption": {
+            "en": "Before attention, the model removes patches with little change from an untouched reference.",
+            "zh": "进入注意力模块前，模型剔除相对于无接触参考图变化很小的图块。"
+          },
+          "alt": {
+            "en": "Before attention, the model removes patches with little change from an untouched reference.",
+            "zh": "进入注意力模块前，模型剔除相对于无接触参考图变化很小的图块。"
+          },
+          "credit": {
+            "en": "Max Haufe et al. · arXiv v1",
+            "zh": "Max Haufe et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Mean of four task speedups at β = 0, baseline latency divided by pruned latency.",
+            "zh": "表二，β 为零时四项任务加速比的均值，各项用原推理耗时除以剪枝后耗时。"
+          },
+          "row_heading": {
+            "en": "Backbone",
+            "zh": "骨干网络"
+          },
+          "columns": [
+            {
+              "en": "Mean speedup",
+              "zh": "平均加速比"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "ViT-S",
+                "zh": "ViT-S"
+              },
+              "values": [
+                "2.12×"
+              ]
+            },
+            {
+              "label": {
+                "en": "ViT-B",
+                "zh": "ViT-B"
+              },
+              "values": [
+                "3.14×"
+              ]
+            },
+            {
+              "label": {
+                "en": "ViT-L",
+                "zh": "ViT-L"
+              },
+              "values": [
+                "3.51×"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "TU Dresden",
+            "zh": "德累斯顿工业大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The authors report a specific device, precision and batch size.",
+          "zh": "硬件、数值精度和批量大小明确，便于复测推理性能。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40565",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Li Wang et al. · arXiv v1",
+      "title": {
+        "en": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing",
+        "zh": "MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing"
+      },
+      "summary": {
+        "en": "Sharing search information reduced overlap but did not improve on the independent pair’s 27 successes in 30 episodes.",
+        "zh": "共享搜索信息减少了重复探索，但独立行动和互相通信的两组都只在 30 回合中成功 27 次。"
+      },
+      "problem": {
+        "en": "Two agents searching a building may spend time in the same rooms. Does telling each other where they have looked actually help them finish sooner, once the benefit of adding a second agent is accounted for?",
+        "zh": "两台机器人搜索一栋楼时，可能反复进入同一房间。排除单纯多派一台机器人的收益后，互通已经查过的区域能否让它们更快找到目标？"
+      },
+      "method": {
+        "en": "MAC-Nav sends structured messages about locations, explored areas, objects, target status and intended movements. The team compared single, independent and communicating agents in Habitat-Sim across 13 indoor scenes and 30 episodes.",
+        "zh": "MAC-Nav 定期发送位置、已探索区域、所见物体、目标状态与行动意图。研究者在 Habitat-Sim 的 13 个室内场景中评测 30 回合，分别运行单智能体和两种双智能体配置。"
+      },
+      "outcome": {
+        "en": "A second independent searcher raised completions from 22 to 27. Communication kept that count at 27 and cut overlap by 2.55 percentage points, yet mean steps to success rose by 14.8.",
+        "zh": "增加一个独立搜索者使成功次数从 22 提高到 27。加入通信后仍为 27 次，探索重叠率降低 2.55 个百分点，但成功所需的平均步数增加了 14.8 步。"
+      },
+      "caveat": {
+        "en": "Thirty simulated episodes give limited resolution for differences in success. Fewer repeated visits may still entail long detours, and step counts alone cannot estimate physical travel time or communication delays.",
+        "zh": "三十个仿真回合对细小成功率差异的分辨能力有限。减少重复访问仍可能带来绕路，仅靠步数也无法推算真实行驶时间和通信延迟。"
+      },
+      "topics": [
+        "navigation",
+        "embodied-reasoning",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40565v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40565v1#S5.F5",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40565v1#S5.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40565",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40565v1/figures/fig_conditions.png",
+          "title": {
+            "en": "Figure 5 · MAC-Nav",
+            "zh": "图 5 · MAC-Nav"
+          },
+          "caption": {
+            "en": "The experiment compares one agent, two independent agents and two agents exchanging messages.",
+            "zh": "实验对比单智能体、独立行动的双智能体和互相通信的双智能体。"
+          },
+          "alt": {
+            "en": "The experiment compares one agent, two independent agents and two agents exchanging messages.",
+            "zh": "实验对比单智能体、独立行动的双智能体和互相通信的双智能体。"
+          },
+          "credit": {
+            "en": "Li Wang et al. · arXiv v1",
+            "zh": "Li Wang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Two-agent comparison in the same simulated indoor evaluation.",
+            "zh": "表二，相同室内仿真评测下两种双智能体设置的对照。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Independent → communicating",
+              "zh": "独立行动 → 互相通信"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Successes",
+                "zh": "成功次数"
+              },
+              "values": [
+                "27/30 → 27/30"
+              ]
+            },
+            {
+              "label": {
+                "en": "Exploration overlap",
+                "zh": "探索重叠率"
+              },
+              "values": [
+                "6.67% → 4.12%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Steps to success",
+                "zh": "成功所需步数"
+              },
+              "values": [
+                "19.0 → 33.8"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Northeastern University",
+            "zh": "美国东北大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The independent pair isolates the incremental effect of communication.",
+          "zh": "保留独立双智能体对照，可区分通信与增加搜索者的贡献。"
+        },
+        "total": 74
+      },
+      "backfill": "discovery"
+    }
+  ]
+}
