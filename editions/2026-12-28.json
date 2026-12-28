@@ -1,0 +1,1534 @@
+{
+  "date": "2026-12-28",
+  "window_start": "2026-12-08",
+  "intro": {
+    "en": "Two first-time discoveries and six earlier candidates examine how robots learn from people and interpret motion. Hi-H2H separates robot demonstration time from the additional human recording effort.",
+    "zh": "本期首次发现 2 项研究，补录 6 项此前候选。建议先读 Hi-H2H，看看用人体动作训练节省了多少机器人示范时间，以及额外采集了多少人类数据。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "Learning from people",
+        "zh": "怎样用好人类示范"
+      },
+      "summary": {
+        "en": "Compare time spent collecting motions, replay quality and simulated object tracking.",
+        "zh": "分别看采集动作的时间、重放质量和仿真中的物体跟踪精度。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40758",
+          "label": {
+            "en": "Hi-H2H",
+            "zh": "Hi-H2H"
+          }
+        },
+        {
+          "id": "arxiv:2612.40520",
+          "label": {
+            "en": "Semi-Supervised IDM",
+            "zh": "Semi-Supervised IDM"
+          }
+        },
+        {
+          "id": "arxiv:2612.41247",
+          "label": {
+            "en": "PPATO",
+            "zh": "PPATO"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Where contact fails",
+        "zh": "接触在哪一步出错"
+      },
+      "summary": {
+        "en": "Follow the force, the timing of a release and the geometry of contact.",
+        "zh": "从插头受力、松手时机和接触几何三个角度找出失败原因。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40531",
+          "label": {
+            "en": "Constrained Chunking",
+            "zh": "Constrained Chunking"
+          }
+        },
+        {
+          "id": "arxiv:2612.41243",
+          "label": {
+            "en": "YanLing",
+            "zh": "YanLing"
+          }
+        },
+        {
+          "id": "arxiv:2612.40471",
+          "label": {
+            "en": "HOI-World",
+            "zh": "HOI-World"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Whose motion is it?",
+        "zh": "究竟是谁在动"
+      },
+      "summary": {
+        "en": "Compare estimates of camera motion with the ability to describe a changing scene.",
+        "zh": "对比相机轨迹估计与场景运动描述，区分位置误差和问答得分。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.39860",
+          "label": {
+            "en": "Dynamic SLAM",
+            "zh": "Dynamic SLAM"
+          }
+        },
+        {
+          "id": "arxiv:2612.41456",
+          "label": {
+            "en": "Uspace",
+            "zh": "Uspace"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.40758",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Ming Yang et al. · arXiv v1",
+      "title": {
+        "en": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning",
+        "zh": "Hi-H2H: Human Motion Mid-Training for Data-Efficient Humanoid Learning"
+      },
+      "summary": {
+        "en": "With human motion training, GR00T matched the 84% success of a six-hour baseline using two hours of robot demonstrations.",
+        "zh": "加入人体动作训练后，GR00T 用两小时机器人示范，达到了原来六小时示范的 84% 真机成功率。"
+      },
+      "problem": {
+        "en": "Teleoperating a humanoid for long tasks consumes scarce robot time. Could people demonstrate the same activities in a wearable system and reduce the time that training occupies the robot?",
+        "zh": "长任务的遥操作示范会长时间占用人形机器人。如果让人穿戴采集设备完成相同活动，能否在保持真机表现的同时减少机器人被占用的时间？"
+      },
+      "method": {
+        "en": "The authors recorded first-person video, body motion and hand movements together. They added 25 hours of human data before fine-tuning on 120 minutes of robot demonstrations, then evaluated five tasks with ten physical trials each.",
+        "zh": "团队同步记录第一视角视频、全身姿态与手部运动。在用 120 分钟机器人示范微调前，先加入 25 小时人类数据训练。五项任务各做十次真机试验，分别与只用机器人示范的策略对照。"
+      },
+      "outcome": {
+        "en": "At 120 robot minutes, human training raised GR00T by 34 percentage points and FasterWAM by 42. Matching those means with robot data alone took 360 and 240 minutes respectively in the reported runs.",
+        "zh": "同样使用 120 分钟机器人示范，加入人类数据后，GR00T 提高 34 个百分点，FasterWAM 提高 42 个百分点。论文中只用机器人数据达到相同均值分别用了 360 和 240 分钟。"
+      },
+      "caveat": {
+        "en": "The savings refer to robot demonstration time. Collecting and aligning 25 hours of human movement still takes work, and ten trials per task leave considerable uncertainty about individual skills.",
+        "zh": "节省的是机器人示范时间。采集和对齐 25 小时人体动作仍需人力，每项十次试验也不足以精确判断各项技能能否稳定复现。"
+      },
+      "topics": [
+        "humanoids",
+        "manipulation",
+        "datasets"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40758v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40758v1#S2.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40758v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40758",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://hi-h2h.github.io/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://hi-h2h.github.io/assets/media/demo.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40758v1",
+          "label": {
+            "en": "Author affiliations, page 1",
+            "zh": "首页作者机构"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40758v1/method.png",
+          "title": {
+            "en": "Figure 1 · Hi-H2H",
+            "zh": "图 1 · Hi-H2H"
+          },
+          "caption": {
+            "en": "Human motion provides an intermediate training stage before robot demonstrations.",
+            "zh": "先用人体动作做中间训练，再用机器人示范调整策略。"
+          },
+          "alt": {
+            "en": "Human motion provides an intermediate training stage before robot demonstrations.",
+            "zh": "先用人体动作做中间训练，再用机器人示范调整策略。"
+          },
+          "credit": {
+            "en": "Ming Yang et al. · arXiv v1",
+            "zh": "Ming Yang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. Mean physical success on five tasks with 120 minutes of robot data.",
+            "zh": "表 1，固定机器人示范为 120 分钟，五项任务的真机平均成功率。"
+          },
+          "row_heading": {
+            "en": "Policy",
+            "zh": "策略"
+          },
+          "columns": [
+            {
+              "en": "Robot only → with human training",
+              "zh": "仅机器人示范 → 加入人体动作训练"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "GR00T",
+                "zh": "GR00T"
+              },
+              "values": [
+                "50% → 84%"
+              ]
+            },
+            {
+              "label": {
+                "en": "FasterWAM",
+                "zh": "FasterWAM"
+              },
+              "values": [
+                "34% → 76%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          },
+          {
+            "en": "Beijing Humanoid Robot Innovation Center",
+            "zh": "北京人形机器人创新中心"
+          },
+          {
+            "en": "Beijing Academy of Artificial Intelligence",
+            "zh": "北京智源人工智能研究院"
+          }
+        ],
+        "source": 6
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Two policy families provide matched physical comparisons at the same robot budget.",
+          "zh": "两类策略都在相同机器人示范预算下做了真机对照。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40531",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Yuxing Qin et al. · arXiv v1",
+      "title": {
+        "en": "Constrained Chunking: Online Policy Optimization for Contact-Rich Manipulation via Inference-Time Refinement",
+        "zh": "Constrained Chunking: Online Policy Optimization for Contact-Rich Manipulation via Inference-Time Refinement"
+      },
+      "summary": {
+        "en": "On USB-A insertion the robot reached three consecutive successes in 6,179 steps while lowering peak force to 10.1 N.",
+        "zh": "在 USB-A 插接中，机器人用 6,179 步达到连续三次成功，训练峰值力降到 10.1 牛。"
+      },
+      "problem": {
+        "en": "A robot can minimize force simply by avoiding contact, yet insertion requires contact. Can it adjust a planned sequence before execution without slowing down learning on every task?",
+        "zh": "机器人只要避开物体就能降低接触力，插接却需要真正接触。能否在执行前修正预计用力过大的动作序列，同时保留学会插接的效率？"
+      },
+      "method": {
+        "en": "Constrained Chunking learns a reward policy and a separate predictor of cumulative cost. It refines high-cost sequences before execution. On hardware the team measured both peak force and steps to three consecutive successes.",
+        "zh": "研究者分别训练追求任务回报的策略和预测累积代价的模型，在执行前修正预计代价过高的动作段。真机训练同时记录峰值力和首次连续三次成功所需的步数。"
+      },
+      "outcome": {
+        "en": "Relative to Q-Chunking, USB-A training took 3,655 fewer steps and peak force fell by 5.6 N. On the three-prong plug, peak force fell by 8.8 N but the criterion took 375 extra steps.",
+        "zh": "相比 Q-Chunking，USB-A 插接少用 3,655 步，峰值力降低 5.6 牛。三脚插头的峰值力也降低了 8.8 牛，但达到连续成功却多用了 375 步。"
+      },
+      "caveat": {
+        "en": "Three consecutive successes mark a training milestone. They do not measure the later failure rate, and a peak force alone cannot establish acceptable loads for another connector.",
+        "zh": "连续三次成功只标志训练达到一个阶段。它无法说明之后反复插拔的失败率，单看峰值也不能判断另一种连接器可以承受多大的载荷。"
+      },
+      "topics": [
+        "manipulation",
+        "reinforcement-learning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40531v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40531v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40531v1#S5.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40531",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40531v1/teaser_2.png",
+          "title": {
+            "en": "Figure 1 · Constrained Chunking",
+            "zh": "图 1 · Constrained Chunking"
+          },
+          "caption": {
+            "en": "Contact avoidance and excessive force can both prevent insertion.",
+            "zh": "完全避开接触和用力过大都可能让插接失败。"
+          },
+          "alt": {
+            "en": "Contact avoidance and excessive force can both prevent insertion.",
+            "zh": "完全避开接触和用力过大都可能让插接失败。"
+          },
+          "credit": {
+            "en": "Yuxing Qin et al. · arXiv v1",
+            "zh": "Yuxing Qin et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table II. Training steps and peak resultant force in newtons, selected tasks.",
+            "zh": "表二，节选任务的训练步数和峰值合力，力的单位为牛。"
+          },
+          "row_heading": {
+            "en": "Task and measure",
+            "zh": "任务与指标"
+          },
+          "columns": [
+            {
+              "en": "Q-Chunking → CC",
+              "zh": "Q-Chunking → CC"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "USB-A steps",
+                "zh": "USB-A 步数"
+              },
+              "values": [
+                "9,834 → 6,179"
+              ]
+            },
+            {
+              "label": {
+                "en": "USB-A peak (N)",
+                "zh": "USB-A 峰值力（牛）"
+              },
+              "values": [
+                "15.7 → 10.1"
+              ]
+            },
+            {
+              "label": {
+                "en": "Three-prong steps",
+                "zh": "三脚插头步数"
+              },
+              "values": [
+                "9,151 → 9,526"
+              ]
+            },
+            {
+              "label": {
+                "en": "Three-prong peak (N)",
+                "zh": "三脚插头峰值力（牛）"
+              },
+              "values": [
+                "18.2 → 9.4"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Institute of Automation, Chinese Academy of Sciences",
+            "zh": "中国科学院自动化研究所"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Force and time to criterion reveal different tradeoffs across connectors.",
+          "zh": "同时列出用力与达标步数，便于比较不同插头的取舍。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40520",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Junsung Park et al. · arXiv v1",
+      "title": {
+        "en": "Semi-Supervised Inverse Dynamics Models: Labeling Human Videos with Robot Actions",
+        "zh": "Semi-Supervised Inverse Dynamics Models: Labeling Human Videos with Robot Actions"
+      },
+      "summary": {
+        "en": "In towel folding, nine of fifteen replays earned full marks after the student model learned from human video.",
+        "zh": "学生模型利用人类视频训练后，十五次叠毛巾重放中有九次获得满分。"
+      },
+      "problem": {
+        "en": "A human video shows a tool moving but omits the robot commands that would reproduce the motion. Can approximate action labels help a model learn across the differences between hands and grippers?",
+        "zh": "人类视频记录了物体如何移动，却没有能让机器人复现动作的控制指令。人手与夹爪结构不同，先给视频估算一套粗略动作标签，能否帮助模型改进这些估算？"
+      },
+      "method": {
+        "en": "A teacher trained on robot data infers actions between human video frames. A student trains on those labels alongside real robot actions. The authors replayed each of five demonstrations three times per task using the same three camera views.",
+        "zh": "教师模型先从机器人数据学习，再根据人类视频相邻帧推断动作。学生模型同时学习这些估计标签和真实机器人动作。三视角对照中，每项任务取五条示范，各重放三次。"
+      },
+      "outcome": {
+        "en": "The three-view teacher received no full scores across the three tasks. The student earned five on cup hanging, eight on cap removal and nine on folding. Seven further cup trials earned half credit.",
+        "zh": "三视角教师模型在三项任务上均未获得满分。学生模型在挂杯、取盖和叠毛巾中分别有五次、八次和九次满分，挂杯另有七次只得半分。"
+      },
+      "caveat": {
+        "en": "The three replays of one demonstration follow the same waypoints. Fifteen trials therefore represent only five distinct examples, and replay does not test autonomous recovery from an unfamiliar disturbance.",
+        "zh": "同一条示范的三次重放沿用相同路径点。十五次试验只对应五个不同样本，重放成绩也无法说明遇到陌生干扰后策略能否自主恢复。"
+      },
+      "topics": [
+        "manipulation",
+        "datasets",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40520v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40520v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40520v1#A9.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40520",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://semi-supervised-idm.github.io/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://semi-supervised-idm.github.io/assets/video/human_mosaic.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40520v1/robot_collection_setup.png",
+          "title": {
+            "en": "Figure 2 · Semi-Supervised IDM",
+            "zh": "图 2 · Semi-Supervised IDM"
+          },
+          "caption": {
+            "en": "The human recording setup is paired with a robot workspace for replay.",
+            "zh": "人类动作采集环境与用于重放的机器人工作台相对应。"
+          },
+          "alt": {
+            "en": "The human recording setup is paired with a robot workspace for replay.",
+            "zh": "人类动作采集环境与用于重放的机器人工作台相对应。"
+          },
+          "credit": {
+            "en": "Junsung Park et al. · arXiv v1",
+            "zh": "Junsung Park et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Appendix Table 4. Full-score replays out of fifteen, three-view models.",
+            "zh": "附录表 4，三视角模型十五次重放中的满分次数。"
+          },
+          "row_heading": {
+            "en": "Task",
+            "zh": "任务"
+          },
+          "columns": [
+            {
+              "en": "Teacher → student",
+              "zh": "教师 → 学生"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Hang cup",
+                "zh": "挂杯"
+              },
+              "values": [
+                "0/15 → 5/15"
+              ]
+            },
+            {
+              "label": {
+                "en": "Remove cap",
+                "zh": "取盖"
+              },
+              "values": [
+                "0/15 → 8/15"
+              ]
+            },
+            {
+              "label": {
+                "en": "Fold towel",
+                "zh": "叠毛巾"
+              },
+              "values": [
+                "0/15 → 9/15"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Config",
+            "zh": "Config"
+          },
+          {
+            "en": "Seoul National University",
+            "zh": "首尔大学"
+          },
+          {
+            "en": "KAIST",
+            "zh": "韩国科学技术院"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Replay makes the label quality observable, with limited variation across trajectories.",
+          "zh": "重放让动作标签质量可直接观察，独立轨迹数量有限。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41243",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Minghua Liu et al. · arXiv v1",
+      "title": {
+        "en": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations",
+        "zh": "YanLing: Contact-Centric Humanoid Skill Learning from Language and Human Demonstrations"
+      },
+      "summary": {
+        "en": "The robot opened the bin in 50 of 51 simulated starts, yet only 35 met both the alignment and deposit criteria.",
+        "zh": "在 51 个仿真起点中，机器人踩开桶盖 50 次，同时满足对准和投放要求的只有 35 次。"
+      },
+      "problem": {
+        "en": "Throwing paper into a pedal bin requires the foot to hold the lid open while the hand moves over the opening. Which part still fails when the humanoid can already balance and operate the pedal?",
+        "zh": "往脚踏垃圾桶扔纸时，脚要踩住踏板，手要及时移到桶口上方。机器人已经能站稳并踩开桶盖，为什么纸团仍可能没有落进桶里？"
+      },
+      "method": {
+        "en": "YanLing represents a demonstration as contacts with moving surfaces and retargets them to the robot. On 51 simulated disposal references the team separately checked foot action, hand alignment, where the paper settled and whether the robot ended upright.",
+        "zh": "YanLing 将示范表示为与运动表面的接触关系，再把这些关系映射到机器人。研究者在 51 个仿真投放参考动作上分别检查脚踏、手部对准、纸团落点和结束时的平衡。"
+      },
+      "outcome": {
+        "en": "All 51 starts ended stably. The hand opened in alignment in 47 cases and the paper settled inside under the required conditions in 36. Only 35 satisfied both, so checking hand position alone would count twelve extra cases.",
+        "zh": "51 次都能稳定结束，47 次满足对准桶口松手的条件，36 次满足纸团落入桶内并停稳的条件。两项同时达标只有 35 次，仅检查手部对准会多算十二次。"
+      },
+      "caveat": {
+        "en": "The same references contributed to training and selection. The counts locate a coordination problem but cannot estimate success on an unfamiliar bin or the physical G1 shown in the demonstrations.",
+        "zh": "这批参考动作也用于训练和筛选。分步计数能定位协调难点，却不能据此估算换一只陌生垃圾桶或部署到演示中的 G1 真机后能成功多少次。"
+      },
+      "topics": [
+        "humanoids",
+        "simulation",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41243v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41243v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41243v1#S4.T10",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41243",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://forgeai-robotics.github.io/YanLing/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://forgeai-robotics.github.io/YanLing/media/pedal-real-third-person.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41243v1/figure-1.png",
+          "title": {
+            "en": "Figure 1 · YanLing",
+            "zh": "图 1 · YanLing"
+          },
+          "caption": {
+            "en": "Contact targets connect demonstrations with whole-body skill execution.",
+            "zh": "通过接触目标把人类示范与全身技能执行联系起来。"
+          },
+          "alt": {
+            "en": "Contact targets connect demonstrations with whole-body skill execution.",
+            "zh": "通过接触目标把人类示范与全身技能执行联系起来。"
+          },
+          "credit": {
+            "en": "Minghua Liu et al. · arXiv v1",
+            "zh": "Minghua Liu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 10. Counts share 51 simulated starts and can overlap.",
+            "zh": "表 10，分母均为 51 个仿真起点，各项可以重叠。"
+          },
+          "row_heading": {
+            "en": "Condition",
+            "zh": "判据"
+          },
+          "columns": [
+            {
+              "en": "Starts meeting criterion",
+              "zh": "达标起点数"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Open lid",
+                "zh": "踩开桶盖"
+              },
+              "values": [
+                "50/51"
+              ]
+            },
+            {
+              "label": {
+                "en": "Aligned release",
+                "zh": "对准松手"
+              },
+              "values": [
+                "47/51"
+              ]
+            },
+            {
+              "label": {
+                "en": "Settled deposit",
+                "zh": "落入并停稳"
+              },
+              "values": [
+                "36/51"
+              ]
+            },
+            {
+              "label": {
+                "en": "Both release and deposit",
+                "zh": "对准松手且落入停稳"
+              },
+              "values": [
+                "35/51"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "University of Chinese Academy of Sciences",
+            "zh": "中国科学院大学"
+          },
+          {
+            "en": "Karlsruhe Institute of Technology",
+            "zh": "卡尔斯鲁厄理工学院"
+          },
+          {
+            "en": "Beijing Institute of Technology",
+            "zh": "北京理工大学"
+          },
+          {
+            "en": "University of Science and Technology Beijing",
+            "zh": "北京科技大学"
+          },
+          {
+            "en": "Harbin Institute of Technology",
+            "zh": "哈尔滨工业大学"
+          },
+          {
+            "en": "ForgeAI",
+            "zh": "ForgeAI"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 3,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Separate contact events expose failure after the lid opens, with no held-out test in this table.",
+          "zh": "分项事件揭示开盖后仍会失败，该表未用独立测试集。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41247",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Wenxuan Ma et al. · arXiv v1",
+      "title": {
+        "en": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction",
+        "zh": "PPATO: Whole-Body Trajectory Optimization with a Tracking-Policy Prior for Humanoid-Object Interaction"
+      },
+      "summary": {
+        "en": "Across 312 simulated box-handling clips, PPATO cut median object position error from 3.9 to 1.6 cm.",
+        "zh": "在 312 段大箱搬运仿真中，PPATO 把物体位置误差中位数从 3.9 厘米降到 1.6 厘米。"
+      },
+      "problem": {
+        "en": "Matching a human’s hand path may leave a humanoid unable to support a box. Can an optimizer devote more of its effort to object motion if a tracking policy already handles much of the balance problem?",
+        "zh": "即使人形机器人的双手跟上示范，身体也可能撑不住箱子。如果让已有的跟踪策略先负责协调平衡，优化器能否更集中地处理箱子的运动？"
+      },
+      "method": {
+        "en": "PPATO runs a locomotion tracking policy inside trajectory optimization. The authors evaluated the full 312-clip OMOMO large-box set using torque limits and realistic gains, comparing against their implementation of DynaRetarget.",
+        "zh": "PPATO 在轨迹优化过程中调用运动跟踪策略。作者在 OMOMO 的全部 312 段大箱交互上启用力矩限制和较贴近实际的控制增益，与团队复现的 DynaRetarget 比较。"
+      },
+      "outcome": {
+        "en": "Success improved by 4.5 percentage points, while median object position error decreased by 2.3 cm. Mean position error across 30 robot bodies also fell by 2.4 cm, so improved object tracking did not come at the expense of that body metric.",
+        "zh": "成功率提高 4.5 个百分点，箱子的位置误差中位数减少 2.3 厘米。机器人 30 个身体部件的位置误差均值也减少 2.4 厘米，这组结果中跟准箱子并未牺牲身体跟踪精度。"
+      },
+      "caveat": {
+        "en": "These clips cover a particular object family and a simulated controller. The comparison cannot establish physical grip stability on boxes of different mass or with slippery surfaces.",
+        "zh": "这组片段集中于一种物体，控制器也在仿真中运行。换成不同重量或表面更滑的箱子后，真机能否抓稳仍需另外验证。"
+      },
+      "topics": [
+        "humanoids",
+        "simulation",
+        "locomotion"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41247v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41247v1#S4.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41247v1#S5.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41247",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41247v1/method_lite.png",
+          "title": {
+            "en": "Figure 2 · PPATO",
+            "zh": "图 2 · PPATO"
+          },
+          "caption": {
+            "en": "A tracking policy helps the optimizer choose feasible whole-body motion.",
+            "zh": "跟踪策略帮助优化器选择全身可以执行的动作。"
+          },
+          "alt": {
+            "en": "A tracking policy helps the optimizer choose feasible whole-body motion.",
+            "zh": "跟踪策略帮助优化器选择全身可以执行的动作。"
+          },
+          "credit": {
+            "en": "Wenxuan Ma et al. · arXiv v1",
+            "zh": "Wenxuan Ma et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. All 312 clips, realistic gains and torque limits.",
+            "zh": "表 1，全部 312 段，采用真实感增益并限制力矩。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "DynaRetarget → PPATO",
+              "zh": "DynaRetarget → PPATO"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Success",
+                "zh": "成功率"
+              },
+              "values": [
+                "82.7% → 87.2%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Median object error (cm)",
+                "zh": "物体位置误差中位数（厘米）"
+              },
+              "values": [
+                "3.9 → 1.6"
+              ]
+            },
+            {
+              "label": {
+                "en": "Mean body error (cm)",
+                "zh": "身体位置误差均值（厘米）"
+              },
+              "values": [
+                "5.9 → 3.5"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "ELLIS Institute Tübingen",
+            "zh": "图宾根 ELLIS 研究所"
+          },
+          {
+            "en": "Max Planck Institute for Intelligent Systems",
+            "zh": "马克斯·普朗克智能系统研究所"
+          },
+          {
+            "en": "Tübingen AI Center",
+            "zh": "图宾根人工智能中心"
+          },
+          {
+            "en": "University of Tübingen",
+            "zh": "图宾根大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The full clip set avoids mixing results from the smaller 75-clip comparison.",
+          "zh": "使用完整片段集，避免混入另一组 75 段子集的结果。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.39860",
+      "type": "paper",
+      "published": "2026-11-16",
+      "byline": "Sheng Xu et al. · arXiv v1",
+      "title": {
+        "en": "A Robust SLAM System Enhanced for Degenerate Motion Scenarios via Semantic Filtering and Bayesian Motion Consistency",
+        "zh": "A Robust SLAM System Enhanced for Degenerate Motion Scenarios via Semantic Filtering and Bayesian Motion Consistency"
+      },
+      "summary": {
+        "en": "On the TUM walking_xyz sequence, trajectory error fell from 0.6826 m to 0.0143 m. The difference was much smaller with seated people.",
+        "zh": "TUM 的 walking_xyz 序列上，轨迹误差从 0.6826 米降到 0.0143 米。人坐着时，两种方法的差距就小得多。"
+      },
+      "problem": {
+        "en": "A camera that turns in place can make static features move across the image. How can a robot distinguish this apparent motion from a person walking past without relying on an inertial sensor?",
+        "zh": "相机在原地转动，静止地标也会扫过画面。机器人没有惯性测量数据时，怎样区分自身转动造成的画面变化和行人经过带来的真实运动？"
+      },
+      "method": {
+        "en": "Object detection flags potential moving regions. A Bayesian test combines expected camera motion with feature errors over several frames. The authors compared the resulting visual trajectories against ORB-SLAM2 on identical TUM sequences.",
+        "zh": "系统先用目标检测标出可能运动的区域，再把相机运动先验与多帧特征点误差结合，判断运动是否一致。研究者在相同 TUM 序列上对比该系统和 ORB-SLAM2 的轨迹误差。"
+      },
+      "outcome": {
+        "en": "On walking_static the absolute trajectory RMSE dropped by 0.3958 m. On sitting_static it dropped by only 0.0024 m. The advantage therefore depended strongly on how much motion was in the scene.",
+        "zh": "在相机静止、有人走动的 walking_static 中，绝对轨迹均方根误差减少 0.3958 米。换成人坐着的 sitting_static，只减少了 0.0024 米。两组差距说明要结合场景中的运动情况看收益。"
+      },
+      "caveat": {
+        "en": "Recorded sequences hold the view fixed across methods. They do not show how often the robot would reach a goal in a crowd, and the comparison changes several modules together.",
+        "zh": "录像让两种方法看到完全相同的画面。它无法说明机器人穿过人群到达目标的概率，而且系统同时修改了多个模块，不能把全部改善归给目标检测。"
+      },
+      "topics": [
+        "spatial-memory",
+        "navigation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.39860v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39860v1#S3.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.39860v1#S4.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.39860",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.39860v1/system.png",
+          "title": {
+            "en": "Figure 1 · Dynamic SLAM",
+            "zh": "图 1 · Dynamic SLAM"
+          },
+          "caption": {
+            "en": "Parallel processing separates potentially moving features from stable landmarks.",
+            "zh": "并行处理区分可能移动的特征点与稳定地标。"
+          },
+          "alt": {
+            "en": "Parallel processing separates potentially moving features from stable landmarks.",
+            "zh": "并行处理区分可能移动的特征点与稳定地标。"
+          },
+          "credit": {
+            "en": "Sheng Xu et al. · arXiv v1",
+            "zh": "Sheng Xu et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table I. Absolute trajectory RMSE in meters. The submission record dates v1 to November 16.",
+            "zh": "表一，绝对轨迹均方根误差，单位为米。投稿记录显示首版提交于 11 月 16 日。"
+          },
+          "row_heading": {
+            "en": "TUM sequence",
+            "zh": "TUM 序列"
+          },
+          "columns": [
+            {
+              "en": "ORB-SLAM2 → proposed system",
+              "zh": "ORB-SLAM2 → 本文系统"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "walking_xyz",
+                "zh": "walking_xyz"
+              },
+              "values": [
+                "0.6826 → 0.0143"
+              ]
+            },
+            {
+              "label": {
+                "en": "walking_static",
+                "zh": "walking_static"
+              },
+              "values": [
+                "0.4032 → 0.0074"
+              ]
+            },
+            {
+              "label": {
+                "en": "sitting_static",
+                "zh": "sitting_static"
+              },
+              "values": [
+                "0.0087 → 0.0063"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Guangdong University of Technology",
+            "zh": "广东工业大学"
+          },
+          {
+            "en": "Guangdong Provincial Key Laboratory of Sensing Physics and System Integration Applications",
+            "zh": "广东省传感物理与系统集成应用重点实验室"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Contrasting sequences expose the effect of scene dynamics on the reported gain.",
+          "zh": "不同运动条件下的轨迹对比展示了收益随场景变化的程度。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40471",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Shaocong Dong et al. · arXiv v1",
+      "title": {
+        "en": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+        "zh": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction"
+      },
+      "summary": {
+        "en": "Adding video helped predict contact on unseen shapes, but accuracy slipped on unseen categories.",
+        "zh": "加入视频分支有助于预测新形状上的接触，面对新类别时接触分数却略有下降。"
+      },
+      "problem": {
+        "en": "A generated hand can look convincing while passing through a tool in 3D. Does jointly generating video and geometry help predict which parts touch when the object changes?",
+        "zh": "视频里的手可能看似握紧工具，实际三维几何却互相穿透。把视频和几何一起生成，能否在物体发生变化后更准确地判断哪些部位真正接触？"
+      },
+      "method": {
+        "en": "HOI-World adds a point-cloud branch to a pretrained video model and denoises both representations together. On TACO the authors removed the video branch and compared contact overlap and the volume where surfaces penetrate.",
+        "zh": "团队给预训练视频模型加入点云分支，对视频与时序几何共同去噪。在 TACO 上移除视频分支做对照，既检查预测接触区域与标注的重叠程度，也测量几何穿透体积。"
+      },
+      "outcome": {
+        "en": "Contact-state overlap rose by 11.60 percentage points on new shapes but fell by 0.70 on new categories. In that last split penetration still fell from 8.11 to 4.88 cubic centimeters. Less overlap of solids did not guarantee more accurate contact labels.",
+        "zh": "在未见形状上，接触状态交并比提高 11.60 个百分点，在未见类别上却低了 0.70 个百分点。后者的穿透体积仍从 8.11 降到 4.88 立方厘米。减少穿透不一定能把接触位置判断得更准。"
+      },
+      "caveat": {
+        "en": "The reference geometry itself has nonzero penetration. These tests concern generated human hand motion, leaving grip force and whether a robotic gripper can execute the motion unresolved.",
+        "zh": "参考几何本身也存在非零穿透。评测对象是生成的人手运动，尚不能据此判断机器人夹爪能否执行相同动作，或该施加多大的力。"
+      },
+      "topics": [
+        "world-models",
+        "manipulation",
+        "spatial-memory"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40471v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40471v1#S2.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40471v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40471",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://hoiworld4d.github.io/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://hoiworld4d.github.io/media/spoon.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        },
+        {
+          "url": "https://arxiv.org/pdf/2612.40471v1",
+          "label": {
+            "en": "Author affiliations, page 1",
+            "zh": "首页作者机构"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40471v1/overview.png",
+          "title": {
+            "en": "Figure 2 · HOI-World",
+            "zh": "图 2 · HOI-World"
+          },
+          "caption": {
+            "en": "Video and moving point clouds are generated together to represent contact.",
+            "zh": "视频与随时间移动的点云共同表示手和物体的接触。"
+          },
+          "alt": {
+            "en": "Video and moving point clouds are generated together to represent contact.",
+            "zh": "视频与随时间移动的点云共同表示手和物体的接触。"
+          },
+          "credit": {
+            "en": "Shaocong Dong et al. · arXiv v1",
+            "zh": "Shaocong Dong et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1. Contact-state intersection over union on TACO, higher is better.",
+            "zh": "表 1，TACO 接触状态交并比，越高越好。"
+          },
+          "row_heading": {
+            "en": "Test split",
+            "zh": "测试划分"
+          },
+          "columns": [
+            {
+              "en": "Without video → full model",
+              "zh": "无视频分支 → 完整模型"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Seen",
+                "zh": "已见"
+              },
+              "values": [
+                "62.40% → 75.10%"
+              ]
+            },
+            {
+              "label": {
+                "en": "New shapes",
+                "zh": "未见形状"
+              },
+              "values": [
+                "56.25% → 67.85%"
+              ]
+            },
+            {
+              "label": {
+                "en": "New categories",
+                "zh": "未见类别"
+              },
+              "values": [
+                "24.85% → 24.15%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "The Hong Kong University of Science and Technology",
+            "zh": "香港科技大学"
+          },
+          {
+            "en": "The Chinese University of Hong Kong",
+            "zh": "香港中文大学"
+          },
+          {
+            "en": "Shanghai Jiao Tong University",
+            "zh": "上海交通大学"
+          },
+          {
+            "en": "Shanghai Qi Zhi Institute",
+            "zh": "上海期智研究院"
+          },
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          }
+        ],
+        "source": 6
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "Matched ablations reveal when contact and geometric plausibility move in opposite directions.",
+          "zh": "成对消融揭示了接触准确性与几何合理性可能不同步。"
+        },
+        "total": 80
+      }
+    },
+    {
+      "id": "arxiv:2612.41456",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Yiran Guan et al. · arXiv v1",
+      "title": {
+        "en": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+        "zh": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction"
+      },
+      "summary": {
+        "en": "Writing camera motion into the model input improved camera descriptions by 20.6 points while object-distance scores held steady.",
+        "zh": "把相机运动写入模型输入后，相机运动描述得分提高 20.6 分，物体距离得分没有变化。"
+      },
+      "problem": {
+        "en": "A mobile robot must tell whether the camera moved or the scene changed. If a streaming model already estimates its own camera poses, which questions benefit when those estimates are made explicit?",
+        "zh": "移动机器人要分清画面变化来自相机移动还是场景变化。既然流式模型已经估计相机位姿，把位姿信息明确写出来，究竟能帮它回答哪些空间问题？"
+      },
+      "method": {
+        "en": "The authors produced a line of text from Uspace’s own pose estimates. Two runs used the same fine-tuning data and steps, differing in whether that line was included. Stream3D-Bench covered 516 videos.",
+        "zh": "作者将 Uspace 自己估计的相机位姿转换成一行文字。两组微调数据和步数相同，只改变是否加入这行信息。评测使用 Stream3D-Bench 的 516 段视频。"
+      },
+      "outcome": {
+        "en": "Open camera descriptions improved from 53.6 to 74.2 and camera path questions gained five points. Object distance stayed at 70.3, while the control group covering counting and appearance timing fell by 0.3 points.",
+        "zh": "开放式相机描述从 53.6 提高到 74.2，相机轨迹类问题提高 5 分。物体距离仍为 70.3，计数与出现时序等对照问题反而低了 0.3 分。"
+      },
+      "caveat": {
+        "en": "These are question scores on recorded video. A localization controller needs metric position error and drift over time, neither of which can be inferred from a more fluent camera description.",
+        "zh": "这些分数来自对录像的问答。定位控制器需要知道实际位置偏差多少、误差是否随时间累积，单靠相机运动描述得分无法推算这两个量。"
+      },
+      "topics": [
+        "spatial-memory",
+        "navigation",
+        "robot-models"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41456v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41456v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41456v1#S5.T6",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41456",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://github.com/H-EmbodVis/Uspace",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41456v1/fig2.png",
+          "title": {
+            "en": "Figure 2 · Uspace",
+            "zh": "图 2 · Uspace"
+          },
+          "caption": {
+            "en": "Uspace connects geometric estimation with reasoning about incoming frames.",
+            "zh": "Uspace 把几何估计与对连续输入画面的推理连接起来。"
+          },
+          "alt": {
+            "en": "Uspace connects geometric estimation with reasoning about incoming frames.",
+            "zh": "Uspace 把几何估计与对连续输入画面的推理连接起来。"
+          },
+          "credit": {
+            "en": "Yiran Guan et al. · arXiv v1",
+            "zh": "Yiran Guan et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 6. Selected Stream3D-Bench scores with and without the pose text.",
+            "zh": "表 6，是否加入位姿文字时的 Stream3D-Bench 分项得分节选。"
+          },
+          "row_heading": {
+            "en": "Question family",
+            "zh": "问题类别"
+          },
+          "columns": [
+            {
+              "en": "No pose text → with pose text",
+              "zh": "无位姿文字 → 有位姿文字"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Camera motion",
+                "zh": "相机运动"
+              },
+              "values": [
+                "73.6 → 78.6"
+              ]
+            },
+            {
+              "label": {
+                "en": "Open description",
+                "zh": "开放描述"
+              },
+              "values": [
+                "53.6 → 74.2"
+              ]
+            },
+            {
+              "label": {
+                "en": "Object distance",
+                "zh": "物体距离"
+              },
+              "values": [
+                "70.3 → 70.3"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "SeerRay-Lab, Xiaomi",
+            "zh": "小米 SeerRay 实验室"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The comparison holds training effort fixed and includes tasks with little change.",
+          "zh": "训练投入相同，也列出几乎没有改善的任务。"
+        },
+        "total": 80
+      }
+    }
+  ]
+}
