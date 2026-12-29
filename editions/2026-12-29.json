@@ -1,0 +1,1305 @@
+{
+  "date": "2026-12-29",
+  "window_start": "2026-12-09",
+  "intro": {
+    "en": "Seven studies revisited from the December 25 listings. Start with a dropped object to see when an agent should discard its history, then follow the timing of a balance correction on a shared GPU.",
+    "zh": "本期补录 12 月 25 日公告中的七项研究。先看物体滑落后智能体何时该忘记过去，再看规划与控制共用显卡时，少数延迟较长的指令怎样影响落地。"
+  },
+  "briefing": [
+    {
+      "title": {
+        "en": "What should the robot remember?",
+        "zh": "哪些信息值得保留"
+      },
+      "summary": {
+        "en": "Compare stale dialogue, completed actions and the appearance of a previously visited room.",
+        "zh": "对比已经过时的对话、需要保护的任务进展和再次访问时的场景外观。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.41181",
+          "label": {
+            "en": "RUA-Forget",
+            "zh": "RUA-Forget"
+          }
+        },
+        {
+          "id": "arxiv:2612.41331",
+          "label": {
+            "en": "GroundedRUA",
+            "zh": "GroundedRUA"
+          }
+        },
+        {
+          "id": "arxiv:2612.41293",
+          "label": {
+            "en": "WorldGPT",
+            "zh": "WorldGPT"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How often can control change?",
+        "zh": "控制指令多久能更新"
+      },
+      "summary": {
+        "en": "Compare a missed control cycle with average inference time per action.",
+        "zh": "把控制周期超时与单动作平均推理耗时分开看。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40954",
+          "label": {
+            "en": "EmbodiedPerf",
+            "zh": "EmbodiedPerf"
+          }
+        },
+        {
+          "id": "arxiv:2612.41448",
+          "label": {
+            "en": "Motion World Models",
+            "zh": "Motion World Models"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How reliable is success?",
+        "zh": "成功能否重复"
+      },
+      "summary": {
+        "en": "Look at repeated physical tests and how simulation gains vary by task.",
+        "zh": "从真机重复试验和跨仿真器对照看不同任务的稳定性。"
+      },
+      "links": [
+        {
+          "id": "arxiv:2612.40532",
+          "label": {
+            "en": "WEDex",
+            "zh": "WEDex"
+          }
+        },
+        {
+          "id": "arxiv:2612.41437",
+          "label": {
+            "en": "RUA-R1",
+            "zh": "RUA-R1"
+          }
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "arxiv:2612.41181",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Yi Zhang et al. · arXiv v1",
+      "title": {
+        "en": "When Should Robot-Use Agents Forget?",
+        "zh": "When Should Robot-Use Agents Forget?"
+      },
+      "summary": {
+        "en": "For the same simulated policy, clearing dialogue helped after a drop but hurt when the object stayed in the gripper.",
+        "zh": "同一套仿真策略在物体掉落后清空对话更容易成功，物体还在手里时结果却相反。"
+      },
+      "problem": {
+        "en": "An agent remembers that it grasped an object. If the object slips, that memory conflicts with the camera. When should the agent start again from what it sees, and what would it lose by always doing so?",
+        "zh": "智能体记得自己已经抓住物体。物体一旦滑落，记忆就与相机画面冲突。什么时候应该根据新画面重新判断？如果每次都清空记忆，会丢掉哪些仍有用的信息？"
+      },
+      "method": {
+        "en": "The team branched simulated episodes after a confirmed grasp, testing a standard drop and an intact hold. Within each condition they kept the physical state, fresh views and remaining action budget identical and varied whether dialogue survived.",
+        "zh": "研究者在确认抓取后把仿真分成标准掉落实验和抓持完好的对照。每种状态下都从相同物理状态、最新画面和剩余步数出发，只改变是否保留此前的对话。"
+      },
+      "outcome": {
+        "en": "For Fast-RUA 4B-RL across 140 eligible histories, clearing gained 56.4 percentage points after a drop but lost 41.4 points on intact grasps. The result changes sign depending on whether the earlier grasp still holds.",
+        "zh": "Fast-RUA 4B-RL 有 140 段符合条件的操作历史。清空对话使掉落后的成功率提高 56.4 个百分点，却让抓持完好时的成功率降低 41.4 个百分点。原先那次抓取是否仍然有效，决定了清空记忆是帮忙还是添乱。"
+      },
+      "caveat": {
+        "en": "These rows use the standard drop intervention. They do not measure how often a physical gripper slips or how reliably a camera could detect it, both of which matter when choosing a reset rule.",
+        "zh": "表中用的是人为设置的标准掉落条件。要决定真机何时重置记忆，还需要知道实际滑落有多频繁、相机又能多可靠地发现滑落，这两点都无法从该表推算。"
+      },
+      "topics": [
+        "spatial-memory",
+        "manipulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41181v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41181v1#S2.F3",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41181v1#S2.T1",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41181",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41181v1/fig3_method_overview_v5.png",
+          "title": {
+            "en": "Figure 3 · RUA-Forget",
+            "zh": "图 3 · RUA-Forget"
+          },
+          "caption": {
+            "en": "The authors connect observed recovery failures to decisions about when to interrupt a stale plan.",
+            "zh": "作者把滑落后的恢复失败与何时打断过时计划联系起来。"
+          },
+          "alt": {
+            "en": "The authors connect observed recovery failures to decisions about when to interrupt a stale plan.",
+            "zh": "作者把滑落后的恢复失败与何时打断过时计划联系起来。"
+          },
+          "credit": {
+            "en": "Yi Zhang et al. · arXiv v1",
+            "zh": "Yi Zhang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 1A. Fast-RUA 4B-RL, pooled standard-drop comparison, 140 histories.",
+            "zh": "表 1A，Fast-RUA 4B-RL 标准掉落条件，合并 140 段历史。"
+          },
+          "row_heading": {
+            "en": "Physical state",
+            "zh": "抓取状态"
+          },
+          "columns": [
+            {
+              "en": "Retain → clear dialogue",
+              "zh": "保留对话 → 清空对话"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Dropped",
+                "zh": "物体掉落"
+              },
+              "values": [
+                "5.7% → 62.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "Intact",
+                "zh": "仍然抓稳"
+              },
+              "values": [
+                "85.7% → 44.3%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Harbin Institute of Technology, Shenzhen",
+            "zh": "哈尔滨工业大学（深圳）"
+          },
+          {
+            "en": "University of Science and Technology of China",
+            "zh": "中国科学技术大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "Paired states separate the cost of losing useful history from the benefit of removing stale context.",
+          "zh": "配对状态比较能同时衡量丢失有用历史的代价和去除过时信息的收益。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40954",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "Yichong Zhang et al. · arXiv v1",
+      "title": {
+        "en": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+        "zh": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf"
+      },
+      "summary": {
+        "en": "Sharing a GPU pushed control response past 20 ms at the 99th percentile. Scheduling changes brought it below 5 ms.",
+        "zh": "共用 GPU 时，控制响应的第 99 百分位超过 20 毫秒。调整调度后，该值降到 5 毫秒以下。"
+      },
+      "problem": {
+        "en": "A humanoid needs regular balance updates even when its planner starts a large computation. Can a controller with a fast median still miss critical cycles while waiting for the same GPU?",
+        "zh": "人形机器人在上层规划器开始大量计算时，仍需要按时调整平衡。即使控制响应中位数很短，少数等待同一块 GPU 的周期会不会长到影响落地？"
+      },
+      "method": {
+        "en": "On Jetson Thor the team ran OpenHLM at 1.2 Hz alongside full SONIC at 50 Hz. Policy Backbone prioritizes control and keeps intermediate results on the GPU. The authors used measured response timing in simulated landing trials with a 300 N disturbance.",
+        "zh": "团队在 Jetson Thor 上并行运行 1.2 Hz 的 OpenHLM 和 50 Hz 的完整 SONIC 控制器。Policy Backbone 优先调度控制任务，把中间结果留在 GPU 上。研究者将实测时序用于施加 300 牛扰动的仿真落地试验。"
+      },
+      "outcome": {
+        "en": "From scheduled release to completion, the control P99 fell from 21.949 to 4.371 ms. The original P99 exceeded the 20 ms cycle even though its median was only 2.791 ms. Simulated landing successes rose from 28 to 47 out of 50.",
+        "zh": "从计划触发到计算完成，控制响应的第 99 百分位从 21.949 降到 4.371 毫秒。原配置中位数仅为 2.791 毫秒，尾部却超过了 20 毫秒的控制周期。每组五十次仿真落地中，成功次数从 28 增到 47。"
+      },
+      "caveat": {
+        "en": "Response statistics cover completed requests on this device. The landing test transfers the timing into a simulator, so physical impacts, actuator lag and sustained thermal load need separate hardware tests.",
+        "zh": "响应统计只包含这台设备上已完成的请求。落地试验把实测时序引入仿真，真实撞击、执行器延迟和持续发热的影响还需在硬件上分别验证。"
+      },
+      "topics": [
+        "real-time-control",
+        "humanoids",
+        "benchmarks"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40954v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40954v1#S0.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40954v1#S8.T7",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40954",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://wan-research-group.github.io/EmbodiedPerf/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://wan-research-group.github.io/EmbodiedPerf/assets/landing-wide.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40954v1/fig01.png",
+          "title": {
+            "en": "Figure 1 · EmbodiedPerf",
+            "zh": "图 1 · EmbodiedPerf"
+          },
+          "caption": {
+            "en": "The planning policy and balance controller share a Jetson Thor. The timelines are schematic.",
+            "zh": "上层规划与平衡控制共用一块 Jetson Thor，图中时间线为示意。"
+          },
+          "alt": {
+            "en": "The planning policy and balance controller share a Jetson Thor. The timelines are schematic.",
+            "zh": "上层规划与平衡控制共用一块 Jetson Thor，图中时间线为示意。"
+          },
+          "credit": {
+            "en": "Yichong Zhang et al. · arXiv v1",
+            "zh": "Yichong Zhang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 7c. Thor timing and simulated landings under the same perturbation.",
+            "zh": "表 7c，Thor 实测时序与同一扰动下的仿真落地。"
+          },
+          "row_heading": {
+            "en": "Measurement",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Uncoordinated → Policy Backbone",
+              "zh": "无协调并行 → Policy Backbone"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Control median (ms)",
+                "zh": "控制响应中位数（毫秒）"
+              },
+              "values": [
+                "2.791 → 1.820"
+              ]
+            },
+            {
+              "label": {
+                "en": "Control P99 (ms)",
+                "zh": "控制响应第 99 百分位（毫秒）"
+              },
+              "values": [
+                "21.949 → 4.371"
+              ]
+            },
+            {
+              "label": {
+                "en": "Simulated landings",
+                "zh": "仿真落地成功次数"
+              },
+              "values": [
+                "28/50 → 47/50"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Columbia University",
+            "zh": "哥伦比亚大学"
+          },
+          {
+            "en": "Georgia Institute of Technology",
+            "zh": "佐治亚理工学院"
+          },
+          {
+            "en": "Harvard University",
+            "zh": "哈佛大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 5,
+        "relevance": 5,
+        "rationale": {
+          "en": "The paper connects tail response times to a task outcome and distinguishes hardware timing from simulation.",
+          "zh": "将长延迟与任务结果相连，明确区分硬件计时和仿真验证。"
+        },
+        "total": 90
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41331",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Yuanshuai Li et al. · arXiv v1",
+      "title": {
+        "en": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+        "zh": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents"
+      },
+      "summary": {
+        "en": "Preserving earlier progress helped a simulated mobile manipulator complete five additional tasks out of twenty.",
+        "zh": "在二十项仿真任务中，让移动操作机器人在纠错时保住先前成果，多完成了五项。"
+      },
+      "problem": {
+        "en": "A robot may correct a failed reach by driving closer and accidentally undo a previous step. How much does preserving completed work matter after it can already check reachability and detect stalls?",
+        "zh": "机械臂够不到目标时，底盘向前挪动可能破坏刚完成的摆放。机器人已经能检查可达性并发现停滞后，专门保护先前成果还能带来多少帮助？"
+      },
+      "method": {
+        "en": "GroundedRUA checks local geometry before motion and examines the resulting controller state afterward. The team removed only the progress-continuity component on 20 paired BEHAVIOR-1K tasks while keeping the underlying GPT-6.2-Sol Max inference fixed.",
+        "zh": "GroundedRUA 在行动前检查局部几何，行动后读取控制器状态。研究者固定 GPT-6.2-Sol Max 的推理设置，在二十项配对的 BEHAVIOR-1K 任务上只移除保护已有进展的模块。"
+      },
+      "outcome": {
+        "en": "With continuity restored, successes increased from 10 to 15 and blocked drives fell from 27 to zero. The full system achieved 70.7% across the separate 300-episode evaluation, compared with 75% on the small subset.",
+        "zh": "恢复该模块后，成功从 10 项增加到 15 项，底盘行驶受阻事件从 27 次降至零。完整系统在另一个覆盖 300 回合的评测中成功率为 70.7%，这组二十项子集则为 75%。"
+      },
+      "caveat": {
+        "en": "The paired subset uses one instance and seed per task. A blocked drive is an event that may recur within one task, so the 27 events cannot be read as 27 separate failures.",
+        "zh": "配对实验中每项只用一个实例和随机种子。同一项任务可能多次行驶受阻，表中的 27 次事件不能解读成 27 项独立失败。"
+      },
+      "topics": [
+        "embodied-reasoning",
+        "manipulation",
+        "navigation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41331v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41331v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41331v1#S3.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41331",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41331v1/GroundedRUA_Teaser.png",
+          "title": {
+            "en": "Figure 1 · GroundedRUA",
+            "zh": "图 1 · GroundedRUA"
+          },
+          "caption": {
+            "en": "Local geometry and controller feedback help distinguish feasible movements from stalled ones.",
+            "zh": "局部几何和控制器反馈帮助判断动作能否执行，以及何处出现停滞。"
+          },
+          "alt": {
+            "en": "Local geometry and controller feedback help distinguish feasible movements from stalled ones.",
+            "zh": "局部几何和控制器反馈帮助判断动作能否执行，以及何处出现停滞。"
+          },
+          "credit": {
+            "en": "Yuanshuai Li et al. · arXiv v1",
+            "zh": "Yuanshuai Li et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2. S20 simulation subset, instance 301 and seed 0.",
+            "zh": "表 2，S20 仿真子集，实例 301，随机种子 0。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Without → with continuity",
+              "zh": "关闭 → 开启进展保护"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Task successes",
+                "zh": "成功任务数"
+              },
+              "values": [
+                "10/20 → 15/20"
+              ]
+            },
+            {
+              "label": {
+                "en": "Blocked drives",
+                "zh": "行驶受阻次数"
+              },
+              "values": [
+                "27 → 0"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Westlake University",
+            "zh": "西湖大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Removing one module exposes a failure mode that the aggregate success rate hides.",
+          "zh": "单独移除模块后，能看清总成功率背后的具体故障。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.40532",
+      "type": "paper",
+      "published": "2026-12-24",
+      "byline": "WorldEngine Team · arXiv v1",
+      "title": {
+        "en": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+        "zh": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?"
+      },
+      "summary": {
+        "en": "The leading model solved 22 tasks at least once. Only five succeeded on every attempt.",
+        "zh": "排名第一的模型至少成功过一次的任务有 22 项，十次都成功的只有五项。"
+      },
+      "problem": {
+        "en": "One successful video may show that a robot can use a tool without telling us how often it fails. How many two-handed tasks can the same agent repeat reliably under a common interface?",
+        "zh": "一次成功演示能说明机器人做得到，却看不出它平时会失败多少次。给不同模型相同的双手操作接口，有多少任务能在多次尝试中稳定完成？"
+      },
+      "method": {
+        "en": "Every decision uses three camera views and a text state report. Seven models issued tool calls through the same interface. In the full-interface comparison a human judged ten attempts per model on each of 33 tasks.",
+        "zh": "每次决策都提供三个相机视角和文字状态报告，七个模型通过同一接口调用动作工具。在完整接口对照中，每个模型对 33 项任务各试十次，由人工按分步标准判定。 "
+      },
+      "outcome": {
+        "en": "Astra 6.3 succeeded on 149 of 330 trials, or 45.2%. Its task count fell from 22 to five when the criterion changed from one success to ten. Astra 6.2 reached 21 tasks once and three consistently.",
+        "zh": "Astra 6.3 在 330 次中成功 149 次，成功率 45.2%。把达标条件从至少成功一次改为十次全成，任务数从 22 降到 5。Astra 6.2 对应的数字是 21 项和 3 项。"
+      },
+      "caveat": {
+        "en": "Ten attempts give a limited estimate of reliability. The task-level bootstrap intervals for the top two success rates overlap, and the 330-trial denominator excludes the paper’s additional interface experiments.",
+        "zh": "十次尝试只能初步估计稳定性。前两名的任务级自助抽样置信区间有重叠，且每个模型的 330 次只包括完整接口对照，未计入其他接口实验。"
+      },
+      "topics": [
+        "benchmarks",
+        "manipulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.40532v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40532v1#S3.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.40532v1#S4.T2",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.40532",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://worldengine.ai/wedex/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.40532v1/tasks.png",
+          "title": {
+            "en": "Figure 2 · WEDex",
+            "zh": "图 2 · WEDex"
+          },
+          "caption": {
+            "en": "The 33 physical tasks cover different uses of two five-fingered robot hands.",
+            "zh": "33 项真机任务考查两只五指机械手怎样配合操作。"
+          },
+          "alt": {
+            "en": "The 33 physical tasks cover different uses of two five-fingered robot hands.",
+            "zh": "33 项真机任务考查两只五指机械手怎样配合操作。"
+          },
+          "credit": {
+            "en": "WorldEngine Team · arXiv v1",
+            "zh": "WorldEngine Team · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 2. Number of tasks out of 33 meeting each repeatability criterion.",
+            "zh": "表 2，33 项任务中达到两档重复性标准的任务数。"
+          },
+          "row_heading": {
+            "en": "Model",
+            "zh": "模型"
+          },
+          "columns": [
+            {
+              "en": "At least once → ten out of ten",
+              "zh": "至少一次 → 十次全成"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Astra 6.3",
+                "zh": "Astra 6.3"
+              },
+              "values": [
+                "22 → 5"
+              ]
+            },
+            {
+              "label": {
+                "en": "Astra 6.2",
+                "zh": "Astra 6.2"
+              },
+              "values": [
+                "21 → 3"
+              ]
+            },
+            {
+              "label": {
+                "en": "Sol 6.2",
+                "zh": "Sol 6.2"
+              },
+              "values": [
+                "14 → 1"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "WorldEngine AI Inc.",
+            "zh": "WorldEngine AI Inc."
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 5,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "Physical repetitions distinguish an occasional success from a reliable result.",
+          "zh": "逐项重复真机试验，能分辨偶然成功和稳定完成。"
+        },
+        "total": 94
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41448",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Xiang Li et al. · arXiv v1",
+      "title": {
+        "en": "Motion World Models for Robot Control",
+        "zh": "Motion World Models for Robot Control"
+      },
+      "summary": {
+        "en": "Reusing the encoded instruction saved 39.5 ms per plan when each plan supplied twelve actions.",
+        "zh": "每次规划提供十二个动作时，复用已编码的指令可以让一次规划少用 39.5 毫秒。"
+      },
+      "problem": {
+        "en": "A robot often carries out several plans under the same verbal instruction. How much of the reported speed depends on keeping that instruction fixed long enough to reuse its encoding?",
+        "zh": "执行一句指令往往需要连续规划多次。如果操作员临时改变要求，之前缓存的文字编码就可能失效。模型有多少速度优势依赖这部分复用？"
+      },
+      "method": {
+        "en": "MWMs-Plus predicts visual change from RGB views and decodes a sequence of actions. The authors ran it on an RTX 5090 with twelve executed actions per plan, either caching the instruction embedding or encoding it every time.",
+        "zh": "MWMs-Plus 根据彩色画面预测场景变化，再解码出一段动作。作者在 RTX 5090 上固定每次规划执行十二个动作，分别测试缓存指令向量和每次重新编码文字。"
+      },
+      "outcome": {
+        "en": "Caching reduced plan latency from 136.5 to 97.0 ms and peak GPU memory from 21.43 to 10.85 GiB. The reported 8.1 ms per action averages the cached plan over twelve actions. It does not mean the camera can change the plan every 8.1 ms.",
+        "zh": "缓存使规划耗时从 136.5 降至 97.0 毫秒，显存峰值从 21.43 降至 10.85 GiB。每动作 8.1 毫秒是把一次规划耗时分摊到十二个动作上的结果，不能据此认为相机每隔 8.1 毫秒就能触发一次完整重规划。"
+      },
+      "caveat": {
+        "en": "This is a device-specific inference measurement. The table does not time sensing, command delivery or actuator response, so an interruption test on a robot would still be needed.",
+        "zh": "该表在指定显卡上测量推理，没有覆盖相机采集、指令传输和执行器响应。要知道机器人多久能响应临时改口，还需在运行中改变指令并实测。"
+      },
+      "topics": [
+        "world-models",
+        "real-time-control",
+        "manipulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41448v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41448v1#S1.F1",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41448v1#S4.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41448",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://lostxine.github.io/MWMs/",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://lostxine.github.io/MWMs/assets/xarm/hero_a1x_xarm_merged.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41448v1/teaser.png",
+          "title": {
+            "en": "Figure 1 · Motion World Models",
+            "zh": "图 1 · Motion World Models"
+          },
+          "caption": {
+            "en": "The model predicts future images, pixel movement and relative depth before choosing actions.",
+            "zh": "模型在选择动作前预测未来画面、像素运动和相对深度。"
+          },
+          "alt": {
+            "en": "The model predicts future images, pixel movement and relative depth before choosing actions.",
+            "zh": "模型在选择动作前预测未来画面、像素运动和相对深度。"
+          },
+          "credit": {
+            "en": "Xiang Li et al. · arXiv v1",
+            "zh": "Xiang Li et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. MWMs-Plus on RTX 5090, twelve actions per plan.",
+            "zh": "表 4，RTX 5090 上的 MWMs-Plus，每次规划执行十二个动作。"
+          },
+          "row_heading": {
+            "en": "Measure",
+            "zh": "指标"
+          },
+          "columns": [
+            {
+              "en": "Encode every plan → cache",
+              "zh": "每次编码 → 缓存"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Milliseconds per plan",
+                "zh": "每次规划（毫秒）"
+              },
+              "values": [
+                "136.5 → 97.0"
+              ]
+            },
+            {
+              "label": {
+                "en": "Milliseconds per action",
+                "zh": "每动作均摊（毫秒）"
+              },
+              "values": [
+                "11.4 → 8.1"
+              ]
+            },
+            {
+              "label": {
+                "en": "Peak GPU memory (GiB)",
+                "zh": "显存峰值（GiB）"
+              },
+              "values": [
+                "21.43 → 10.85"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Stony Brook University",
+            "zh": "纽约州立大学石溪分校"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "The two timing boundaries explain how to read the per-action figure.",
+          "zh": "对比整段规划和单动作均摊耗时，便于判断实际更新频率。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41437",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Zhexuan Xu et al. · arXiv v1",
+      "title": {
+        "en": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+        "zh": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents"
+      },
+      "summary": {
+        "en": "Adding a second simulator improved some transfer scores but reduced success on the two-arm benchmark.",
+        "zh": "加入第二个仿真器后，一些迁移成绩提高，双臂任务的成功率却下降。"
+      },
+      "problem": {
+        "en": "A robot agent trained in one simulator may memorize what its interface permits. Does a second simulator improve transfer even if training stops after the same number of updates?",
+        "zh": "机器人智能体可能记住单一仿真器提供的操作方式。如果把训练更新次数保持不变，只增加另一套仿真环境，迁移能力是否就会普遍提升？"
+      },
+      "method": {
+        "en": "Starting from Qwen3.8-27B, the authors compared 65 updates on LIBERO alone with 65 updates that also included two RoboDojo tasks. They then tested held-out variations, cluttered tabletops and two-arm manipulation.",
+        "zh": "团队从 Qwen3.8-27B 出发，一组只在 LIBERO 上训练，另一组加入两个 RoboDojo 任务，两组都更新 65 步。随后分别测试未见扰动、杂乱桌面和双臂操作。"
+      },
+      "outcome": {
+        "en": "Across four benchmarks the mean rose by 1.3 percentage points. On LIBERO-PRO the gain was 4.1 points and on RoboLab 2.9, while RoboTwin fell by 2.0 points. The mean concealed a regression in coordinated manipulation.",
+        "zh": "四套基准的均值提高 1.3 个百分点。LIBERO-PRO 提高 4.1 个百分点，RoboLab 提高 2.9 个百分点，RoboTwin 却下降 2.0 个百分点。仅看均值会漏掉双臂协调任务的退步。"
+      },
+      "caveat": {
+        "en": "The additional simulator also introduces different tasks. The seven-simulator model trained for 200 steps, so its larger gain cannot isolate simulator count from training duration.",
+        "zh": "加入第二个仿真器也同时改变了任务构成。七仿真器版本训练了 200 步，不能用它更高的成绩单独推断增加仿真器数量能带来多少收益。"
+      },
+      "topics": [
+        "reinforcement-learning",
+        "simulation",
+        "embodied-reasoning"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41437v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://rua-r1.github.io/media/stills/robouniverse-08.webp",
+          "label": {
+            "en": "Official still",
+            "zh": "官方演示画面"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41437v1#S5.T4",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41437",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        },
+        {
+          "url": "https://rua-r1.github.io",
+          "label": {
+            "en": "Official project",
+            "zh": "作者项目页"
+          }
+        },
+        {
+          "url": "https://rua-r1.github.io/media/clips/robouniverse-08.mp4",
+          "label": {
+            "en": "Video",
+            "zh": "演示视频"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://rua-r1.github.io/media/stills/robouniverse-08.webp",
+          "title": {
+            "en": "RUA-R1 · RoboUniverse",
+            "zh": "RUA-R1 · RoboUniverse"
+          },
+          "caption": {
+            "en": "An official RoboUniverse example from the RUA-R1 project gallery.",
+            "zh": "RUA-R1 项目页中的 RoboUniverse 演示画面。"
+          },
+          "alt": {
+            "en": "An official RoboUniverse example from the RUA-R1 project gallery.",
+            "zh": "RUA-R1 项目页中的 RoboUniverse 演示画面。"
+          },
+          "credit": {
+            "en": "RUA-R1 team",
+            "zh": "RUA-R1 团队"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 4. Success rates at 65 updates. LIBERO-PRO covers all suites in this column.",
+            "zh": "表 4，同为 65 步时的成功率。LIBERO-PRO 取全套任务列。"
+          },
+          "row_heading": {
+            "en": "Benchmark",
+            "zh": "评测集"
+          },
+          "columns": [
+            {
+              "en": "One → two simulators",
+              "zh": "一个 → 两个仿真器"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Four-benchmark mean",
+                "zh": "四项均值"
+              },
+              "values": [
+                "67.3% → 68.6%"
+              ]
+            },
+            {
+              "label": {
+                "en": "LIBERO-PRO",
+                "zh": "LIBERO-PRO"
+              },
+              "values": [
+                "79.0% → 83.1%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RoboLab",
+                "zh": "RoboLab"
+              },
+              "values": [
+                "59.6% → 62.5%"
+              ]
+            },
+            {
+              "label": {
+                "en": "RoboTwin",
+                "zh": "RoboTwin"
+              },
+              "values": [
+                "49.0% → 47.0%"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Tsinghua University",
+            "zh": "清华大学"
+          },
+          {
+            "en": "Striding AI",
+            "zh": "Striding AI"
+          },
+          {
+            "en": "Infinigence-AI",
+            "zh": "无问芯穹"
+          },
+          {
+            "en": "Sichuan University",
+            "zh": "四川大学"
+          },
+          {
+            "en": "Xi’an Jiaotong University",
+            "zh": "西安交通大学"
+          },
+          {
+            "en": "Nanjing University",
+            "zh": "南京大学"
+          },
+          {
+            "en": "Huazhong University of Science and Technology",
+            "zh": "华中科技大学"
+          },
+          {
+            "en": "Shandong University",
+            "zh": "山东大学"
+          },
+          {
+            "en": "Peking University",
+            "zh": "北京大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 5,
+        "rationale": {
+          "en": "An equal-step pair makes the mixed outcome visible.",
+          "zh": "等步数对照揭示迁移收益随任务而变化。"
+        },
+        "total": 84
+      },
+      "backfill": "discovery"
+    },
+    {
+      "id": "arxiv:2612.41293",
+      "type": "paper",
+      "published": "2026-12-25",
+      "byline": "Man Jiang et al. · arXiv v1",
+      "title": {
+        "en": "WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity",
+        "zh": "WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity"
+      },
+      "summary": {
+        "en": "Giving the generator earlier views reduced visual mismatch when the camera revisited a location.",
+        "zh": "向生成器提供上一次访问的画面后，镜头回到原处时的视觉差异减小。"
+      },
+      "problem": {
+        "en": "A camera can return to exactly the same pose while a video generator redraws the room differently. Can memory preserve appearance across separate segments when some objects have moved?",
+        "zh": "相机可以回到完全相同的姿态，视频生成器却可能重新画出一间不同的屋子。如果部分物体还在移动，跨片段记忆能否让重复出现的区域保持一致？"
+      },
+      "method": {
+        "en": "The team used an executable 3D scene to supply geometric guidance. In the ablation, the second segment either received appearance memory from the first or proceeded without it. The authors measured image error separately for static and dynamic scenes.",
+        "zh": "研究者用可执行的三维场景提供几何引导。生成第二段视频时，一组读取第一段的外观记忆，另一组关闭这条信息通路，再将静态场景与动态场景分开测量画面误差。"
+      },
+      "outcome": {
+        "en": "Cross-segment mean absolute error fell by 2.41 in static scenes and 1.50 in dynamic scenes. Within the dynamic segment itself the reduction was only 0.48, so the largest changes occurred across visits.",
+        "zh": "静态场景跨段平均绝对误差减少 2.41，动态场景减少 1.50。动态场景同一片段内部的误差只减少 0.48，收益更多体现在跨次访问的一致性上。"
+      },
+      "caveat": {
+        "en": "This test supplies scene geometry and compares image values. A robot navigating an unknown room would need to estimate that geometry, and a lower image error alone gives no guarantee of correct obstacle distances.",
+        "zh": "实验提前提供了场景几何，并以图像数值作为比较依据。机器人进入陌生房间时还得自行估计几何，图像误差下降也无法保证障碍物距离正确。"
+      },
+      "topics": [
+        "world-models",
+        "spatial-memory",
+        "simulation"
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.41293v1",
+          "label": {
+            "en": "Paper and affiliations",
+            "zh": "论文与机构"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41293v1#S1.F2",
+          "label": {
+            "en": "Original figure",
+            "zh": "作者原图"
+          }
+        },
+        {
+          "url": "https://arxiv.org/html/2612.41293v1#S4.T3",
+          "label": {
+            "en": "Results",
+            "zh": "实验结果"
+          }
+        },
+        {
+          "url": "https://arxiv.org/abs/2612.41293",
+          "label": {
+            "en": "Submission history",
+            "zh": "投稿记录"
+          }
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "hosted_image",
+          "source": 1,
+          "preview_url": "https://arxiv.org/html/2612.41293v1/method.png",
+          "title": {
+            "en": "Figure 2 · WorldGPT",
+            "zh": "图 2 · WorldGPT"
+          },
+          "caption": {
+            "en": "Rendered geometry and appearance memory guide scene generation across visits.",
+            "zh": "渲染出的几何信息和外观记忆引导模型生成重访场景。"
+          },
+          "alt": {
+            "en": "Rendered geometry and appearance memory guide scene generation across visits.",
+            "zh": "渲染出的几何信息和外观记忆引导模型生成重访场景。"
+          },
+          "credit": {
+            "en": "Man Jiang et al. · arXiv v1",
+            "zh": "Man Jiang et al. · arXiv v1"
+          }
+        },
+        {
+          "kind": "table",
+          "source": 2,
+          "title": {
+            "en": "Reported results",
+            "zh": "原文评测结果"
+          },
+          "caption": {
+            "en": "Table 3. Cross-segment RGB mean absolute error, lower is better.",
+            "zh": "表 3，跨片段 RGB 平均绝对误差，越低越好。"
+          },
+          "row_heading": {
+            "en": "Scene",
+            "zh": "场景"
+          },
+          "columns": [
+            {
+              "en": "Without → with CROSS memory",
+              "zh": "关闭 → 开启跨段记忆"
+            }
+          ],
+          "rows": [
+            {
+              "label": {
+                "en": "Static",
+                "zh": "静态"
+              },
+              "values": [
+                "8.51 → 6.10"
+              ]
+            },
+            {
+              "label": {
+                "en": "Dynamic",
+                "zh": "动态"
+              },
+              "values": [
+                "7.67 → 6.17"
+              ]
+            }
+          ]
+        }
+      ],
+      "affiliations": {
+        "organizations": [
+          {
+            "en": "Hefei University of Technology",
+            "zh": "合肥工业大学"
+          },
+          {
+            "en": "Nanjing University of Information Science and Technology",
+            "zh": "南京信息工程大学"
+          },
+          {
+            "en": "Nanyang Technological University",
+            "zh": "南洋理工大学"
+          },
+          {
+            "en": "Moxin Technology",
+            "zh": "Moxin Technology"
+          },
+          {
+            "en": "National University of Singapore",
+            "zh": "新加坡国立大学"
+          },
+          {
+            "en": "Tongji University",
+            "zh": "同济大学"
+          }
+        ],
+        "source": 0
+      },
+      "rating": {
+        "evidence": 4,
+        "contribution": 4,
+        "relevance": 4,
+        "rationale": {
+          "en": "The memory ablation separates revisit consistency from general visual quality.",
+          "zh": "记忆消融单独评估了重复访问时的画面一致性。"
+        },
+        "total": 80
+      },
+      "backfill": "discovery"
+    }
+  ]
+}
