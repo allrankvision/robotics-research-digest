@@ -19,7 +19,7 @@ This repository tracks robotics and embodied intelligence. AI accelerator and Ag
 
 Each scheduled edition adds or reconciles `editions/YYYY-MM-DD.json` and `discovery/YYYY-MM-DD.json`, then uses the existing renderer to update `index.html`. The date selector shows `YYYY-MM-DD`, selects the latest edition by default, and displays its full content in the same reader. Follow the December 11 and December 12 editions for bilingual cards, original titles, credited author affiliations, original media, results tables, evidence limits, scores, briefing links, topic filters and archive search. Original figures fill the card's available width while preserving their aspect ratio.
 
-Run at 09:00 Asia/Shanghai. Scan-only runs keep results private. Fetch [allrankvision main](https://github.com/allrankvision/robotics-research-digest) into a separate reference checkout for comparison. Preserve the working directory, offline cache, pending reviews and both archives. Record an inaccessible peer as a gap and continue with local inputs.
+Run at 09:00 Asia/Shanghai. Scan-only runs keep results private. Fetch [mancomao main](https://github.com/mancomao/robotics-research-digest) into a separate reference checkout for comparison. Preserve the working directory, offline cache, pending reviews and both archives. Record an inaccessible peer as a gap and continue with local inputs.
 
 Publish verified scheduled outputs automatically to main. Recheck the remote head, reconcile same-day changes, and build from the public checkout with no private cache. Preserve earlier editions and guides in each checkout. Verify the GitHub commit and the served Pages reader independently. Report the links and any remaining gaps.
 
