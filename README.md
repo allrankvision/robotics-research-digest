@@ -2,7 +2,7 @@
 
 [打开在线双语阅读器](https://allrankvision.github.io/robotics-research-digest/)
 
-A daily, evidence-focused digest of robotics papers, research blogs, and open-source releases for researchers and engineers.
+A twice-weekly, evidence-focused digest of robotics papers, research blogs, and open-source releases for researchers and engineers.
 
 ## Read the digest
 
@@ -26,7 +26,7 @@ Send its title, alias or primary link in the digest chat. The [reader watchlist]
 
 ## Scores and reading order
 
-New editions rank up to 20 findings by evidence (50%), technical contribution (30%), and robotics relevance (20%). Each dimension is scored from 0 to 5. Expand a card’s score breakdown to see the calculation and rationale. Ties use the newer publication date, then the stable item ID. Thematic guides use editorial reading order.
+New editions rank up to 15 findings by evidence (50%), technical contribution (30%), and robotics relevance (20%). Each dimension is scored from 0 to 5. Expand a card’s score breakdown to see the calculation and rationale. Ties use the newer publication date, then the stable item ID. Thematic guides use editorial reading order.
 
 ## Build and update
 
@@ -38,4 +38,4 @@ python3 render_digest.py
 
 The renderer validates `editions/`, `discovery/`, `guides/`, `topics.json`, and referenced assets in `figures/` before replacing the self-contained reader. For a smaller GitHub Pages build, run `python3 render_digest.py --linked-figures` and keep the tracked `figures/` directory beside `index.html`. Run the default command to embed those assets for single-file use. To rebuild the historical HTML archive, run `python3 scripts/build_archive.py`.
 
-[WORKFLOW.md](WORKFLOW.md) covers source discovery, evidence checks, bilingual writing, figure reuse, deduplication, scoring, and same-day retries. The daily 09:00 Asia/Shanghai schedule is managed in Codex desktop. To recreate it, open a chat in a checkout and schedule the daily workflow described there.
+[WORKFLOW.md](WORKFLOW.md) covers source discovery, evidence checks, bilingual writing, figure reuse, deduplication, scoring, and same-day retries. Editions appear Tuesday and Friday, with a topic review on the last day of each month. The daily 09:00 Asia/Shanghai schedule is managed in Codex desktop. To recreate it, open a chat in a checkout and schedule the daily workflow described there.

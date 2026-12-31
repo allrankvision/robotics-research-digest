@@ -112,8 +112,9 @@ def validate_review(record, edition, previous=None):
             raise ValueError(f"Missing ranking decision {key}")
     ranking = sorted(rated, key=lambda k: (-rated[k]["rating"]["total"],
                                            -date.fromisoformat(rated[k]["published"]).toordinal(), k))
-    if set(cards) != set(ranking[:20]):
-        raise ValueError("Published items differ from the top 20")
+    limit = 15 if record["date"] >= "2027-01-01" else 20
+    if set(cards) != set(ranking[:limit]):
+        raise ValueError(f"Published items differ from the top {limit}")
     for key, item in cards.items():
         c = rated[key]
         card_rating = {"total": c["rating"]["total"], **item["rating"]}

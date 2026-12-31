@@ -1,2 +1,4 @@
 .figure-cache/
 __pycache__/
+
+/.digest-state/
